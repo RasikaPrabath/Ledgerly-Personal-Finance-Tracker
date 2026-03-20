@@ -839,6 +839,12 @@ body {
    Eliminates mobile GPU composition stalls and frame drops during DOM state changes. */
 @media (max-width: 768px) {
   *,
+  .backdrop-blur-md,
+  .backdrop-blur-xl,
+  .backdrop-blur-2xl,
+  .backdrop-blur-sm,
+  .backdrop-blur-lg,
+  .backdrop-blur,
   [class*="backdrop-blur"],
   .glass-card,
   .glass-nav,

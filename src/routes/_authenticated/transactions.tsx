@@ -364,7 +364,7 @@ function TransactionsPage() {
                   return (
                     <div
                       key={group.date}
-                      className="glass-card rounded-2xl overflow-hidden border border-border/40 bg-card/75 backdrop-blur-md shadow-sm"
+                      className="rounded-2xl overflow-hidden border border-border/40 bg-card/95 shadow-xs"
                     >
                       {/* Day Header */}
                       <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 sm:px-5 py-2.5 sm:py-3 bg-secondary/40 border-b border-border/30">
@@ -502,7 +502,7 @@ function TransactionsPage() {
               </div>
             ) : (
               /* Table View */
-              <div className="overflow-x-auto rounded-2xl border border-border/30 bg-card/75 backdrop-blur-md shadow-sm">
+              <div className="overflow-x-auto rounded-2xl border border-border/30 bg-card/95 shadow-xs">
                 <Table>
                   <TableHeader>
                     <TableRow>
