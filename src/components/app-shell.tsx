@@ -1,6 +1,6 @@
 import { Link, useRouter } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { useState, type ReactNode } from "react";
+import { useState, useEffect, type ReactNode } from "react";
 import {
   ArrowLeftRight,
   Menu,
@@ -17,6 +17,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { profileQuery } from "@/lib/queries";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 
 const NAV = [
   { to: "/dashboard", label: "Dashboard", icon: PieChart },
@@ -42,6 +43,25 @@ export function AppShell({
   const [open, setOpen] = useState(false);
   const router = useRouter();
   const { data: profile } = useQuery(profileQuery());
+  const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
+
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      const user = session?.user;
+      const url = user?.user_metadata?.['avatar_url'] || user?.user_metadata?.['picture'] || null;
+      setAvatarUrl(url);
+    });
+
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      const user = session?.user;
+      const url = user?.user_metadata?.['avatar_url'] || user?.user_metadata?.['picture'] || null;
+      setAvatarUrl(url);
+    });
+
+    return () => {
+      subscription.unsubscribe();
+    };
+  }, []);
 
   async function signOut() {
     await supabase.auth.signOut();
@@ -88,8 +108,18 @@ export function AppShell({
         </nav>
 
         <div className="mt-4 rounded-xl border border-border bg-card p-3">
-          <p className="truncate text-sm font-medium">{profile?.display_name ?? "Your account"}</p>
-          <p className="text-xs text-muted-foreground">{profile?.currency ?? "LKR"}</p>
+          <div className="flex items-center gap-3">
+            <Avatar className="size-9 border border-border">
+              {avatarUrl && <AvatarImage src={avatarUrl} alt={profile?.display_name ?? "User"} />}
+              <AvatarFallback className="text-xs font-semibold bg-primary/10 text-primary">
+                {(profile?.display_name ?? "U").substring(0, 2).toUpperCase()}
+              </AvatarFallback>
+            </Avatar>
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-sm font-medium">{profile?.display_name ?? "Your account"}</p>
+              <p className="text-xs text-muted-foreground">{profile?.currency ?? "LKR"}</p>
+            </div>
+          </div>
           <Button variant="secondary" size="sm" className="mt-3 w-full" onClick={signOut}>
             Sign out
           </Button>

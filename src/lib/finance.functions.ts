@@ -44,13 +44,66 @@ export const bootstrapUser = createServerFn({ method: "POST" })
 export const getProfile = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
-    const { data, error } = await context.supabase
+    let { data, error } = await context.supabase
       .from("profiles")
       .select("id, display_name, currency")
       .eq("id", context.userId)
       .maybeSingle();
     if (error) throw new Error(error.message);
-    return data ?? { id: context.userId, display_name: null, currency: "LKR" };
+
+    if (!data) {
+      const claims = context.claims as any;
+      let displayName = claims?.user_metadata?.['full_name'] || claims?.user_metadata?.['name'] || null;
+
+      if (!displayName) {
+        try {
+          const { data: { user } } = await context.supabase.auth.getUser();
+          displayName = user?.user_metadata?.['full_name'] || user?.user_metadata?.['name'] || null;
+        } catch {
+          // Ignore auth api fetch errors
+        }
+      }
+
+      const { error: bootstrapError } = await context.supabase.rpc("bootstrap_user", {
+        _display_name: displayName,
+      });
+      if (bootstrapError) throw new Error(bootstrapError.message);
+
+      const { data: newProfile, error: fetchError } = await context.supabase
+        .from("profiles")
+        .select("id, display_name, currency")
+        .eq("id", context.userId)
+        .single();
+      if (fetchError) throw new Error(fetchError.message);
+      return newProfile;
+    }
+
+    if (data && !data.display_name) {
+      const claims = context.claims as any;
+      let displayName = claims?.user_metadata?.['full_name'] || claims?.user_metadata?.['name'] || null;
+
+      if (!displayName) {
+        try {
+          const { data: { user } } = await context.supabase.auth.getUser();
+          displayName = user?.user_metadata?.['full_name'] || user?.user_metadata?.['name'] || null;
+        } catch {
+          // Ignore
+        }
+      }
+
+      if (displayName) {
+        const { error: updateError } = await context.supabase
+          .from("profiles")
+          .update({ display_name: displayName })
+          .eq("id", context.userId);
+        
+        if (!updateError) {
+          data.display_name = displayName;
+        }
+      }
+    }
+
+    return data;
   });
 
 export const updateProfile = createServerFn({ method: "POST" })
