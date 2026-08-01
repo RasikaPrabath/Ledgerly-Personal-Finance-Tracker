@@ -180,8 +180,8 @@ function Landing() {
         <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2.5 group">
-            <span className="grid size-9 place-items-center rounded-xl bg-gradient-to-tr from-primary/10 to-primary/30 text-primary border border-primary/30 group-hover:border-primary/60 group-hover:scale-[1.05] transition-all duration-300 shadow-md shadow-primary/5">
-              <Wallet className="size-4 text-glow-primary" />
+            <span className="grid size-9 place-items-center rounded-xl bg-gradient-to-tr from-primary/10 to-primary/30 text-primary border border-primary/30 group-hover:border-primary/60 group-hover:scale-[1.05] transition-all duration-300 shadow-md">
+              <Wallet className="size-4" />
             </span>
             <span className="font-black tracking-tight text-lg bg-clip-text text-transparent bg-gradient-to-r from-foreground via-foreground to-primary/80 group-hover:to-primary transition-all duration-300">Ledgerly</span>
           </Link>
@@ -203,7 +203,7 @@ function Landing() {
           <div className="flex items-center gap-3">
             {!loading && (
               user ? (
-                <Button asChild size="sm" className="shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-[0.98] transition-all bg-primary hover:bg-primary/95 text-primary-foreground font-bold">
+                <Button asChild size="sm" className="hover:scale-[1.02] active:scale-[0.98] transition-all bg-primary hover:bg-primary/95 text-primary-foreground font-bold">
                   <Link to="/dashboard">Dashboard <ArrowRight className="ml-1 size-3.5" /></Link>
                 </Button>
               ) : (
@@ -211,7 +211,7 @@ function Landing() {
                   <Button asChild variant="ghost" size="sm" className="text-muted-foreground hover:text-foreground font-bold text-xs uppercase tracking-wider hidden sm:inline-flex">
                     <Link to="/auth" search={{ mode: "signin" }}>Sign in</Link>
                   </Button>
-                  <Button asChild size="sm" className="shadow-lg shadow-primary/25 hover:scale-[1.02] active:scale-[0.98] transition-all bg-primary hover:bg-primary/95 text-primary-foreground font-bold">
+                  <Button asChild size="sm" className="hover:scale-[1.02] active:scale-[0.98] transition-all bg-primary hover:bg-primary/95 text-primary-foreground font-bold">
                     <Link to="/auth">Get started free</Link>
                   </Button>
                 </>
@@ -222,14 +222,14 @@ function Landing() {
       </nav>
 
       {/* ─── HERO — FULL SCREEN WIDTH BACKGROUND ─────────────────────────── */}
-      <section className="relative min-h-[calc(100vh-64px)] lg:h-[calc(100vh-64px)] border-b border-white/10 shadow-2xl overflow-hidden flex items-center justify-center py-4">
+      <section className="relative min-h-[calc(100vh-64px)] lg:h-[calc(100vh-64px)] shadow-2xl overflow-hidden flex items-center justify-center py-4">
 
         {/* Full Screen Background Image & Gradients */}
         <div className="absolute inset-0 w-full h-full pointer-events-none z-0">
           <img
             src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?w=1600&q=85&auto=format&fit=crop"
             alt="Money management background"
-            className="w-full h-full object-cover object-[75%_48%]"
+            className="w-full h-full object-cover object-[75%_48%] scale-x-[-1]"
           />
           {/* Blending gradients for legibility */}
           <div className="absolute inset-0 bg-gradient-to-r from-[oklch(0.16_0.015_245_/_0.80)] via-[oklch(0.16_0.015_245_/_0.30)] to-[oklch(0.16_0.015_245_/_0.05)]" />
@@ -240,11 +240,11 @@ function Landing() {
 
           {/* LEFT — Text & CTA */}
           <div className="lg:col-span-7 text-left flex flex-col justify-center">
-            <div className="w-fit inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-primary/30 bg-primary/10 text-primary text-xs font-bold tracking-wider uppercase mb-3 text-glow-primary shadow-sm shadow-primary/5">
-              <Sparkles className="size-3.5 animate-pulse text-glow-primary" /> Personal finance tracker
+            <div className="w-fit inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-primary/30 bg-primary/10 text-primary text-xs font-bold tracking-wider uppercase mb-3 shadow-sm shadow-primary/5">
+              <Sparkles className="size-3.5 animate-pulse" /> Personal finance tracker
             </div>
             <h1 className="text-4xl font-black leading-tight sm:text-5xl lg:text-6xl tracking-tight bg-clip-text text-transparent bg-gradient-to-br from-white via-foreground to-foreground/75">
-              Know exactly <span className="bg-clip-text text-transparent bg-gradient-to-r from-primary via-chart-2 to-chart-5 text-glow-primary">where your money went.</span>
+              Know exactly <span className="bg-clip-text text-transparent bg-gradient-to-r from-primary via-chart-2 to-chart-5">where your money went.</span>
             </h1>
             <p className="mt-3 text-sm text-muted-foreground leading-relaxed max-w-xl font-medium">
               Log spending in seconds, keep category budgets honest, let recurring bills post themselves, and finish each month with an AI-written review of your habits.
@@ -258,7 +258,7 @@ function Landing() {
               ].map(([stat, label]) => (
                 <div key={stat} className="glass-card p-3 rounded-xl border border-border/25 relative overflow-hidden">
                   <div className="absolute top-0 right-0 w-8 h-8 bg-primary/5 rounded-full blur-md" />
-                  <dt className="text-base sm:text-lg font-extrabold text-primary tabular text-glow-primary">{stat}</dt>
+                  <dt className="text-base sm:text-lg font-extrabold text-primary tabular">{stat}</dt>
                   <dd className="mt-0.5 text-[9px] text-muted-foreground font-bold uppercase tracking-wider leading-tight">{label}</dd>
                 </div>
               ))}
@@ -267,14 +267,14 @@ function Landing() {
             <div className="mt-5 flex flex-wrap gap-3">
               {!loading && (
                 user ? (
-                  <Button asChild size="lg" className="shadow-xl shadow-primary/25 hover:scale-[1.02] active:scale-[0.98] transition-all font-bold">
+                  <Button asChild size="lg" className="hover:scale-[1.02] active:scale-[0.98] transition-all font-bold">
                     <Link to="/dashboard">
                       Go to Dashboard <ArrowRight className="ml-1 size-4" />
                     </Link>
                   </Button>
                 ) : (
                   <>
-                    <Button asChild size="lg" className="shadow-xl shadow-primary/25 hover:scale-[1.02] active:scale-[0.98] transition-all font-bold">
+                    <Button asChild size="lg" className="hover:scale-[1.02] active:scale-[0.98] transition-all font-bold">
                       <Link to="/auth">
                         Start tracking free <ArrowRight className="ml-1 size-4" />
                       </Link>
@@ -289,53 +289,9 @@ function Landing() {
               )}
             </div>
           </div>
-
-          {/* RIGHT — Floating Glass Widgets (hidden on mobile, floats over the visual backdrop) */}
-          <div className="lg:col-span-5 relative w-full hidden lg:flex flex-col gap-4 items-end self-center pr-4">
-
-            {/* OVERLAY 1: Floating glass widget (Budget Progress) */}
-            <div className="glass-card p-4 rounded-2xl border border-white/10 shadow-2xl w-full max-w-[240px] float-slow transform -rotate-1 hover:rotate-0 transition-transform duration-300">
-              <p className="text-[10px] uppercase font-bold text-muted-foreground tracking-widest mb-2 flex items-center gap-1">
-                <Target className="size-3 text-primary animate-pulse" /> Budget limits
-              </p>
-              <div className="space-y-2">
-                <div>
-                  <div className="flex justify-between text-[10px] font-bold mb-1">
-                    <span>🍔 Food</span>
-                    <span className="text-primary">68%</span>
-                  </div>
-                  <div className="h-1.5 rounded-full bg-white/10 overflow-hidden">
-                    <div className="h-full bg-primary rounded-full" style={{ width: "68%" }} />
-                  </div>
-                </div>
-                <div>
-                  <div className="flex justify-between text-[10px] font-bold mb-1">
-                    <span>🚗 Travel</span>
-                    <span className="text-warning">85%</span>
-                  </div>
-                  <div className="h-1.5 rounded-full bg-white/10 overflow-hidden">
-                    <div className="h-full bg-warning rounded-full" style={{ width: "85%" }} />
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* OVERLAY 2: Floating glass card (Savings stat) */}
-            <div className="glass-card p-4 rounded-2xl border border-white/10 shadow-2xl w-full max-w-[220px] transform rotate-1 hover:rotate-0 transition-transform duration-300">
-              <p className="text-[10px] uppercase font-bold text-muted-foreground tracking-widest mb-1 flex items-center gap-1">
-                <Wallet className="size-3 text-chart-2" /> Net savings
-              </p>
-              <p className="text-xl font-black text-primary text-glow-primary">LKR 325,500</p>
-              <p className="text-[9px] text-muted-foreground mt-1 font-semibold">Savings rate at 72% this month</p>
-            </div>
-
-            {/* OVERLAY 3: Floating circular activity log */}
-            <div className="glass-card p-3 rounded-2xl border border-white/10 shadow-2xl flex items-center gap-2">
-              <span className="size-2 rounded-full bg-primary animate-ping" />
-              <span className="text-[10px] font-bold uppercase tracking-wider text-foreground">AI review active</span>
-            </div>
-
-          </div>
+          
+          {/* RIGHT — Empty to show the clean background plant/coins visual clearly */}
+          <div className="lg:col-span-5 relative w-full hidden lg:block pointer-events-none" />
 
         </div>
       </section>
@@ -368,24 +324,24 @@ function Landing() {
                 title: "Import or Add",
                 desc: "Upload your bank statement CSV file or quickly log transactions manually. Duplicates are auto-skipped.",
                 icon: FileSpreadsheet,
-                badgeClasses: "bg-chart-2/10 text-chart-2 border-chart-2/20 text-glow-chart-2",
-                glow: "shadow-chart-2/5 border-chart-2/10 hover:border-chart-2/30"
+                badgeClasses: "bg-chart-2/10 text-chart-2 border-chart-2/20",
+                glow: "border-chart-2/10 hover:border-chart-2/30"
               },
               {
                 step: "02",
                 title: "Monitor Budgets",
                 desc: "Your category meters update instantly. Bars turn yellow at 80% and red if limits are exceeded.",
                 icon: Target,
-                badgeClasses: "bg-warning/10 text-warning border-warning/20 text-glow-warning",
-                glow: "shadow-warning/5 border-warning/10 hover:border-warning/30"
+                badgeClasses: "bg-warning/10 text-warning border-warning/20",
+                glow: "border-warning/10 hover:border-warning/30"
               },
               {
                 step: "03",
                 title: "Get AI Insights",
                 desc: "At the end of the month, receive a plain-language summary of habits and personalized saving tips.",
                 icon: Sparkles,
-                badgeClasses: "bg-primary/10 text-primary border-primary/20 text-glow-primary",
-                glow: "shadow-primary/5 border-primary/10 hover:border-primary/30"
+                badgeClasses: "bg-primary/10 text-primary border-primary/20",
+                glow: "border-primary/10 hover:border-primary/30"
               }
             ].map(item => (
               <div
