@@ -65,25 +65,17 @@ Comment කරන්න! 👇
 
 hoda projects ideas tikk denna me requremnt wlt glpenne
 
-This project was built with [Lovable](https://lovable.dev).
-
-**Live app**: https://fullcycle-engineer.lovable.app
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/7e00679b-bbaf-421b-b7f9-f4cf1dc5f40e).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Prefer working locally? You need Node.js and npm.
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+npm install
 npm run dev
+```
+
+Build the project for production:
+
+```sh
+npm run build
 ```
