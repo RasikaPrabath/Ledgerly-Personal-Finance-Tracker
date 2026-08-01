@@ -224,15 +224,20 @@ function Landing() {
       {/* ─── HERO — FULL SCREEN WIDTH BACKGROUND ─────────────────────────── */}
       <section className="relative min-h-[calc(100vh-64px)] lg:h-[calc(100vh-64px)] shadow-2xl overflow-hidden flex items-center justify-center py-4">
 
-        {/* Right-aligned Background Image & Gradients (no stretching/zooming, shifted right) */}
-        <div className="absolute inset-y-0 right-0 w-full lg:w-1/2 pointer-events-none z-0">
+        {/* Floating Rounded Background Image Panel (no stretching/zooming, rounded edges) */}
+        <div className="absolute inset-y-0 right-0 w-full lg:w-[47vw] pointer-events-none z-0 overflow-hidden lg:rounded-l-[3rem] lg:border-l lg:border-y lg:border-white/10 lg:my-4">
           <img
             src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=1600&q=85&auto=format&fit=crop"
             alt="Person confidently reviewing budget and savings on laptop"
             className="w-full h-full object-cover object-[75%_center]"
           />
-          {/* Blending gradients to merge into the dark background */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[oklch(0.16_0.015_245)] via-[oklch(0.16_0.015_245_/_0.50)] to-transparent lg:from-[oklch(0.16_0.015_245)] lg:via-[oklch(0.16_0.015_245_/_0.30)] lg:to-transparent" />
+          {/* Blending gradients to merge into the dark background, using inline CSS for 100% cross-browser rendering accuracy */}
+          <div 
+            className="absolute inset-y-0 -left-12 right-0 pointer-events-none" 
+            style={{
+              background: "radial-gradient(ellipse at left center, var(--background) 0%, var(--background) 15%, transparent 70%)"
+            }}
+          />
         </div>
 
         {/* Content Boxed for alignment */}
