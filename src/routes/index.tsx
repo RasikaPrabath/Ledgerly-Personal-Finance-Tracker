@@ -6,9 +6,13 @@ import {
   ArrowRight,
   BarChart3,
   FileSpreadsheet,
+  Github,
+  Globe,
   Repeat,
+  ShieldCheck,
   Sparkles,
   Target,
+  Twitter,
   Wallet,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -60,11 +64,38 @@ const FEATURES = [
     body: "A plain-language summary of where the money went, what changed, and three things to do next.",
   },
   {
-    icon: Wallet,
+    icon: ShieldCheck,
     title: "Private by default",
     body: "Every record is locked to your account with database-level access rules.",
   },
 ];
+
+const NAV_LINKS = [
+  { label: "Features", href: "#features" },
+  { label: "Pricing", href: "#pricing" },
+  { label: "About", href: "#about" },
+];
+
+const FOOTER_LINKS = {
+  Product: [
+    { label: "Dashboard", href: "/dashboard" },
+    { label: "Budgets", href: "/budgets" },
+    { label: "Recurring", href: "/recurring" },
+    { label: "Insights", href: "/insights" },
+    { label: "Import CSV", href: "/import" },
+  ],
+  Company: [
+    { label: "About", href: "#about" },
+    { label: "Blog", href: "#blog" },
+    { label: "Careers", href: "#careers" },
+    { label: "Press", href: "#press" },
+  ],
+  Legal: [
+    { label: "Privacy Policy", href: "#privacy" },
+    { label: "Terms of Service", href: "#terms" },
+    { label: "Cookie Policy", href: "#cookies" },
+  ],
+};
 
 const checkSessionExists = () => {
   if (typeof window === "undefined") return false;
@@ -77,31 +108,41 @@ const checkSessionExists = () => {
       hash.includes("error=") ||
       search.includes("code=");
     if (isAuthCallback) return true;
-
-    const keys = Object.keys(window.localStorage);
-    const authKey = keys.find(k => k.startsWith("sb-") && k.endsWith("-auth-token"));
-    if (!authKey) return false;
-    const data = JSON.parse(window.localStorage.getItem(authKey) || "{}");
-    return !!data?.access_token;
+    const lsKeys = Object.keys(localStorage);
+    return lsKeys.some(
+      (k) =>
+        (k.startsWith("sb-") && k.endsWith("-auth-token")) ||
+        k === "supabase.auth.token",
+    );
   } catch {
     return false;
   }
 };
 
 function Landing() {
-  const [user, setUser] = useState<User | null>(null);
-  const [loading, setLoading] = useState(() => checkSessionExists());
   const router = useRouter();
+  const [user, setUser] = useState<User | null>(null);
+  const [loading, setLoading] = useState(checkSessionExists());
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      if (session?.user) {
-        router.navigate({ to: "/dashboard" });
-      } else {
-        setUser(null);
-        setLoading(false);
-      }
-    });
+    const handleScroll = () => setScrolled(window.scrollY > 20);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  useEffect(() => {
+    supabase.auth
+      .getSession()
+      .then(({ data: { session } }) => {
+        if (session?.user) {
+          router.navigate({ to: "/dashboard" });
+        } else {
+          setUser(null);
+          setLoading(false);
+        }
+      })
+      .catch(() => setLoading(false));
 
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
       if (session?.user) {
@@ -122,125 +163,154 @@ function Landing() {
   }
 
   return (
-    <div className="min-h-screen grid-noise overflow-x-hidden no-scrollbar relative">
-      {/* Decorative Orbs */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[130px] pointer-events-none" />
-      <div className="absolute top-2/3 right-1/4 w-[400px] h-[400px] bg-chart-2/5 rounded-full blur-[100px] pointer-events-none" />
+    <div className="min-h-screen grid-noise overflow-x-hidden relative bg-[oklch(0.12_0.02_250)]">
+      {/* ─── Premium Ambient Glowing Blobs ──────────────────────────────── */}
+      <div className="absolute top-[-10%] left-[-10%] w-[50vw] h-[50vw] bg-[radial-gradient(circle,oklch(0.78_0.15_162_/_0.15)_0%,transparent_70%)] rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-[15%] right-[-15%] w-[45vw] h-[45vw] bg-[radial-gradient(circle,oklch(0.72_0.13_232_/_0.12)_0%,transparent_70%)] rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute top-[40%] left-[20%] w-[35vw] h-[35vw] bg-[radial-gradient(circle,oklch(0.7_0.17_340_/_0.08)_0%,transparent_70%)] rounded-full blur-[130px] pointer-events-none" />
 
-      <header className="mx-auto flex max-w-6xl items-center justify-between px-5 py-6 relative z-10">
-        <div className="flex items-center gap-2">
-          <span className="grid size-10 place-items-center rounded-xl bg-primary/15 text-primary text-glow-primary border border-primary/20">
-            <Wallet className="size-5" />
-          </span>
-          <span className="font-bold tracking-tight text-lg">Ledgerly</span>
-        </div>
-        {!loading && (
-          user ? (
-            <Button asChild size="sm" className="bg-primary/10 border border-primary/20 text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-300">
-              <Link to="/dashboard">Dashboard</Link>
-            </Button>
-          ) : (
-            <Button asChild variant="secondary" size="sm" className="border border-border/40 hover:bg-secondary transition-all">
-              <Link to="/auth">Sign in</Link>
-            </Button>
-          )
-        )}
-      </header>
+      {/* ─── NAVBAR ─────────────────────────────────────────────────────── */}
+      <nav
+        className={`sticky top-0 z-50 w-full transition-all duration-300 ${
+          scrolled
+            ? "glass-nav border-b border-border/30 shadow-2xl shadow-black/40"
+            : "bg-background/20 border-b border-white/5 backdrop-blur-md"
+        }`}
+      >
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
+          {/* Logo */}
+          <Link to="/" className="flex items-center gap-2.5 group">
+            <span className="grid size-9 place-items-center rounded-xl bg-gradient-to-tr from-primary/10 to-primary/30 text-primary border border-primary/30 group-hover:border-primary/60 group-hover:scale-[1.05] transition-all duration-300 shadow-md shadow-primary/5">
+              <Wallet className="size-4 text-glow-primary" />
+            </span>
+            <span className="font-black tracking-tight text-lg bg-clip-text text-transparent bg-gradient-to-r from-foreground via-foreground to-primary/80 group-hover:to-primary transition-all duration-300">Ledgerly</span>
+          </Link>
 
-      <main className="mx-auto max-w-6xl px-5 relative z-10">
-        <section className="py-16 sm:py-24 text-center sm:text-left relative">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-primary/25 bg-primary/10 text-primary text-xs font-semibold tracking-wider uppercase mb-6 text-glow-primary">
-            <Sparkles className="size-3.5 animate-pulse" /> Personal finance tracker
+          {/* Nav links */}
+          <div className="hidden md:flex items-center gap-2">
+            {NAV_LINKS.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                className="px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider text-muted-foreground hover:text-foreground hover:bg-white/5 transition-all duration-200"
+              >
+                {link.label}
+              </a>
+            ))}
           </div>
-          <h1 className="max-w-4xl text-4xl font-extrabold leading-tight sm:text-6xl tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground via-foreground/90 to-foreground/75">
-            Know exactly where your money went — before the month ends.
-          </h1>
-          <p className="mt-6 max-w-2xl text-base text-muted-foreground sm:text-lg leading-relaxed">
-            Log spending in seconds, keep category budgets honest, let recurring bills post
-            themselves, import your bank statement, and finish each month with an AI-written review
-            of your habits.
-          </p>
-          <div className="mt-10 flex flex-wrap justify-center sm:justify-start gap-4">
+
+          {/* Auth CTA */}
+          <div className="flex items-center gap-3">
             {!loading && (
               user ? (
-                <Button asChild size="lg" className="shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-[0.98] transition-all">
-                  <Link to="/dashboard">
-                    Go to Dashboard <ArrowRight className="ml-1 size-4" />
-                  </Link>
+                <Button asChild size="sm" className="shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-[0.98] transition-all bg-primary hover:bg-primary/95 text-primary-foreground font-bold">
+                  <Link to="/dashboard">Dashboard <ArrowRight className="ml-1 size-3.5" /></Link>
                 </Button>
               ) : (
                 <>
-                  <Button asChild size="lg" className="shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-[0.98] transition-all">
-                    <Link to="/auth">
-                      Start tracking free <ArrowRight className="ml-1 size-4" />
-                    </Link>
+                  <Button asChild variant="ghost" size="sm" className="text-muted-foreground hover:text-foreground font-bold text-xs uppercase tracking-wider hidden sm:inline-flex">
+                    <Link to="/auth" search={{ mode: "signin" }}>Sign in</Link>
                   </Button>
-                  <Button asChild size="lg" variant="secondary" className="border border-border/40 hover:bg-secondary/80 hover:scale-[1.02] transition-all">
-                    <Link to="/auth" search={{ mode: "signin" }}>
-                      I already have an account
-                    </Link>
+                  <Button asChild size="sm" className="shadow-lg shadow-primary/25 hover:scale-[1.02] active:scale-[0.98] transition-all bg-primary hover:bg-primary/95 text-primary-foreground font-bold">
+                    <Link to="/auth">Get started free</Link>
                   </Button>
                 </>
               )
             )}
           </div>
+        </div>
+      </nav>
 
-          {/* Glowing Mockup console preview */}
-          <div className="mt-16 glass-card p-5 sm:p-7 rounded-3xl border border-border/40 relative overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.3)] max-w-4xl mx-auto float-slow">
-            <div className="absolute inset-0 bg-gradient-to-tr from-primary/5 via-transparent to-chart-2/5" />
-            <div className="flex items-center justify-between border-b border-border/10 pb-4 mb-5">
-              <div className="flex items-center gap-1.5">
-                <span className="w-3 h-3 rounded-full bg-destructive/60" />
-                <span className="w-3 h-3 rounded-full bg-warning/60" />
-                <span className="w-3 h-3 rounded-full bg-primary/60" />
+      {/* ─── HERO ───────────────────────────────────────────────────────── */}
+      <main className="mx-auto max-w-6xl px-5 relative z-10">
+        <section className="py-8 md:py-16 min-h-[calc(100vh-80px)] flex flex-col justify-center">
+          <div className="grid gap-12 lg:grid-cols-12 items-center">
+            
+            {/* LEFT COLUMN — Text & CTA */}
+            <div className="lg:col-span-7 text-left flex flex-col justify-center">
+              <div className="w-fit inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-primary/30 bg-primary/10 text-primary text-xs font-bold tracking-wider uppercase mb-6 text-glow-primary shadow-sm shadow-primary/5">
+                <Sparkles className="size-3.5 animate-pulse text-glow-primary" /> Personal finance tracker
               </div>
-              <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">ledger console preview</span>
-              <div className="w-6" />
+              <h1 className="text-4xl font-extrabold leading-tight sm:text-6xl tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground via-foreground/95 to-primary">
+                Know exactly where your money went.
+              </h1>
+              <p className="mt-6 text-base text-muted-foreground sm:text-lg leading-relaxed max-w-xl font-medium">
+                Log spending in seconds, keep category budgets honest, let recurring bills post themselves, and finish each month with an AI-written review of your habits.
+              </p>
+              
+              <div className="mt-8 flex flex-wrap gap-4">
+                {!loading && (
+                  user ? (
+                    <Button asChild size="lg" className="shadow-xl shadow-primary/25 hover:scale-[1.02] active:scale-[0.98] transition-all font-bold">
+                      <Link to="/dashboard">
+                        Go to Dashboard <ArrowRight className="ml-1 size-4" />
+                      </Link>
+                    </Button>
+                  ) : (
+                    <>
+                      <Button asChild size="lg" className="shadow-xl shadow-primary/25 hover:scale-[1.02] active:scale-[0.98] transition-all font-bold">
+                        <Link to="/auth">
+                          Start tracking free <ArrowRight className="ml-1 size-4" />
+                        </Link>
+                      </Button>
+                      <Button asChild size="lg" variant="secondary" className="border border-border/40 hover:bg-secondary/80 hover:scale-[1.02] transition-all">
+                        <Link to="/auth" search={{ mode: "signin" }}>
+                          I already have an account
+                        </Link>
+                      </Button>
+                    </>
+                  )
+                )}
+              </div>
+
+              {/* Stats Row inside Hero */}
+              <div className="mt-12 grid gap-4 grid-cols-3 max-w-xl">
+                {[
+                  ["6 months", "trend history"],
+                  ["1 click", "AI reviews"],
+                  ["0 dupes", "CSV imports"],
+                ].map(([stat, label]) => (
+                  <div key={stat} className="glass-card p-4 rounded-xl border border-border/20 relative overflow-hidden">
+                    <div className="absolute top-0 right-0 w-8 h-8 bg-primary/5 rounded-full blur-md" />
+                    <dt className="text-lg sm:text-xl font-extrabold text-primary tabular text-glow-primary">{stat}</dt>
+                    <dd className="mt-1 text-[10px] text-muted-foreground font-bold uppercase tracking-wider leading-tight">{label}</dd>
+                  </div>
+                ))}
+              </div>
             </div>
-            <div className="grid gap-4 sm:grid-cols-3 text-left">
-              <div className="p-4 rounded-2xl bg-background/50 border border-border/10 shadow-sm relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-12 h-12 bg-primary/5 rounded-full blur-md" />
-                <p className="text-[10px] uppercase font-bold text-muted-foreground tracking-wider">Total Income</p>
-                <p className="text-2xl font-bold text-primary mt-2 text-glow-positive">LKR 450,000</p>
-                <div className="h-1.5 w-16 bg-primary/10 rounded-full mt-2 overflow-hidden">
-                  <div className="h-full bg-primary w-2/3 rounded-full" />
-                </div>
-              </div>
-              <div className="p-4 rounded-2xl bg-background/50 border border-border/10 shadow-sm relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-12 h-12 bg-destructive/5 rounded-full blur-md" />
-                <p className="text-[10px] uppercase font-bold text-muted-foreground tracking-wider">Total Expenses</p>
-                <p className="text-2xl font-bold text-destructive mt-2 text-glow-negative">LKR 124,500</p>
-                <div className="h-1.5 w-16 bg-destructive/10 rounded-full mt-2 overflow-hidden">
-                  <div className="h-full bg-destructive w-1/3 rounded-full" />
-                </div>
-              </div>
-              <div className="p-4 rounded-2xl bg-background/50 border border-border/10 shadow-sm sm:col-span-1">
-                <p className="text-[10px] uppercase font-bold text-muted-foreground tracking-wider flex items-center gap-1"><Sparkles className="size-3 text-primary animate-pulse" /> AI Habits Review</p>
-                <p className="text-xs text-muted-foreground mt-2 leading-relaxed font-medium">
-                  "You spent <span className="text-primary font-semibold">12% less</span> on food services this month. Trend indicates savings of LKR 8,400 next month."
-                </p>
+
+            {/* RIGHT COLUMN — Real Finance Photo */}
+            <div className="lg:col-span-5 relative w-full h-[350px] sm:h-[450px] lg:h-[520px] group">
+              {/* Glow effect behind */}
+              <div className="absolute -inset-4 bg-gradient-to-tr from-primary/20 to-chart-2/20 rounded-3xl blur-2xl opacity-60 group-hover:opacity-85 transition-opacity duration-500" />
+              
+              <div className="relative w-full h-full rounded-3xl overflow-hidden border border-border/40 shadow-[0_30px_70px_rgba(0,0,0,0.5)] bg-card/40">
+                <img
+                  src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?w=800&q=85&auto=format&fit=crop"
+                  alt="Money management, coins and saving concept"
+                  className="w-full h-full object-cover object-center group-hover:scale-103 transition-transform duration-700"
+                  loading="lazy"
+                />
+                
+                {/* Subtle Vignette for iOS Premium Blend */}
+                <div className="absolute inset-0 bg-gradient-to-t from-background/40 via-transparent to-transparent pointer-events-none" />
               </div>
             </div>
+
           </div>
-
-          <dl className="mt-20 grid gap-4 sm:grid-cols-3">
-            {[
-              ["6 months", "of trend history on every chart"],
-              ["1 click", "to generate a monthly AI review"],
-              ["0 duplicates", "when you re-import a statement"],
-            ].map(([stat, label]) => (
-              <div key={stat} className="glass-card glass-card-hover p-6 rounded-2xl border border-border/30 relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-16 h-16 bg-primary/5 rounded-full blur-xl pointer-events-none" />
-                <dt className="text-3xl font-extrabold text-primary tabular text-glow-primary">{stat}</dt>
-                <dd className="mt-2 text-sm text-muted-foreground/90 font-medium">{label}</dd>
-              </div>
-            ))}
-          </dl>
         </section>
 
-        <section className="py-20">
-          <h2 className="text-3xl font-bold tracking-tight text-center bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/80">Everything a money app should do</h2>
-          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {/* ─── FEATURES ─────────────────────────────────────────────────── */}
+        <section id="features" className="py-20">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/80">
+              Everything a money app should do
+            </h2>
+            <p className="mt-3 text-muted-foreground text-sm max-w-xl mx-auto">
+              All the tools you need to understand and improve your personal finances — in one place.
+            </p>
+          </div>
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {FEATURES.map((f) => (
               <article key={f.title} className="glass-card glass-card-hover p-7 rounded-2xl border border-border/30 relative overflow-hidden flex flex-col items-start text-left">
                 <div className="absolute top-0 right-0 w-16 h-16 bg-primary/5 rounded-full blur-xl pointer-events-none" />
@@ -253,22 +323,89 @@ function Landing() {
             ))}
           </div>
         </section>
+
+        {/* ─── CTA BANNER ───────────────────────────────────────────────── */}
+        <section className="py-16">
+          <div className="glass-card rounded-3xl border border-primary/20 p-10 sm:p-14 text-center relative overflow-hidden bg-gradient-to-br from-primary/10 via-transparent to-chart-2/10">
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,oklch(0.78_0.15_162_/_0.05),transparent_60%)]" />
+            <div className="relative z-10">
+              <Sparkles className="size-8 text-primary mx-auto mb-4 animate-pulse" />
+              <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">Ready to take control?</h2>
+              <p className="mt-4 text-muted-foreground max-w-lg mx-auto">
+                Join thousands who've already stopped wondering where their money went.
+              </p>
+              <Button asChild size="lg" className="mt-8 shadow-xl shadow-primary/30 hover:scale-[1.03] active:scale-[0.98] transition-all px-10">
+                <Link to="/auth">Start for free — no card needed <ArrowRight className="ml-2 size-4" /></Link>
+              </Button>
+            </div>
+          </div>
+        </section>
       </main>
 
-      <footer className="border-t border-border/20 px-5 py-10 relative z-10">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 text-sm text-muted-foreground">
-          <span className="font-medium">Ledgerly — personal finance tracker</span>
-          {!loading && (
-            user ? (
-              <Link to="/dashboard" className="hover:text-foreground font-semibold hover:text-glow-primary transition-colors">
-                Dashboard
+      {/* ─── FOOTER ─────────────────────────────────────────────────────── */}
+      <footer className="relative z-10 mt-8 border-t border-border/20">
+        <div className="mx-auto max-w-6xl px-5 py-14">
+          {/* Top: Logo + nav columns */}
+          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-5">
+            {/* Brand column */}
+            <div className="lg:col-span-2">
+              <Link to="/" className="flex items-center gap-2.5 group w-fit">
+                <span className="grid size-9 place-items-center rounded-xl bg-primary/15 text-primary border border-primary/20">
+                  <Wallet className="size-4" />
+                </span>
+                <span className="font-extrabold tracking-tight text-lg">Ledgerly</span>
               </Link>
-            ) : (
-              <Link to="/auth" className="hover:text-foreground font-semibold hover:text-glow-primary transition-colors">
-                Sign in
-              </Link>
-            )
-          )}
+              <p className="mt-4 text-sm text-muted-foreground leading-relaxed max-w-xs">
+                Personal finance made readable. Track spending, set budgets, and get AI-powered monthly reviews.
+              </p>
+              {/* Social icons */}
+              <div className="flex items-center gap-3 mt-5">
+                {[
+                  { icon: Github, href: "#", label: "GitHub" },
+                  { icon: Twitter, href: "#", label: "Twitter" },
+                  { icon: Globe, href: "#", label: "Website" },
+                ].map(({ icon: Icon, href, label }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    aria-label={label}
+                    className="size-8 grid place-items-center rounded-lg bg-muted/40 text-muted-foreground border border-border/30 hover:text-primary hover:border-primary/30 hover:bg-primary/10 transition-all duration-200"
+                  >
+                    <Icon className="size-4" />
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            {/* Link columns */}
+            {Object.entries(FOOTER_LINKS).map(([heading, links]) => (
+              <div key={heading}>
+                <h4 className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-4">{heading}</h4>
+                <ul className="space-y-2.5">
+                  {links.map((link) => (
+                    <li key={link.label}>
+                      <a
+                        href={link.href}
+                        className="text-sm text-muted-foreground hover:text-foreground transition-colors duration-200 font-medium"
+                      >
+                        {link.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+
+          {/* Bottom bar */}
+          <div className="mt-12 pt-6 border-t border-border/15 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted-foreground">
+            <span>© {new Date().getFullYear()} Ledgerly. All rights reserved.</span>
+            <div className="flex items-center gap-4">
+              <a href="#privacy" className="hover:text-foreground transition-colors">Privacy</a>
+              <a href="#terms" className="hover:text-foreground transition-colors">Terms</a>
+              <a href="#cookies" className="hover:text-foreground transition-colors">Cookies</a>
+            </div>
+          </div>
         </div>
       </footer>
     </div>
