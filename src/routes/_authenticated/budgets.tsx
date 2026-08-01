@@ -6,11 +6,10 @@ import { Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { AppShell } from "@/components/app-shell";
 import { MonthPicker } from "@/components/month-picker";
-import { EmptyState } from "@/components/stat-card";
+import { BudgetBar, EmptyState } from "@/components/stat-card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Progress } from "@/components/ui/progress";
 import {
   Select,
   SelectContent,
@@ -153,13 +152,7 @@ function BudgetsPage() {
                       <Trash2 className="size-4 text-destructive" />
                     </Button>
                   </div>
-                  <Progress
-                    value={pct}
-                    className="mt-4"
-                    indicatorClassName={
-                      pct >= 100 ? "bg-destructive" : pct >= 80 ? "bg-warning" : undefined
-                    }
-                  />
+                  <div className="mt-4"><BudgetBar percent={pct} /></div>
                   <p
                     className={`mt-2 text-xs tabular ${
                       left < 0 ? "text-destructive" : "text-muted-foreground"

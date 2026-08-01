@@ -20,10 +20,9 @@ import {
 } from "recharts";
 import { AppShell } from "@/components/app-shell";
 import { MonthPicker } from "@/components/month-picker";
-import { EmptyState, StatCard } from "@/components/stat-card";
+import { BudgetBar, EmptyState, StatCard } from "@/components/stat-card";
 import { TransactionDialog } from "@/components/transaction-dialog";
 import { Button } from "@/components/ui/button";
-import { Progress } from "@/components/ui/progress";
 import { dashboardQuery, profileQuery } from "@/lib/queries";
 import { materializeDueRecurring } from "@/lib/finance.functions";
 import { currentMonth, monthLabel, shortMonthLabel } from "@/lib/dates";
@@ -234,13 +233,7 @@ function DashboardPage() {
                         {formatCompact(b.spent, currency)} / {formatCompact(b.limit_amount, currency)}
                       </span>
                     </div>
-                    <Progress
-                      value={pct}
-                      className="mt-2"
-                      indicatorClassName={
-                        pct >= 100 ? "bg-destructive" : pct >= 80 ? "bg-warning" : undefined
-                      }
-                    />
+                    <div className="mt-2"><BudgetBar percent={pct} /></div>
                   </li>
                 );
               })}

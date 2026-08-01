@@ -10,9 +10,9 @@ export function StatCard({
 }: {
   label: string;
   value: string;
-  hint?: string;
+  hint?: string | undefined;
   tone?: "neutral" | "positive" | "negative" | "warning";
-  icon?: ReactNode;
+  icon?: ReactNode | undefined;
 }) {
   const toneClass = {
     neutral: "text-foreground",
@@ -47,6 +47,16 @@ export function EmptyState({
       <h3 className="font-semibold">{title}</h3>
       <p className="mx-auto mt-2 max-w-md text-sm text-muted-foreground">{body}</p>
       {action && <div className="mt-5 flex justify-center">{action}</div>}
+    </div>
+  );
+}
+
+export function BudgetBar({ percent }: { percent: number }) {
+  const pct = Math.max(0, Math.min(100, percent));
+  const tone = pct >= 100 ? "bg-destructive" : pct >= 80 ? "bg-warning" : "bg-primary";
+  return (
+    <div className="h-2 w-full overflow-hidden rounded-full bg-secondary">
+      <div className={cn("h-full rounded-full transition-all", tone)} style={{ width: `${pct}%` }} />
     </div>
   );
 }
