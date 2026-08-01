@@ -224,15 +224,15 @@ function Landing() {
       {/* ─── HERO — FULL SCREEN WIDTH BACKGROUND ─────────────────────────── */}
       <section className="relative min-h-[calc(100vh-64px)] lg:h-[calc(100vh-64px)] shadow-2xl overflow-hidden flex items-center justify-center py-4">
 
-        {/* Full Screen Background Image & Gradients */}
-        <div className="absolute inset-0 w-full h-full pointer-events-none z-0">
+        {/* Right-aligned Background Image & Gradients (no stretching/zooming, shifted right) */}
+        <div className="absolute inset-y-0 right-0 w-full lg:w-1/2 pointer-events-none z-0">
           <img
             src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=1600&q=85&auto=format&fit=crop"
             alt="Person confidently reviewing budget and savings on laptop"
             className="w-full h-full object-cover object-[75%_center]"
           />
-          {/* Blending gradients for legibility */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[oklch(0.16_0.015_245_/_0.80)] via-[oklch(0.16_0.015_245_/_0.30)] to-[oklch(0.16_0.015_245_/_0.05)]" />
+          {/* Blending gradients to merge into the dark background */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[oklch(0.16_0.015_245)] via-[oklch(0.16_0.015_245_/_0.50)] to-transparent lg:from-[oklch(0.16_0.015_245)] lg:via-[oklch(0.16_0.015_245_/_0.30)] lg:to-transparent" />
         </div>
 
         {/* Content Boxed for alignment */}
@@ -289,7 +289,7 @@ function Landing() {
               )}
             </div>
           </div>
-          
+
           {/* RIGHT — Empty to show the clean background plant/coins visual clearly */}
           <div className="lg:col-span-5 relative w-full hidden lg:block pointer-events-none" />
 
