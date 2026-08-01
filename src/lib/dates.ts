@@ -1,0 +1,49 @@
+/** Pure date/month helpers shared by client and server. Client-safe. */
+
+export function monthStart(input: string | Date): string {
+  const d = typeof input === "string" ? new Date(`${input.slice(0, 10)}T00:00:00Z`) : input;
+  return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}-01`;
+}
+
+export function currentMonth(): string {
+  return monthStart(new Date());
+}
+
+export function addMonthsToMonth(month: string, delta: number): string {
+  const [y, m] = month.split("-").map(Number);
+  const d = new Date(Date.UTC(y!, (m! - 1) + delta, 1));
+  return monthStart(d);
+}
+
+export function monthEnd(month: string): string {
+  const next = addMonthsToMonth(month, 1);
+  const d = new Date(`${next}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() - 1);
+  return d.toISOString().slice(0, 10);
+}
+
+export function monthLabel(month: string): string {
+  const d = new Date(`${month.slice(0, 10)}T00:00:00Z`);
+  return d.toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
+}
+
+export function shortMonthLabel(month: string): string {
+  const d = new Date(`${month.slice(0, 10)}T00:00:00Z`);
+  return d.toLocaleDateString("en-US", { month: "short", timeZone: "UTC" });
+}
+
+export function todayISO(): string {
+  return new Date().toISOString().slice(0, 10);
+}
+
+export function advanceDate(date: string, frequency: "weekly" | "monthly" | "yearly"): string {
+  const d = new Date(`${date.slice(0, 10)}T00:00:00Z`);
+  if (frequency === "weekly") d.setUTCDate(d.getUTCDate() + 7);
+  else if (frequency === "monthly") d.setUTCMonth(d.getUTCMonth() + 1);
+  else d.setUTCFullYear(d.getUTCFullYear() + 1);
+  return d.toISOString().slice(0, 10);
+}
+
+export function lastNMonths(n: number, endMonth = currentMonth()): string[] {
+  return Array.from({ length: n }, (_, i) => addMonthsToMonth(endMonth, i - (n - 1)));
+}

@@ -1,0 +1,212 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
+import { Plus, Trash2 } from "lucide-react";
+import { toast } from "sonner";
+import { AppShell } from "@/components/app-shell";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { categoriesQuery, profileQuery } from "@/lib/queries";
+import { createCategory, deleteCategory, updateProfile } from "@/lib/finance.functions";
+import { categoryInput, profileInput } from "@/lib/schemas";
+import { CURRENCIES } from "@/lib/money";
+
+export const Route = createFileRoute("/_authenticated/settings")({
+  head: () => ({
+    meta: [
+      { title: "Settings — Ledgerly" },
+      {
+        name: "description",
+        content: "Change your display name, currency, and manage the categories used across Ledgerly.",
+      },
+      { property: "og:title", content: "Settings — Ledgerly" },
+      { property: "og:description", content: "Profile, currency and category management." },
+    ],
+  }),
+  component: SettingsPage,
+});
+
+function SettingsPage() {
+  const queryClient = useQueryClient();
+  const { data: profile } = useQuery(profileQuery());
+  const { data: categories = [] } = useQuery(categoriesQuery());
+
+  const [name, setName] = useState("");
+  const [currency, setCurrency] = useState("LKR");
+  const [catName, setCatName] = useState("");
+  const [catKind, setCatKind] = useState<"income" | "expense">("expense");
+  const [catColor, setCatColor] = useState("#22c55e");
+
+  useEffect(() => {
+    if (!profile) return;
+    setName(profile.display_name ?? "");
+    setCurrency(profile.currency ?? "LKR");
+  }, [profile]);
+
+  const saveProfile = useServerFn(updateProfile);
+  const addCategory = useServerFn(createCategory);
+  const removeCategory = useServerFn(deleteCategory);
+
+  const profileMutation = useMutation({
+    mutationFn: async () => {
+      const parsed = profileInput.safeParse({ display_name: name || null, currency });
+      if (!parsed.success) throw new Error(parsed.error.issues[0]?.message ?? "Check the form");
+      await saveProfile({ data: parsed.data });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries();
+      toast.success("Profile updated");
+    },
+    onError: (e) => toast.error(e instanceof Error ? e.message : "Could not save"),
+  });
+
+  const categoryMutation = useMutation({
+    mutationFn: async () => {
+      const parsed = categoryInput.safeParse({ name: catName, kind: catKind, color: catColor });
+      if (!parsed.success) throw new Error(parsed.error.issues[0]?.message ?? "Check the form");
+      await addCategory({ data: parsed.data });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["categories"] });
+      setCatName("");
+      toast.success("Category added");
+    },
+    onError: (e) => toast.error(e instanceof Error ? e.message : "Could not add category"),
+  });
+
+  const deleteMutation = useMutation({
+    mutationFn: (id: string) => removeCategory({ data: { id } }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["categories"] });
+      queryClient.invalidateQueries({ queryKey: ["dashboard"] });
+      toast.success("Category deleted");
+    },
+    onError: () => toast.error("Could not delete that category"),
+  });
+
+  return (
+    <AppShell title="Settings" description="Your profile, currency and categories.">
+      <div className="grid gap-6 lg:grid-cols-2">
+        <section className="rounded-2xl border border-border bg-card p-5">
+          <h2 className="font-semibold">Profile</h2>
+          <div className="mt-4 space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="dname">Display name</Label>
+              <Input
+                id="dname"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                maxLength={60}
+                placeholder="Nimal Perera"
+              />
+            </div>
+            <div className="space-y-2">
+              <Label>Currency</Label>
+              <Select value={currency} onValueChange={setCurrency}>
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {CURRENCIES.map((c) => (
+                    <SelectItem key={c} value={c}>
+                      {c}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <Button onClick={() => profileMutation.mutate()} disabled={profileMutation.isPending}>
+              Save profile
+            </Button>
+          </div>
+        </section>
+
+        <section className="rounded-2xl border border-border bg-card p-5">
+          <h2 className="font-semibold">Add a category</h2>
+          <div className="mt-4 space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="cname">Name</Label>
+              <Input
+                id="cname"
+                value={catName}
+                onChange={(e) => setCatName(e.target.value)}
+                maxLength={40}
+                placeholder="Tuition"
+              />
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="space-y-2">
+                <Label>Kind</Label>
+                <Select value={catKind} onValueChange={(v) => setCatKind(v as typeof catKind)}>
+                  <SelectTrigger>
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="expense">Expense</SelectItem>
+                    <SelectItem value="income">Income</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="ccolor">Colour</Label>
+                <Input
+                  id="ccolor"
+                  type="color"
+                  value={catColor}
+                  onChange={(e) => setCatColor(e.target.value)}
+                  className="h-10 p-1"
+                />
+              </div>
+            </div>
+            <Button onClick={() => categoryMutation.mutate()} disabled={categoryMutation.isPending}>
+              <Plus className="size-4" /> Add category
+            </Button>
+          </div>
+        </section>
+      </div>
+
+      <section className="mt-6 rounded-2xl border border-border bg-card p-5">
+        <h2 className="font-semibold">Your categories</h2>
+        <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          {categories.map((c) => (
+            <li
+              key={c.id}
+              className="flex items-center justify-between gap-3 rounded-xl border border-border bg-background/40 px-4 py-3"
+            >
+              <span className="flex min-w-0 items-center gap-3">
+                <span
+                  className="size-3 shrink-0 rounded-full"
+                  style={{ backgroundColor: c.color }}
+                />
+                <span className="min-w-0">
+                  <span className="block truncate text-sm">{c.name}</span>
+                  <span className="text-xs capitalize text-muted-foreground">{c.kind}</span>
+                </span>
+              </span>
+              <Button
+                size="icon"
+                variant="ghost"
+                aria-label={`Delete ${c.name}`}
+                onClick={() => deleteMutation.mutate(c.id)}
+              >
+                <Trash2 className="size-4 text-destructive" />
+              </Button>
+            </li>
+          ))}
+        </ul>
+        {categories.length === 0 && (
+          <p className="mt-4 text-sm text-muted-foreground">No categories yet.</p>
+        )}
+      </section>
+    </AppShell>
+  );
+}
