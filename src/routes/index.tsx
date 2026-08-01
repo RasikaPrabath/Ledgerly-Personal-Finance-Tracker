@@ -173,8 +173,8 @@ function Landing() {
       {/* ─── NAVBAR ─────────────────────────────────────────────────────── */}
       <nav
         className={`sticky top-0 z-50 w-full transition-all duration-300 ${scrolled
-            ? "glass-nav border-b border-border/30 shadow-2xl shadow-black/40"
-            : "bg-background/20 border-b border-white/5 backdrop-blur-md"
+          ? "glass-nav border-b border-border/30 shadow-2xl shadow-black/40"
+          : "bg-background/20 border-b border-white/5 backdrop-blur-md"
           }`}
       >
         <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
@@ -222,37 +222,49 @@ function Landing() {
       </nav>
 
       {/* ─── HERO — FULL SCREEN WIDTH BACKGROUND ─────────────────────────── */}
-      <section className="relative min-h-[calc(100vh-80px)] border-b border-white/10 shadow-2xl overflow-hidden flex items-center justify-center">
-        
+      <section className="relative min-h-[calc(100vh-80px)] lg:h-[calc(100vh-80px)] border-b border-white/10 shadow-2xl overflow-hidden flex items-center justify-center py-4">
+
         {/* Full Screen Background Image & Gradients */}
         <div className="absolute inset-0 w-full h-full pointer-events-none z-0">
           <img
             src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?w=1600&q=85&auto=format&fit=crop"
             alt="Money management background"
-            className="w-full h-full object-cover object-center"
+            className="w-full h-full object-cover object-[75%_40%]"
           />
           {/* Blending gradients for legibility */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[oklch(0.12_0.02_250_/_0.98)] via-[oklch(0.12_0.02_250_/_0.88)] to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[oklch(0.12_0.02_250)] via-[oklch(0.12_0.02_250_/_0.3)] to-transparent" />
-          <div className="absolute inset-0 bg-black/15" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[oklch(0.16_0.015_245_/_0.80)] via-[oklch(0.16_0.015_245_/_0.30)] to-[oklch(0.16_0.015_245_/_0.05)]" />
         </div>
 
         {/* Content Boxed for alignment */}
-        <div className="mx-auto max-w-6xl px-5 w-full relative z-10 grid gap-12 lg:grid-cols-12 items-center py-12 md:py-20">
-          
+        <div className="mx-auto max-w-6xl px-5 w-full relative z-10 grid gap-6 lg:grid-cols-12 items-center py-2">
+
           {/* LEFT — Text & CTA */}
           <div className="lg:col-span-7 text-left flex flex-col justify-center">
-            <div className="w-fit inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-primary/30 bg-primary/10 text-primary text-xs font-bold tracking-wider uppercase mb-6 text-glow-primary shadow-sm shadow-primary/5">
+            <div className="w-fit inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-primary/30 bg-primary/10 text-primary text-xs font-bold tracking-wider uppercase mb-3 text-glow-primary shadow-sm shadow-primary/5">
               <Sparkles className="size-3.5 animate-pulse text-glow-primary" /> Personal finance tracker
             </div>
-            <h1 className="text-4xl font-extrabold leading-tight sm:text-6xl tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground via-foreground to-foreground/85">
-              Know exactly <span className="bg-clip-text text-transparent bg-gradient-to-r from-primary via-chart-2 to-primary text-glow-primary">where your money went.</span>
+            <h1 className="text-4xl font-black leading-tight sm:text-5xl lg:text-6xl tracking-tight bg-clip-text text-transparent bg-gradient-to-br from-white via-foreground to-foreground/75">
+              Know exactly <span className="bg-clip-text text-transparent bg-gradient-to-r from-primary via-chart-2 to-chart-5 text-glow-primary">where your money went.</span>
             </h1>
-            <p className="mt-6 text-base text-muted-foreground sm:text-lg leading-relaxed max-w-xl font-medium">
+            <p className="mt-3 text-sm text-muted-foreground leading-relaxed max-w-xl font-medium">
               Log spending in seconds, keep category budgets honest, let recurring bills post themselves, and finish each month with an AI-written review of your habits.
             </p>
-            
-            <div className="mt-8 flex flex-wrap gap-4">
+            {/* Stats Row inside Hero */}
+            <div className="mt-4 grid gap-3 grid-cols-3 max-w-lg">
+              {[
+                ["6 months", "trend history"],
+                ["1 click", "AI reviews"],
+                ["0 dupes", "CSV imports"],
+              ].map(([stat, label]) => (
+                <div key={stat} className="glass-card p-3 rounded-xl border border-border/25 relative overflow-hidden">
+                  <div className="absolute top-0 right-0 w-8 h-8 bg-primary/5 rounded-full blur-md" />
+                  <dt className="text-base sm:text-lg font-extrabold text-primary tabular text-glow-primary">{stat}</dt>
+                  <dd className="mt-0.5 text-[9px] text-muted-foreground font-bold uppercase tracking-wider leading-tight">{label}</dd>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-5 flex flex-wrap gap-3">
               {!loading && (
                 user ? (
                   <Button asChild size="lg" className="shadow-xl shadow-primary/25 hover:scale-[1.02] active:scale-[0.98] transition-all font-bold">
@@ -276,26 +288,11 @@ function Landing() {
                 )
               )}
             </div>
-
-            {/* Stats Row inside Hero */}
-            <div className="mt-12 grid gap-4 grid-cols-3 max-w-xl">
-              {[
-                ["6 months", "trend history"],
-                ["1 click", "AI reviews"],
-                ["0 dupes", "CSV imports"],
-              ].map(([stat, label]) => (
-                <div key={stat} className="glass-card p-4 rounded-xl border border-border/25 relative overflow-hidden">
-                  <div className="absolute top-0 right-0 w-8 h-8 bg-primary/5 rounded-full blur-md" />
-                  <dt className="text-lg sm:text-xl font-extrabold text-primary tabular text-glow-primary">{stat}</dt>
-                  <dd className="mt-1 text-[10px] text-muted-foreground font-bold uppercase tracking-wider leading-tight">{label}</dd>
-                </div>
-              ))}
-            </div>
           </div>
 
           {/* RIGHT — Floating Glass Widgets (hidden on mobile, floats over the visual backdrop) */}
           <div className="lg:col-span-5 relative w-full hidden lg:flex flex-col gap-4 items-end self-center pr-4">
-            
+
             {/* OVERLAY 1: Floating glass widget (Budget Progress) */}
             <div className="glass-card p-4 rounded-2xl border border-white/10 shadow-2xl w-full max-w-[240px] float-slow transform -rotate-1 hover:rotate-0 transition-transform duration-300">
               <p className="text-[10px] uppercase font-bold text-muted-foreground tracking-widest mb-2 flex items-center gap-1">
@@ -308,7 +305,7 @@ function Landing() {
                     <span className="text-primary">68%</span>
                   </div>
                   <div className="h-1.5 rounded-full bg-white/10 overflow-hidden">
-                    <div className="h-full bg-primary rounded-full" style={{width: "68%"}} />
+                    <div className="h-full bg-primary rounded-full" style={{ width: "68%" }} />
                   </div>
                 </div>
                 <div>
@@ -317,7 +314,7 @@ function Landing() {
                     <span className="text-warning">85%</span>
                   </div>
                   <div className="h-1.5 rounded-full bg-white/10 overflow-hidden">
-                    <div className="h-full bg-warning rounded-full" style={{width: "85%"}} />
+                    <div className="h-full bg-warning rounded-full" style={{ width: "85%" }} />
                   </div>
                 </div>
               </div>
@@ -347,27 +344,69 @@ function Landing() {
       <main className="mx-auto max-w-6xl px-5 relative z-10">
 
         {/* ─── HOW IT WORKS ───────────────────────────────────────────────── */}
-        <section className="py-16 border-t border-white/5 relative">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/80">
+        <section className="py-20 relative overflow-hidden">
+          {/* Subtle Ambient Background Orbs */}
+          <div className="absolute top-1/2 left-1/4 -translate-y-1/2 -translate-x-1/2 w-72 h-72 bg-chart-2/5 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute top-1/3 right-0 w-80 h-80 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
+
+          <div className="text-center mb-16">
+            <div className="w-fit mx-auto inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-chart-2/30 bg-chart-2/10 text-chart-2 text-xs font-bold tracking-wider uppercase mb-4">
+              <BarChart3 className="size-3.5" /> Workflow Clarity
+            </div>
+            <h2 className="text-3xl sm:text-5xl font-black tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground via-foreground to-foreground/80">
               Three simple steps to clarity
             </h2>
-            <p className="mt-3 text-muted-foreground text-sm max-w-xl mx-auto font-medium">
+            <p className="mt-4 text-muted-foreground text-sm sm:text-base max-w-xl mx-auto font-medium">
               No complicated setups or spreadsheets. Ledgerly fits into your existing routine seamlessly.
             </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-3 max-w-5xl mx-auto">
+          <div className="grid gap-6 md:grid-cols-3 max-w-5xl mx-auto relative z-10">
             {[
-              { step: "01", title: "Import or Add", desc: "Upload your bank statement CSV file or quickly log transactions manually. Duplicates are auto-skipped." },
-              { step: "02", title: "Monitor Budgets", desc: "Your category meters update instantly. Bars turn yellow at 80% and red if limits are exceeded." },
-              { step: "03", title: "Get AI Insights", desc: "At the end of the month, receive a plain-language summary of habits and personalized saving tips." }
+              {
+                step: "01",
+                title: "Import or Add",
+                desc: "Upload your bank statement CSV file or quickly log transactions manually. Duplicates are auto-skipped.",
+                icon: FileSpreadsheet,
+                color: "chart-2",
+                glow: "shadow-chart-2/5 border-chart-2/10 hover:border-chart-2/30"
+              },
+              {
+                step: "02",
+                title: "Monitor Budgets",
+                desc: "Your category meters update instantly. Bars turn yellow at 80% and red if limits are exceeded.",
+                icon: Target,
+                color: "warning",
+                glow: "shadow-warning/5 border-warning/10 hover:border-warning/30"
+              },
+              {
+                step: "03",
+                title: "Get AI Insights",
+                desc: "At the end of the month, receive a plain-language summary of habits and personalized saving tips.",
+                icon: Sparkles,
+                color: "primary",
+                glow: "shadow-primary/5 border-primary/10 hover:border-primary/30"
+              }
             ].map(item => (
-              <div key={item.step} className="glass-card p-6 rounded-2xl border border-border/30 relative overflow-hidden flex flex-col justify-between">
-                <div className="absolute top-2 right-4 text-5xl font-black text-white/5 select-none">{item.step}</div>
+              <div
+                key={item.step}
+                className={`group glass-card p-6 sm:p-8 rounded-2xl border transition-all duration-300 relative overflow-hidden flex flex-col justify-between hover:-translate-y-1 shadow-lg ${item.glow}`}
+              >
+                <div className="absolute top-4 right-6 text-6xl font-black text-white/[0.03] select-none group-hover:text-white/[0.06] transition-colors font-mono">
+                  {item.step}
+                </div>
+
                 <div>
-                  <h3 className="text-lg font-bold tracking-tight text-foreground mb-3">{item.title}</h3>
-                  <p className="text-xs sm:text-sm text-muted-foreground/80 leading-relaxed font-semibold">{item.desc}</p>
+                  <span className={`grid size-11 place-items-center rounded-xl bg-${item.color}/10 text-${item.color} border border-${item.color}/20 text-glow-${item.color} mb-6 transition-transform group-hover:scale-110 duration-300`}>
+                    <item.icon className="size-5.5" />
+                  </span>
+
+                  <h3 className="text-lg sm:text-xl font-bold tracking-tight text-foreground mb-3 flex items-center gap-2">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-muted-foreground/80 leading-relaxed font-semibold">
+                    {item.desc}
+                  </p>
                 </div>
               </div>
             ))}
@@ -400,8 +439,8 @@ function Landing() {
                   key={tab.id}
                   onClick={() => setSelectedTab(tab.id)}
                   className={`flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all ${selectedTab === tab.id
-                      ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20 scale-[1.02]"
-                      : "text-muted-foreground hover:text-foreground hover:bg-white/5"
+                    ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20 scale-[1.02]"
+                    : "text-muted-foreground hover:text-foreground hover:bg-white/5"
                     }`}
                 >
                   <span>{tab.icon}</span>
