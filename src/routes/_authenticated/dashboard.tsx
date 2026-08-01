@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { Plus, TrendingDown, TrendingUp, Wallet } from "lucide-react";
+import { Plus, Sparkles, TrendingDown, TrendingUp, Wallet } from "lucide-react";
 import {
   Area,
   AreaChart,
@@ -111,6 +111,26 @@ function DashboardPage() {
         </>
       }
     >
+      {/* Welcome Banner */}
+      <div className="glass-card p-6 rounded-2xl relative overflow-hidden mb-6 bg-gradient-to-r from-primary/10 via-transparent to-chart-2/10 border border-primary/20">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,oklch(0.78_0.15_162_/_0.03),transparent_40%)]" />
+        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h2 className="text-lg font-extrabold tracking-tight flex items-center gap-2 text-foreground">
+              <Sparkles className="size-5 text-primary animate-pulse text-glow-primary" /> Welcome to your Ledger Console, {profile?.display_name ?? "User"}!
+            </h2>
+            <p className="text-xs sm:text-sm text-muted-foreground mt-2 max-w-2xl leading-relaxed font-medium">
+              Track budgets, analyze recurring bills, and view real-time insights of your cash-flow habits. Need to add a new transaction? Click the <strong>Add</strong> button on the top right.
+            </p>
+          </div>
+          <div className="flex items-center gap-2 shrink-0">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full bg-primary/15 text-primary border border-primary/20 text-glow-primary">
+              <span className="size-2 rounded-full bg-primary animate-ping" /> System Active
+            </span>
+          </div>
+        </div>
+      </div>
+
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
           label="Income"
@@ -145,7 +165,10 @@ function DashboardPage() {
       <div className="mt-6 grid gap-4 lg:grid-cols-3">
         <section className="glass-card p-6 rounded-2xl relative overflow-hidden lg:col-span-2">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_-20%,oklch(0.78_0.15_162_/_0.03),transparent_50%)]" />
-          <h2 className="text-base font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/80 mb-4">Six-month cash flow</h2>
+          <div className="mb-4">
+            <h2 className="text-base font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/80">Six-month cash flow</h2>
+            <p className="text-xs text-muted-foreground mt-1 font-medium">Your income, expenses &amp; net savings across the last 6 months</p>
+          </div>
           <div className="mt-4 h-72">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={trend} margin={{ left: -10, right: 8, top: 8 }}>
@@ -184,7 +207,10 @@ function DashboardPage() {
 
         <section className="glass-card p-6 rounded-2xl relative overflow-hidden">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_-20%,oklch(0.72_0.13_232_/_0.03),transparent_50%)]" />
-          <h2 className="text-base font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/80 mb-4">Where it went</h2>
+          <div className="mb-4">
+            <h2 className="text-base font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/80">Where it went</h2>
+            <p className="text-xs text-muted-foreground mt-1 font-medium">Spending breakdown by category for this month</p>
+          </div>
           {data?.breakdown.length ? (
             <div className="mt-4 h-72">
               <ResponsiveContainer width="100%" height="100%">
@@ -219,7 +245,10 @@ function DashboardPage() {
       <div className="mt-6 grid gap-4 lg:grid-cols-2">
         <section className="glass-card p-6 rounded-2xl relative overflow-hidden">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_-20%,oklch(0.78_0.15_162_/_0.03),transparent_50%)]" />
-          <h2 className="text-base font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/80 mb-4">Income vs expense</h2>
+          <div className="mb-4">
+            <h2 className="text-base font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/80">Income vs expense</h2>
+            <p className="text-xs text-muted-foreground mt-1 font-medium">Monthly side-by-side comparison — green is money in, orange is money out</p>
+          </div>
           <div className="mt-4 h-64">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={trend} margin={{ left: -10, right: 8, top: 8 }}>
@@ -253,17 +282,26 @@ function DashboardPage() {
 
         <section className="glass-card p-6 rounded-2xl relative overflow-hidden">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_-20%,oklch(0.82_0.15_82_/_0.03),transparent_50%)]" />
-          <h2 className="text-base font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/80 mb-4">Budget progress</h2>
+          <div className="mb-4">
+            <h2 className="text-base font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/80">Budget progress</h2>
+            <p className="text-xs text-muted-foreground mt-1 font-medium">Your monthly spending limits per category — bar turns red when exceeded</p>
+          </div>
           {data?.budgetProgress.length ? (
-            <ul className="mt-4 space-y-4">
+            <ul className="space-y-3">
               {data.budgetProgress.map((b) => {
                 const pct = Math.min(100, Math.round((b.spent / b.limit_amount) * 100));
                 return (
                   <li key={b.id} className="p-3.5 rounded-xl bg-card/40 border border-border/10">
                     <div className="flex items-center justify-between text-sm font-semibold mb-2">
-                      <span>{b.name}</span>
-                      <span className="tabular text-muted-foreground font-medium">
-                        {formatCompact(b.spent, currency)} / {formatCompact(b.limit_amount, currency)}
+                      <span className="flex items-center gap-1.5">
+                        {b.name}
+                        {pct >= 100 && <span className="text-[10px] font-bold text-destructive uppercase tracking-wider border border-destructive/30 bg-destructive/10 px-1.5 py-0.5 rounded-full">Over limit!</span>}
+                        {pct >= 80 && pct < 100 && <span className="text-[10px] font-bold text-warning uppercase tracking-wider border border-warning/30 bg-warning/10 px-1.5 py-0.5 rounded-full">Nearing limit</span>}
+                      </span>
+                      <span className="tabular text-muted-foreground font-medium text-xs">
+                        <span className={pct >= 100 ? "text-destructive font-bold" : pct >= 80 ? "text-warning font-bold" : "text-primary font-bold"}>{formatCompact(b.spent, currency)}</span>
+                        {" "}<span className="text-muted-foreground">of</span>{" "}{formatCompact(b.limit_amount, currency)}
+                        {" "}·{" "}<span className="font-bold">{pct}%</span>
                       </span>
                     </div>
                     <BudgetBar percent={pct} />
@@ -282,7 +320,10 @@ function DashboardPage() {
       </div>
 
       <section className="mt-8">
-        <h2 className="mb-4 text-lg font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/90">Recent activity</h2>
+        <div className="mb-4">
+          <h2 className="text-lg font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/90">Recent activity</h2>
+          <p className="text-xs text-muted-foreground mt-1 font-medium">Your latest transactions — green amounts are income, red are expenses. Click <strong className="text-foreground">Add</strong> to record a new one.</p>
+        </div>
         {isPending ? (
           <p className="text-sm text-muted-foreground">Loading…</p>
         ) : data?.recent.length ? (
