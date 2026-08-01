@@ -14,8 +14,22 @@ import {
   Target,
   Twitter,
   Wallet,
+  User as UserIcon,
+  LogIn,
+  LogOut,
+  UserPlus,
+  LayoutDashboard,
+  Settings,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+} from "@/components/ui/dropdown-menu";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -177,7 +191,7 @@ function Landing() {
           : "bg-background/20 border-b border-white/5 backdrop-blur-md"
           }`}
       >
-        <div className="mx-auto flex max-w-[1440px] items-center justify-between px-5 lg:px-12 py-4">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 lg:px-8 py-4">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2.5 group">
             <span className="grid size-9 place-items-center rounded-xl bg-gradient-to-tr from-primary/10 to-primary/30 text-primary border border-primary/30 group-hover:border-primary/60 group-hover:scale-[1.05] transition-all duration-300 shadow-md">
@@ -203,18 +217,91 @@ function Landing() {
           <div className="flex items-center gap-3">
             {!loading && (
               user ? (
-                <Button asChild size="sm" className="hover:scale-[1.02] active:scale-[0.98] transition-all bg-primary hover:bg-primary/95 text-primary-foreground font-bold">
-                  <Link to="/dashboard">Dashboard <ArrowRight className="ml-1 size-3.5" /></Link>
-                </Button>
+                <div className="flex items-center gap-3">
+                  <Link 
+                    to="/dashboard" 
+                    className="text-xs font-bold uppercase tracking-wider text-muted-foreground hover:text-foreground hover:bg-white/5 px-3 py-2 rounded-lg transition-all duration-200 hidden sm:inline-flex"
+                  >
+                    Dashboard
+                  </Link>
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <button 
+                        className="flex items-center justify-center size-9 rounded-xl bg-gradient-to-tr from-primary/10 to-primary/30 text-primary border border-primary/30 hover:border-primary/60 hover:scale-[1.05] transition-all duration-300 shadow-md group focus:outline-none"
+                        title="User Profile Menu"
+                      >
+                        {user.email ? (
+                          <span className="text-xs text-primary font-black uppercase">{user.email.charAt(0)}</span>
+                        ) : (
+                          <UserIcon className="size-4 text-muted-foreground group-hover:text-primary transition-colors" />
+                        )}
+                      </button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end" className="w-56 mt-2 bg-background border border-border/40 shadow-xl rounded-xl">
+                      <DropdownMenuLabel className="font-normal">
+                        <div className="flex flex-col space-y-1">
+                          <p className="text-xs font-medium leading-none text-muted-foreground">Signed in as</p>
+                          <p className="text-sm font-semibold leading-none text-foreground truncate">{user.email}</p>
+                        </div>
+                      </DropdownMenuLabel>
+                      <DropdownMenuSeparator className="border-t border-border/30" />
+                      <DropdownMenuItem asChild className="focus:bg-white/5 cursor-pointer rounded-lg">
+                        <Link to="/dashboard" className="flex items-center w-full">
+                          <LayoutDashboard className="mr-2 size-4 text-muted-foreground" />
+                          <span>Dashboard</span>
+                        </Link>
+                      </DropdownMenuItem>
+                      <DropdownMenuItem asChild className="focus:bg-white/5 cursor-pointer rounded-lg">
+                        <Link to="/dashboard" className="flex items-center w-full">
+                          <Settings className="mr-2 size-4 text-muted-foreground" />
+                          <span>Settings</span>
+                        </Link>
+                      </DropdownMenuItem>
+                      <DropdownMenuSeparator className="border-t border-border/30" />
+                      <DropdownMenuItem 
+                        onClick={() => supabase.auth.signOut()} 
+                        className="focus:bg-destructive/10 focus:text-destructive text-destructive cursor-pointer rounded-lg"
+                      >
+                        <LogOut className="mr-2 size-4" />
+                        <span>Sign out</span>
+                      </DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                </div>
               ) : (
-                <>
-                  <Button asChild variant="ghost" size="sm" className="text-muted-foreground hover:text-foreground font-bold text-xs uppercase tracking-wider hidden sm:inline-flex">
-                    <Link to="/auth" search={{ mode: "signin" }}>Sign in</Link>
-                  </Button>
-                  <Button asChild size="sm" className="hover:scale-[1.02] active:scale-[0.98] transition-all bg-primary hover:bg-primary/95 text-primary-foreground font-bold">
+                <div className="flex items-center gap-3">
+                  <Button asChild size="sm" className="hover:scale-[1.02] active:scale-[0.98] transition-all bg-primary hover:bg-primary/95 text-primary-foreground font-bold hidden sm:inline-flex">
                     <Link to="/auth">Get started free</Link>
                   </Button>
-                </>
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <button 
+                        className="flex items-center justify-center size-9 rounded-xl bg-white/5 border border-white/10 text-muted-foreground hover:text-primary hover:border-primary/30 transition-all duration-300 shadow-md group focus:outline-none"
+                        title="Sign In Menu"
+                      >
+                        <UserIcon className="size-4 text-muted-foreground group-hover:text-primary transition-colors" />
+                      </button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end" className="w-48 mt-2 bg-background border border-border/40 shadow-xl rounded-xl">
+                      <DropdownMenuLabel className="font-semibold text-muted-foreground text-xs uppercase tracking-wider">
+                        Welcome to Ledgerly
+                      </DropdownMenuLabel>
+                      <DropdownMenuSeparator className="border-t border-border/30" />
+                      <DropdownMenuItem asChild className="focus:bg-white/5 cursor-pointer rounded-lg">
+                        <Link to="/auth" search={{ mode: "signin" }} className="flex items-center w-full">
+                          <LogIn className="mr-2 size-4 text-muted-foreground" />
+                          <span>Sign in</span>
+                        </Link>
+                      </DropdownMenuItem>
+                      <DropdownMenuItem asChild className="focus:bg-white/5 cursor-pointer rounded-lg">
+                        <Link to="/auth" className="flex items-center w-full">
+                          <UserPlus className="mr-2 size-4 text-muted-foreground" />
+                          <span>Get started</span>
+                        </Link>
+                      </DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                </div>
               )
             )}
           </div>
@@ -234,7 +321,7 @@ function Landing() {
         </div>
 
         {/* Content Boxed for alignment */}
-        <div className="mx-auto max-w-[1440px] px-5 lg:px-12 w-full relative z-10 grid gap-6 lg:grid-cols-12 items-center py-2">
+        <div className="mx-auto max-w-7xl px-5 lg:px-8 w-full relative z-10 grid gap-6 lg:grid-cols-12 items-center py-2">
 
           {/* LEFT — Text & CTA (constrained width to prevent overlapping image panel) */}
           <div className="lg:col-span-6 text-left flex flex-col justify-center lg:max-w-[580px]">
@@ -295,7 +382,7 @@ function Landing() {
       </section>
 
       {/* ─── MAIN CONTENT CONTAINER ───────────────────────────────────────── */}
-      <main className="mx-auto max-w-[1440px] px-5 lg:px-12 relative z-10">
+      <main className="mx-auto max-w-7xl px-5 lg:px-8 relative z-10">
 
         {/* ─── HOW IT WORKS ───────────────────────────────────────────────── */}
         <section className="py-20 relative overflow-hidden">
@@ -476,7 +563,7 @@ function Landing() {
       </main>
 
       <footer className="relative z-10 mt-8 border-t border-border/20">
-        <div className="mx-auto max-w-[1440px] px-5 lg:px-12 py-14">
+        <div className="mx-auto max-w-7xl px-5 lg:px-8 py-14">
           {/* Top: Logo + nav columns */}
           <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-5">
             {/* Brand column */}
