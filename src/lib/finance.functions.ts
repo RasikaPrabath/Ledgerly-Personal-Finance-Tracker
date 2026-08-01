@@ -1,0 +1,488 @@
+import { createServerFn } from "@tanstack/react-start";
+import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import {
+  budgetInput,
+  categoryInput,
+  importPayload,
+  profileInput,
+  recurringInput,
+  recurringUpdate,
+  transactionFilters,
+  transactionInput,
+  transactionUpdate,
+} from "@/lib/schemas";
+import { z } from "zod";
+import {
+  addMonthsToMonth,
+  advanceDate,
+  currentMonth,
+  lastNMonths,
+  monthEnd,
+  monthStart,
+  todayISO,
+} from "@/lib/dates";
+
+const monthArg = z.object({ month: z.string().regex(/^\d{4}-\d{2}-\d{2}$/) });
+const idArg = z.object({ id: z.string().uuid() });
+
+/* ---------------------------------- setup --------------------------------- */
+
+export const bootstrapUser = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) =>
+    z.object({ display_name: z.string().trim().max(60).nullable().optional() }).parse(d ?? {}),
+  )
+  .handler(async ({ data, context }) => {
+    const { error } = await context.supabase.rpc("bootstrap_user", {
+      _display_name: data.display_name ?? null,
+    });
+    if (error) throw new Error(error.message);
+    return { ok: true };
+  });
+
+export const getProfile = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    const { data, error } = await context.supabase
+      .from("profiles")
+      .select("id, display_name, currency")
+      .eq("id", context.userId)
+      .maybeSingle();
+    if (error) throw new Error(error.message);
+    return data ?? { id: context.userId, display_name: null, currency: "LKR" };
+  });
+
+export const updateProfile = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) => profileInput.parse(d))
+  .handler(async ({ data, context }) => {
+    const { error } = await context.supabase
+      .from("profiles")
+      .upsert(
+        {
+          id: context.userId,
+          display_name: data.display_name ?? null,
+          currency: data.currency.toUpperCase(),
+        },
+        { onConflict: "id" },
+      );
+    if (error) throw new Error(error.message);
+    return { ok: true };
+  });
+
+/* -------------------------------- categories ------------------------------- */
+
+export const listCategories = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    const { data, error } = await context.supabase
+      .from("categories")
+      .select("id, name, kind, color")
+      .order("kind")
+      .order("name");
+    if (error) throw new Error(error.message);
+    return data ?? [];
+  });
+
+export const createCategory = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) => categoryInput.parse(d))
+  .handler(async ({ data, context }) => {
+    const { error } = await context.supabase
+      .from("categories")
+      .insert({ ...data, user_id: context.userId });
+    if (error) throw new Error(error.message);
+    return { ok: true };
+  });
+
+export const deleteCategory = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) => idArg.parse(d))
+  .handler(async ({ data, context }) => {
+    const { error } = await context.supabase.from("categories").delete().eq("id", data.id);
+    if (error) throw new Error(error.message);
+    return { ok: true };
+  });
+
+/* ------------------------------- transactions ----------------------------- */
+
+export const listTransactions = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) => transactionFilters.parse(d ?? {}))
+  .handler(async ({ data, context }) => {
+    let query = context.supabase
+      .from("transactions")
+      .select("id, type, amount, occurred_on, note, source, category_id", { count: "exact" });
+
+    if (data.month) {
+      query = query.gte("occurred_on", data.month).lte("occurred_on", monthEnd(data.month));
+    }
+    if (data.type) query = query.eq("type", data.type);
+    if (data.category_id) query = query.eq("category_id", data.category_id);
+    if (data.search) query = query.ilike("note", `%${data.search}%`);
+
+    const from = (data.page - 1) * data.pageSize;
+    const { data: rows, error, count } = await query
+      .order("occurred_on", { ascending: false })
+      .order("created_at", { ascending: false })
+      .range(from, from + data.pageSize - 1);
+    if (error) throw new Error(error.message);
+
+    return {
+      rows: (rows ?? []).map((r) => ({ ...r, amount: Number(r.amount) })),
+      total: count ?? 0,
+      page: data.page,
+      pageSize: data.pageSize,
+    };
+  });
+
+export const createTransaction = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) => transactionInput.parse(d))
+  .handler(async ({ data, context }) => {
+    const { error } = await context.supabase.from("transactions").insert({
+      user_id: context.userId,
+      type: data.type,
+      amount: data.amount,
+      occurred_on: data.occurred_on,
+      category_id: data.category_id ?? null,
+      note: data.note ?? null,
+      source: "manual",
+    });
+    if (error) throw new Error(error.message);
+    return { ok: true };
+  });
+
+export const updateTransaction = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) => transactionUpdate.parse(d))
+  .handler(async ({ data, context }) => {
+    const { error } = await context.supabase
+      .from("transactions")
+      .update({
+        type: data.type,
+        amount: data.amount,
+        occurred_on: data.occurred_on,
+        category_id: data.category_id ?? null,
+        note: data.note ?? null,
+      })
+      .eq("id", data.id);
+    if (error) throw new Error(error.message);
+    return { ok: true };
+  });
+
+export const deleteTransaction = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) => idArg.parse(d))
+  .handler(async ({ data, context }) => {
+    const { error } = await context.supabase.from("transactions").delete().eq("id", data.id);
+    if (error) throw new Error(error.message);
+    return { ok: true };
+  });
+
+/* --------------------------------- budgets -------------------------------- */
+
+export const listBudgets = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) => monthArg.parse(d))
+  .handler(async ({ data, context }) => {
+    const month = monthStart(data.month);
+    const [budgets, spend] = await Promise.all([
+      context.supabase.from("budgets").select("id, category_id, month, limit_amount").eq("month", month),
+      context.supabase
+        .from("transactions")
+        .select("category_id, amount")
+        .eq("type", "expense")
+        .gte("occurred_on", month)
+        .lte("occurred_on", monthEnd(month)),
+    ]);
+    if (budgets.error) throw new Error(budgets.error.message);
+    if (spend.error) throw new Error(spend.error.message);
+
+    const spent = new Map<string, number>();
+    for (const row of spend.data ?? []) {
+      if (!row.category_id) continue;
+      spent.set(row.category_id, (spent.get(row.category_id) ?? 0) + Number(row.amount));
+    }
+
+    return (budgets.data ?? []).map((b) => ({
+      id: b.id,
+      category_id: b.category_id,
+      month: b.month,
+      limit_amount: Number(b.limit_amount),
+      spent: spent.get(b.category_id) ?? 0,
+    }));
+  });
+
+export const upsertBudget = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) => budgetInput.parse(d))
+  .handler(async ({ data, context }) => {
+    const { error } = await context.supabase.from("budgets").upsert(
+      {
+        user_id: context.userId,
+        category_id: data.category_id,
+        month: monthStart(data.month),
+        limit_amount: data.limit_amount,
+      },
+      { onConflict: "user_id,category_id,month" },
+    );
+    if (error) throw new Error(error.message);
+    return { ok: true };
+  });
+
+export const deleteBudget = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) => idArg.parse(d))
+  .handler(async ({ data, context }) => {
+    const { error } = await context.supabase.from("budgets").delete().eq("id", data.id);
+    if (error) throw new Error(error.message);
+    return { ok: true };
+  });
+
+/* -------------------------------- recurring ------------------------------- */
+
+export const listRecurring = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    const { data, error } = await context.supabase
+      .from("recurring_rules")
+      .select(
+        "id, label, type, amount, frequency, category_id, start_date, end_date, next_run_on, active",
+      )
+      .order("next_run_on");
+    if (error) throw new Error(error.message);
+    return (data ?? []).map((r) => ({ ...r, amount: Number(r.amount) }));
+  });
+
+export const createRecurring = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) => recurringInput.parse(d))
+  .handler(async ({ data, context }) => {
+    const { error } = await context.supabase.from("recurring_rules").insert({
+      user_id: context.userId,
+      label: data.label,
+      type: data.type,
+      amount: data.amount,
+      frequency: data.frequency,
+      category_id: data.category_id ?? null,
+      start_date: data.start_date,
+      end_date: data.end_date ?? null,
+      next_run_on: data.start_date,
+      active: data.active,
+    });
+    if (error) throw new Error(error.message);
+    return { ok: true };
+  });
+
+export const updateRecurring = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) => recurringUpdate.parse(d))
+  .handler(async ({ data, context }) => {
+    const { error } = await context.supabase
+      .from("recurring_rules")
+      .update({
+        label: data.label,
+        type: data.type,
+        amount: data.amount,
+        frequency: data.frequency,
+        category_id: data.category_id ?? null,
+        start_date: data.start_date,
+        end_date: data.end_date ?? null,
+        active: data.active,
+      })
+      .eq("id", data.id);
+    if (error) throw new Error(error.message);
+    return { ok: true };
+  });
+
+export const deleteRecurring = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) => idArg.parse(d))
+  .handler(async ({ data, context }) => {
+    const { error } = await context.supabase.from("recurring_rules").delete().eq("id", data.id);
+    if (error) throw new Error(error.message);
+    return { ok: true };
+  });
+
+/** Turns every due occurrence of every active rule into a real transaction. */
+export const materializeDueRecurring = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    const today = todayISO();
+    const { data: rules, error } = await context.supabase
+      .from("recurring_rules")
+      .select("id, type, amount, frequency, category_id, label, next_run_on, end_date, active")
+      .eq("active", true)
+      .lte("next_run_on", today);
+    if (error) throw new Error(error.message);
+    if (!rules?.length) return { created: 0 };
+
+    const inserts: Array<Record<string, unknown>> = [];
+    const updates: Array<{ id: string; next_run_on: string; active: boolean }> = [];
+
+    for (const rule of rules) {
+      let cursor = rule.next_run_on;
+      let guard = 0;
+      let stillActive = true;
+      while (cursor <= today && guard < 400) {
+        if (rule.end_date && cursor > rule.end_date) {
+          stillActive = false;
+          break;
+        }
+        inserts.push({
+          user_id: context.userId,
+          type: rule.type,
+          amount: rule.amount,
+          occurred_on: cursor,
+          category_id: rule.category_id,
+          note: rule.label,
+          source: "recurring",
+          recurring_rule_id: rule.id,
+          import_hash: `rec:${rule.id}:${cursor}`,
+        });
+        cursor = advanceDate(cursor, rule.frequency);
+        guard += 1;
+      }
+      updates.push({ id: rule.id, next_run_on: cursor, active: stillActive });
+    }
+
+    if (inserts.length) {
+      const { error: insertError } = await context.supabase
+        .from("transactions")
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        .upsert(inserts as any, { onConflict: "user_id,import_hash", ignoreDuplicates: true });
+      if (insertError) throw new Error(insertError.message);
+    }
+    for (const u of updates) {
+      await context.supabase
+        .from("recurring_rules")
+        .update({ next_run_on: u.next_run_on, active: u.active })
+        .eq("id", u.id);
+    }
+    return { created: inserts.length };
+  });
+
+/* ------------------------------- csv import ------------------------------- */
+
+export const importTransactions = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) => importPayload.parse(d))
+  .handler(async ({ data, context }) => {
+    const { data: cats, error: catError } = await context.supabase
+      .from("categories")
+      .select("id, name");
+    if (catError) throw new Error(catError.message);
+    const byName = new Map((cats ?? []).map((c) => [c.name.toLowerCase(), c.id]));
+
+    const rows = data.rows.map((r) => ({
+      user_id: context.userId,
+      type: r.type,
+      amount: r.amount,
+      occurred_on: r.occurred_on,
+      note: r.note ?? null,
+      category_id: r.category_name ? (byName.get(r.category_name.toLowerCase()) ?? null) : null,
+      source: "csv" as const,
+      import_hash: `csv:${r.occurred_on}:${r.type}:${r.amount}:${(r.note ?? "").slice(0, 60)}`,
+    }));
+
+    const { data: inserted, error } = await context.supabase
+      .from("transactions")
+      .upsert(rows, { onConflict: "user_id,import_hash", ignoreDuplicates: true })
+      .select("id");
+    if (error) throw new Error(error.message);
+
+    const created = inserted?.length ?? 0;
+    return { created, skipped: rows.length - created };
+  });
+
+/* -------------------------------- dashboard ------------------------------- */
+
+export const getDashboard = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) => monthArg.partial().parse(d ?? {}))
+  .handler(async ({ data, context }) => {
+    const month = data.month ? monthStart(data.month) : currentMonth();
+    const windowStart = addMonthsToMonth(month, -5);
+
+    const [txns, cats, budgets] = await Promise.all([
+      context.supabase
+        .from("transactions")
+        .select("id, type, amount, occurred_on, note, category_id")
+        .gte("occurred_on", windowStart)
+        .lte("occurred_on", monthEnd(month))
+        .order("occurred_on", { ascending: false }),
+      context.supabase.from("categories").select("id, name, kind, color"),
+      context.supabase.from("budgets").select("id, category_id, limit_amount").eq("month", month),
+    ]);
+    if (txns.error) throw new Error(txns.error.message);
+    if (cats.error) throw new Error(cats.error.message);
+    if (budgets.error) throw new Error(budgets.error.message);
+
+    const categories = cats.data ?? [];
+    const catById = new Map(categories.map((c) => [c.id, c]));
+    const all = (txns.data ?? []).map((t) => ({ ...t, amount: Number(t.amount) }));
+    const inMonth = all.filter((t) => t.occurred_on >= month && t.occurred_on <= monthEnd(month));
+
+    const income = inMonth.filter((t) => t.type === "income").reduce((s, t) => s + t.amount, 0);
+    const expense = inMonth.filter((t) => t.type === "expense").reduce((s, t) => s + t.amount, 0);
+
+    const prevMonth = addMonthsToMonth(month, -1);
+    const prevExpense = all
+      .filter(
+        (t) =>
+          t.type === "expense" && t.occurred_on >= prevMonth && t.occurred_on <= monthEnd(prevMonth),
+      )
+      .reduce((s, t) => s + t.amount, 0);
+
+    const byCategory = new Map<string, number>();
+    for (const t of inMonth) {
+      if (t.type !== "expense") continue;
+      const key = t.category_id ?? "uncategorised";
+      byCategory.set(key, (byCategory.get(key) ?? 0) + t.amount);
+    }
+    const breakdown = [...byCategory.entries()]
+      .map(([id, total]) => ({
+        id,
+        name: catById.get(id)?.name ?? "Uncategorised",
+        color: catById.get(id)?.color ?? "#94a3b8",
+        total,
+      }))
+      .sort((a, b) => b.total - a.total);
+
+    const trend = lastNMonths(6, month).map((m) => {
+      const end = monthEnd(m);
+      const slice = all.filter((t) => t.occurred_on >= m && t.occurred_on <= end);
+      return {
+        month: m,
+        income: slice.filter((t) => t.type === "income").reduce((s, t) => s + t.amount, 0),
+        expense: slice.filter((t) => t.type === "expense").reduce((s, t) => s + t.amount, 0),
+      };
+    });
+
+    const budgetProgress = (budgets.data ?? []).map((b) => ({
+      id: b.id,
+      category_id: b.category_id,
+      name: catById.get(b.category_id)?.name ?? "Category",
+      color: catById.get(b.category_id)?.color ?? "#94a3b8",
+      limit_amount: Number(b.limit_amount),
+      spent: byCategory.get(b.category_id) ?? 0,
+    }));
+
+    return {
+      month,
+      income,
+      expense,
+      net: income - expense,
+      prevExpense,
+      breakdown,
+      trend,
+      budgetProgress,
+      categories,
+      recent: inMonth.slice(0, 8).map((t) => ({
+        ...t,
+        categoryName: t.category_id ? (catById.get(t.category_id)?.name ?? null) : null,
+      })),
+      transactionCount: inMonth.length,
+    };
+  });
