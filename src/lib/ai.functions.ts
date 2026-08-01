@@ -1,0 +1,106 @@
+import { createServerFn } from "@tanstack/react-start";
+import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { generateText } from "ai";
+import { z } from "zod";
+import { addMonthsToMonth, monthEnd, monthLabel, monthStart } from "@/lib/dates";
+
+const monthArg = z.object({ month: z.string().regex(/^\d{4}-\d{2}-\d{2}$/) });
+
+const MODEL = "google/gemini-3.6-flash";
+
+export const getSummaries = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    const { data, error } = await context.supabase
+      .from("ai_summaries")
+      .select("id, month, content, model, created_at")
+      .order("month", { ascending: false });
+    if (error) throw new Error(error.message);
+    return data ?? [];
+  });
+
+export const generateMonthlySummary = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) => monthArg.parse(d))
+  .handler(async ({ data, context }) => {
+    const apiKey = process.env["LOVABLE_API_KEY"];
+    if (!apiKey) throw new Error("AI is not configured for this app yet.");
+
+    const month = monthStart(data.month);
+    const prev = addMonthsToMonth(month, -1);
+
+    const [profile, txns, cats, budgets] = await Promise.all([
+      context.supabase.from("profiles").select("currency").eq("id", context.userId).maybeSingle(),
+      context.supabase
+        .from("transactions")
+        .select("type, amount, occurred_on, category_id")
+        .gte("occurred_on", prev)
+        .lte("occurred_on", monthEnd(month)),
+      context.supabase.from("categories").select("id, name"),
+      context.supabase.from("budgets").select("category_id, limit_amount").eq("month", month),
+    ]);
+    if (txns.error) throw new Error(txns.error.message);
+
+    const currency = profile.data?.currency ?? "LKR";
+    const catName = new Map((cats.data ?? []).map((c) => [c.id, c.name]));
+    const rows = (txns.data ?? []).map((t) => ({ ...t, amount: Number(t.amount) }));
+    const inRange = (m: string) => (t: { occurred_on: string }) =>
+      t.occurred_on >= m && t.occurred_on <= monthEnd(m);
+
+    const summarise = (m: string) => {
+      const slice = rows.filter(inRange(m));
+      const byCat: Record<string, number> = {};
+      for (const t of slice) {
+        if (t.type !== "expense") continue;
+        const key = t.category_id ? (catName.get(t.category_id) ?? "Uncategorised") : "Uncategorised";
+        byCat[key] = (byCat[key] ?? 0) + t.amount;
+      }
+      return {
+        income: slice.filter((t) => t.type === "income").reduce((s, t) => s + t.amount, 0),
+        expense: slice.filter((t) => t.type === "expense").reduce((s, t) => s + t.amount, 0),
+        transactions: slice.length,
+        byCategory: byCat,
+      };
+    };
+
+    const thisMonth = summarise(month);
+    const lastMonth = summarise(prev);
+
+    if (thisMonth.transactions === 0) {
+      throw new Error("No transactions in this month yet — add some first.");
+    }
+
+    const budgetLines = (budgets.data ?? []).map((b) => ({
+      category: catName.get(b.category_id) ?? "Category",
+      limit: Number(b.limit_amount),
+      spent: thisMonth.byCategory[catName.get(b.category_id) ?? ""] ?? 0,
+    }));
+
+    const gateway = (await import("@/lib/ai-gateway.server")).createLovableAiGatewayProvider(apiKey);
+
+    const { text } = await generateText({
+      model: gateway(MODEL),
+      system:
+        "You are a careful personal-finance coach. Write in plain, warm English for a non-accountant. " +
+        "Use short markdown sections and bullet points. Never invent numbers that are not in the data. " +
+        "Always end with a section '## What to do next' containing exactly 3 concrete, specific actions.",
+      prompt: [
+        `Currency: ${currency}`,
+        `Month reviewed: ${monthLabel(month)}`,
+        `This month: ${JSON.stringify(thisMonth)}`,
+        `Previous month (${monthLabel(prev)}): ${JSON.stringify(lastMonth)}`,
+        `Budgets for this month: ${JSON.stringify(budgetLines)}`,
+        "",
+        "Write the review with these sections: '## The headline', '## Where the money went', " +
+          "'## Compared with last month', '## Budgets', '## What to do next'.",
+      ].join("\n"),
+    });
+
+    const { error } = await context.supabase.from("ai_summaries").upsert(
+      { user_id: context.userId, month, content: text, model: MODEL },
+      { onConflict: "user_id,month" },
+    );
+    if (error) throw new Error(error.message);
+
+    return { month, content: text };
+  });
