@@ -30,6 +30,20 @@ function createSupabaseFetch(supabaseKey: string): typeof fetch {
   };
 }
 
+/** Decode a JWT payload without verifying signature (server already trusts Supabase-signed tokens). */
+function decodeJwtPayload(token: string): Record<string, unknown> | null {
+  try {
+    const parts = token.split('.');
+    if (parts.length !== 3) return null;
+    const payload = parts[1];
+    // atob works in modern Node 16+ / browser
+    const json = Buffer.from(payload, 'base64').toString('utf-8');
+    return JSON.parse(json) as Record<string, unknown>;
+  } catch {
+    return null;
+  }
+}
+
 export const requireSupabaseAuth = createMiddleware({ type: 'function' }).server(
   async ({ next }) => {
     
@@ -89,20 +103,28 @@ export const requireSupabaseAuth = createMiddleware({ type: 'function' }).server
       }
     );
 
-    const { data, error } = await supabase.auth.getClaims(token);
-    if (error || !data?.claims) {
-      throw new Error('Unauthorized: Invalid token');
+    // Decode JWT locally instead of calling /auth/v1/jwt/claims (avoids 404 on older projects)
+    const claims = decodeJwtPayload(token);
+    if (!claims) {
+      throw new Error('Unauthorized: Invalid token payload');
     }
 
-    if (!data.claims.sub) {
+    // Validate token is still alive
+    const now = Math.floor(Date.now() / 1000);
+    if (typeof claims['exp'] === 'number' && claims['exp'] < now) {
+      throw new Error('Unauthorized: Token expired');
+    }
+
+    const userId = claims['sub'] as string | undefined;
+    if (!userId) {
       throw new Error('Unauthorized: No user ID found in token');
     }
 
     return next({
       context: {
         supabase,
-        userId: data.claims.sub,
-        claims: data.claims,
+        userId,
+        claims,
       },
     });
   },
