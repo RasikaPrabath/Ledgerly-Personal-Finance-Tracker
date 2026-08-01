@@ -1,12 +1,13 @@
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { generateText } from "ai";
+import { google } from "@ai-sdk/google";
 import { z } from "zod";
 import { addMonthsToMonth, monthEnd, monthLabel, monthStart } from "@/lib/dates";
 
 const monthArg = z.object({ month: z.string().regex(/^\d{4}-\d{2}-\d{2}$/) });
 
-const MODEL = "google/gemini-3.6-flash";
+const MODEL = "gemini-3.6-flash";
 
 export const getSummaries = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
@@ -23,8 +24,8 @@ export const generateMonthlySummary = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d: unknown) => monthArg.parse(d))
   .handler(async ({ data, context }) => {
-    const apiKey = process.env["LOVABLE_API_KEY"];
-    if (!apiKey) throw new Error("AI is not configured for this app yet.");
+    const apiKey = process.env["GOOGLE_GENERATIVE_AI_API_KEY"];
+    if (!apiKey) throw new Error("Gemini AI API key is not configured in .env file.");
 
     const month = monthStart(data.month);
     const prev = addMonthsToMonth(month, -1);
@@ -76,10 +77,8 @@ export const generateMonthlySummary = createServerFn({ method: "POST" })
       spent: thisMonth.byCategory[catName.get(b.category_id) ?? ""] ?? 0,
     }));
 
-    const gateway = (await import("@/lib/ai-gateway.server")).createLovableAiGatewayProvider(apiKey);
-
     const { text } = await generateText({
-      model: gateway(MODEL),
+      model: google(MODEL),
       system:
         "You are a careful personal-finance coach. Write in plain, warm English for a non-accountant. " +
         "Use short markdown sections and bullet points. Never invent numbers that are not in the data. " +
