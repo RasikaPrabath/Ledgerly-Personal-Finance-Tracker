@@ -83,12 +83,12 @@ export function AppShell({
           style={{ height: "calc(100vh - 110px)" }}
         >
           <div className="flex items-center justify-between">
-            <Link to="/dashboard" className="flex items-center gap-2">
+            <a href="/" className="flex items-center gap-2">
               <span className="grid size-9 place-items-center rounded-xl bg-primary/15 text-primary">
                 <Wallet className="size-5" />
               </span>
               <span className="text-sm font-semibold tracking-tight">Ledgerly</span>
-            </Link>
+            </a>
           </div>
 
           <nav className="mt-8 flex flex-1 flex-col gap-1 overflow-y-auto">

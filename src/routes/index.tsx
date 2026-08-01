@@ -130,22 +130,20 @@ function Landing() {
       .then(({ data: { session } }) => {
         if (session?.user) {
           setUser(session.user);
-          router.navigate({ to: "/dashboard" });
         } else {
           setUser(null);
-          setLoading(false);
         }
+        setLoading(false);
       })
       .catch(() => setLoading(false));
 
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
       if (session?.user) {
         setUser(session.user);
-        router.navigate({ to: "/dashboard" });
       } else {
         setUser(null);
-        setLoading(false);
       }
+      setLoading(false);
     });
 
     return () => {
@@ -167,7 +165,7 @@ function Landing() {
       <Navbar />
 
       {/* ─── HERO — FULL SCREEN WIDTH BACKGROUND ─────────────────────────── */}
-      <section className="relative min-h-[calc(100vh-64px)] lg:h-[calc(100vh-64px)] shadow-2xl overflow-hidden flex items-center justify-center py-4">
+      <section className="relative min-h-[calc(100vh-64px)] lg:h-[calc(100vh-64px)] shadow-2xl overflow-hidden flex items-center justify-center py-8 lg:py-4">
 
         {/* Floating Rounded Background Image Panel (no stretching/zooming, rounded edges) */}
         <div className="absolute inset-y-0 right-0 w-full lg:w-[47vw] pointer-events-none z-0 overflow-hidden lg:rounded-l-[3rem] lg:border-l lg:border-y lg:border-white/10 lg:my-4">
@@ -176,6 +174,8 @@ function Landing() {
             alt="Woman checking financial analytics charts on tablet at clean workspace"
             className="w-full h-full object-cover object-[75%_center]"
           />
+          {/* Mobile-only dark overlay so text is readable */}
+          <div className="absolute inset-0 bg-gradient-to-r from-background via-background/90 to-background/40 lg:hidden" />
         </div>
 
         {/* Content Boxed for alignment */}
@@ -193,36 +193,36 @@ function Landing() {
               Log spending in seconds, keep category budgets honest, let recurring bills post themselves, and finish each month with an AI-written review of your habits.
             </p>
             {/* Stats Row inside Hero */}
-            <div className="mt-4 grid gap-3 grid-cols-3 max-w-lg">
+            <div className="mt-4 grid gap-2 grid-cols-3 max-w-lg">
               {[
                 ["6 months", "trend history"],
                 ["1 click", "AI reviews"],
                 ["0 dupes", "CSV imports"],
               ].map(([stat, label]) => (
-                <div key={stat} className="glass-card p-3 rounded-xl border border-border/25 relative overflow-hidden">
+                <div key={stat} className="glass-card p-2.5 sm:p-3 rounded-xl border border-border/25 relative overflow-hidden">
                   <div className="absolute top-0 right-0 w-8 h-8 bg-primary/5 rounded-full blur-md" />
-                  <dt className="text-base sm:text-lg font-extrabold text-primary tabular">{stat}</dt>
-                  <dd className="mt-0.5 text-[9px] text-muted-foreground font-bold uppercase tracking-wider leading-tight">{label}</dd>
+                  <dt className="text-sm sm:text-base lg:text-lg font-extrabold text-primary tabular">{stat}</dt>
+                  <dd className="mt-0.5 text-[8px] sm:text-[9px] text-muted-foreground font-bold uppercase tracking-wider leading-tight">{label}</dd>
                 </div>
               ))}
             </div>
 
-            <div className="mt-5 flex flex-wrap gap-3">
+            <div className="mt-5 flex flex-col sm:flex-row flex-wrap gap-3">
               {!loading && (
                 user ? (
-                  <Button asChild size="lg" className="hover:scale-[1.02] active:scale-[0.98] transition-all font-bold">
+                  <Button asChild size="lg" className="hover:scale-[1.02] active:scale-[0.98] transition-all font-bold w-full sm:w-auto">
                     <Link to="/dashboard">
                       Go to Dashboard <ArrowRight className="ml-1 size-4" />
                     </Link>
                   </Button>
                 ) : (
                   <>
-                    <Button asChild size="lg" className="hover:scale-[1.02] active:scale-[0.98] transition-all font-bold">
+                    <Button asChild size="lg" className="hover:scale-[1.02] active:scale-[0.98] transition-all font-bold w-full sm:w-auto">
                       <Link to="/auth">
                         Start tracking free <ArrowRight className="ml-1 size-4" />
                       </Link>
                     </Button>
-                    <Button asChild size="lg" variant="secondary" className="border border-border/40 hover:bg-secondary/80 hover:scale-[1.02] transition-all">
+                    <Button asChild size="lg" variant="secondary" className="border border-border/40 hover:bg-secondary/80 hover:scale-[1.02] transition-all w-full sm:w-auto">
                       <Link to="/auth" search={{ mode: "signin" }}>
                         I already have an account
                       </Link>
@@ -328,22 +328,23 @@ function Landing() {
 
           <div className="max-w-3xl mx-auto glass-card rounded-3xl border border-border/30 overflow-hidden shadow-2xl">
             {/* Tabs Header */}
-            <div className="flex border-b border-border/25 bg-background/40 p-2 gap-2 flex-wrap">
+            <div className="flex border-b border-border/25 bg-background/40 p-2 gap-2">
               {[
-                { id: "dining", label: "Dining & Food", icon: "🍔" },
-                { id: "transport", label: "Ride Shares & Travel", icon: "🚗" },
-                { id: "savings", label: "Net Savings", icon: "💰" }
+                { id: "dining", label: "Dining & Food", shortLabel: "Dining", icon: "🍔" },
+                { id: "transport", label: "Ride Shares & Travel", shortLabel: "Travel", icon: "🚗" },
+                { id: "savings", label: "Net Savings", shortLabel: "Savings", icon: "💰" }
               ].map(tab => (
                 <button
                   key={tab.id}
                   onClick={() => setSelectedTab(tab.id)}
-                  className={`flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all ${selectedTab === tab.id
+                  className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 px-2 sm:px-4 rounded-xl text-xs sm:text-sm font-bold transition-all ${selectedTab === tab.id
                     ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20 scale-[1.02]"
                     : "text-muted-foreground hover:text-foreground hover:bg-white/5"
                     }`}
                 >
                   <span>{tab.icon}</span>
-                  <span>{tab.label}</span>
+                  <span className="hidden sm:inline">{tab.label}</span>
+                  <span className="sm:hidden">{tab.shortLabel}</span>
                 </button>
               ))}
             </div>
