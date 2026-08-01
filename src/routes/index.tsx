@@ -122,7 +122,7 @@ function Landing() {
   }
 
   return (
-    <div className="min-h-screen grid-noise overflow-x-hidden relative">
+    <div className="min-h-screen grid-noise overflow-x-hidden no-scrollbar relative">
       {/* Decorative Orbs */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[130px] pointer-events-none" />
       <div className="absolute top-2/3 right-1/4 w-[400px] h-[400px] bg-chart-2/5 rounded-full blur-[100px] pointer-events-none" />

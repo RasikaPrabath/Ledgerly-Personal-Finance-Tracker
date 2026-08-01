@@ -114,6 +114,9 @@
     color: var(--color-foreground);
     -webkit-font-smoothing: antialiased;
     background-attachment: fixed;
+    /* Custom slim scrollbar — Firefox */
+    scrollbar-width: thin;
+    scrollbar-color: oklch(0.78 0.15 162 / 0.25) transparent;
   }
 
   h1,
@@ -204,3 +207,39 @@
   }
 }
 
+/* ─── Custom slim scrollbar ──────────────────────────────────────── */
+
+/* Chromium / Safari */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: oklch(0.78 0.15 162 / 0.25);
+  border-radius: 999px;
+  transition: background 0.2s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(0.78 0.15 162 / 0.6);
+  box-shadow: 0 0 6px oklch(0.78 0.15 162 / 0.35);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* ─── Hide scrollbar visually (keeps scroll functionality) ──────── */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
