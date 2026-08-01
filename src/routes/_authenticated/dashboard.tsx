@@ -43,6 +43,28 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
   component: DashboardPage,
 });
 
+const ChartTooltip = ({ active, payload, label, currency }: any) => {
+  if (active && payload && payload.length) {
+    return (
+      <div className="glass-card px-3.5 py-2.5 rounded-xl text-xs font-semibold shadow-2xl border border-border/45 backdrop-blur-md relative overflow-hidden bg-card/90">
+        {label && <p className="text-muted-foreground mb-1.5 font-bold tracking-tight">{label}</p>}
+        <div className="space-y-1.5">
+          {payload.map((pld: any) => (
+            <p key={pld.name || pld.dataKey} className="flex items-center justify-between gap-4">
+              <span className="flex items-center gap-1.5 text-muted-foreground font-medium">
+                <span className="size-2 rounded-full inline-block" style={{ backgroundColor: pld.color || pld.fill }} />
+                <span>{pld.name || "Amount"}:</span>
+              </span>
+              <span className="text-foreground tabular font-bold">{formatMoney(pld.value, currency)}</span>
+            </p>
+          ))}
+        </div>
+      </div>
+    );
+  }
+  return null;
+};
+
 function DashboardPage() {
   const [month, setMonth] = useState(currentMonth());
   const [dialogOpen, setDialogOpen] = useState(false);
@@ -150,17 +172,7 @@ function DashboardPage() {
                   axisLine={false}
                   tickFormatter={(v: number) => formatCompact(v, "")}
                 />
-                <Tooltip
-                  contentStyle={{
-                    background: "oklch(0.215 0.021 252 / 0.85)",
-                    backdropFilter: "blur(12px)",
-                    border: "1px solid oklch(0.96 0.005 250 / 0.08)",
-                    borderRadius: 12,
-                    color: "var(--foreground)",
-                    boxShadow: "0 8px 30px rgba(0,0,0,0.3)",
-                  }}
-                  formatter={(v: number) => formatMoney(v, currency)}
-                />
+                <Tooltip content={<ChartTooltip currency={currency} />} />
                 <Legend iconType="circle" iconSize={8} />
                 <Area type="monotone" dataKey="income" stroke="var(--chart-1)" strokeWidth={2.5} fillOpacity={1} fill="url(#colorIncome)" />
                 <Area type="monotone" dataKey="expense" stroke="var(--chart-2)" strokeWidth={2.5} fillOpacity={1} fill="url(#colorExpense)" />
@@ -189,17 +201,7 @@ function DashboardPage() {
                       <Cell key={slice.id} fill={slice.color} stroke="oklch(0.215 0.021 252)" strokeWidth={2} />
                     ))}
                   </Pie>
-                  <Tooltip
-                    contentStyle={{
-                      background: "oklch(0.215 0.021 252 / 0.85)",
-                      backdropFilter: "blur(12px)",
-                      border: "1px solid oklch(0.96 0.005 250 / 0.08)",
-                      borderRadius: 12,
-                      color: "var(--foreground)",
-                      boxShadow: "0 8px 30px rgba(0,0,0,0.3)",
-                    }}
-                    formatter={(v: number) => formatMoney(v, currency)}
-                  />
+                  <Tooltip content={<ChartTooltip currency={currency} />} />
                   <Legend iconType="circle" iconSize={8} />
                 </PieChart>
               </ResponsiveContainer>
@@ -240,17 +242,7 @@ function DashboardPage() {
                   axisLine={false}
                   tickFormatter={(v: number) => formatCompact(v, "")}
                 />
-                <Tooltip
-                  contentStyle={{
-                    background: "oklch(0.215 0.021 252 / 0.85)",
-                    backdropFilter: "blur(12px)",
-                    border: "1px solid oklch(0.96 0.005 250 / 0.08)",
-                    borderRadius: 12,
-                    color: "var(--foreground)",
-                    boxShadow: "0 8px 30px rgba(0,0,0,0.3)",
-                  }}
-                  formatter={(v: number) => formatMoney(v, currency)}
-                />
+                <Tooltip content={<ChartTooltip currency={currency} />} />
                 <Legend iconType="circle" iconSize={8} />
                 <Bar dataKey="income" fill="url(#barIncome)" radius={[6, 6, 0, 0]} />
                 <Bar dataKey="expense" fill="url(#barExpense)" radius={[6, 6, 0, 0]} />
