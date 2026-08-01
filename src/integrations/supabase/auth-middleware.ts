@@ -36,8 +36,10 @@ function decodeJwtPayload(token: string): Record<string, unknown> | null {
     const parts = token.split('.');
     if (parts.length !== 3) return null;
     const payload = parts[1];
-    // atob works in modern Node 16+ / browser
-    const json = Buffer.from(payload, 'base64').toString('utf-8');
+    // Pad base64url to standard base64 then decode
+    const base64 = payload.replace(/-/g, '+').replace(/_/g, '/');
+    const padded = base64.padEnd(base64.length + ((4 - (base64.length % 4)) % 4), '=');
+    const json = atob(padded);
     return JSON.parse(json) as Record<string, unknown>;
   } catch {
     return null;
