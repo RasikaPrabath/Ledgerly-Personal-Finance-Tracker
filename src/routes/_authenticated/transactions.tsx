@@ -162,7 +162,7 @@ function TransactionsPage() {
           <p className="text-sm text-muted-foreground">Loading…</p>
         ) : data && data.rows.length > 0 ? (
           <>
-            <div className="overflow-hidden rounded-2xl border border-border bg-card">
+            <div className="overflow-hidden rounded-2xl border border-border/30 bg-card/45 backdrop-blur-md shadow-sm">
               <Table>
                 <TableHeader>
                   <TableRow>

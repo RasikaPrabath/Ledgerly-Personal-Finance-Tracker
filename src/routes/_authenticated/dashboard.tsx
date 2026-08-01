@@ -4,13 +4,13 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { Plus, TrendingDown, TrendingUp, Wallet } from "lucide-react";
 import {
+  Area,
+  AreaChart,
   Bar,
   BarChart,
   CartesianGrid,
   Cell,
   Legend,
-  Line,
-  LineChart,
   Pie,
   PieChart,
   ResponsiveContainer,
@@ -26,7 +26,7 @@ import { Button } from "@/components/ui/button";
 import { dashboardQuery, profileQuery } from "@/lib/queries";
 import { materializeDueRecurring } from "@/lib/finance.functions";
 import { currentMonth, monthLabel, shortMonthLabel } from "@/lib/dates";
-import { formatCompact, formatMoney } from "@/lib/money";
+import { formatMoney, formatCompact } from "@/lib/money";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   head: () => ({
@@ -83,7 +83,7 @@ function DashboardPage() {
       actions={
         <>
           <MonthPicker value={month} onChange={setMonth} />
-          <Button onClick={() => setDialogOpen(true)}>
+          <Button onClick={() => setDialogOpen(true)} className="shadow-md shadow-primary/10 hover:scale-[1.02] active:scale-[0.98] transition-all">
             <Plus className="size-4" /> Add
           </Button>
         </>
@@ -121,38 +121,58 @@ function DashboardPage() {
       </div>
 
       <div className="mt-6 grid gap-4 lg:grid-cols-3">
-        <section className="rounded-2xl border border-border bg-card p-5 lg:col-span-2">
-          <h2 className="font-semibold">Six-month cash flow</h2>
+        <section className="glass-card p-6 rounded-2xl relative overflow-hidden lg:col-span-2">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_-20%,oklch(0.78_0.15_162_/_0.03),transparent_50%)]" />
+          <h2 className="text-base font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/80 mb-4">Six-month cash flow</h2>
           <div className="mt-4 h-72">
             <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={trend} margin={{ left: -10, right: 8, top: 8 }}>
-                <CartesianGrid stroke="var(--border)" vertical={false} />
-                <XAxis dataKey="label" stroke="var(--muted-foreground)" fontSize={12} />
+              <AreaChart data={trend} margin={{ left: -10, right: 8, top: 8 }}>
+                <defs>
+                  <linearGradient id="colorIncome" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="5%" stopColor="var(--chart-1)" stopOpacity={0.2}/>
+                    <stop offset="95%" stopColor="var(--chart-1)" stopOpacity={0}/>
+                  </linearGradient>
+                  <linearGradient id="colorExpense" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="5%" stopColor="var(--chart-2)" stopOpacity={0.2}/>
+                    <stop offset="95%" stopColor="var(--chart-2)" stopOpacity={0}/>
+                  </linearGradient>
+                  <linearGradient id="colorNet" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="5%" stopColor="var(--chart-3)" stopOpacity={0.15}/>
+                    <stop offset="95%" stopColor="var(--chart-3)" stopOpacity={0}/>
+                  </linearGradient>
+                </defs>
+                <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" opacity={0.25} vertical={false} />
+                <XAxis dataKey="label" stroke="var(--muted-foreground)" fontSize={11} tickLine={false} />
                 <YAxis
                   stroke="var(--muted-foreground)"
-                  fontSize={12}
+                  fontSize={11}
+                  tickLine={false}
+                  axisLine={false}
                   tickFormatter={(v: number) => formatCompact(v, "")}
                 />
                 <Tooltip
                   contentStyle={{
-                    background: "var(--card)",
-                    border: "1px solid var(--border)",
+                    background: "oklch(0.215 0.021 252 / 0.85)",
+                    backdropFilter: "blur(12px)",
+                    border: "1px solid oklch(0.96 0.005 250 / 0.08)",
                     borderRadius: 12,
                     color: "var(--foreground)",
+                    boxShadow: "0 8px 30px rgba(0,0,0,0.3)",
                   }}
                   formatter={(v: number) => formatMoney(v, currency)}
                 />
-                <Legend />
-                <Line type="monotone" dataKey="income" stroke="var(--chart-1)" strokeWidth={2} dot={false} />
-                <Line type="monotone" dataKey="expense" stroke="var(--chart-2)" strokeWidth={2} dot={false} />
-                <Line type="monotone" dataKey="net" stroke="var(--chart-3)" strokeWidth={2} dot={false} />
-              </LineChart>
+                <Legend iconType="circle" iconSize={8} />
+                <Area type="monotone" dataKey="income" stroke="var(--chart-1)" strokeWidth={2.5} fillOpacity={1} fill="url(#colorIncome)" />
+                <Area type="monotone" dataKey="expense" stroke="var(--chart-2)" strokeWidth={2.5} fillOpacity={1} fill="url(#colorExpense)" />
+                <Area type="monotone" dataKey="net" stroke="var(--chart-3)" strokeWidth={2.5} fillOpacity={1} fill="url(#colorNet)" />
+              </AreaChart>
             </ResponsiveContainer>
           </div>
         </section>
 
-        <section className="rounded-2xl border border-border bg-card p-5">
-          <h2 className="font-semibold">Where it went</h2>
+        <section className="glass-card p-6 rounded-2xl relative overflow-hidden">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_-20%,oklch(0.72_0.13_232_/_0.03),transparent_50%)]" />
+          <h2 className="text-base font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/80 mb-4">Where it went</h2>
           {data?.breakdown.length ? (
             <div className="mt-4 h-72">
               <ResponsiveContainer width="100%" height="100%">
@@ -162,110 +182,133 @@ function DashboardPage() {
                     dataKey="total"
                     nameKey="name"
                     innerRadius={55}
-                    outerRadius={90}
-                    paddingAngle={2}
+                    outerRadius={85}
+                    paddingAngle={3}
                   >
                     {data.breakdown.map((slice) => (
-                      <Cell key={slice.id} fill={slice.color} stroke="var(--card)" />
+                      <Cell key={slice.id} fill={slice.color} stroke="oklch(0.215 0.021 252)" strokeWidth={2} />
                     ))}
                   </Pie>
                   <Tooltip
                     contentStyle={{
-                      background: "var(--card)",
-                      border: "1px solid var(--border)",
+                      background: "oklch(0.215 0.021 252 / 0.85)",
+                      backdropFilter: "blur(12px)",
+                      border: "1px solid oklch(0.96 0.005 250 / 0.08)",
                       borderRadius: 12,
                       color: "var(--foreground)",
+                      boxShadow: "0 8px 30px rgba(0,0,0,0.3)",
                     }}
                     formatter={(v: number) => formatMoney(v, currency)}
                   />
-                  <Legend />
+                  <Legend iconType="circle" iconSize={8} />
                 </PieChart>
               </ResponsiveContainer>
             </div>
           ) : (
-            <p className="mt-6 text-sm text-muted-foreground">
-              No categorised spending this month yet.
-            </p>
+            <div className="flex h-64 items-center justify-center">
+              <p className="text-sm text-muted-foreground font-medium">
+                No categorised spending this month yet.
+              </p>
+            </div>
           )}
         </section>
       </div>
 
       <div className="mt-6 grid gap-4 lg:grid-cols-2">
-        <section className="rounded-2xl border border-border bg-card p-5">
-          <h2 className="font-semibold">Income vs expense</h2>
+        <section className="glass-card p-6 rounded-2xl relative overflow-hidden">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_-20%,oklch(0.78_0.15_162_/_0.03),transparent_50%)]" />
+          <h2 className="text-base font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/80 mb-4">Income vs expense</h2>
           <div className="mt-4 h-64">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={trend} margin={{ left: -10, right: 8, top: 8 }}>
-                <CartesianGrid stroke="var(--border)" vertical={false} />
-                <XAxis dataKey="label" stroke="var(--muted-foreground)" fontSize={12} />
+                <defs>
+                  <linearGradient id="barIncome" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="var(--chart-1)" stopOpacity={1}/>
+                    <stop offset="100%" stopColor="var(--chart-1)" stopOpacity={0.6}/>
+                  </linearGradient>
+                  <linearGradient id="barExpense" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="var(--chart-2)" stopOpacity={1}/>
+                    <stop offset="100%" stopColor="var(--chart-2)" stopOpacity={0.6}/>
+                  </linearGradient>
+                </defs>
+                <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" opacity={0.25} vertical={false} />
+                <XAxis dataKey="label" stroke="var(--muted-foreground)" fontSize={11} tickLine={false} />
                 <YAxis
                   stroke="var(--muted-foreground)"
-                  fontSize={12}
+                  fontSize={11}
+                  tickLine={false}
+                  axisLine={false}
                   tickFormatter={(v: number) => formatCompact(v, "")}
                 />
                 <Tooltip
                   contentStyle={{
-                    background: "var(--card)",
-                    border: "1px solid var(--border)",
+                    background: "oklch(0.215 0.021 252 / 0.85)",
+                    backdropFilter: "blur(12px)",
+                    border: "1px solid oklch(0.96 0.005 250 / 0.08)",
                     borderRadius: 12,
                     color: "var(--foreground)",
+                    boxShadow: "0 8px 30px rgba(0,0,0,0.3)",
                   }}
                   formatter={(v: number) => formatMoney(v, currency)}
                 />
-                <Bar dataKey="income" fill="var(--chart-1)" radius={[6, 6, 0, 0]} />
-                <Bar dataKey="expense" fill="var(--chart-2)" radius={[6, 6, 0, 0]} />
+                <Legend iconType="circle" iconSize={8} />
+                <Bar dataKey="income" fill="url(#barIncome)" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="expense" fill="url(#barExpense)" radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
         </section>
 
-        <section className="rounded-2xl border border-border bg-card p-5">
-          <h2 className="font-semibold">Budget progress</h2>
+        <section className="glass-card p-6 rounded-2xl relative overflow-hidden">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_-20%,oklch(0.82_0.15_82_/_0.03),transparent_50%)]" />
+          <h2 className="text-base font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/80 mb-4">Budget progress</h2>
           {data?.budgetProgress.length ? (
             <ul className="mt-4 space-y-4">
               {data.budgetProgress.map((b) => {
                 const pct = Math.min(100, Math.round((b.spent / b.limit_amount) * 100));
                 return (
-                  <li key={b.id}>
-                    <div className="flex items-center justify-between text-sm">
+                  <li key={b.id} className="p-3.5 rounded-xl bg-card/40 border border-border/10">
+                    <div className="flex items-center justify-between text-sm font-semibold mb-2">
                       <span>{b.name}</span>
-                      <span className="tabular text-muted-foreground">
+                      <span className="tabular text-muted-foreground font-medium">
                         {formatCompact(b.spent, currency)} / {formatCompact(b.limit_amount, currency)}
                       </span>
                     </div>
-                    <div className="mt-2"><BudgetBar percent={pct} /></div>
+                    <BudgetBar percent={pct} />
                   </li>
                 );
               })}
             </ul>
           ) : (
-            <p className="mt-6 text-sm text-muted-foreground">
-              No budgets set for this month. Add one on the Budgets page.
-            </p>
+            <div className="flex h-56 items-center justify-center">
+              <p className="text-sm text-muted-foreground font-medium">
+                No budgets set for this month. Add one on the Budgets page.
+              </p>
+            </div>
           )}
         </section>
       </div>
 
-      <section className="mt-6">
-        <h2 className="mb-3 font-semibold">Recent activity</h2>
+      <section className="mt-8">
+        <h2 className="mb-4 text-lg font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/90">Recent activity</h2>
         {isPending ? (
           <p className="text-sm text-muted-foreground">Loading…</p>
         ) : data?.recent.length ? (
-          <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card">
+          <ul className="divide-y divide-border/10 overflow-hidden rounded-2xl border border-border/30 bg-card/45 backdrop-blur-md shadow-sm">
             {data.recent.map((t) => (
-              <li key={t.id} className="flex items-center justify-between gap-4 px-5 py-3">
+              <li key={t.id} className="flex items-center justify-between gap-4 px-5 py-3.5 hover:bg-white/5 transition-colors">
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-medium">
+                  <p className="truncate text-sm font-semibold">
                     {t.note || t.categoryName || "Transaction"}
                   </p>
-                  <p className="text-xs text-muted-foreground">
+                  <p className="text-xs text-muted-foreground mt-0.5 font-medium">
                     {t.occurred_on}
                     {t.categoryName ? ` · ${t.categoryName}` : ""}
                   </p>
                 </div>
                 <span
-                  className={`tabular text-sm font-medium ${
-                    t.type === "income" ? "text-primary" : "text-destructive"
+                  className={`tabular text-sm font-bold ${
+                    t.type === "income" ? "text-primary text-glow-positive" : "text-destructive text-glow-negative"
                   }`}
                 >
                   {t.type === "income" ? "+" : "-"}
@@ -278,7 +321,7 @@ function DashboardPage() {
           <EmptyState
             title="Nothing here yet"
             body="Add your first transaction, or import a bank statement, and this dashboard fills up instantly."
-            action={<Button onClick={() => setDialogOpen(true)}>Add transaction</Button>}
+            action={<Button onClick={() => setDialogOpen(true)} className="shadow-md shadow-primary/10">Add transaction</Button>}
           />
         )}
       </section>
