@@ -1,4 +1,7 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import type { User } from "@supabase/supabase-js";
+import { supabase } from "@/integrations/supabase/client";
 import {
   ArrowRight,
   BarChart3,
@@ -63,7 +66,61 @@ const FEATURES = [
   },
 ];
 
+const checkSessionExists = () => {
+  if (typeof window === "undefined") return false;
+  try {
+    const hash = window.location.hash;
+    const search = window.location.search;
+    const isAuthCallback =
+      hash.includes("access_token=") ||
+      hash.includes("id_token=") ||
+      hash.includes("error=") ||
+      search.includes("code=");
+    if (isAuthCallback) return true;
+
+    const keys = Object.keys(window.localStorage);
+    const authKey = keys.find(k => k.startsWith("sb-") && k.endsWith("-auth-token"));
+    if (!authKey) return false;
+    const data = JSON.parse(window.localStorage.getItem(authKey) || "{}");
+    return !!data?.access_token;
+  } catch {
+    return false;
+  }
+};
+
 function Landing() {
+  const [user, setUser] = useState<User | null>(null);
+  const [loading, setLoading] = useState(() => checkSessionExists());
+  const router = useRouter();
+
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      if (session?.user) {
+        router.navigate({ to: "/dashboard" });
+      } else {
+        setUser(null);
+        setLoading(false);
+      }
+    });
+
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (session?.user) {
+        router.navigate({ to: "/dashboard" });
+      } else {
+        setUser(null);
+        setLoading(false);
+      }
+    });
+
+    return () => {
+      subscription.unsubscribe();
+    };
+  }, [router]);
+
+  if (loading) {
+    return null;
+  }
+
   return (
     <div className="min-h-screen grid-noise">
       <header className="mx-auto flex max-w-6xl items-center justify-between px-5 py-6">
@@ -73,9 +130,17 @@ function Landing() {
           </span>
           <span className="font-semibold tracking-tight">Ledgerly</span>
         </div>
-        <Button asChild variant="secondary" size="sm">
-          <Link to="/auth">Sign in</Link>
-        </Button>
+        {!loading && (
+          user ? (
+            <Button asChild size="sm">
+              <Link to="/dashboard">Dashboard</Link>
+            </Button>
+          ) : (
+            <Button asChild variant="secondary" size="sm">
+              <Link to="/auth">Sign in</Link>
+            </Button>
+          )
+        )}
       </header>
 
       <main className="mx-auto max-w-6xl px-5">
@@ -92,16 +157,28 @@ function Landing() {
             of your habits.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Button asChild size="lg">
-              <Link to="/auth">
-                Start tracking free <ArrowRight className="ml-1 size-4" />
-              </Link>
-            </Button>
-            <Button asChild size="lg" variant="secondary">
-              <Link to="/auth" search={{ mode: "signin" }}>
-                I already have an account
-              </Link>
-            </Button>
+            {!loading && (
+              user ? (
+                <Button asChild size="lg">
+                  <Link to="/dashboard">
+                    Go to Dashboard <ArrowRight className="ml-1 size-4" />
+                  </Link>
+                </Button>
+              ) : (
+                <>
+                  <Button asChild size="lg">
+                    <Link to="/auth">
+                      Start tracking free <ArrowRight className="ml-1 size-4" />
+                    </Link>
+                  </Button>
+                  <Button asChild size="lg" variant="secondary">
+                    <Link to="/auth" search={{ mode: "signin" }}>
+                      I already have an account
+                    </Link>
+                  </Button>
+                </>
+              )
+            )}
           </div>
 
           <dl className="mt-14 grid gap-4 sm:grid-cols-3">
@@ -135,9 +212,17 @@ function Landing() {
       <footer className="border-t border-border px-5 py-8">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 text-sm text-muted-foreground">
           <span>Ledgerly — personal finance tracker</span>
-          <Link to="/auth" className="hover:text-foreground">
-            Sign in
-          </Link>
+          {!loading && (
+            user ? (
+              <Link to="/dashboard" className="hover:text-foreground">
+                Dashboard
+              </Link>
+            ) : (
+              <Link to="/auth" className="hover:text-foreground">
+                Sign in
+              </Link>
+            )
+          )}
         </div>
       </footer>
     </div>
