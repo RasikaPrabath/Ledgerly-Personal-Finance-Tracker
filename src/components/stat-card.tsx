@@ -17,19 +17,19 @@ export function StatCard({
   const toneConfig = {
     neutral: {
       text: "text-foreground",
-      glow: "text-glow-primary",
+      glow: "",
       iconBg: "bg-muted/40 text-muted-foreground",
       grad: "radial-gradient(circle at 80% 20%, oklch(0.72 0.13 232 / 0.08), transparent 45%)"
     },
     positive: {
-      text: "text-primary text-glow-positive",
-      glow: "text-glow-positive",
+      text: "text-primary",
+      glow: "",
       iconBg: "bg-primary/10 text-primary border border-primary/20",
       grad: "radial-gradient(circle at 80% 20%, oklch(0.78 0.15 162 / 0.1), transparent 45%)"
     },
     negative: {
-      text: "text-destructive text-glow-negative",
-      glow: "text-glow-negative",
+      text: "text-destructive",
+      glow: "",
       iconBg: "bg-destructive/10 text-destructive border border-destructive/20",
       grad: "radial-gradient(circle at 80% 20%, oklch(0.65 0.2 20 / 0.1), transparent 45%)"
     },

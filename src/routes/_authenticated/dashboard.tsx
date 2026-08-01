@@ -105,7 +105,7 @@ function DashboardPage() {
       actions={
         <>
           <MonthPicker value={month} onChange={setMonth} />
-          <Button onClick={() => setDialogOpen(true)} className="shadow-md shadow-primary/10 hover:scale-[1.02] active:scale-[0.98] transition-all">
+          <Button onClick={() => setDialogOpen(true)} className="hover:scale-[1.02] active:scale-[0.98] transition-all">
             <Plus className="size-4" /> Add
           </Button>
         </>
@@ -117,14 +117,14 @@ function DashboardPage() {
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <h2 className="text-lg font-extrabold tracking-tight flex items-center gap-2 text-foreground">
-              <Sparkles className="size-5 text-primary animate-pulse text-glow-primary" /> Welcome to your Ledger Console, {profile?.display_name ?? "User"}!
+              <Sparkles className="size-5 text-primary animate-pulse" /> Welcome to your Ledger Console, {profile?.display_name ?? "User"}!
             </h2>
             <p className="text-xs sm:text-sm text-muted-foreground mt-2 max-w-2xl leading-relaxed font-medium">
               Track budgets, analyze recurring bills, and view real-time insights of your cash-flow habits. Need to add a new transaction? Click the <strong>Add</strong> button on the top right.
             </p>
           </div>
           <div className="flex items-center gap-2 shrink-0">
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full bg-primary/15 text-primary border border-primary/20 text-glow-primary">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full bg-primary/15 text-primary border border-primary/20">
               <span className="size-2 rounded-full bg-primary animate-ping" /> System Active
             </span>
           </div>
@@ -341,7 +341,7 @@ function DashboardPage() {
                 </div>
                 <span
                   className={`tabular text-sm font-bold ${
-                    t.type === "income" ? "text-primary text-glow-positive" : "text-destructive text-glow-negative"
+                    t.type === "income" ? "text-primary" : "text-destructive"
                   }`}
                 >
                   {t.type === "income" ? "+" : "-"}
@@ -354,7 +354,7 @@ function DashboardPage() {
           <EmptyState
             title="Nothing here yet"
             body="Add your first transaction, or import a bank statement, and this dashboard fills up instantly."
-            action={<Button onClick={() => setDialogOpen(true)} className="shadow-md shadow-primary/10">Add transaction</Button>}
+            action={<Button onClick={() => setDialogOpen(true)}>Add transaction</Button>}
           />
         )}
       </section>

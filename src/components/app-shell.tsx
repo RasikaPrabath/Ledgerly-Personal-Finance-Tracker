@@ -78,10 +78,10 @@ export function AppShell({
       >
         <div className="flex items-center justify-between">
           <Link to="/dashboard" className="flex items-center gap-2">
-            <span className="grid size-9 place-items-center rounded-xl bg-primary/15 text-primary text-glow-primary">
+            <span className="grid size-9 place-items-center rounded-xl bg-primary/15 text-primary">
               <Wallet className="size-5" />
             </span>
-            <span className="text-sm font-semibold tracking-tight text-glow-primary">Ledgerly</span>
+            <span className="text-sm font-semibold tracking-tight">Ledgerly</span>
           </Link>
         </div>
 
@@ -167,7 +167,7 @@ export function AppShell({
             key={item.to}
             to={item.to}
             className="flex flex-col items-center justify-center flex-1 py-1 text-muted-foreground transition-colors duration-200"
-            activeProps={{ className: "text-primary text-glow-primary font-medium" }}
+            activeProps={{ className: "text-primary font-medium" }}
           >
             <item.icon className="size-5" />
             <span className="text-[9px] mt-1 font-medium tracking-tight truncate max-w-[64px]">

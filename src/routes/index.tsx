@@ -414,7 +414,7 @@ function Landing() {
                 </div>
                 <div className="flex items-center justify-between mb-4">
                   <span className="text-lg font-extrabold">{selectedTab === "dining" ? "🍔 Dining & Food" : selectedTab === "transport" ? "🚗 Ride Shares & Travel" : "💰 Net Savings"}</span>
-                  <span className="font-extrabold text-primary text-glow-primary">
+                  <span className="font-extrabold text-primary">
                     {selectedTab === "dining" ? "LKR 42,500 / 30,000" : selectedTab === "transport" ? "LKR 18,000 / 25,000" : "LKR 125,000 Saved"}
                   </span>
                 </div>
@@ -449,7 +449,7 @@ function Landing() {
             {FEATURES.map((f) => (
               <article key={f.title} className="glass-card glass-card-hover p-7 rounded-2xl border border-border/30 relative overflow-hidden flex flex-col items-start text-left">
                 <div className="absolute top-0 right-0 w-16 h-16 bg-primary/5 rounded-full blur-xl pointer-events-none" />
-                <span className="grid size-10 place-items-center rounded-xl bg-primary/10 text-primary border border-primary/20 text-glow-primary">
+                <span className="grid size-10 place-items-center rounded-xl bg-primary/10 text-primary border border-primary/20">
                   <f.icon className="size-5" />
                 </span>
                 <h3 className="mt-5 text-lg font-bold tracking-tight">{f.title}</h3>
@@ -469,7 +469,7 @@ function Landing() {
               <p className="mt-4 text-muted-foreground max-w-lg mx-auto">
                 Join thousands who've already stopped wondering where their money went.
               </p>
-              <Button asChild size="lg" className="mt-8 shadow-xl shadow-primary/30 hover:scale-[1.03] active:scale-[0.98] transition-all px-10">
+              <Button asChild size="lg" className="mt-8 hover:scale-[1.03] active:scale-[0.98] transition-all px-10">
                 <Link to="/auth">Start for free — no card needed <ArrowRight className="ml-2 size-4" /></Link>
               </Button>
             </div>
