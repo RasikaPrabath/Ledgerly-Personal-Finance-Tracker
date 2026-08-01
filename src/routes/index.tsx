@@ -177,7 +177,7 @@ function Landing() {
           : "bg-background/20 border-b border-white/5 backdrop-blur-md"
           }`}
       >
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
+        <div className="mx-auto flex max-w-[1440px] items-center justify-between px-5 lg:px-12 py-4">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2.5 group">
             <span className="grid size-9 place-items-center rounded-xl bg-gradient-to-tr from-primary/10 to-primary/30 text-primary border border-primary/30 group-hover:border-primary/60 group-hover:scale-[1.05] transition-all duration-300 shadow-md">
@@ -241,10 +241,10 @@ function Landing() {
         </div>
 
         {/* Content Boxed for alignment */}
-        <div className="mx-auto max-w-6xl px-5 w-full relative z-10 grid gap-6 lg:grid-cols-12 items-center py-2">
+        <div className="mx-auto max-w-[1440px] px-5 lg:px-12 w-full relative z-10 grid gap-6 lg:grid-cols-12 items-center py-2">
 
-          {/* LEFT — Text & CTA */}
-          <div className="lg:col-span-7 text-left flex flex-col justify-center">
+          {/* LEFT — Text & CTA (constrained width to prevent overlapping image panel) */}
+          <div className="lg:col-span-6 text-left flex flex-col justify-center lg:max-w-[580px]">
             <div className="w-fit inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-primary/30 bg-primary/10 text-primary text-xs font-bold tracking-wider uppercase mb-3 shadow-sm shadow-primary/5">
               <Sparkles className="size-3.5 animate-pulse" /> Personal finance tracker
             </div>
@@ -302,7 +302,7 @@ function Landing() {
       </section>
 
       {/* ─── MAIN CONTENT CONTAINER ───────────────────────────────────────── */}
-      <main className="mx-auto max-w-6xl px-5 relative z-10">
+      <main className="mx-auto max-w-[1440px] px-5 lg:px-12 relative z-10">
 
         {/* ─── HOW IT WORKS ───────────────────────────────────────────────── */}
         <section className="py-20 relative overflow-hidden">
@@ -482,9 +482,8 @@ function Landing() {
         </section>
       </main>
 
-      {/* ─── FOOTER ─────────────────────────────────────────────────────── */}
       <footer className="relative z-10 mt-8 border-t border-border/20">
-        <div className="mx-auto max-w-6xl px-5 py-14">
+        <div className="mx-auto max-w-[1440px] px-5 lg:px-12 py-14">
           {/* Top: Logo + nav columns */}
           <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-5">
             {/* Brand column */}
