@@ -6,30 +6,15 @@ import {
   ArrowRight,
   BarChart3,
   FileSpreadsheet,
-  Github,
-  Globe,
   Repeat,
   ShieldCheck,
   Sparkles,
   Target,
-  Twitter,
   Wallet,
-  User as UserIcon,
-  LogIn,
-  LogOut,
-  UserPlus,
-  LayoutDashboard,
-  Settings,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuTrigger,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-} from "@/components/ui/dropdown-menu";
+import { Navbar } from "@/components/navbar";
+import { Footer } from "@/components/footer";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -137,20 +122,14 @@ function Landing() {
   const router = useRouter();
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(checkSessionExists());
-  const [scrolled, setScrolled] = useState(false);
   const [selectedTab, setSelectedTab] = useState("dining");
-
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
 
   useEffect(() => {
     supabase.auth
       .getSession()
       .then(({ data: { session } }) => {
         if (session?.user) {
+          setUser(session.user);
           router.navigate({ to: "/dashboard" });
         } else {
           setUser(null);
@@ -161,6 +140,7 @@ function Landing() {
 
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
       if (session?.user) {
+        setUser(session.user);
         router.navigate({ to: "/dashboard" });
       } else {
         setUser(null);
@@ -184,129 +164,7 @@ function Landing() {
       <div className="absolute top-[15%] right-[-15%] w-[45vw] h-[45vw] bg-[radial-gradient(circle,oklch(0.72_0.13_232_/_0.12)_0%,transparent_70%)] rounded-full blur-[120px] pointer-events-none" />
       <div className="absolute top-[40%] left-[20%] w-[35vw] h-[35vw] bg-[radial-gradient(circle,oklch(0.7_0.17_340_/_0.08)_0%,transparent_70%)] rounded-full blur-[130px] pointer-events-none" />
 
-      {/* ─── NAVBAR ─────────────────────────────────────────────────────── */}
-      <nav
-        className={`sticky top-0 z-50 w-full transition-all duration-300 ${scrolled
-          ? "glass-nav border-b border-border/30 shadow-2xl shadow-black/40"
-          : "bg-background/20 border-b border-white/5 backdrop-blur-md"
-          }`}
-      >
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 lg:px-8 py-4">
-          {/* Logo */}
-          <Link to="/" className="flex items-center gap-2.5 group">
-            <span className="grid size-9 place-items-center rounded-xl bg-gradient-to-tr from-primary/10 to-primary/30 text-primary border border-primary/30 group-hover:border-primary/60 group-hover:scale-[1.05] transition-all duration-300 shadow-md">
-              <Wallet className="size-4" />
-            </span>
-            <span className="font-black tracking-tight text-lg bg-clip-text text-transparent bg-gradient-to-r from-foreground via-foreground to-primary/80 group-hover:to-primary transition-all duration-300">Ledgerly</span>
-          </Link>
-
-          {/* Nav links */}
-          <div className="hidden md:flex items-center gap-2">
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                className="px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider text-muted-foreground hover:text-foreground hover:bg-white/5 transition-all duration-200"
-              >
-                {link.label}
-              </a>
-            ))}
-          </div>
-
-          {/* Auth CTA */}
-          <div className="flex items-center gap-3">
-            {!loading && (
-              user ? (
-                <div className="flex items-center gap-3">
-                  <Link 
-                    to="/dashboard" 
-                    className="text-xs font-bold uppercase tracking-wider text-muted-foreground hover:text-foreground hover:bg-white/5 px-3 py-2 rounded-lg transition-all duration-200 hidden sm:inline-flex"
-                  >
-                    Dashboard
-                  </Link>
-                  <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                      <button 
-                        className="flex items-center justify-center size-9 rounded-xl bg-gradient-to-tr from-primary/10 to-primary/30 text-primary border border-primary/30 hover:border-primary/60 hover:scale-[1.05] transition-all duration-300 shadow-md group focus:outline-none"
-                        title="User Profile Menu"
-                      >
-                        {user.email ? (
-                          <span className="text-xs text-primary font-black uppercase">{user.email.charAt(0)}</span>
-                        ) : (
-                          <UserIcon className="size-4 text-muted-foreground group-hover:text-primary transition-colors" />
-                        )}
-                      </button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end" className="w-56 mt-2 bg-background border border-border/40 shadow-xl rounded-xl">
-                      <DropdownMenuLabel className="font-normal">
-                        <div className="flex flex-col space-y-1">
-                          <p className="text-xs font-medium leading-none text-muted-foreground">Signed in as</p>
-                          <p className="text-sm font-semibold leading-none text-foreground truncate">{user.email}</p>
-                        </div>
-                      </DropdownMenuLabel>
-                      <DropdownMenuSeparator className="border-t border-border/30" />
-                      <DropdownMenuItem asChild className="focus:bg-white/5 cursor-pointer rounded-lg">
-                        <Link to="/dashboard" className="flex items-center w-full">
-                          <LayoutDashboard className="mr-2 size-4 text-muted-foreground" />
-                          <span>Dashboard</span>
-                        </Link>
-                      </DropdownMenuItem>
-                      <DropdownMenuItem asChild className="focus:bg-white/5 cursor-pointer rounded-lg">
-                        <Link to="/dashboard" className="flex items-center w-full">
-                          <Settings className="mr-2 size-4 text-muted-foreground" />
-                          <span>Settings</span>
-                        </Link>
-                      </DropdownMenuItem>
-                      <DropdownMenuSeparator className="border-t border-border/30" />
-                      <DropdownMenuItem 
-                        onClick={() => supabase.auth.signOut()} 
-                        className="focus:bg-destructive/10 focus:text-destructive text-destructive cursor-pointer rounded-lg"
-                      >
-                        <LogOut className="mr-2 size-4" />
-                        <span>Sign out</span>
-                      </DropdownMenuItem>
-                    </DropdownMenuContent>
-                  </DropdownMenu>
-                </div>
-              ) : (
-                <div className="flex items-center gap-3">
-                  <Button asChild size="sm" className="hover:scale-[1.02] active:scale-[0.98] transition-all bg-primary hover:bg-primary/95 text-primary-foreground font-bold hidden sm:inline-flex">
-                    <Link to="/auth">Get started free</Link>
-                  </Button>
-                  <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                      <button 
-                        className="flex items-center justify-center size-9 rounded-xl bg-white/5 border border-white/10 text-muted-foreground hover:text-primary hover:border-primary/30 transition-all duration-300 shadow-md group focus:outline-none"
-                        title="Sign In Menu"
-                      >
-                        <UserIcon className="size-4 text-muted-foreground group-hover:text-primary transition-colors" />
-                      </button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end" className="w-48 mt-2 bg-background border border-border/40 shadow-xl rounded-xl">
-                      <DropdownMenuLabel className="font-semibold text-muted-foreground text-xs uppercase tracking-wider">
-                        Welcome to Ledgerly
-                      </DropdownMenuLabel>
-                      <DropdownMenuSeparator className="border-t border-border/30" />
-                      <DropdownMenuItem asChild className="focus:bg-white/5 cursor-pointer rounded-lg">
-                        <Link to="/auth" search={{ mode: "signin" }} className="flex items-center w-full">
-                          <LogIn className="mr-2 size-4 text-muted-foreground" />
-                          <span>Sign in</span>
-                        </Link>
-                      </DropdownMenuItem>
-                      <DropdownMenuItem asChild className="focus:bg-white/5 cursor-pointer rounded-lg">
-                        <Link to="/auth" className="flex items-center w-full">
-                          <UserPlus className="mr-2 size-4 text-muted-foreground" />
-                          <span>Get started</span>
-                        </Link>
-                      </DropdownMenuItem>
-                    </DropdownMenuContent>
-                  </DropdownMenu>
-                </div>
-              )
-            )}
-          </div>
-        </div>
-      </nav>
+      <Navbar />
 
       {/* ─── HERO — FULL SCREEN WIDTH BACKGROUND ─────────────────────────── */}
       <section className="relative min-h-[calc(100vh-64px)] lg:h-[calc(100vh-64px)] shadow-2xl overflow-hidden flex items-center justify-center py-4">
@@ -562,71 +420,7 @@ function Landing() {
         </section>
       </main>
 
-      <footer className="relative z-10 mt-8 border-t border-border/20">
-        <div className="mx-auto max-w-7xl px-5 lg:px-8 py-14">
-          {/* Top: Logo + nav columns */}
-          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-5">
-            {/* Brand column */}
-            <div className="lg:col-span-2">
-              <Link to="/" className="flex items-center gap-2.5 group w-fit">
-                <span className="grid size-9 place-items-center rounded-xl bg-primary/15 text-primary border border-primary/20">
-                  <Wallet className="size-4" />
-                </span>
-                <span className="font-extrabold tracking-tight text-lg">Ledgerly</span>
-              </Link>
-              <p className="mt-4 text-sm text-muted-foreground leading-relaxed max-w-xs">
-                Personal finance made readable. Track spending, set budgets, and get AI-powered monthly reviews.
-              </p>
-              {/* Social icons */}
-              <div className="flex items-center gap-3 mt-5">
-                {[
-                  { icon: Github, href: "#", label: "GitHub" },
-                  { icon: Twitter, href: "#", label: "Twitter" },
-                  { icon: Globe, href: "#", label: "Website" },
-                ].map(({ icon: Icon, href, label }) => (
-                  <a
-                    key={label}
-                    href={href}
-                    aria-label={label}
-                    className="size-8 grid place-items-center rounded-lg bg-muted/40 text-muted-foreground border border-border/30 hover:text-primary hover:border-primary/30 hover:bg-primary/10 transition-all duration-200"
-                  >
-                    <Icon className="size-4" />
-                  </a>
-                ))}
-              </div>
-            </div>
-
-            {/* Link columns */}
-            {Object.entries(FOOTER_LINKS).map(([heading, links]) => (
-              <div key={heading}>
-                <h4 className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-4">{heading}</h4>
-                <ul className="space-y-2.5">
-                  {links.map((link) => (
-                    <li key={link.label}>
-                      <a
-                        href={link.href}
-                        className="text-sm text-muted-foreground hover:text-foreground transition-colors duration-200 font-medium"
-                      >
-                        {link.label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-
-          {/* Bottom bar */}
-          <div className="mt-12 pt-6 border-t border-border/15 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted-foreground">
-            <span>© {new Date().getFullYear()} Ledgerly. All rights reserved.</span>
-            <div className="flex items-center gap-4">
-              <a href="#privacy" className="hover:text-foreground transition-colors">Privacy</a>
-              <a href="#terms" className="hover:text-foreground transition-colors">Terms</a>
-              <a href="#cookies" className="hover:text-foreground transition-colors">Cookies</a>
-            </div>
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }
