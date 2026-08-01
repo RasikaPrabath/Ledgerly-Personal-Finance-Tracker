@@ -18,6 +18,8 @@ import { profileQuery } from "@/lib/queries";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
+import { Navbar } from "@/components/navbar";
+import { Footer } from "@/components/footer";
 
 const NAV = [
   { to: "/dashboard", label: "Dashboard", icon: PieChart },
@@ -69,95 +71,80 @@ export function AppShell({
   }
 
   return (
-    <div className="min-h-screen bg-background grid-noise lg:flex">
-      {/* Desktop Floating Sidebar */}
-      <aside
-        className={cn(
-          "hidden lg:flex fixed inset-y-0 left-0 z-40 w-64 flex-col m-4 h-[calc(100vh-2rem)] rounded-2xl border border-border/40 bg-sidebar/55 backdrop-blur-xl p-4 shadow-xl transition-all"
-        )}
-      >
-        <div className="flex items-center justify-between">
-          <Link to="/dashboard" className="flex items-center gap-2">
-            <span className="grid size-9 place-items-center rounded-xl bg-primary/15 text-primary">
-              <Wallet className="size-5" />
-            </span>
-            <span className="text-sm font-semibold tracking-tight">Ledgerly</span>
-          </Link>
-        </div>
+    <div className="min-h-screen flex flex-col grid-noise bg-[oklch(0.12_0.02_250)]">
+      <Navbar />
 
-        <nav className="mt-8 flex flex-1 flex-col gap-1 overflow-y-auto">
-          {NAV.map((item) => (
-             <Link
-              key={item.to}
-              to={item.to}
-              className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-muted-foreground transition-all duration-200 hover:bg-sidebar-accent/50 hover:text-foreground"
-              activeProps={{ className: "bg-sidebar-accent/70 border-l-2 border-primary text-foreground font-medium" }}
-            >
-              <item.icon className="size-4" />
-              {item.label}
+      <div className="flex-1 flex relative">
+        {/* Desktop Floating Sidebar */}
+        <aside
+          className={cn(
+            "hidden lg:flex fixed top-[88px] bottom-4 left-4 z-40 w-64 flex-col rounded-2xl border border-border/40 bg-sidebar/55 backdrop-blur-xl p-4 shadow-xl transition-all"
+          )}
+          style={{ height: "calc(100vh - 110px)" }}
+        >
+          <div className="flex items-center justify-between">
+            <Link to="/dashboard" className="flex items-center gap-2">
+              <span className="grid size-9 place-items-center rounded-xl bg-primary/15 text-primary">
+                <Wallet className="size-5" />
+              </span>
+              <span className="text-sm font-semibold tracking-tight">Ledgerly</span>
             </Link>
-          ))}
-        </nav>
+          </div>
 
-        <div className="mt-4 rounded-xl border border-border/40 bg-card/45 backdrop-blur-md p-3">
-          <div className="flex items-center gap-3">
-            <Avatar className="size-9 border border-border/50">
-              {avatarUrl && <AvatarImage src={avatarUrl} alt={profile?.display_name ?? "User"} />}
-              <AvatarFallback className="text-xs font-semibold bg-primary/10 text-primary">
-                {(profile?.display_name ?? "U").substring(0, 2).toUpperCase()}
-              </AvatarFallback>
-            </Avatar>
-            <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-medium">{profile?.display_name ?? "Your account"}</p>
-              <p className="text-xs text-muted-foreground">{profile?.currency ?? "LKR"}</p>
+          <nav className="mt-8 flex flex-1 flex-col gap-1 overflow-y-auto">
+            {NAV.map((item) => (
+              <Link
+                key={item.to}
+                to={item.to}
+                className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-muted-foreground transition-all duration-200 hover:bg-sidebar-accent/50 hover:text-foreground"
+                activeProps={{ className: "bg-sidebar-accent/70 border-l-2 border-primary text-foreground font-medium" }}
+              >
+                <item.icon className="size-4" />
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+
+          <div className="mt-4 rounded-xl border border-border/40 bg-card/45 backdrop-blur-md p-3">
+            <div className="flex items-center gap-3">
+              <Avatar className="size-9 border border-border/50">
+                {avatarUrl && <AvatarImage src={avatarUrl} alt={profile?.display_name ?? "User"} />}
+                <AvatarFallback className="text-xs font-semibold bg-primary/10 text-primary">
+                  {(profile?.display_name ?? "U").substring(0, 2).toUpperCase()}
+                </AvatarFallback>
+              </Avatar>
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-sm font-medium">{profile?.display_name ?? "Your account"}</p>
+                <p className="text-xs text-muted-foreground">{profile?.currency ?? "LKR"}</p>
+              </div>
             </div>
-          </div>
-          <Button variant="secondary" size="sm" className="mt-3 w-full bg-secondary/50 hover:bg-secondary border border-border/40 transition-colors" onClick={signOut}>
-            Sign out
-          </Button>
-        </div>
-      </aside>
-
-      {/* Main Container */}
-      <div className="flex flex-col flex-1 min-w-0">
-        {/* Mobile Sticky Header */}
-        <header className="sticky top-0 z-30 flex items-center justify-between border-b border-border/10 bg-background/55 backdrop-blur-md px-4 py-3 lg:hidden">
-          <div className="flex items-center gap-2">
-            <span className="grid size-8 place-items-center rounded-lg bg-primary/15 text-primary">
-              <Wallet className="size-4" />
-            </span>
-            <span className="text-xs font-semibold tracking-tight">Ledgerly</span>
-          </div>
-          
-          <div className="flex items-center gap-3">
-            <Avatar className="size-7 border border-border/50">
-              {avatarUrl && <AvatarImage src={avatarUrl} alt={profile?.display_name ?? "User"} />}
-              <AvatarFallback className="text-[10px] font-semibold bg-primary/10 text-primary">
-                {(profile?.display_name ?? "U").substring(0, 2).toUpperCase()}
-              </AvatarFallback>
-            </Avatar>
-            <button
-              onClick={signOut}
-              className="text-xs font-medium text-muted-foreground hover:text-foreground transition-colors"
-            >
+            <Button variant="secondary" size="sm" className="mt-3 w-full bg-secondary/50 hover:bg-secondary border border-border/40 transition-colors" onClick={signOut}>
               Sign out
-            </button>
+            </Button>
           </div>
-        </header>
+        </aside>
 
-        {/* Main Content Area */}
-        <main className="flex-1 px-4 pb-28 pt-5 sm:px-6 lg:px-10 lg:py-8 lg:ml-64 ios-slide-in">
-          <header className="mb-6 flex flex-wrap items-start justify-between gap-4">
-            <div>
-              <h1 className="text-2xl font-bold tracking-tight sm:text-3xl bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/80">{title}</h1>
-              {description && (
-                <p className="mt-1 max-w-2xl text-xs sm:text-sm text-muted-foreground">{description}</p>
-              )}
-            </div>
-            {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
-          </header>
-          {children}
-        </main>
+        {/* Main Container */}
+        <div className="flex flex-col flex-1 min-w-0">
+          {/* Main Content Area */}
+          <main className="flex-1 px-4 pb-28 pt-5 sm:px-6 lg:px-10 lg:py-8 lg:ml-72 ios-slide-in">
+            <header className="mb-6 flex flex-wrap items-start justify-between gap-4">
+              <div>
+                <h1 className="text-2xl font-bold tracking-tight sm:text-3xl bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/80">{title}</h1>
+                {description && (
+                  <p className="mt-1 max-w-2xl text-xs sm:text-sm text-muted-foreground">{description}</p>
+                )}
+              </div>
+              {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
+            </header>
+            {children}
+          </main>
+        </div>
+      </div>
+
+      {/* Global Footer */}
+      <div className="lg:ml-72">
+        <Footer />
       </div>
 
       {/* Mobile Bottom Tab Bar */}
