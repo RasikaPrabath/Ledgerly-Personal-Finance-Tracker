@@ -227,16 +227,9 @@ function Landing() {
         {/* Floating Rounded Background Image Panel (no stretching/zooming, rounded edges) */}
         <div className="absolute inset-y-0 right-0 w-full lg:w-[47vw] pointer-events-none z-0 overflow-hidden lg:rounded-l-[3rem] lg:border-l lg:border-y lg:border-white/10 lg:my-4">
           <img
-            src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=1600&q=85&auto=format&fit=crop"
-            alt="Person confidently reviewing budget and savings on laptop"
-            className="w-full h-full object-cover object-[75%_center]"
-          />
-          {/* Blending gradients to merge into the dark background, using inline CSS for 100% cross-browser rendering accuracy */}
-          <div 
-            className="absolute inset-y-0 -left-12 right-0 pointer-events-none" 
-            style={{
-              background: "radial-gradient(ellipse at left center, var(--background) 0%, var(--background) 15%, transparent 70%)"
-            }}
+            src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=1600&q=85&auto=format&fit=crop"
+            alt="Smiling woman tracking budget statistics on home laptop"
+            className="w-full h-full object-cover object-[65%_center]"
           />
         </div>
 
