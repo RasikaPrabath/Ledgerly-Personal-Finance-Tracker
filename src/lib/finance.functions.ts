@@ -33,9 +33,10 @@ export const bootstrapUser = createServerFn({ method: "POST" })
     z.object({ display_name: z.string().trim().max(60).nullable().optional() }).parse(d ?? {}),
   )
   .handler(async ({ data, context }) => {
-    const { error } = await context.supabase.rpc("bootstrap_user", {
-      _display_name: data.display_name ?? undefined,
-    });
+    const { error } = await context.supabase.rpc(
+      "bootstrap_user",
+      data.display_name ? { _display_name: data.display_name } : {},
+    );
     if (error) throw new Error(error.message);
     return { ok: true };
   });
