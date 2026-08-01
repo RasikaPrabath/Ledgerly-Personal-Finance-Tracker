@@ -99,16 +99,15 @@ function AuthPage() {
   async function google() {
     setBusy(true);
     try {
-      const result = await lovable.auth.signInWithOAuth("google", {
-        redirect_uri: window.location.origin,
+      const { data, error } = await supabase.auth.signInWithOAuth({
+        provider: "google",
+        options: {
+          redirectTo: window.location.origin,
+        },
       });
-      if (result.error) {
+      if (error) {
         toast.error("Google sign-in failed. Try again.");
-        return;
       }
-      if (result.redirected) return;
-      await bootstrapUser({ data: {} });
-      router.navigate({ to: "/dashboard" });
     } finally {
       setBusy(false);
     }
