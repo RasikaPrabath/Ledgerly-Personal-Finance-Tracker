@@ -222,14 +222,14 @@ function Landing() {
       </nav>
 
       {/* ─── HERO — FULL SCREEN WIDTH BACKGROUND ─────────────────────────── */}
-      <section className="relative min-h-[calc(100vh-80px)] lg:h-[calc(100vh-80px)] border-b border-white/10 shadow-2xl overflow-hidden flex items-center justify-center py-4">
+      <section className="relative min-h-[calc(100vh-64px)] lg:h-[calc(100vh-64px)] border-b border-white/10 shadow-2xl overflow-hidden flex items-center justify-center py-4">
 
         {/* Full Screen Background Image & Gradients */}
         <div className="absolute inset-0 w-full h-full pointer-events-none z-0">
           <img
             src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?w=1600&q=85&auto=format&fit=crop"
             alt="Money management background"
-            className="w-full h-full object-cover object-[75%_40%]"
+            className="w-full h-full object-cover object-[75%_48%]"
           />
           {/* Blending gradients for legibility */}
           <div className="absolute inset-0 bg-gradient-to-r from-[oklch(0.16_0.015_245_/_0.80)] via-[oklch(0.16_0.015_245_/_0.30)] to-[oklch(0.16_0.015_245_/_0.05)]" />
@@ -368,7 +368,7 @@ function Landing() {
                 title: "Import or Add",
                 desc: "Upload your bank statement CSV file or quickly log transactions manually. Duplicates are auto-skipped.",
                 icon: FileSpreadsheet,
-                color: "chart-2",
+                badgeClasses: "bg-chart-2/10 text-chart-2 border-chart-2/20 text-glow-chart-2",
                 glow: "shadow-chart-2/5 border-chart-2/10 hover:border-chart-2/30"
               },
               {
@@ -376,7 +376,7 @@ function Landing() {
                 title: "Monitor Budgets",
                 desc: "Your category meters update instantly. Bars turn yellow at 80% and red if limits are exceeded.",
                 icon: Target,
-                color: "warning",
+                badgeClasses: "bg-warning/10 text-warning border-warning/20 text-glow-warning",
                 glow: "shadow-warning/5 border-warning/10 hover:border-warning/30"
               },
               {
@@ -384,7 +384,7 @@ function Landing() {
                 title: "Get AI Insights",
                 desc: "At the end of the month, receive a plain-language summary of habits and personalized saving tips.",
                 icon: Sparkles,
-                color: "primary",
+                badgeClasses: "bg-primary/10 text-primary border-primary/20 text-glow-primary",
                 glow: "shadow-primary/5 border-primary/10 hover:border-primary/30"
               }
             ].map(item => (
@@ -397,7 +397,7 @@ function Landing() {
                 </div>
 
                 <div>
-                  <span className={`grid size-11 place-items-center rounded-xl bg-${item.color}/10 text-${item.color} border border-${item.color}/20 text-glow-${item.color} mb-6 transition-transform group-hover:scale-110 duration-300`}>
+                  <span className={`grid size-11 place-items-center rounded-xl border mb-6 transition-transform group-hover:scale-110 duration-300 ${item.badgeClasses}`}>
                     <item.icon className="size-5.5" />
                   </span>
 
