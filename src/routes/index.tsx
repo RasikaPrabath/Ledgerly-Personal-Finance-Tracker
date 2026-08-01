@@ -227,9 +227,9 @@ function Landing() {
         {/* Full Screen Background Image & Gradients */}
         <div className="absolute inset-0 w-full h-full pointer-events-none z-0">
           <img
-            src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?w=1600&q=85&auto=format&fit=crop"
-            alt="Money management background"
-            className="w-full h-full object-cover object-[75%_48%] scale-x-[-1]"
+            src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=1600&q=85&auto=format&fit=crop"
+            alt="Person confidently reviewing budget and savings on laptop"
+            className="w-full h-full object-cover object-[75%_center]"
           />
           {/* Blending gradients for legibility */}
           <div className="absolute inset-0 bg-gradient-to-r from-[oklch(0.16_0.015_245_/_0.80)] via-[oklch(0.16_0.015_245_/_0.30)] to-[oklch(0.16_0.015_245_/_0.05)]" />
