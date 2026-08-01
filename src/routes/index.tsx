@@ -227,9 +227,9 @@ function Landing() {
         {/* Floating Rounded Background Image Panel (no stretching/zooming, rounded edges) */}
         <div className="absolute inset-y-0 right-0 w-full lg:w-[47vw] pointer-events-none z-0 overflow-hidden lg:rounded-l-[3rem] lg:border-l lg:border-y lg:border-white/10 lg:my-4">
           <img
-            src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=1600&q=85&auto=format&fit=crop"
-            alt="Smiling woman tracking budget statistics on home laptop"
-            className="w-full h-full object-cover object-[65%_center]"
+            src="https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?w=1600&q=85&auto=format&fit=crop"
+            alt="Woman checking financial analytics charts on tablet at clean workspace"
+            className="w-full h-full object-cover object-[75%_center]"
           />
         </div>
 
