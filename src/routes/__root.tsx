@@ -83,7 +83,9 @@ function RootPendingComponent() {
     <div className="min-h-screen flex items-center justify-center bg-background grid-noise text-foreground p-4">
       <div className="flex flex-col items-center gap-3">
         <div className="size-8 rounded-full border-2 border-primary border-t-transparent animate-spin" />
-        <p className="text-xs font-bold text-muted-foreground tracking-wider uppercase">Loading Ledgerly…</p>
+        <p className="text-xs font-bold text-muted-foreground tracking-wider uppercase">
+          Loading Ledgerly…
+        </p>
       </div>
     </div>
   );
@@ -150,6 +152,13 @@ function AuthSync() {
 
       if (lastUserId === undefined) {
         lastUserId = currentUserId;
+        if (
+          currentUserId &&
+          typeof window !== "undefined" &&
+          (window.location.pathname === "/auth" || window.location.pathname === "/")
+        ) {
+          window.location.href = "/dashboard";
+        }
         return;
       }
 
@@ -161,7 +170,11 @@ function AuthSync() {
 
       if (event === "SIGNED_OUT" || !currentUserId) {
         queryClient.clear();
-        if (typeof window !== "undefined" && !window.location.pathname.startsWith("/auth") && window.location.pathname !== "/") {
+        if (
+          typeof window !== "undefined" &&
+          !window.location.pathname.startsWith("/auth") &&
+          window.location.pathname !== "/"
+        ) {
           window.location.href = "/auth";
         }
         return;
@@ -169,6 +182,13 @@ function AuthSync() {
 
       if (event === "SIGNED_IN" || event === "USER_UPDATED") {
         queryClient.invalidateQueries();
+        if (
+          typeof window !== "undefined" &&
+          (window.location.pathname === "/auth" || window.location.pathname === "/")
+        ) {
+          window.location.href = "/dashboard";
+          return;
+        }
         setTimeout(() => {
           router.invalidate();
         }, 0);

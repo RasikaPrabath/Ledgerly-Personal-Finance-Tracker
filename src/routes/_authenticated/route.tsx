@@ -6,7 +6,9 @@ function AuthPendingFallback() {
     <div className="min-h-screen flex items-center justify-center bg-background grid-noise text-foreground p-4">
       <div className="flex flex-col items-center gap-3 glass-card px-8 py-6 rounded-2xl border border-border/40 shadow-xl">
         <div className="size-8 rounded-full border-2 border-primary border-t-transparent animate-spin" />
-        <p className="text-xs font-bold text-muted-foreground tracking-wider uppercase">Authenticating session…</p>
+        <p className="text-xs font-bold text-muted-foreground tracking-wider uppercase">
+          Authenticating session…
+        </p>
       </div>
     </div>
   );
@@ -19,7 +21,8 @@ function AuthErrorFallback({ error }: { error: Error }) {
       <div className="max-w-md w-full glass-card p-8 rounded-2xl border border-border/40 text-center shadow-2xl">
         <h2 className="text-lg font-extrabold text-foreground">Session Required</h2>
         <p className="text-sm text-muted-foreground mt-2 mb-6">
-          Your sign-in session could not be verified or has expired. Please sign in to access your finance ledger.
+          Your sign-in session could not be verified or has expired. Please sign in to access your
+          finance ledger.
         </p>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-2">
           <button
@@ -70,14 +73,17 @@ export const Route = createFileRoute("/_authenticated")({
         hash.includes("error=") ||
         search.includes("code=")
       ) {
-        await new Promise((r) => setTimeout(r, 300));
-        try {
-          const { data: retrySession } = await supabase.auth.getSession();
-          if (retrySession.session?.user) {
-            return { user: retrySession.session.user };
+        // Retry up to 5 times with 200ms delay to allow Supabase to process the URL callback
+        for (let i = 0; i < 5; i++) {
+          await new Promise((r) => setTimeout(r, 200));
+          try {
+            const { data: retrySession } = await supabase.auth.getSession();
+            if (retrySession.session?.user) {
+              return { user: retrySession.session.user };
+            }
+          } catch {
+            // Ignore
           }
-        } catch {
-          // Ignore
         }
       }
     }
@@ -97,4 +103,3 @@ export const Route = createFileRoute("/_authenticated")({
   errorComponent: AuthErrorFallback,
   component: () => <Outlet />,
 });
-
