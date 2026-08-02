@@ -155,7 +155,7 @@ function AuthSync() {
         if (
           currentUserId &&
           typeof window !== "undefined" &&
-          (window.location.pathname === "/auth" || window.location.pathname === "/")
+          window.location.pathname === "/auth"
         ) {
           window.location.href = "/dashboard";
         }
@@ -182,10 +182,7 @@ function AuthSync() {
 
       if (event === "SIGNED_IN" || event === "USER_UPDATED") {
         queryClient.invalidateQueries();
-        if (
-          typeof window !== "undefined" &&
-          (window.location.pathname === "/auth" || window.location.pathname === "/")
-        ) {
+        if (typeof window !== "undefined" && window.location.pathname === "/auth") {
           window.location.href = "/dashboard";
           return;
         }
