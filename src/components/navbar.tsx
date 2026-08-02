@@ -19,6 +19,7 @@ import {
   Sparkles,
   HelpCircle,
   Info,
+  ChevronDown,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -175,60 +176,106 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
                   {!isApp && (
                     <Link
                       to="/dashboard"
-                      className="text-xs font-bold uppercase tracking-wider text-muted-foreground hover:text-foreground hover:bg-white/5 px-3 py-2 rounded-lg transition-all duration-200 hidden sm:inline-flex"
+                      className="text-xs font-bold uppercase tracking-wider text-muted-foreground hover:text-foreground hover:bg-white/5 px-3 py-2 rounded-lg transition-all duration-200 hidden sm:inline-flex items-center gap-1.5"
                     >
-                      Dashboard
+                      <LayoutDashboard className="size-3.5 text-primary" />
+                      <span>Dashboard</span>
                     </Link>
                   )}
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
                       <button
-                        className="flex items-center justify-center size-9 rounded-xl bg-gradient-to-tr from-primary/10 to-primary/30 text-primary border border-primary/30 hover:border-primary/60 hover:scale-[1.05] transition-all duration-300 shadow-md group focus:outline-none overflow-hidden"
-                        title="User Profile Menu"
+                        className="flex items-center gap-2.5 px-2.5 py-1.5 rounded-full bg-secondary/50 hover:bg-secondary/80 border border-border/50 hover:border-primary/40 transition-all duration-200 shadow-sm group focus:outline-none focus:ring-2 focus:ring-primary/20"
+                        title="User Profile & Settings"
                       >
-                        {avatarUrl ? (
-                          <img
-                            src={avatarUrl}
-                            alt={user.email || "Profile"}
-                            className="size-full object-cover"
-                          />
-                        ) : user.email ? (
-                          <span className="text-xs text-primary font-black uppercase">
-                            {user.email.charAt(0)}
+                        <div className="relative size-7 rounded-full overflow-hidden ring-2 ring-primary/30 group-hover:ring-primary/60 transition-all shrink-0">
+                          {avatarUrl ? (
+                            <img
+                              src={avatarUrl}
+                              alt={user.email || "Profile"}
+                              className="size-full object-cover"
+                            />
+                          ) : (
+                            <div className="size-full bg-primary/20 text-primary flex items-center justify-center font-bold text-xs uppercase">
+                              {user.email ? user.email.charAt(0) : "U"}
+                            </div>
+                          )}
+                          <span className="absolute bottom-0 right-0 size-2 rounded-full bg-emerald-500 ring-1 ring-background" />
+                        </div>
+                        <div className="hidden sm:flex flex-col text-left">
+                          <span className="text-xs font-bold text-foreground leading-none truncate max-w-[110px]">
+                            {user.user_metadata?.["display_name"] || user.email?.split("@")[0] || "Account"}
                           </span>
-                        ) : (
-                          <UserIcon className="size-4 text-muted-foreground group-hover:text-primary transition-colors" />
-                        )}
+                          <span className="text-[10px] text-muted-foreground font-medium leading-tight truncate max-w-[110px]">
+                            {user.email}
+                          </span>
+                        </div>
+                        <ChevronDown className="size-3.5 text-muted-foreground group-hover:text-foreground transition-transform duration-200 group-data-[state=open]:rotate-180" />
                       </button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent
                       align="end"
-                      className="w-56 mt-2 bg-background border border-border/40 shadow-xl rounded-xl p-1.5 space-y-0.5"
+                      className="w-64 mt-2 bg-background/95 backdrop-blur-md border border-border/50 shadow-2xl rounded-2xl p-2 space-y-1"
                     >
-                      <DropdownMenuLabel className="font-normal px-2.5 py-2">
-                        <div className="flex flex-col space-y-1">
-                          <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
-                            Signed in as
-                          </p>
-                          <p className="text-sm font-bold text-foreground truncate">
-                            {user.email}
-                          </p>
+                      <DropdownMenuLabel className="font-normal p-2.5 bg-card/60 rounded-xl border border-border/30 mb-1">
+                        <div className="flex items-center gap-3">
+                          <div className="size-10 rounded-full overflow-hidden ring-2 ring-primary/40 shrink-0">
+                            {avatarUrl ? (
+                              <img src={avatarUrl} alt="Profile" className="size-full object-cover" />
+                            ) : (
+                              <div className="size-full bg-primary/20 text-primary flex items-center justify-center font-extrabold text-sm uppercase">
+                                {user.email?.charAt(0) || "U"}
+                              </div>
+                            )}
+                          </div>
+                          <div className="min-w-0 flex-1">
+                            <p className="text-xs font-extrabold text-foreground truncate">
+                              {user.user_metadata?.["display_name"] || user.email?.split("@")[0] || "Account Holder"}
+                            </p>
+                            <p className="text-[11px] text-muted-foreground truncate font-medium">
+                              {user.email}
+                            </p>
+                            <div className="mt-1 inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-emerald-500/10 text-[9px] font-bold text-emerald-500 border border-emerald-500/20">
+                              <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                              Active Account
+                            </div>
+                          </div>
                         </div>
                       </DropdownMenuLabel>
                       <DropdownMenuSeparator className="border-t border-border/30 my-1" />
+                      {!isApp && (
+                        <DropdownMenuItem
+                          asChild
+                          className="focus:bg-primary/10 focus:text-primary cursor-pointer rounded-xl px-3 py-2 text-xs font-semibold"
+                        >
+                          <Link to="/dashboard" className="flex items-center w-full">
+                            <LayoutDashboard className="mr-2.5 size-4 text-primary" />
+                            <span>Dashboard</span>
+                          </Link>
+                        </DropdownMenuItem>
+                      )}
                       <DropdownMenuItem
                         asChild
-                        className="focus:bg-white/5 cursor-pointer rounded-lg px-2.5 py-2 text-xs font-semibold"
+                        className="focus:bg-primary/10 focus:text-primary cursor-pointer rounded-xl px-3 py-2 text-xs font-semibold"
+                      >
+                        <Link to="/transactions" className="flex items-center w-full">
+                          <ArrowLeftRight className="mr-2.5 size-4 text-muted-foreground" />
+                          <span>Transactions</span>
+                        </Link>
+                      </DropdownMenuItem>
+                      <DropdownMenuItem
+                        asChild
+                        className="focus:bg-primary/10 focus:text-primary cursor-pointer rounded-xl px-3 py-2 text-xs font-semibold"
                       >
                         <Link to="/settings" className="flex items-center w-full">
                           <Settings className="mr-2.5 size-4 text-muted-foreground" />
-                          <span>Settings</span>
+                          <span>Settings & Profile</span>
                         </Link>
                       </DropdownMenuItem>
                       <DropdownMenuSeparator className="border-t border-border/30 my-1" />
                       <DropdownMenuItem
                         onClick={() => supabase.auth.signOut()}
-                        className="focus:bg-destructive/10 focus:text-destructive text-destructive cursor-pointer rounded-lg px-2.5 py-2 text-xs font-bold"
+                        className="focus:bg-destructive/10 focus:text-destructive text-destructive cursor-pointer rounded-xl px-3 py-2 text-xs font-bold"
                       >
                         <LogOut className="mr-2.5 size-4" />
                         <span>Sign out</span>

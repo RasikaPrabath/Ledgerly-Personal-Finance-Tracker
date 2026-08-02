@@ -13,6 +13,7 @@ import {
   Upload,
   Wallet,
   X,
+  LogOut,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { profileQuery } from "@/lib/queries";
@@ -164,27 +165,34 @@ export function AppShell({
             ))}
           </nav>
 
-          <div className="mt-4 rounded-xl border border-border/40 bg-card/45 backdrop-blur-md p-3">
+          <div className="mt-4 rounded-2xl border border-border/50 bg-card/60 backdrop-blur-md p-3.5 shadow-md">
             <div className="flex items-center gap-3">
-              <Avatar className="size-9 border border-border/50">
-                {avatarUrl && <AvatarImage src={avatarUrl} alt={profile?.display_name ?? "User"} />}
-                <AvatarFallback className="text-xs font-semibold bg-primary/10 text-primary">
-                  {(profile?.display_name ?? "U").substring(0, 2).toUpperCase()}
-                </AvatarFallback>
-              </Avatar>
+              <div className="relative">
+                <Avatar className="size-10 ring-2 ring-primary/40 border border-background">
+                  {avatarUrl && <AvatarImage src={avatarUrl} alt={profile?.display_name ?? "User"} className="object-cover" />}
+                  <AvatarFallback className="text-xs font-bold bg-primary/20 text-primary">
+                    {(profile?.display_name ?? "U").substring(0, 2).toUpperCase()}
+                  </AvatarFallback>
+                </Avatar>
+                <span className="absolute bottom-0 right-0 size-2.5 rounded-full bg-emerald-500 ring-2 ring-background animate-pulse" />
+              </div>
               <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-medium">
-                  {profile?.display_name ?? "Your account"}
+                <p className="truncate text-xs font-extrabold text-foreground">
+                  {profile?.display_name ?? "Account Holder"}
                 </p>
-                <p className="text-xs text-muted-foreground">{profile?.currency ?? "LKR"}</p>
+                <p className="text-[10px] text-muted-foreground font-semibold flex items-center gap-1 mt-0.5">
+                  <span className="inline-block size-1.5 rounded-full bg-primary/60" />
+                  {profile?.currency ?? "LKR"} Ledger
+                </p>
               </div>
             </div>
             <Button
-              variant="secondary"
+              variant="outline"
               size="sm"
-              className="mt-3 w-full bg-secondary/50 hover:bg-secondary border border-border/40 transition-colors"
+              className="mt-3 w-full bg-background/50 hover:bg-destructive/10 hover:text-destructive hover:border-destructive/30 border border-border/50 text-xs font-bold transition-all duration-200 gap-1.5"
               onClick={signOut}
             >
+              <LogOut className="size-3.5" />
               Sign out
             </Button>
           </div>
