@@ -58,7 +58,7 @@ export function Footer() {
         className="relative overflow-hidden"
         style={{
           background:
-            "linear-gradient(180deg, oklch(0.09 0.014 245) 0%, oklch(0.07 0.012 245) 100%)",
+            "linear-gradient(180deg, oklch(0.06 0.01 245) 0%, oklch(0.04 0.008 245) 100%)",
         }}
       >
         {/* Ambient blobs */}
