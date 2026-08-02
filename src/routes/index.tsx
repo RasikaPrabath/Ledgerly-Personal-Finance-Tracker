@@ -553,88 +553,107 @@ function Landing() {
               <Wallet className="size-3.5" /> Simple Pricing
             </div>
             <h2 className="text-3xl sm:text-5xl font-black tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground via-foreground to-foreground/80">
-              Start free. Grow when ready.
+              100% Free & Open Source
             </h2>
             <p className="mt-4 text-muted-foreground text-sm sm:text-base max-w-xl mx-auto font-medium">
-              Every core feature is free forever. Pro unlocks AI insights and advanced analytics.
+              Ledgerly is currently in active public beta. All core features including AI Insights and Bank CSV Import are free to use.
             </p>
           </div>
 
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 max-w-5xl mx-auto">
-            {/* Free */}
-            <div className="glass-card rounded-2xl border border-border/30 p-7 flex flex-col relative overflow-hidden hover:-translate-y-1 transition-all duration-300 shadow-lg">
-              <div className="absolute top-0 right-0 w-20 h-20 bg-chart-2/5 rounded-full blur-2xl pointer-events-none" />
-              <div className="mb-6">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-chart-2/30 bg-chart-2/10 text-chart-2 text-[10px] font-bold tracking-widest uppercase">
-                  Free
-                </span>
-                <p className="mt-4 text-4xl font-black tracking-tight text-foreground">$0<span className="text-base font-medium text-muted-foreground ml-1">/mo</span></p>
-                <p className="mt-2 text-sm text-muted-foreground font-medium">Perfect to get started</p>
-              </div>
-              <ul className="flex-1 space-y-3 mb-8">
-                {["Unlimited transactions", "6 budget categories", "CSV import", "Recurring rules", "6-month trend charts", "Community support"].map((f) => (
-                  <li key={f} className="flex items-center gap-2.5 text-sm font-semibold text-muted-foreground">
-                    <Check className="size-4 shrink-0 text-chart-2" />{f}
-                  </li>
-                ))}
-              </ul>
-              <Button asChild variant="secondary" className="w-full font-bold border border-border/40">
-                <Link to="/auth">Get started free</Link>
-              </Button>
-            </div>
-
-            {/* Pro — highlighted */}
-            <div className="glass-card rounded-2xl border border-primary/40 p-7 flex flex-col relative overflow-hidden hover:-translate-y-1 transition-all duration-300 shadow-2xl shadow-primary/10 ring-1 ring-primary/20">
+            {/* Free — ACTIVE NOW */}
+            <div className="glass-card rounded-2xl border border-primary/50 p-7 flex flex-col relative overflow-hidden hover:-translate-y-1 transition-all duration-300 shadow-2xl shadow-primary/15 ring-1 ring-primary/30">
               <div className="absolute top-0 right-0 w-28 h-28 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
               <div className="absolute -top-px left-1/2 -translate-x-1/2">
                 <span className="inline-flex items-center gap-1 px-3 py-1 rounded-b-lg bg-primary text-primary-foreground text-[10px] font-black tracking-widest uppercase shadow-lg">
-                  <Zap className="size-3" /> Most popular
+                  <Zap className="size-3" /> Active — Live Now
                 </span>
               </div>
               <div className="mb-6 mt-4">
                 <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-primary/30 bg-primary/10 text-primary text-[10px] font-bold tracking-widest uppercase">
-                  Pro
+                  Community Free
                 </span>
-                <p className="mt-4 text-4xl font-black tracking-tight text-foreground">$6<span className="text-base font-medium text-muted-foreground ml-1">/mo</span></p>
-                <p className="mt-2 text-sm text-muted-foreground font-medium">Billed annually — $72/yr</p>
+                <p className="mt-4 text-4xl font-black tracking-tight text-foreground">$0<span className="text-base font-medium text-muted-foreground ml-1">/forever</span></p>
+                <p className="mt-2 text-sm text-primary font-bold">Currently active & full access</p>
               </div>
               <ul className="flex-1 space-y-3 mb-8">
-                {["Everything in Free", "Unlimited categories", "AI monthly reviews", "12-month trend history", "Priority support", "Early access to new features"].map((f) => (
-                  <li key={f} className="flex items-center gap-2.5 text-sm font-semibold text-muted-foreground">
+                {[
+                  "Unlimited manual transactions",
+                  "Category budgets & alerts",
+                  "Bank CSV import with deduplication",
+                  "Recurring rules & automated posting",
+                  "6-month trend & cash-flow charts",
+                  "Gemini AI monthly reviews",
+                ].map((f) => (
+                  <li key={f} className="flex items-center gap-2.5 text-sm font-semibold text-foreground">
                     <Check className="size-4 shrink-0 text-primary" />{f}
                   </li>
                 ))}
               </ul>
               <Button asChild className="w-full font-bold hover:scale-[1.02] active:scale-[0.98] transition-all">
-                <Link to="/auth">Start Pro free trial</Link>
+                <Link to="/auth">Get started free now</Link>
               </Button>
             </div>
 
-            {/* Team */}
-            <div className="glass-card rounded-2xl border border-border/30 p-7 flex flex-col relative overflow-hidden hover:-translate-y-1 transition-all duration-300 shadow-lg">
-              <div className="absolute top-0 right-0 w-20 h-20 bg-chart-5/5 rounded-full blur-2xl pointer-events-none" />
+            {/* Pro — COMING SOON */}
+            <div className="glass-card rounded-2xl border border-border/30 p-7 flex flex-col relative overflow-hidden opacity-90 hover:opacity-100 hover:-translate-y-1 transition-all duration-300 shadow-lg">
+              <div className="absolute top-0 right-0 w-20 h-20 bg-chart-2/5 rounded-full blur-2xl pointer-events-none" />
               <div className="mb-6">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-chart-5/30 bg-chart-5/10 text-chart-5 text-[10px] font-bold tracking-widest uppercase">
-                  <Users className="size-3" /> Team
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-white/10 bg-white/5 text-muted-foreground text-[10px] font-bold tracking-widest uppercase">
+                  Pro
                 </span>
-                <p className="mt-4 text-4xl font-black tracking-tight text-foreground">$18<span className="text-base font-medium text-muted-foreground ml-1">/mo</span></p>
-                <p className="mt-2 text-sm text-muted-foreground font-medium">Up to 5 members</p>
+                <p className="mt-4 text-4xl font-black tracking-tight text-foreground/80">$6<span className="text-base font-medium text-muted-foreground ml-1">/mo</span></p>
+                <p className="mt-2 text-sm text-muted-foreground font-medium">Advanced insights & exports</p>
               </div>
               <ul className="flex-1 space-y-3 mb-8">
-                {["Everything in Pro", "Shared household accounts", "Per-member budgets", "Admin controls", "Audit log", "Dedicated support"].map((f) => (
+                {[
+                  "Everything in Free",
+                  "Multi-currency auto conversion",
+                  "Unlimited AI review generations",
+                  "Export analytics to PDF / Excel",
+                  "Priority cloud sync",
+                ].map((f) => (
                   <li key={f} className="flex items-center gap-2.5 text-sm font-semibold text-muted-foreground">
-                    <Check className="size-4 shrink-0 text-chart-5" />{f}
+                    <Check className="size-4 shrink-0 text-muted-foreground/60" />{f}
                   </li>
                 ))}
               </ul>
-              <Button asChild variant="secondary" className="w-full font-bold border border-border/40">
-                <Link to="/auth">Contact us</Link>
+              <Button disabled variant="secondary" className="w-full font-bold border border-border/40 text-muted-foreground opacity-50 pointer-events-none cursor-not-allowed">
+                Coming Soon
+              </Button>
+            </div>
+
+            {/* Team — COMING SOON */}
+            <div className="glass-card rounded-2xl border border-border/30 p-7 flex flex-col relative overflow-hidden opacity-90 hover:opacity-100 hover:-translate-y-1 transition-all duration-300 shadow-lg">
+              <div className="absolute top-0 right-0 w-20 h-20 bg-chart-5/5 rounded-full blur-2xl pointer-events-none" />
+              <div className="mb-6">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-white/10 bg-white/5 text-muted-foreground text-[10px] font-bold tracking-widest uppercase">
+                  <Users className="size-3" /> Team
+                </span>
+                <p className="mt-4 text-4xl font-black tracking-tight text-foreground/80">$18<span className="text-base font-medium text-muted-foreground ml-1">/mo</span></p>
+                <p className="mt-2 text-sm text-muted-foreground font-medium">Household & joint budgets</p>
+              </div>
+              <ul className="flex-1 space-y-3 mb-8">
+                {[
+                  "Everything in Pro",
+                  "Shared family & household spaces",
+                  "Role-based permissions",
+                  "Multi-user budget limits",
+                  "Shared CSV bank statements",
+                ].map((f) => (
+                  <li key={f} className="flex items-center gap-2.5 text-sm font-semibold text-muted-foreground">
+                    <Check className="size-4 shrink-0 text-muted-foreground/60" />{f}
+                  </li>
+                ))}
+              </ul>
+              <Button disabled variant="secondary" className="w-full font-bold border border-border/40 text-muted-foreground opacity-50 pointer-events-none cursor-not-allowed">
+                Coming Soon
               </Button>
             </div>
           </div>
 
           <p className="text-center text-xs text-muted-foreground mt-8 font-semibold">
-            No credit card required for Free or Pro trial. Cancel anytime.
+            All features are currently 100% unlocked for all registered users during public beta.
           </p>
         </section>
 
