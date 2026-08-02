@@ -42,7 +42,7 @@ async function getGravatarUrl(email: string): Promise<string> {
   const msgBuffer = new TextEncoder().encode(email.trim().toLowerCase());
   const hashBuffer = await crypto.subtle.digest("SHA-256", msgBuffer);
   const hashArray = Array.from(new Uint8Array(hashBuffer));
-  const hashHex = hashArray.map(b => b.toString(16).padStart(2, "0")).join("");
+  const hashHex = hashArray.map((b) => b.toString(16).padStart(2, "0")).join("");
   return `https://www.gravatar.com/avatar/${hashHex}?d=identicon`;
 }
 
@@ -51,7 +51,7 @@ const getStoredUser = (): { user: User | null; avatarUrl: string | null } => {
   try {
     const lsKeys = Object.keys(localStorage);
     const authKey = lsKeys.find(
-      (k) => (k.startsWith("sb-") && k.endsWith("-auth-token")) || k === "supabase.auth.token"
+      (k) => (k.startsWith("sb-") && k.endsWith("-auth-token")) || k === "supabase.auth.token",
     );
     if (!authKey) return { user: null, avatarUrl: null };
 
@@ -85,7 +85,8 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
 
     const updateAvatar = (userVal: User | null) => {
       if (userVal) {
-        const metadataUrl = userVal.user_metadata?.["avatar_url"] || userVal.user_metadata?.["picture"];
+        const metadataUrl =
+          userVal.user_metadata?.["avatar_url"] || userVal.user_metadata?.["picture"];
         if (metadataUrl) {
           setAvatarUrl(metadataUrl);
         } else if (userVal.email) {
@@ -135,10 +136,11 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
   return (
     <>
       <nav
-        className={`sticky top-0 z-50 w-full transition-all duration-300 ${scrolled
-          ? "glass-nav border-b border-border/30 shadow-2xl shadow-black/40"
-          : "bg-background/20 border-b border-white/5 backdrop-blur-md"
-          }`}
+        className={`sticky top-0 z-50 w-full transition-all duration-300 ${
+          scrolled
+            ? "glass-nav border-b border-border/30 shadow-2xl shadow-black/40"
+            : "bg-background/20 border-b border-white/5 backdrop-blur-md"
+        }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 lg:px-8 py-4">
           {/* Logo */}
@@ -176,7 +178,7 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
                       <button
-                        className="flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-card/80 hover:bg-card border border-border/60 hover:border-primary/40 transition-all duration-200 shadow-md group focus:outline-none focus:ring-2 focus:ring-primary/20"
+                        className="flex items-center gap-2.5 p-1 sm:px-3 sm:py-1.5 rounded-full bg-card/80 hover:bg-card border border-border/60 hover:border-primary/40 transition-all duration-200 shadow-md group focus:outline-none focus:ring-2 focus:ring-primary/20"
                         title="User Profile & Settings"
                       >
                         <div className="relative size-8 rounded-full overflow-hidden ring-2 ring-primary/40 group-hover:ring-primary/80 transition-all shrink-0">
@@ -192,15 +194,17 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
                             </div>
                           )}
                         </div>
-                        <div className="flex flex-col text-left pr-0.5">
+                        <div className="hidden sm:flex flex-col text-left pr-0.5">
                           <span className="text-xs font-extrabold text-foreground leading-none truncate max-w-[140px]">
-                            {user.user_metadata?.["display_name"] || user.email?.split("@")[0] || "Account"}
+                            {user.user_metadata?.["display_name"] ||
+                              user.email?.split("@")[0] ||
+                              "Account"}
                           </span>
                           <span className="text-[10px] text-muted-foreground font-semibold leading-tight truncate max-w-[140px] mt-1">
                             {user.email}
                           </span>
                         </div>
-                        <ChevronDown className="size-3.5 text-muted-foreground group-hover:text-foreground transition-transform duration-200 group-data-[state=open]:rotate-180" />
+                        <ChevronDown className="hidden sm:block size-3.5 text-muted-foreground group-hover:text-foreground transition-transform duration-200 group-data-[state=open]:rotate-180" />
                       </button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent
@@ -211,7 +215,11 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
                         <div className="flex items-center gap-3">
                           <div className="size-10 rounded-full overflow-hidden ring-2 ring-primary/40 shrink-0">
                             {avatarUrl ? (
-                              <img src={avatarUrl} alt="Profile" className="size-full object-cover" />
+                              <img
+                                src={avatarUrl}
+                                alt="Profile"
+                                className="size-full object-cover"
+                              />
                             ) : (
                               <div className="size-full bg-primary/20 text-primary flex items-center justify-center font-extrabold text-sm uppercase">
                                 {user.email?.charAt(0) || "U"}
@@ -220,7 +228,9 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
                           </div>
                           <div className="min-w-0 flex-1">
                             <p className="text-xs font-extrabold text-foreground truncate">
-                              {user.user_metadata?.["display_name"] || user.email?.split("@")[0] || "Account Holder"}
+                              {user.user_metadata?.["display_name"] ||
+                                user.email?.split("@")[0] ||
+                                "Account Holder"}
                             </p>
                             <p className="text-[11px] text-muted-foreground truncate font-medium">
                               {user.email}
