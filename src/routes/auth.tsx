@@ -15,10 +15,10 @@ import { Footer } from "@/components/footer";
 
 const searchSchema = z.object({
   mode: z.enum(["signin", "signup"]).optional(),
-});
+}).passthrough();
 
 export const Route = createFileRoute("/auth")({
-  validateSearch: searchSchema,
+  validateSearch: (search: Record<string, unknown>) => searchSchema.parse(search),
   head: () => ({
     meta: [
       { title: "Sign in — Ledgerly" },
@@ -55,7 +55,7 @@ function AuthPage() {
   const router = useRouter();
   const queryClient = useQueryClient();
   const search = Route.useSearch();
-  const [mode, setMode] = useState<"signin" | "signup">(search.mode ?? "signup");
+  const [mode, setMode] = useState<"signin" | "signup">(search?.mode === "signin" ? "signin" : "signup");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
@@ -65,9 +65,13 @@ function AuthPage() {
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
-      if (data.session) router.navigate({ to: "/dashboard" });
+      if (data.session?.user) {
+        window.location.href = "/dashboard";
+      }
+    }).catch((err) => {
+      console.warn("getSession error on auth:", err);
     });
-  }, [router]);
+  }, []);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();

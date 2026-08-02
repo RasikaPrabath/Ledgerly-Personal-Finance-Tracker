@@ -161,7 +161,9 @@ function AuthSync() {
 
       if (event === "SIGNED_OUT" || !currentUserId) {
         queryClient.clear();
-        router.navigate({ to: "/auth" });
+        if (typeof window !== "undefined" && !window.location.pathname.startsWith("/auth") && window.location.pathname !== "/") {
+          window.location.href = "/auth";
+        }
         return;
       }
 
