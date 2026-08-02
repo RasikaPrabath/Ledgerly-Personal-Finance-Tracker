@@ -112,6 +112,8 @@ function AuthPage() {
         }
         await bootstrapUser({ data: { display_name: parsed.data.name || null } });
         queryClient.invalidateQueries();
+        // Wait for Supabase to fully persist the session before navigating
+        await new Promise((r) => setTimeout(r, 400));
         window.location.href = "/dashboard";
       } else {
         const { error } = await supabase.auth.signInWithPassword({
@@ -121,6 +123,8 @@ function AuthPage() {
         if (error) throw error;
         await bootstrapUser({ data: {} });
         queryClient.invalidateQueries();
+        // Wait for Supabase to fully persist the session before navigating
+        await new Promise((r) => setTimeout(r, 400));
         window.location.href = "/dashboard";
       }
     } catch (error) {

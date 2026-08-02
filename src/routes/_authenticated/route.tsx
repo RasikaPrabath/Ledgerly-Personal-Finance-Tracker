@@ -140,6 +140,7 @@ function AuthErrorFallback({ error }: { error: Error }) {
 export const Route = createFileRoute("/_authenticated")({
   ssr: false,
   beforeLoad: async () => {
+    // First attempt: get session from local storage (fast path)
     let sessionUser = null;
     try {
       const { data: sessionData } = await supabase.auth.getSession();
@@ -154,30 +155,33 @@ export const Route = createFileRoute("/_authenticated")({
       return { user: sessionUser };
     }
 
-    if (typeof window !== "undefined") {
-      const hash = window.location.hash;
-      const search = window.location.search;
-      if (
-        hash.includes("access_token=") ||
-        hash.includes("id_token=") ||
-        hash.includes("error=") ||
-        search.includes("code=")
-      ) {
-        // Retry up to 5 times with 200ms delay to allow Supabase to process the URL callback
-        for (let i = 0; i < 5; i++) {
-          await new Promise((r) => setTimeout(r, 200));
-          try {
-            const { data: retrySession } = await supabase.auth.getSession();
-            if (retrySession.session?.user) {
-              return { user: retrySession.session.user };
-            }
-          } catch {
-            // Ignore
-          }
+    // Second attempt: retry with delays to handle the race condition where
+    // the session token is still being written to localStorage after login/OAuth redirect.
+    // This covers both email/password logins (where window.location.href navigates before
+    // Supabase fully persists the token) and OAuth flows (hash/code in URL).
+    const hash = typeof window !== "undefined" ? window.location.hash : "";
+    const search = typeof window !== "undefined" ? window.location.search : "";
+    const isOAuthCallback =
+      hash.includes("access_token=") ||
+      hash.includes("id_token=") ||
+      hash.includes("error=") ||
+      search.includes("code=");
+
+    // Always retry a few times — not just for OAuth — to fix the post-login blank page race condition
+    const maxRetries = isOAuthCallback ? 8 : 4;
+    for (let i = 0; i < maxRetries; i++) {
+      await new Promise((r) => setTimeout(r, 200));
+      try {
+        const { data: retrySession } = await supabase.auth.getSession();
+        if (retrySession.session?.user) {
+          return { user: retrySession.session.user };
         }
+      } catch {
+        // Ignore
       }
     }
 
+    // Third attempt: use getUser() which makes a network call to verify the token
     try {
       const { data: userData } = await supabase.auth.getUser();
       if (userData?.user) {
@@ -185,6 +189,16 @@ export const Route = createFileRoute("/_authenticated")({
       }
     } catch (err) {
       if (isRedirect(err)) throw err;
+    }
+
+    // Final fallback: try refreshing the session before giving up
+    try {
+      const { data: refreshData } = await supabase.auth.refreshSession();
+      if (refreshData?.session?.user) {
+        return { user: refreshData.session.user };
+      }
+    } catch {
+      // Ignore
     }
 
     throw redirect({ to: "/auth" });
