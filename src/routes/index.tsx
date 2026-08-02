@@ -541,18 +541,18 @@ function Landing() {
               place.
             </p>
           </div>
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-3 gap-2 sm:gap-6">
             {FEATURES.map((f) => (
               <article
                 key={f.title}
-                className="glass-card glass-card-hover p-7 rounded-2xl border border-border/30 relative overflow-hidden flex flex-col items-start text-left"
+                className="glass-card glass-card-hover p-3.5 sm:p-7 rounded-xl sm:rounded-2xl border border-border/30 relative overflow-hidden flex flex-col items-start text-left"
               >
                 <div className="absolute top-0 right-0 w-16 h-16 bg-primary/5 rounded-full blur-xl pointer-events-none" />
-                <span className="grid size-10 place-items-center rounded-xl bg-primary/10 text-primary border border-primary/20">
-                  <f.icon className="size-5" />
+                <span className="grid size-7 sm:size-10 place-items-center rounded-lg sm:rounded-xl bg-primary/10 text-primary border border-primary/20">
+                  <f.icon className="size-3.5 sm:size-5" />
                 </span>
-                <h3 className="mt-5 text-lg font-bold tracking-tight">{f.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground/80 font-medium">
+                <h3 className="mt-2.5 sm:mt-5 text-xs sm:text-lg font-bold tracking-tight leading-snug">{f.title}</h3>
+                <p className="mt-1.5 sm:mt-3 text-[10px] sm:text-sm leading-snug sm:leading-relaxed text-muted-foreground/80 font-semibold">
                   {f.body}
                 </p>
               </article>
