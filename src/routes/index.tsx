@@ -258,38 +258,58 @@ function Landing() {
 
       <Navbar />
 
-      {/* ─── HERO — FULL SCREEN WIDTH BACKGROUND ─────────────────────────── */}
-      <section className="relative min-h-[calc(100vh-64px)] lg:h-[calc(100vh-64px)] shadow-2xl overflow-hidden flex items-center justify-center py-16 lg:py-4">
-        {/* Floating Rounded Background Image Panel (no stretching/zooming, rounded edges) */}
-        <div className="absolute inset-y-0 right-0 w-full lg:w-[47vw] pointer-events-none z-0 overflow-hidden lg:rounded-l-[3rem] lg:border-l lg:border-y lg:border-white/10 lg:my-4">
+      {/* ─── HERO ─────────────────────────────────────────────────────────── */}
+      <section className="relative min-h-[calc(100vh-64px)] lg:h-[calc(100vh-64px)] shadow-2xl overflow-hidden flex items-center justify-center py-12 lg:py-4">
+        {/* Desktop-only Background Image Panel */}
+        <div className="hidden lg:block absolute inset-y-0 right-0 w-[47vw] pointer-events-none z-0 overflow-hidden rounded-l-[3rem] border-l border-y border-white/10 my-4 shadow-2xl">
           <img
             src="https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?w=1600&q=85&auto=format&fit=crop"
             alt="Woman checking financial analytics charts on tablet at clean workspace"
             className="w-full h-full object-cover object-[75%_center]"
           />
-          {/* Mobile-only dark overlay so text is readable */}
-          <div className="absolute inset-0 bg-gradient-to-r from-background via-background/90 to-background/40 lg:hidden" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[oklch(0.12_0.02_250)] via-transparent to-transparent opacity-60" />
         </div>
 
         {/* Content Boxed for alignment */}
-        <div className="mx-auto max-w-7xl px-5 lg:px-8 w-full relative z-10 grid gap-6 lg:grid-cols-12 items-center py-2">
-          {/* LEFT — Text & CTA (constrained width to prevent overlapping image panel) */}
-          <div className="lg:col-span-6 text-left flex flex-col justify-center lg:max-w-[580px]">
+        <div className="mx-auto max-w-7xl px-5 lg:px-8 w-full relative z-10 grid gap-8 lg:grid-cols-12 items-center py-2">
+          {/* LEFT — Text & CTA */}
+          <div className="lg:col-span-7 text-left flex flex-col justify-center lg:max-w-[620px]">
             <div className="w-fit inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-primary/30 bg-primary/10 text-primary text-xs font-bold tracking-wider uppercase mb-3 shadow-sm shadow-primary/5">
               <Sparkles className="size-3.5 animate-pulse" /> Personal finance tracker
             </div>
-            <h1 className="text-5xl font-black leading-tight sm:text-5xl lg:text-6xl tracking-tight bg-clip-text text-transparent bg-gradient-to-br from-white via-foreground to-foreground/75">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black leading-tight tracking-tight bg-clip-text text-transparent bg-gradient-to-br from-white via-foreground to-foreground/75">
               Know exactly{" "}
               <span className="bg-clip-text text-transparent bg-gradient-to-r from-primary via-chart-2 to-chart-5">
                 where your money went.
               </span>
             </h1>
-            <p className="mt-4 text-base text-muted-foreground leading-relaxed max-w-xl font-medium">
+            <p className="mt-4 text-sm sm:text-base text-muted-foreground leading-relaxed max-w-xl font-medium">
               Log spending in seconds, keep category budgets honest, let recurring bills post
               themselves, and finish each month with an AI-written review of your habits.
             </p>
+
+            {/* MOBILE & TABLET — Clear High Resolution Image Card (Moved UP right below text) */}
+            <div className="lg:hidden w-full my-5">
+              <div className="relative rounded-2xl border border-white/15 overflow-hidden shadow-2xl glass-card group">
+                <img
+                  src="https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?w=1000&q=85&auto=format&fit=crop"
+                  alt="Financial analytics dashboard overview"
+                  className="w-full h-56 sm:h-72 object-cover object-center group-hover:scale-[1.02] transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[oklch(0.12_0.02_250)] via-transparent to-transparent opacity-80" />
+                <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between">
+                  <span className="text-xs font-extrabold text-foreground flex items-center gap-1.5">
+                    <Sparkles className="size-3.5 text-primary" /> AI Financial Dashboard
+                  </span>
+                  <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-primary/20 text-primary border border-primary/30">
+                    Live Preview
+                  </span>
+                </div>
+              </div>
+            </div>
+
             {/* Stats Row inside Hero */}
-            <div className="mt-5 grid gap-2.5 grid-cols-3 max-w-lg">
+            <div className="mt-2 lg:mt-5 grid gap-2.5 grid-cols-3 max-w-lg">
               {[
                 ["6 months", "trend history"],
                 ["1 click", "AI reviews"],
@@ -310,13 +330,13 @@ function Landing() {
               ))}
             </div>
 
-            <div className="mt-6 flex flex-row items-center gap-3">
+            <div className="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
               {!loading &&
                 (user ? (
                   <Button
                     asChild
                     size="lg"
-                    className="hover:scale-[1.02] active:scale-[0.98] transition-all font-bold w-full sm:w-auto h-12 sm:h-10 text-[13px] sm:text-sm px-3 whitespace-normal text-center"
+                    className="hover:scale-[1.02] active:scale-[0.98] transition-all font-bold w-full sm:w-auto h-12 sm:h-10 text-[13px] sm:text-sm px-5 text-center"
                   >
                     <Link to="/dashboard">
                       Go to Dashboard <ArrowRight className="ml-1 size-4" />
@@ -327,7 +347,7 @@ function Landing() {
                     <Button
                       asChild
                       size="lg"
-                      className="hover:scale-[1.02] active:scale-[0.98] transition-all font-bold flex-1 sm:w-auto h-12 sm:h-10 text-[13px] sm:text-sm px-3 whitespace-normal text-center"
+                      className="hover:scale-[1.02] active:scale-[0.98] transition-all font-bold flex-1 sm:w-auto h-12 sm:h-10 text-[13px] sm:text-sm px-5 text-center"
                     >
                       <Link to="/auth">
                         Start tracking free <ArrowRight className="ml-1 size-4 inline" />
@@ -336,7 +356,7 @@ function Landing() {
                     <Button
                       asChild
                       size="lg"
-                      className="border border-white/10 bg-white/5 hover:bg-white/10 hover:border-white/20 hover:scale-[1.02] active:scale-[0.98] transition-all text-foreground font-bold flex-1 sm:w-auto h-12 sm:h-10 text-[13px] sm:text-sm px-3 whitespace-normal text-center shadow-lg backdrop-blur-md"
+                      className="border border-white/10 bg-white/5 hover:bg-white/10 hover:border-white/20 hover:scale-[1.02] active:scale-[0.98] transition-all text-foreground font-bold flex-1 sm:w-auto h-12 sm:h-10 text-[13px] sm:text-sm px-5 text-center shadow-lg backdrop-blur-md"
                     >
                       <Link to="/auth" search={{ mode: "signin" }}>
                         I already have an account
@@ -346,9 +366,6 @@ function Landing() {
                 ))}
             </div>
           </div>
-
-          {/* RIGHT — Empty to show the clean background plant/coins visual clearly */}
-          <div className="lg:col-span-5 relative w-full hidden lg:block pointer-events-none" />
         </div>
       </section>
 
