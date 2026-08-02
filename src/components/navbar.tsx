@@ -144,14 +144,14 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 lg:px-8 py-4">
           {/* Logo */}
-          <a href="/" className="flex items-center gap-2.5 group">
+          <Link to="/" className="flex items-center gap-2.5 group">
             <span className="grid size-9 place-items-center rounded-xl bg-gradient-to-tr from-primary/10 to-primary/30 text-primary border border-primary/30 group-hover:border-primary/60 group-hover:scale-[1.05] transition-all duration-300 shadow-md">
               <Wallet className="size-4" />
             </span>
             <span className="font-black tracking-tight text-lg bg-clip-text text-transparent bg-gradient-to-r from-foreground via-foreground to-primary/80 group-hover:to-primary transition-all duration-300">
               Ledgerly
             </span>
-          </a>
+          </Link>
 
           {/* Desktop Nav links (Only shown on Landing page, not inside App) */}
           {!isApp && (

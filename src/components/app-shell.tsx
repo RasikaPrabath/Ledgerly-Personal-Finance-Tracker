@@ -47,7 +47,7 @@ async function getGravatarUrl(email: string): Promise<string> {
   const msgBuffer = new TextEncoder().encode(email.trim().toLowerCase());
   const hashBuffer = await crypto.subtle.digest("SHA-256", msgBuffer);
   const hashArray = Array.from(new Uint8Array(hashBuffer));
-  const hashHex = hashArray.map(b => b.toString(16).padStart(2, "0")).join("");
+  const hashHex = hashArray.map((b) => b.toString(16).padStart(2, "0")).join("");
   return `https://www.gravatar.com/avatar/${hashHex}?d=identicon`;
 }
 
@@ -56,7 +56,7 @@ const getStoredUser = (): { user: User | null; avatarUrl: string | null } => {
   try {
     const lsKeys = Object.keys(localStorage);
     const authKey = lsKeys.find(
-      (k) => (k.startsWith("sb-") && k.endsWith("-auth-token")) || k === "supabase.auth.token"
+      (k) => (k.startsWith("sb-") && k.endsWith("-auth-token")) || k === "supabase.auth.token",
     );
     if (!authKey) return { user: null, avatarUrl: null };
 
@@ -94,7 +94,8 @@ export function AppShell({
   useEffect(() => {
     const updateAvatar = (userVal: any) => {
       if (userVal) {
-        const url = userVal.user_metadata?.["avatar_url"] || userVal.user_metadata?.["picture"] || null;
+        const url =
+          userVal.user_metadata?.["avatar_url"] || userVal.user_metadata?.["picture"] || null;
         if (url) {
           setAvatarUrl(url);
         } else if (userVal.email) {
@@ -140,12 +141,12 @@ export function AppShell({
           style={{ height: "calc(100vh - 110px)" }}
         >
           <div className="flex items-center justify-between">
-            <a href="/" className="flex items-center gap-2">
+            <Link to="/" className="flex items-center gap-2">
               <span className="grid size-9 place-items-center rounded-xl bg-primary/15 text-primary">
                 <Wallet className="size-5" />
               </span>
               <span className="text-sm font-semibold tracking-tight">Ledgerly</span>
-            </a>
+            </Link>
           </div>
 
           <nav className="mt-8 flex flex-1 flex-col gap-1 overflow-y-auto">
@@ -169,7 +170,13 @@ export function AppShell({
             <div className="flex items-center gap-3">
               <div className="relative">
                 <Avatar className="size-10 ring-2 ring-primary/40 border border-background">
-                  {avatarUrl && <AvatarImage src={avatarUrl} alt={profile?.display_name ?? "User"} className="object-cover" />}
+                  {avatarUrl && (
+                    <AvatarImage
+                      src={avatarUrl}
+                      alt={profile?.display_name ?? "User"}
+                      className="object-cover"
+                    />
+                  )}
                   <AvatarFallback className="text-xs font-bold bg-primary/20 text-primary">
                     {(profile?.display_name ?? "U").substring(0, 2).toUpperCase()}
                   </AvatarFallback>
@@ -240,9 +247,20 @@ export function AppShell({
           >
             {({ isActive }) => (
               <>
-                <item.icon className={cn("size-5 transition-transform duration-200", isActive && "scale-110")} />
+                <item.icon
+                  className={cn(
+                    "size-5 transition-transform duration-200",
+                    isActive && "scale-110",
+                  )}
+                />
                 <span className="text-[10px] mt-0.5 font-semibold tracking-tight truncate max-w-[58px] text-center leading-tight">
-                  {item.label === "AI insights" ? "Insights" : item.label === "Transactions" ? "Trans." : item.label === "Import CSV" ? "Import" : item.label}
+                  {item.label === "AI insights"
+                    ? "Insights"
+                    : item.label === "Transactions"
+                      ? "Trans."
+                      : item.label === "Import CSV"
+                        ? "Import"
+                        : item.label}
                 </span>
                 {isActive && (
                   <span className="absolute top-0 w-8 h-[2px] bg-primary rounded-full shadow-[0_0_8px_var(--primary)]" />
