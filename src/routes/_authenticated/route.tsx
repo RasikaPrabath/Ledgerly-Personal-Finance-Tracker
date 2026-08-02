@@ -1,4 +1,4 @@
-import { createFileRoute, Outlet, redirect, Link } from "@tanstack/react-router";
+import { createFileRoute, Outlet, redirect, Link, isRedirect } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 
 function AuthPendingFallback() {
@@ -52,7 +52,6 @@ export const Route = createFileRoute("/_authenticated")({
           hash.includes("error=") ||
           search.includes("code=")
         ) {
-          // Brief 300ms pause to let Supabase SDK process token from URL hash
           await new Promise((r) => setTimeout(r, 300));
           const { data: retrySession } = await supabase.auth.getSession();
           if (retrySession.session?.user) {
@@ -62,18 +61,17 @@ export const Route = createFileRoute("/_authenticated")({
       }
 
       // 3. Remote user check fallback
-      const { data: userData, error: userError } = await supabase.auth.getUser();
-      if (userError || !userData.user) {
-        throw redirect({ to: "/auth" });
+      const { data: userData } = await supabase.auth.getUser();
+      if (userData?.user) {
+        return { user: userData.user };
       }
-      return { user: userData.user };
     } catch (err) {
-      if (err && typeof err === "object" && "to" in err) {
-        throw err; // Re-throw TanStack Router redirect
-      }
+      if (isRedirect(err)) throw err;
       console.error("[Auth beforeLoad exception]", err);
-      throw redirect({ to: "/auth" });
     }
+
+    // 4. Redirect unauthenticated users cleanly to /auth
+    throw redirect({ to: "/auth" });
   },
   pendingComponent: AuthPendingFallback,
   errorComponent: AuthErrorFallback,

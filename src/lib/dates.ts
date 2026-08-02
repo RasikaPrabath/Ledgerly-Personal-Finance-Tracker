@@ -1,7 +1,15 @@
 /** Pure date/month helpers shared by client and server. Client-safe. */
 
 export function monthStart(input: string | Date): string {
-  const d = typeof input === "string" ? new Date(`${input.slice(0, 10)}T00:00:00Z`) : input;
+  if (typeof input === "string") {
+    const parts = input.split("-");
+    const y = Number(parts[0]);
+    const m = Number(parts[1]);
+    if (y && m) {
+      return `${y}-${String(m).padStart(2, "0")}-01`;
+    }
+  }
+  const d = typeof input === "string" ? new Date(input) : input;
   return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}-01`;
 }
 

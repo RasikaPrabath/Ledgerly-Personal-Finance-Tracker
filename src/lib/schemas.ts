@@ -47,15 +47,12 @@ export const transactionUpdate = transactionInput.extend({
 });
 
 export const transactionFilters = z.object({
-  month: z
-    .string()
-    .regex(/^\d{4}-\d{2}$/, "Please use YYYY-MM month format")
-    .optional(),
+  month: z.string().optional().nullable(),
   type: txnType.optional(),
   category_id: z.string().uuid("Invalid category ID").optional(),
   search: z.string().trim().max(120, "Search text too long").optional(),
   page: z.number().int().min(1).max(500).default(1),
-  pageSize: z.number().int().min(5).max(1000).default(20),
+  pageSize: z.number().int().min(5).max(1000).default(50),
 });
 
 export const categoryInput = z.object({

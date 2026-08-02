@@ -224,6 +224,11 @@ export function generateMonthlyPdfReport(data: TransactionReportData): void {
     b.date.localeCompare(a.date),
   );
 
+  const getFinalY = (pdfDoc: any, fallbackY: number): number => {
+    const fy = pdfDoc.lastAutoTable?.finalY ?? pdfDoc.autoTable?.previous?.finalY;
+    return typeof fy === "number" && !isNaN(fy) ? fy : fallbackY;
+  };
+
   // 4. Category Breakdown Section (if any expenses)
   if (categoryBreakdown.length > 0) {
     doc.setFont("helvetica", "bold");
@@ -262,7 +267,7 @@ export function generateMonthlyPdfReport(data: TransactionReportData): void {
       },
     });
 
-    y = ((doc as any).lastAutoTable?.finalY || y + 30) + 8;
+    y = getFinalY(doc, y + 25) + 8;
   }
 
   // 5. Daily Cash Flow Totals Summary Section
@@ -321,7 +326,7 @@ export function generateMonthlyPdfReport(data: TransactionReportData): void {
       },
     });
 
-    y = ((doc as any).lastAutoTable?.finalY || y + 30) + 8;
+    y = getFinalY(doc, y + 25) + 8;
   }
 
   // 5. Detailed Transactions Table Section

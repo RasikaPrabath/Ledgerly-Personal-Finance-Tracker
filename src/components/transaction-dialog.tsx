@@ -117,7 +117,14 @@ export function TransactionDialog({
           </DialogDescription>
         </DialogHeader>
 
-        <div className="space-y-4 my-1">
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            mutation.mutate();
+          }}
+          className="space-y-4"
+        >
+          <div className="space-y-4 my-1">
           {/* Segmented Type Switcher */}
           <div className="grid grid-cols-2 gap-1.5 rounded-xl bg-card/90 border border-border/80 p-1 shadow-inner">
             {(["expense", "income"] as const).map((t) => (
@@ -259,8 +266,7 @@ export function TransactionDialog({
 
         <DialogFooter className="flex-col gap-2 pt-2 sm:space-x-0">
           <Button
-            type="button"
-            onClick={() => mutation.mutate()}
+            type="submit"
             disabled={mutation.isPending}
             className="w-full h-11 bg-primary hover:bg-primary/95 text-primary-foreground font-extrabold text-sm rounded-xl shadow-lg shadow-primary/20 hover:scale-[1.01] active:scale-[0.99] transition-all cursor-pointer"
           >
@@ -275,6 +281,7 @@ export function TransactionDialog({
             Cancel
           </Button>
         </DialogFooter>
+        </form>
       </DialogContent>
     </Dialog>
   );

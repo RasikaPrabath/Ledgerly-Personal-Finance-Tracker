@@ -167,36 +167,53 @@ export const deleteCategory = createServerFn({ method: "POST" })
 
 export const listTransactions = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: unknown) => transactionFilters.parse(d ?? {}))
+  .inputValidator((d: unknown) => {
+    const raw =
+      d && typeof d === "object" && "data" in d && (d as Record<string, unknown>)["data"]
+        ? (d as Record<string, unknown>)["data"]
+        : d;
+    return transactionFilters.parse(raw ?? {});
+  })
   .handler(async ({ data, context }) => {
-    let query = context.supabase
-      .from("transactions")
-      .select("id, type, amount, occurred_on, note, source, category_id", { count: "exact" });
+    try {
+      let query = context.supabase
+        .from("transactions")
+        .select("id, type, amount, occurred_on, note, source, category_id", { count: "exact" });
 
-    if (data.month) {
-      query = query.gte("occurred_on", data.month).lte("occurred_on", monthEnd(data.month));
+      if (data.month && data.month.trim()) {
+        const mStart = monthStart(data.month);
+        query = query.gte("occurred_on", mStart).lte("occurred_on", monthEnd(mStart));
+      }
+      if (data.type) query = query.eq("type", data.type);
+      if (data.category_id) query = query.eq("category_id", data.category_id);
+      if (data.search) query = query.ilike("note", `%${data.search}%`);
+
+      const page = data.page ?? 1;
+      const pageSize = data.pageSize ?? 50;
+      const from = (page - 1) * pageSize;
+
+      const {
+        data: rows,
+        error,
+        count,
+      } = await query
+        .order("occurred_on", { ascending: false })
+        .range(from, from + pageSize - 1);
+      if (error) {
+        console.error("[listTransactions] Supabase query error:", error);
+        throw new Error(error.message);
+      }
+
+      return {
+        rows: (rows ?? []).map((r) => ({ ...r, amount: Number(r.amount) })),
+        total: count ?? 0,
+        page,
+        pageSize,
+      };
+    } catch (err) {
+      console.error("[listTransactions] Exception:", err);
+      throw err;
     }
-    if (data.type) query = query.eq("type", data.type);
-    if (data.category_id) query = query.eq("category_id", data.category_id);
-    if (data.search) query = query.ilike("note", `%${data.search}%`);
-
-    const from = (data.page - 1) * data.pageSize;
-    const {
-      data: rows,
-      error,
-      count,
-    } = await query
-      .order("occurred_on", { ascending: false })
-      .order("created_at", { ascending: false })
-      .range(from, from + data.pageSize - 1);
-    if (error) throw new Error(error.message);
-
-    return {
-      rows: (rows ?? []).map((r) => ({ ...r, amount: Number(r.amount) })),
-      total: count ?? 0,
-      page: data.page,
-      pageSize: data.pageSize,
-    };
   });
 
 export const createTransaction = createServerFn({ method: "POST" })

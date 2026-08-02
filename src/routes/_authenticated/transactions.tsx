@@ -73,7 +73,7 @@ function TransactionsPage() {
   const { data: categories = [] } = useQuery(categoriesQuery());
   const currency = profile?.currency ?? "LKR";
 
-  const { data, isPending } = useQuery(
+  const { data, isPending, isError, error } = useQuery(
     transactionsQuery({
       month,
       ...(type === "all" ? {} : { type }),
@@ -279,6 +279,10 @@ function TransactionsPage() {
       <div className="mt-6">
         {isPending ? (
           <p className="text-sm text-muted-foreground font-medium">Loading…</p>
+        ) : isError ? (
+          <div className="p-4 rounded-2xl bg-destructive/10 border border-destructive/20 text-destructive text-sm font-semibold">
+            Failed to load transactions: {error instanceof Error ? error.message : "Unknown error"}
+          </div>
         ) : data && data.rows.length > 0 ? (
           <>
             {viewMode === "daily" ? (
