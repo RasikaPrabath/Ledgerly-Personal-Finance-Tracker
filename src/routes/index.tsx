@@ -390,12 +390,12 @@ function Landing() {
             </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-3 max-w-5xl mx-auto relative z-10">
+          <div className="grid grid-cols-3 gap-2 sm:gap-6 max-w-5xl mx-auto relative z-10">
             {[
               {
                 step: "01",
                 title: "Import or Add",
-                desc: "Upload your bank statement CSV file or quickly log transactions manually. Duplicates are auto-skipped.",
+                desc: "Upload bank CSV or log manually. Duplicates are auto-skipped.",
                 icon: FileSpreadsheet,
                 badgeClasses: "bg-chart-2/10 text-chart-2 border-chart-2/20",
                 glow: "border-chart-2/10 hover:border-chart-2/30",
@@ -403,7 +403,7 @@ function Landing() {
               {
                 step: "02",
                 title: "Monitor Budgets",
-                desc: "Your category meters update instantly. Bars turn yellow at 80% and red if limits are exceeded.",
+                desc: "Meters update live. Bars turn amber at 80% and red over limits.",
                 icon: Target,
                 badgeClasses: "bg-warning/10 text-warning border-warning/20",
                 glow: "border-warning/10 hover:border-warning/30",
@@ -411,7 +411,7 @@ function Landing() {
               {
                 step: "03",
                 title: "Get AI Insights",
-                desc: "At the end of the month, receive a plain-language summary of habits and personalized saving tips.",
+                desc: "Monthly AI summary of spending habits and actionable tips.",
                 icon: Sparkles,
                 badgeClasses: "bg-primary/10 text-primary border-primary/20",
                 glow: "border-primary/10 hover:border-primary/30",
@@ -419,23 +419,23 @@ function Landing() {
             ].map((item) => (
               <div
                 key={item.step}
-                className={`group glass-card p-6 sm:p-8 rounded-2xl border transition-all duration-300 relative overflow-hidden flex flex-col justify-between hover:-translate-y-1 shadow-lg ${item.glow}`}
+                className={`group glass-card p-3 sm:p-8 rounded-xl sm:rounded-2xl border transition-all duration-300 relative overflow-hidden flex flex-col justify-between hover:-translate-y-1 shadow-lg ${item.glow}`}
               >
-                <div className="absolute top-4 right-6 text-6xl font-black text-white/[0.03] select-none group-hover:text-white/[0.06] transition-colors font-mono">
+                <div className="absolute top-2 right-3 sm:top-4 sm:right-6 text-3xl sm:text-6xl font-black text-white/[0.04] select-none group-hover:text-white/[0.08] transition-colors font-mono">
                   {item.step}
                 </div>
 
-                <div>
+                <div className="text-left">
                   <span
-                    className={`grid size-11 place-items-center rounded-xl border mb-6 transition-transform group-hover:scale-110 duration-300 ${item.badgeClasses}`}
+                    className={`grid size-8 sm:size-11 place-items-center rounded-lg sm:rounded-xl border mb-3 sm:mb-6 transition-transform group-hover:scale-110 duration-300 ${item.badgeClasses}`}
                   >
-                    <item.icon className="size-5.5" />
+                    <item.icon className="size-4 sm:size-5.5" />
                   </span>
 
-                  <h3 className="text-lg sm:text-xl font-bold tracking-tight text-foreground mb-3 flex items-center gap-2">
+                  <h3 className="text-xs sm:text-xl font-bold tracking-tight text-foreground mb-1.5 sm:mb-3">
                     {item.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-muted-foreground/80 leading-relaxed font-semibold">
+                  <p className="text-[10px] sm:text-sm text-muted-foreground/80 leading-snug sm:leading-relaxed font-semibold">
                     {item.desc}
                   </p>
                 </div>
