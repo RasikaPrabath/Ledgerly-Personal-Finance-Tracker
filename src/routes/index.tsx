@@ -330,16 +330,16 @@ function Landing() {
               ))}
             </div>
 
-            <div className="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <div className="mt-6 flex flex-row items-center gap-2 sm:gap-3">
               {!loading &&
                 (user ? (
                   <Button
                     asChild
                     size="lg"
-                    className="hover:scale-[1.02] active:scale-[0.98] transition-all font-bold w-full sm:w-auto h-12 sm:h-10 text-[13px] sm:text-sm px-5 text-center"
+                    className="hover:scale-[1.02] active:scale-[0.98] transition-all font-bold w-full sm:w-auto h-11 sm:h-10 text-xs sm:text-sm px-4 sm:px-5 text-center"
                   >
                     <Link to="/dashboard">
-                      Go to Dashboard <ArrowRight className="ml-1 size-4" />
+                      Go to Dashboard <ArrowRight className="ml-1 size-3.5 sm:size-4" />
                     </Link>
                   </Button>
                 ) : (
@@ -347,19 +347,19 @@ function Landing() {
                     <Button
                       asChild
                       size="lg"
-                      className="hover:scale-[1.02] active:scale-[0.98] transition-all font-bold flex-1 sm:w-auto h-12 sm:h-10 text-[13px] sm:text-sm px-5 text-center"
+                      className="hover:scale-[1.02] active:scale-[0.98] transition-all font-bold flex-1 sm:w-auto h-11 sm:h-10 text-[11px] sm:text-sm px-2.5 sm:px-5 text-center tracking-tight"
                     >
                       <Link to="/auth">
-                        Start tracking free <ArrowRight className="ml-1 size-4 inline" />
+                        Start tracking free <ArrowRight className="ml-1 size-3 sm:size-4 inline" />
                       </Link>
                     </Button>
                     <Button
                       asChild
                       size="lg"
-                      className="border border-white/10 bg-white/5 hover:bg-white/10 hover:border-white/20 hover:scale-[1.02] active:scale-[0.98] transition-all text-foreground font-bold flex-1 sm:w-auto h-12 sm:h-10 text-[13px] sm:text-sm px-5 text-center shadow-lg backdrop-blur-md"
+                      className="border border-white/10 bg-white/5 hover:bg-white/10 hover:border-white/20 hover:scale-[1.02] active:scale-[0.98] transition-all text-foreground font-bold flex-1 sm:w-auto h-11 sm:h-10 text-[11px] sm:text-sm px-2.5 sm:px-5 text-center shadow-lg backdrop-blur-md tracking-tight"
                     >
                       <Link to="/auth" search={{ mode: "signin" }}>
-                        I already have an account
+                        I have an account
                       </Link>
                     </Button>
                   </>
