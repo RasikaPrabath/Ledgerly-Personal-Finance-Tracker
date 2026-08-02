@@ -185,10 +185,10 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
                       <button
-                        className="flex items-center gap-2.5 px-2.5 py-1.5 rounded-full bg-secondary/50 hover:bg-secondary/80 border border-border/50 hover:border-primary/40 transition-all duration-200 shadow-sm group focus:outline-none focus:ring-2 focus:ring-primary/20"
+                        className="flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-card/80 hover:bg-card border border-border/60 hover:border-primary/40 transition-all duration-200 shadow-md group focus:outline-none focus:ring-2 focus:ring-primary/20"
                         title="User Profile & Settings"
                       >
-                        <div className="relative size-7 rounded-full overflow-hidden ring-2 ring-primary/30 group-hover:ring-primary/60 transition-all shrink-0">
+                        <div className="relative size-8 rounded-full overflow-hidden ring-2 ring-primary/40 group-hover:ring-primary/80 transition-all shrink-0">
                           {avatarUrl ? (
                             <img
                               src={avatarUrl}
@@ -196,17 +196,22 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
                               className="size-full object-cover"
                             />
                           ) : (
-                            <div className="size-full bg-primary/20 text-primary flex items-center justify-center font-bold text-xs uppercase">
+                            <div className="size-full bg-primary/20 text-primary flex items-center justify-center font-black text-xs uppercase">
                               {user.email ? user.email.charAt(0) : "U"}
                             </div>
                           )}
-                          <span className="absolute bottom-0 right-0 size-2 rounded-full bg-emerald-500 ring-1 ring-background" />
+                          <span className="absolute bottom-0 right-0 size-2.5 rounded-full bg-emerald-500 ring-2 ring-background animate-pulse" />
                         </div>
-                        <div className="hidden sm:flex flex-col text-left">
-                          <span className="text-xs font-bold text-foreground leading-none truncate max-w-[110px]">
-                            {user.user_metadata?.["display_name"] || user.email?.split("@")[0] || "Account"}
-                          </span>
-                          <span className="text-[10px] text-muted-foreground font-medium leading-tight truncate max-w-[110px]">
+                        <div className="flex flex-col text-left pr-0.5">
+                          <div className="flex items-center gap-1.5">
+                            <span className="text-xs font-extrabold text-foreground leading-none truncate max-w-[120px]">
+                              {user.user_metadata?.["display_name"] || user.email?.split("@")[0] || "Account"}
+                            </span>
+                            <span className="inline-flex items-center px-1.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 shrink-0">
+                              PRO
+                            </span>
+                          </div>
+                          <span className="text-[10px] text-muted-foreground font-semibold leading-tight truncate max-w-[130px] mt-0.5">
                             {user.email}
                           </span>
                         </div>
