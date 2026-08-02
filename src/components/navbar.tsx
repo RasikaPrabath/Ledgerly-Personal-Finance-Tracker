@@ -12,6 +12,11 @@ import {
   User as UserIcon,
   Menu,
   X,
+  ArrowLeftRight,
+  Target,
+  Repeat,
+  Upload,
+  Sparkles,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -30,7 +35,7 @@ const NAV_LINKS = [
   { label: "FAQ", href: "#faq" },
 ];
 
-export function Navbar() {
+export function Navbar({ isApp = false }: { isApp?: boolean }) {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
   const [scrolled, setScrolled] = useState(false);
@@ -92,30 +97,34 @@ export function Navbar() {
             </span>
           </a>
 
-          {/* Desktop Nav links */}
-          <div className="hidden md:flex items-center gap-2">
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                className="px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider text-muted-foreground hover:text-foreground hover:bg-white/5 transition-all duration-200"
-              >
-                {link.label}
-              </a>
-            ))}
-          </div>
+          {/* Desktop Nav links (Only shown on Landing page, not inside App) */}
+          {!isApp && (
+            <div className="hidden md:flex items-center gap-2">
+              {NAV_LINKS.map((link) => (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  className="px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider text-muted-foreground hover:text-foreground hover:bg-white/5 transition-all duration-200"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </div>
+          )}
 
           {/* Right side: Auth CTA + mobile hamburger */}
           <div className="flex items-center gap-2">
             {!loading &&
               (user ? (
                 <div className="flex items-center gap-2">
-                  <Link
-                    to="/dashboard"
-                    className="text-xs font-bold uppercase tracking-wider text-muted-foreground hover:text-foreground hover:bg-white/5 px-3 py-2 rounded-lg transition-all duration-200 hidden sm:inline-flex"
-                  >
-                    Dashboard
-                  </Link>
+                  {!isApp && (
+                    <Link
+                      to="/dashboard"
+                      className="text-xs font-bold uppercase tracking-wider text-muted-foreground hover:text-foreground hover:bg-white/5 px-3 py-2 rounded-lg transition-all duration-200 hidden sm:inline-flex"
+                    >
+                      Dashboard
+                    </Link>
+                  )}
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
                       <button
@@ -133,43 +142,99 @@ export function Navbar() {
                     </DropdownMenuTrigger>
                     <DropdownMenuContent
                       align="end"
-                      className="w-56 mt-2 bg-background border border-border/40 shadow-xl rounded-xl"
+                      className="w-56 mt-2 bg-background border border-border/40 shadow-xl rounded-xl p-1.5 space-y-0.5"
                     >
-                      <DropdownMenuLabel className="font-normal">
+                      <DropdownMenuLabel className="font-normal px-2.5 py-2">
                         <div className="flex flex-col space-y-1">
-                          <p className="text-xs font-medium leading-none text-muted-foreground">
+                          <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
                             Signed in as
                           </p>
-                          <p className="text-sm font-semibold leading-none text-foreground truncate">
+                          <p className="text-sm font-bold text-foreground truncate">
                             {user.email}
                           </p>
                         </div>
                       </DropdownMenuLabel>
-                      <DropdownMenuSeparator className="border-t border-border/30" />
+                      <DropdownMenuSeparator className="border-t border-border/30 my-1" />
+                      
                       <DropdownMenuItem
                         asChild
-                        className="focus:bg-white/5 cursor-pointer rounded-lg"
+                        className="focus:bg-white/5 cursor-pointer rounded-lg px-2.5 py-2 text-xs font-semibold"
                       >
                         <Link to="/dashboard" className="flex items-center w-full">
-                          <LayoutDashboard className="mr-2 size-4 text-muted-foreground" />
+                          <LayoutDashboard className="mr-2.5 size-4 text-muted-foreground" />
                           <span>Dashboard</span>
                         </Link>
                       </DropdownMenuItem>
+
+                      {/* App shortcuts inside the dropdown for easy mobile access */}
                       <DropdownMenuItem
                         asChild
-                        className="focus:bg-white/5 cursor-pointer rounded-lg"
+                        className="focus:bg-white/5 cursor-pointer rounded-lg px-2.5 py-2 text-xs font-semibold"
+                      >
+                        <Link to="/transactions" className="flex items-center w-full">
+                          <ArrowLeftRight className="mr-2.5 size-4 text-muted-foreground" />
+                          <span>Transactions</span>
+                        </Link>
+                      </DropdownMenuItem>
+
+                      <DropdownMenuItem
+                        asChild
+                        className="focus:bg-white/5 cursor-pointer rounded-lg px-2.5 py-2 text-xs font-semibold"
+                      >
+                        <Link to="/budgets" className="flex items-center w-full">
+                          <Target className="mr-2.5 size-4 text-muted-foreground" />
+                          <span>Budgets</span>
+                        </Link>
+                      </DropdownMenuItem>
+
+                      <DropdownMenuItem
+                        asChild
+                        className="focus:bg-white/5 cursor-pointer rounded-lg px-2.5 py-2 text-xs font-semibold"
+                      >
+                        <Link to="/recurring" className="flex items-center w-full">
+                          <Repeat className="mr-2.5 size-4 text-muted-foreground" />
+                          <span>Recurring Bills</span>
+                        </Link>
+                      </DropdownMenuItem>
+
+                      <DropdownMenuItem
+                        asChild
+                        className="focus:bg-white/5 cursor-pointer rounded-lg px-2.5 py-2 text-xs font-semibold"
+                      >
+                        <Link to="/import" className="flex items-center w-full">
+                          <Upload className="mr-2.5 size-4 text-muted-foreground" />
+                          <span>Import CSV</span>
+                        </Link>
+                      </DropdownMenuItem>
+
+                      <DropdownMenuItem
+                        asChild
+                        className="focus:bg-white/5 cursor-pointer rounded-lg px-2.5 py-2 text-xs font-semibold"
+                      >
+                        <Link to="/insights" className="flex items-center w-full">
+                          <Sparkles className="mr-2.5 size-4 text-muted-foreground" />
+                          <span>AI Insights</span>
+                        </Link>
+                      </DropdownMenuItem>
+
+                      <DropdownMenuSeparator className="border-t border-border/30 my-1" />
+
+                      <DropdownMenuItem
+                        asChild
+                        className="focus:bg-white/5 cursor-pointer rounded-lg px-2.5 py-2 text-xs font-semibold"
                       >
                         <Link to="/settings" className="flex items-center w-full">
-                          <Settings className="mr-2 size-4 text-muted-foreground" />
+                          <Settings className="mr-2.5 size-4 text-muted-foreground" />
                           <span>Settings</span>
                         </Link>
                       </DropdownMenuItem>
-                      <DropdownMenuSeparator className="border-t border-border/30" />
+
+                      <DropdownMenuSeparator className="border-t border-border/30 my-1" />
                       <DropdownMenuItem
                         onClick={() => supabase.auth.signOut()}
-                        className="focus:bg-destructive/10 focus:text-destructive text-destructive cursor-pointer rounded-lg"
+                        className="focus:bg-destructive/10 focus:text-destructive text-destructive cursor-pointer rounded-lg px-2.5 py-2 text-xs font-bold"
                       >
-                        <LogOut className="mr-2 size-4" />
+                        <LogOut className="mr-2.5 size-4" />
                         <span>Sign out</span>
                       </DropdownMenuItem>
                     </DropdownMenuContent>
@@ -228,14 +293,16 @@ export function Navbar() {
                 </div>
               ))}
 
-            {/* Mobile Hamburger button (only on small screens) */}
-            <button
-              className="md:hidden flex items-center justify-center size-9 rounded-xl bg-white/5 border border-white/10 text-muted-foreground hover:text-foreground hover:border-white/20 transition-all duration-200 focus:outline-none"
-              onClick={() => setMobileOpen((v) => !v)}
-              aria-label="Toggle navigation menu"
-            >
-              {mobileOpen ? <X className="size-4" /> : <Menu className="size-4" />}
-            </button>
+            {/* Mobile Hamburger button (only on Landing page, hidden in App) */}
+            {!isApp && (
+              <button
+                className="md:hidden flex items-center justify-center size-9 rounded-xl bg-white/5 border border-white/10 text-muted-foreground hover:text-foreground hover:border-white/20 transition-all duration-200 focus:outline-none"
+                onClick={() => setMobileOpen((v) => !v)}
+                aria-label="Toggle navigation menu"
+              >
+                {mobileOpen ? <X className="size-4" /> : <Menu className="size-4" />}
+              </button>
+            )}
           </div>
         </div>
 

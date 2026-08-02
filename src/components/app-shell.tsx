@@ -31,6 +31,13 @@ const NAV = [
   { to: "/settings", label: "Settings", icon: Settings },
 ] as const;
 
+const MOBILE_NAV = [
+  { to: "/dashboard", label: "Dashboard", icon: PieChart },
+  { to: "/transactions", label: "Transactions", icon: ArrowLeftRight },
+  { to: "/budgets", label: "Budgets", icon: Target },
+  { to: "/insights", label: "AI insights", icon: Sparkles },
+] as const;
+
 export function AppShell({
   title,
   description,
@@ -74,7 +81,7 @@ export function AppShell({
 
   return (
     <div className="min-h-screen flex flex-col grid-noise bg-[oklch(0.12_0.02_250)]">
-      <Navbar />
+      <Navbar isApp />
 
       <div className="flex-1 flex relative">
         {/* Desktop Floating Sidebar */}
@@ -165,7 +172,7 @@ export function AppShell({
 
       {/* Mobile Bottom Tab Bar */}
       <nav className="fixed bottom-0 left-0 right-0 z-50 h-16 glass-nav flex items-center justify-around px-2 pb-safe-bottom lg:hidden shadow-[0_-8px_24px_rgba(0,0,0,0.15)]">
-        {NAV.map((item) => (
+        {MOBILE_NAV.map((item) => (
           <Link
             key={item.to}
             to={item.to}
@@ -173,12 +180,8 @@ export function AppShell({
             activeProps={{ className: "text-primary font-medium" }}
           >
             <item.icon className="size-5" />
-            <span className="text-[9px] mt-1 font-medium tracking-tight truncate max-w-[64px]">
-              {item.label === "Import CSV"
-                ? "Import"
-                : item.label === "AI insights"
-                  ? "Insights"
-                  : item.label}
+            <span className="text-[10px] mt-1 font-medium tracking-tight truncate max-w-[64px]">
+              {item.label === "AI insights" ? "Insights" : item.label}
             </span>
           </Link>
         ))}
