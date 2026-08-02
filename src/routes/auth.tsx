@@ -64,12 +64,17 @@ function AuthPage() {
   const [checkEmail, setCheckEmail] = useState(false);
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => {
+    supabase.auth.getSession().then(({ data, error }) => {
+      if (error) {
+        // Clear stale/corrupted local storage tokens
+        supabase.auth.signOut();
+        return;
+      }
       if (data.session?.user) {
         window.location.href = "/dashboard";
       }
-    }).catch((err) => {
-      console.warn("getSession error on auth:", err);
+    }).catch(() => {
+      supabase.auth.signOut();
     });
   }, []);
 
@@ -107,7 +112,7 @@ function AuthPage() {
         }
         await bootstrapUser({ data: { display_name: parsed.data.name || null } });
         queryClient.invalidateQueries();
-        router.navigate({ to: "/dashboard" });
+        window.location.href = "/dashboard";
       } else {
         const { error } = await supabase.auth.signInWithPassword({
           email: parsed.data.email,
@@ -116,10 +121,16 @@ function AuthPage() {
         if (error) throw error;
         await bootstrapUser({ data: {} });
         queryClient.invalidateQueries();
-        router.navigate({ to: "/dashboard" });
+        window.location.href = "/dashboard";
       }
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Something went wrong");
+      const msg = error instanceof Error ? error.message : "Something went wrong";
+      if (msg.toLowerCase().includes("already registered") || msg.toLowerCase().includes("already in use") || msg.toLowerCase().includes("already exists")) {
+        toast.error("Account already exists for this email. Switched to Sign In mode.");
+        setMode("signin");
+      } else {
+        toast.error(msg);
+      }
     } finally {
       setBusy(false);
     }
