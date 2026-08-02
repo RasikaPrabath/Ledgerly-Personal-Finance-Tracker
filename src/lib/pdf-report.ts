@@ -35,9 +35,14 @@ export function generateMonthlyPdfReport(data: TransactionReportData): void {
   const currency = data.currency || "LKR";
   const formattedMonth = monthLabel(data.month);
 
+  // Sort transactions in ascending date order (1st of month to end of month)
+  const sortedTransactions = [...data.transactions].sort((a, b) =>
+    a.occurred_on.localeCompare(b.occurred_on),
+  );
+
   // Calculations
-  const incomeTxns = data.transactions.filter((t) => t.type === "income");
-  const expenseTxns = data.transactions.filter((t) => t.type === "expense");
+  const incomeTxns = sortedTransactions.filter((t) => t.type === "income");
+  const expenseTxns = sortedTransactions.filter((t) => t.type === "expense");
   const totalIncome = incomeTxns.reduce((sum, t) => sum + t.amount, 0);
   const totalExpense = expenseTxns.reduce((sum, t) => sum + t.amount, 0);
   const netBalance = totalIncome - totalExpense;
@@ -210,7 +215,7 @@ export function generateMonthlyPdfReport(data: TransactionReportData): void {
     { date: string; income: number; expense: number; count: number }
   >();
 
-  for (const t of data.transactions) {
+  for (const t of sortedTransactions) {
     if (!dailySummaryMap.has(t.occurred_on)) {
       dailySummaryMap.set(t.occurred_on, { date: t.occurred_on, income: 0, expense: 0, count: 0 });
     }
@@ -221,7 +226,7 @@ export function generateMonthlyPdfReport(data: TransactionReportData): void {
   }
 
   const dailySummaryList = Array.from(dailySummaryMap.values()).sort((a, b) =>
-    b.date.localeCompare(a.date),
+    a.date.localeCompare(b.date),
   );
 
   const getFinalY = (pdfDoc: any, fallbackY: number): number => {
@@ -333,7 +338,7 @@ export function generateMonthlyPdfReport(data: TransactionReportData): void {
   doc.setFont("helvetica", "bold");
   doc.setFontSize(10);
   doc.setTextColor(darkSlate[0]!, darkSlate[1]!, darkSlate[2]!);
-  doc.text(`Detailed Transactions (${data.transactions.length} Records)`, 14, y);
+  doc.text(`Detailed Transactions (${sortedTransactions.length} Records)`, 14, y);
 
   y += 3;
 
@@ -341,7 +346,7 @@ export function generateMonthlyPdfReport(data: TransactionReportData): void {
     startY: y,
     margin: { left: 14, right: 14 },
     head: [["Date & Day", "Description / Note", "Category", "Type", "Amount"]],
-    body: data.transactions.map((t) => [
+    body: sortedTransactions.map((t) => [
       formatTxnDateWithDay(t.occurred_on),
       t.note || t.category_name || "Transaction",
       t.category_name || "Uncategorised",
