@@ -15,19 +15,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-} from "@/components/ui/alert-dialog";
 import { categoriesQuery, profileQuery } from "@/lib/queries";
-import { createCategory, deleteAllTransactions, deleteCategory, updateProfile } from "@/lib/finance.functions";
+import { createCategory, deleteCategory, updateProfile } from "@/lib/finance.functions";
 import { categoryInput, profileInput } from "@/lib/schemas";
 import { CURRENCIES } from "@/lib/money";
 
@@ -69,18 +58,6 @@ function SettingsPage() {
   const saveProfile = useServerFn(updateProfile);
   const addCategory = useServerFn(createCategory);
   const removeCategory = useServerFn(deleteCategory);
-
-  const clearAll = useServerFn(deleteAllTransactions);
-  const clearAllMutation = useMutation({
-    mutationFn: () => clearAll(),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["transactions"] });
-      queryClient.invalidateQueries({ queryKey: ["dashboard"] });
-      queryClient.invalidateQueries({ queryKey: ["budgets"] });
-      toast.success("All mock transactions cleared!");
-    },
-    onError: () => toast.error("Could not clear transactions"),
-  });
 
   const profileMutation = useMutation({
     mutationFn: async () => {
@@ -285,41 +262,6 @@ function SettingsPage() {
         {categories.length === 0 && (
           <p className="mt-4 text-sm text-muted-foreground">No categories yet.</p>
         )}
-      </section>
-
-      <section className="mt-6 rounded-2xl border border-destructive/30 bg-destructive/5 p-5">
-        <h2 className="font-bold text-destructive flex items-center gap-2">
-          <Trash2 className="size-4" /> Danger Zone — Clear Ledger Data
-        </h2>
-        <p className="text-xs text-muted-foreground mt-1 mb-4">
-          Wipe all demo/mock transactions from your account to start clean with your real financial data.
-        </p>
-        <AlertDialog>
-          <AlertDialogTrigger asChild>
-            <Button variant="destructive" className="font-bold gap-2">
-              <Trash2 className="size-4" /> Clear All Transactions
-            </Button>
-          </AlertDialogTrigger>
-          <AlertDialogContent className="sm:max-w-md">
-            <AlertDialogHeader>
-              <AlertDialogTitle className="text-lg font-extrabold text-foreground">
-                Clear All Mock Transactions?
-              </AlertDialogTitle>
-              <AlertDialogDescription className="text-xs text-muted-foreground font-medium">
-                This will permanently delete all mock transaction records from your account. This action cannot be undone.
-              </AlertDialogDescription>
-            </AlertDialogHeader>
-            <AlertDialogFooter className="gap-2 sm:gap-0">
-              <AlertDialogCancel>Cancel</AlertDialogCancel>
-              <AlertDialogAction
-                onClick={() => clearAllMutation.mutate()}
-                className="bg-destructive text-destructive-foreground hover:bg-destructive/90 font-bold"
-              >
-                Delete All Data
-              </AlertDialogAction>
-            </AlertDialogFooter>
-          </AlertDialogContent>
-        </AlertDialog>
       </section>
     </AppShell>
   );
