@@ -143,28 +143,29 @@ function AuthSync() {
     const { data } = supabase.auth.onAuthStateChange((event, session) => {
       const currentUserId = session?.user?.id ?? null;
 
-      // On initial run, set lastUserId and do nothing
       if (lastUserId === undefined) {
         lastUserId = currentUserId;
         return;
       }
 
-      // If user ID hasn't changed, skip to avoid redundant/race invalidations
-      if (currentUserId === lastUserId) {
+      if (currentUserId === lastUserId && event !== "SIGNED_OUT") {
         return;
       }
 
       lastUserId = currentUserId;
 
-      if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
+      if (event === "SIGNED_OUT" || !currentUserId) {
+        queryClient.clear();
+        router.navigate({ to: "/auth" });
+        return;
+      }
 
-      // Defer router invalidation to prevent conflicting with active transitions
-      setTimeout(() => {
-        router.invalidate();
-        if (event !== "SIGNED_OUT") {
-          queryClient.invalidateQueries();
-        }
-      }, 0);
+      if (event === "SIGNED_IN" || event === "USER_UPDATED") {
+        queryClient.invalidateQueries();
+        setTimeout(() => {
+          router.invalidate();
+        }, 0);
+      }
     });
     return () => data.subscription.unsubscribe();
   }, [router, queryClient]);

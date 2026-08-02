@@ -1,4 +1,4 @@
-import { createFileRoute, Outlet, redirect, Link, isRedirect } from "@tanstack/react-router";
+import { createFileRoute, Outlet, redirect, isRedirect } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 
 function AuthPendingFallback() {
@@ -21,12 +21,16 @@ function AuthErrorFallback({ error }: { error: Error }) {
         <p className="text-sm text-muted-foreground mt-2 mb-6">
           Your sign-in session could not be verified. Please sign in again.
         </p>
-        <Link
-          to="/auth"
-          className="inline-flex items-center justify-center rounded-xl bg-primary px-5 py-2.5 text-sm font-bold text-primary-foreground transition-all hover:scale-[1.02] active:scale-[0.98] shadow-md"
+        <a
+          href="/auth"
+          onClick={(e) => {
+            e.preventDefault();
+            window.location.href = "/auth";
+          }}
+          className="inline-flex items-center justify-center rounded-xl bg-primary px-5 py-2.5 text-sm font-bold text-primary-foreground transition-all hover:scale-[1.02] active:scale-[0.98] shadow-md cursor-pointer"
         >
           Go to Sign In
-        </Link>
+        </a>
       </div>
     </div>
   );
@@ -35,42 +39,53 @@ function AuthErrorFallback({ error }: { error: Error }) {
 export const Route = createFileRoute("/_authenticated")({
   ssr: false,
   beforeLoad: async () => {
+    let sessionUser = null;
     try {
-      // 1. Fast local session check
       const { data: sessionData } = await supabase.auth.getSession();
       if (sessionData.session?.user) {
-        return { user: sessionData.session.user };
+        sessionUser = sessionData.session.user;
       }
+    } catch {
+      // Ignore
+    }
 
-      // 2. Handle OAuth / hash callback briefly if present
-      if (typeof window !== "undefined") {
-        const hash = window.location.hash;
-        const search = window.location.search;
-        if (
-          hash.includes("access_token=") ||
-          hash.includes("id_token=") ||
-          hash.includes("error=") ||
-          search.includes("code=")
-        ) {
-          await new Promise((r) => setTimeout(r, 300));
+    if (sessionUser) {
+      return { user: sessionUser };
+    }
+
+    if (typeof window !== "undefined") {
+      const hash = window.location.hash;
+      const search = window.location.search;
+      if (
+        hash.includes("access_token=") ||
+        hash.includes("id_token=") ||
+        hash.includes("error=") ||
+        search.includes("code=")
+      ) {
+        await new Promise((r) => setTimeout(r, 300));
+        try {
           const { data: retrySession } = await supabase.auth.getSession();
           if (retrySession.session?.user) {
             return { user: retrySession.session.user };
           }
+        } catch {
+          // Ignore
         }
       }
+    }
 
-      // 3. Remote user check fallback
+    try {
       const { data: userData } = await supabase.auth.getUser();
       if (userData?.user) {
         return { user: userData.user };
       }
     } catch (err) {
       if (isRedirect(err)) throw err;
-      console.error("[Auth beforeLoad exception]", err);
     }
 
-    // 4. Redirect unauthenticated users cleanly to /auth
+    if (typeof window !== "undefined") {
+      window.location.href = "/auth";
+    }
     throw redirect({ to: "/auth" });
   },
   pendingComponent: AuthPendingFallback,
