@@ -7,10 +7,7 @@ import { toast } from "sonner";
 import { AppShell } from "@/components/app-shell";
 import { MonthPicker } from "@/components/month-picker";
 import { EmptyState } from "@/components/stat-card";
-import {
-  TransactionDialog,
-  type EditableTransaction,
-} from "@/components/transaction-dialog";
+import { TransactionDialog, type EditableTransaction } from "@/components/transaction-dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {

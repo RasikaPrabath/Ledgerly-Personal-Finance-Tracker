@@ -53,7 +53,9 @@ export const generateMonthlySummary = createServerFn({ method: "POST" })
       const byCat: Record<string, number> = {};
       for (const t of slice) {
         if (t.type !== "expense") continue;
-        const key = t.category_id ? (catName.get(t.category_id) ?? "Uncategorised") : "Uncategorised";
+        const key = t.category_id
+          ? (catName.get(t.category_id) ?? "Uncategorised")
+          : "Uncategorised";
         byCat[key] = (byCat[key] ?? 0) + t.amount;
       }
       return {
@@ -95,10 +97,12 @@ export const generateMonthlySummary = createServerFn({ method: "POST" })
       ].join("\n"),
     });
 
-    const { error } = await context.supabase.from("ai_summaries").upsert(
-      { user_id: context.userId, month, content: text, model: MODEL },
-      { onConflict: "user_id,month" },
-    );
+    const { error } = await context.supabase
+      .from("ai_summaries")
+      .upsert(
+        { user_id: context.userId, month, content: text, model: MODEL },
+        { onConflict: "user_id,month" },
+      );
     if (error) throw new Error(error.message);
 
     return { month, content: text };

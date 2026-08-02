@@ -16,7 +16,8 @@ export function Footer() {
               <span className="font-bold tracking-tight text-foreground">Ledgerly</span>
             </Link>
             <p className="mt-4 text-sm text-muted-foreground max-w-sm leading-relaxed">
-              Open-source, self-hosted friendly personal finance engine designed to let you see your habits without sacrificing your data privacy.
+              Open-source, self-hosted friendly personal finance engine designed to let you see your
+              habits without sacrificing your data privacy.
             </p>
             <div className="mt-6 flex gap-4">
               <a href="#" className="text-muted-foreground hover:text-foreground transition-colors">
@@ -36,52 +37,116 @@ export function Footer() {
             <h3 className="text-sm font-bold uppercase tracking-wider text-foreground">Product</h3>
             <ul className="mt-4 space-y-2.5">
               <li>
-                <a href="#features" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Features</a>
+                <a
+                  href="#features"
+                  className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  Features
+                </a>
               </li>
               <li>
-                <a href="#pricing" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Pricing</a>
+                <a
+                  href="#pricing"
+                  className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  Pricing
+                </a>
               </li>
               <li>
-                <a href="#" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Changelog</a>
+                <a
+                  href="#"
+                  className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  Changelog
+                </a>
               </li>
               <li>
-                <a href="#" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Roadmap</a>
+                <a
+                  href="#"
+                  className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  Roadmap
+                </a>
               </li>
             </ul>
           </div>
 
           <div>
-            <h3 className="text-sm font-bold uppercase tracking-wider text-foreground">Resources</h3>
+            <h3 className="text-sm font-bold uppercase tracking-wider text-foreground">
+              Resources
+            </h3>
             <ul className="mt-4 space-y-2.5">
               <li>
-                <a href="#" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Documentation</a>
+                <a
+                  href="#"
+                  className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  Documentation
+                </a>
               </li>
               <li>
-                <a href="#" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Self-Hosting</a>
+                <a
+                  href="#"
+                  className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  Self-Hosting
+                </a>
               </li>
               <li>
-                <a href="#" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Privacy Policy</a>
+                <a
+                  href="#"
+                  className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  Privacy Policy
+                </a>
               </li>
               <li>
-                <a href="#" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Terms of Service</a>
+                <a
+                  href="#"
+                  className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  Terms of Service
+                </a>
               </li>
             </ul>
           </div>
 
           <div>
-            <h3 className="text-sm font-bold uppercase tracking-wider text-foreground">Developers</h3>
+            <h3 className="text-sm font-bold uppercase tracking-wider text-foreground">
+              Developers
+            </h3>
             <ul className="mt-4 space-y-2.5">
               <li>
-                <a href="#" className="text-sm text-muted-foreground hover:text-foreground transition-colors">GitHub Repository</a>
+                <a
+                  href="#"
+                  className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  GitHub Repository
+                </a>
               </li>
               <li>
-                <a href="#" className="text-sm text-muted-foreground hover:text-foreground transition-colors">API References</a>
+                <a
+                  href="#"
+                  className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  API References
+                </a>
               </li>
               <li>
-                <a href="#" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Issue Tracker</a>
+                <a
+                  href="#"
+                  className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  Issue Tracker
+                </a>
               </li>
               <li>
-                <a href="#" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Contributors</a>
+                <a
+                  href="#"
+                  className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  Contributors
+                </a>
               </li>
             </ul>
           </div>
@@ -91,9 +156,15 @@ export function Footer() {
         <div className="mt-12 pt-8 border-t border-border/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
           <p>© {new Date().getFullYear()} Ledgerly. Released under the MIT License.</p>
           <div className="flex gap-4">
-            <a href="#" className="hover:underline">Privacy</a>
-            <a href="#" className="hover:underline">Terms</a>
-            <a href="#" className="hover:underline">Cookies</a>
+            <a href="#" className="hover:underline">
+              Privacy
+            </a>
+            <a href="#" className="hover:underline">
+              Terms
+            </a>
+            <a href="#" className="hover:underline">
+              Cookies
+            </a>
           </div>
         </div>
       </div>

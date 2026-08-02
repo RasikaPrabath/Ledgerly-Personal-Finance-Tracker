@@ -34,7 +34,8 @@ export const Route = createFileRoute("/_authenticated/recurring")({
       { title: "Recurring — Ledgerly" },
       {
         name: "description",
-        content: "Rent, salary and subscriptions post themselves on schedule so your ledger stays complete.",
+        content:
+          "Rent, salary and subscriptions post themselves on schedule so your ledger stays complete.",
       },
       { property: "og:title", content: "Recurring — Ledgerly" },
       { property: "og:description", content: "Automatic weekly, monthly and yearly transactions." },
@@ -135,7 +136,11 @@ function RecurringPage() {
       title="Recurring"
       description="Bills and income that repeat. Ledgerly posts them automatically when they fall due."
       actions={
-        <Button variant="secondary" onClick={() => runMutation.mutate()} disabled={runMutation.isPending}>
+        <Button
+          variant="secondary"
+          onClick={() => runMutation.mutate()}
+          disabled={runMutation.isPending}
+        >
           <Play className="size-4" /> Run due now
         </Button>
       }

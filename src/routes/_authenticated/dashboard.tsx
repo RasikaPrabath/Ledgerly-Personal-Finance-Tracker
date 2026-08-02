@@ -34,10 +34,14 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
       { title: "Dashboard — Ledgerly" },
       {
         name: "description",
-        content: "Your monthly income, spending, category breakdown and budget progress at a glance.",
+        content:
+          "Your monthly income, spending, category breakdown and budget progress at a glance.",
       },
       { property: "og:title", content: "Dashboard — Ledgerly" },
-      { property: "og:description", content: "Monthly cash flow, category split and budget progress." },
+      {
+        property: "og:description",
+        content: "Monthly cash flow, category split and budget progress.",
+      },
     ],
   }),
   component: DashboardPage,
@@ -52,10 +56,15 @@ const ChartTooltip = ({ active, payload, label, currency }: any) => {
           {payload.map((pld: any) => (
             <p key={pld.name || pld.dataKey} className="flex items-center justify-between gap-4">
               <span className="flex items-center gap-1.5 text-muted-foreground font-medium">
-                <span className="size-2 rounded-full inline-block" style={{ backgroundColor: pld.color || pld.fill }} />
+                <span
+                  className="size-2 rounded-full inline-block"
+                  style={{ backgroundColor: pld.color || pld.fill }}
+                />
                 <span>{pld.name || "Amount"}:</span>
               </span>
-              <span className="text-foreground tabular font-bold">{formatMoney(pld.value, currency)}</span>
+              <span className="text-foreground tabular font-bold">
+                {formatMoney(pld.value, currency)}
+              </span>
             </p>
           ))}
         </div>
@@ -105,7 +114,10 @@ function DashboardPage() {
       actions={
         <>
           <MonthPicker value={month} onChange={setMonth} />
-          <Button onClick={() => setDialogOpen(true)} className="hover:scale-[1.02] active:scale-[0.98] transition-all">
+          <Button
+            onClick={() => setDialogOpen(true)}
+            className="hover:scale-[1.02] active:scale-[0.98] transition-all"
+          >
             <Plus className="size-4" /> Add
           </Button>
         </>
@@ -117,10 +129,13 @@ function DashboardPage() {
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <h2 className="text-lg font-extrabold tracking-tight flex items-center gap-2 text-foreground">
-              <Sparkles className="size-5 text-primary animate-pulse" /> Welcome to your Ledger Console, {profile?.display_name ?? "User"}!
+              <Sparkles className="size-5 text-primary animate-pulse" /> Welcome to your Ledger
+              Console, {profile?.display_name ?? "User"}!
             </h2>
             <p className="text-xs sm:text-sm text-muted-foreground mt-2 max-w-2xl leading-relaxed font-medium">
-              Track budgets, analyze recurring bills, and view real-time insights of your cash-flow habits. Need to add a new transaction? Click the <strong>Add</strong> button on the top right.
+              Track budgets, analyze recurring bills, and view real-time insights of your cash-flow
+              habits. Need to add a new transaction? Click the <strong>Add</strong> button on the
+              top right.
             </p>
           </div>
           <div className="flex items-center gap-2 shrink-0">
@@ -166,28 +181,42 @@ function DashboardPage() {
         <section className="glass-card p-6 rounded-2xl relative overflow-hidden lg:col-span-2">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_-20%,oklch(0.78_0.15_162_/_0.03),transparent_50%)]" />
           <div className="mb-4">
-            <h2 className="text-base font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/80">Six-month cash flow</h2>
-            <p className="text-xs text-muted-foreground mt-1 font-medium">Your income, expenses &amp; net savings across the last 6 months</p>
+            <h2 className="text-base font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/80">
+              Six-month cash flow
+            </h2>
+            <p className="text-xs text-muted-foreground mt-1 font-medium">
+              Your income, expenses &amp; net savings across the last 6 months
+            </p>
           </div>
           <div className="mt-4 h-72">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={trend} margin={{ left: -10, right: 8, top: 8 }}>
                 <defs>
                   <linearGradient id="colorIncome" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="var(--chart-1)" stopOpacity={0.2}/>
-                    <stop offset="95%" stopColor="var(--chart-1)" stopOpacity={0}/>
+                    <stop offset="5%" stopColor="var(--chart-1)" stopOpacity={0.2} />
+                    <stop offset="95%" stopColor="var(--chart-1)" stopOpacity={0} />
                   </linearGradient>
                   <linearGradient id="colorExpense" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="var(--chart-2)" stopOpacity={0.2}/>
-                    <stop offset="95%" stopColor="var(--chart-2)" stopOpacity={0}/>
+                    <stop offset="5%" stopColor="var(--chart-2)" stopOpacity={0.2} />
+                    <stop offset="95%" stopColor="var(--chart-2)" stopOpacity={0} />
                   </linearGradient>
                   <linearGradient id="colorNet" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="var(--chart-3)" stopOpacity={0.15}/>
-                    <stop offset="95%" stopColor="var(--chart-3)" stopOpacity={0}/>
+                    <stop offset="5%" stopColor="var(--chart-3)" stopOpacity={0.15} />
+                    <stop offset="95%" stopColor="var(--chart-3)" stopOpacity={0} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" opacity={0.25} vertical={false} />
-                <XAxis dataKey="label" stroke="var(--muted-foreground)" fontSize={11} tickLine={false} />
+                <CartesianGrid
+                  stroke="var(--border)"
+                  strokeDasharray="3 3"
+                  opacity={0.25}
+                  vertical={false}
+                />
+                <XAxis
+                  dataKey="label"
+                  stroke="var(--muted-foreground)"
+                  fontSize={11}
+                  tickLine={false}
+                />
                 <YAxis
                   stroke="var(--muted-foreground)"
                   fontSize={11}
@@ -197,9 +226,30 @@ function DashboardPage() {
                 />
                 <Tooltip content={<ChartTooltip currency={currency} />} />
                 <Legend iconType="circle" iconSize={8} />
-                <Area type="monotone" dataKey="income" stroke="var(--chart-1)" strokeWidth={2.5} fillOpacity={1} fill="url(#colorIncome)" />
-                <Area type="monotone" dataKey="expense" stroke="var(--chart-2)" strokeWidth={2.5} fillOpacity={1} fill="url(#colorExpense)" />
-                <Area type="monotone" dataKey="net" stroke="var(--chart-3)" strokeWidth={2.5} fillOpacity={1} fill="url(#colorNet)" />
+                <Area
+                  type="monotone"
+                  dataKey="income"
+                  stroke="var(--chart-1)"
+                  strokeWidth={2.5}
+                  fillOpacity={1}
+                  fill="url(#colorIncome)"
+                />
+                <Area
+                  type="monotone"
+                  dataKey="expense"
+                  stroke="var(--chart-2)"
+                  strokeWidth={2.5}
+                  fillOpacity={1}
+                  fill="url(#colorExpense)"
+                />
+                <Area
+                  type="monotone"
+                  dataKey="net"
+                  stroke="var(--chart-3)"
+                  strokeWidth={2.5}
+                  fillOpacity={1}
+                  fill="url(#colorNet)"
+                />
               </AreaChart>
             </ResponsiveContainer>
           </div>
@@ -208,8 +258,12 @@ function DashboardPage() {
         <section className="glass-card p-6 rounded-2xl relative overflow-hidden">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_-20%,oklch(0.72_0.13_232_/_0.03),transparent_50%)]" />
           <div className="mb-4">
-            <h2 className="text-base font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/80">Where it went</h2>
-            <p className="text-xs text-muted-foreground mt-1 font-medium">Spending breakdown by category for this month</p>
+            <h2 className="text-base font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/80">
+              Where it went
+            </h2>
+            <p className="text-xs text-muted-foreground mt-1 font-medium">
+              Spending breakdown by category for this month
+            </p>
           </div>
           {data?.breakdown.length ? (
             <div className="mt-4 h-72">
@@ -224,7 +278,12 @@ function DashboardPage() {
                     paddingAngle={3}
                   >
                     {data.breakdown.map((slice) => (
-                      <Cell key={slice.id} fill={slice.color} stroke="oklch(0.215 0.021 252)" strokeWidth={2} />
+                      <Cell
+                        key={slice.id}
+                        fill={slice.color}
+                        stroke="oklch(0.215 0.021 252)"
+                        strokeWidth={2}
+                      />
                     ))}
                   </Pie>
                   <Tooltip content={<ChartTooltip currency={currency} />} />
@@ -246,24 +305,38 @@ function DashboardPage() {
         <section className="glass-card p-6 rounded-2xl relative overflow-hidden">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_-20%,oklch(0.78_0.15_162_/_0.03),transparent_50%)]" />
           <div className="mb-4">
-            <h2 className="text-base font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/80">Income vs expense</h2>
-            <p className="text-xs text-muted-foreground mt-1 font-medium">Monthly side-by-side comparison — green is money in, orange is money out</p>
+            <h2 className="text-base font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/80">
+              Income vs expense
+            </h2>
+            <p className="text-xs text-muted-foreground mt-1 font-medium">
+              Monthly side-by-side comparison — green is money in, orange is money out
+            </p>
           </div>
           <div className="mt-4 h-64">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={trend} margin={{ left: -10, right: 8, top: 8 }}>
                 <defs>
                   <linearGradient id="barIncome" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="var(--chart-1)" stopOpacity={1}/>
-                    <stop offset="100%" stopColor="var(--chart-1)" stopOpacity={0.6}/>
+                    <stop offset="0%" stopColor="var(--chart-1)" stopOpacity={1} />
+                    <stop offset="100%" stopColor="var(--chart-1)" stopOpacity={0.6} />
                   </linearGradient>
                   <linearGradient id="barExpense" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="var(--chart-2)" stopOpacity={1}/>
-                    <stop offset="100%" stopColor="var(--chart-2)" stopOpacity={0.6}/>
+                    <stop offset="0%" stopColor="var(--chart-2)" stopOpacity={1} />
+                    <stop offset="100%" stopColor="var(--chart-2)" stopOpacity={0.6} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" opacity={0.25} vertical={false} />
-                <XAxis dataKey="label" stroke="var(--muted-foreground)" fontSize={11} tickLine={false} />
+                <CartesianGrid
+                  stroke="var(--border)"
+                  strokeDasharray="3 3"
+                  opacity={0.25}
+                  vertical={false}
+                />
+                <XAxis
+                  dataKey="label"
+                  stroke="var(--muted-foreground)"
+                  fontSize={11}
+                  tickLine={false}
+                />
                 <YAxis
                   stroke="var(--muted-foreground)"
                   fontSize={11}
@@ -283,8 +356,12 @@ function DashboardPage() {
         <section className="glass-card p-6 rounded-2xl relative overflow-hidden">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_-20%,oklch(0.82_0.15_82_/_0.03),transparent_50%)]" />
           <div className="mb-4">
-            <h2 className="text-base font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/80">Budget progress</h2>
-            <p className="text-xs text-muted-foreground mt-1 font-medium">Your monthly spending limits per category — bar turns red when exceeded</p>
+            <h2 className="text-base font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/80">
+              Budget progress
+            </h2>
+            <p className="text-xs text-muted-foreground mt-1 font-medium">
+              Your monthly spending limits per category — bar turns red when exceeded
+            </p>
           </div>
           {data?.budgetProgress.length ? (
             <ul className="space-y-3">
@@ -295,13 +372,32 @@ function DashboardPage() {
                     <div className="flex items-center justify-between text-sm font-semibold mb-2">
                       <span className="flex items-center gap-1.5">
                         {b.name}
-                        {pct >= 100 && <span className="text-[10px] font-bold text-destructive uppercase tracking-wider border border-destructive/30 bg-destructive/10 px-1.5 py-0.5 rounded-full">Over limit!</span>}
-                        {pct >= 80 && pct < 100 && <span className="text-[10px] font-bold text-warning uppercase tracking-wider border border-warning/30 bg-warning/10 px-1.5 py-0.5 rounded-full">Nearing limit</span>}
+                        {pct >= 100 && (
+                          <span className="text-[10px] font-bold text-destructive uppercase tracking-wider border border-destructive/30 bg-destructive/10 px-1.5 py-0.5 rounded-full">
+                            Over limit!
+                          </span>
+                        )}
+                        {pct >= 80 && pct < 100 && (
+                          <span className="text-[10px] font-bold text-warning uppercase tracking-wider border border-warning/30 bg-warning/10 px-1.5 py-0.5 rounded-full">
+                            Nearing limit
+                          </span>
+                        )}
                       </span>
                       <span className="tabular text-muted-foreground font-medium text-xs">
-                        <span className={pct >= 100 ? "text-destructive font-bold" : pct >= 80 ? "text-warning font-bold" : "text-primary font-bold"}>{formatCompact(b.spent, currency)}</span>
-                        {" "}<span className="text-muted-foreground">of</span>{" "}{formatCompact(b.limit_amount, currency)}
-                        {" "}·{" "}<span className="font-bold">{pct}%</span>
+                        <span
+                          className={
+                            pct >= 100
+                              ? "text-destructive font-bold"
+                              : pct >= 80
+                                ? "text-warning font-bold"
+                                : "text-primary font-bold"
+                          }
+                        >
+                          {formatCompact(b.spent, currency)}
+                        </span>{" "}
+                        <span className="text-muted-foreground">of</span>{" "}
+                        {formatCompact(b.limit_amount, currency)} ·{" "}
+                        <span className="font-bold">{pct}%</span>
                       </span>
                     </div>
                     <BudgetBar percent={pct} />
@@ -321,15 +417,23 @@ function DashboardPage() {
 
       <section className="mt-8">
         <div className="mb-4">
-          <h2 className="text-lg font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/90">Recent activity</h2>
-          <p className="text-xs text-muted-foreground mt-1 font-medium">Your latest transactions — green amounts are income, red are expenses. Click <strong className="text-foreground">Add</strong> to record a new one.</p>
+          <h2 className="text-lg font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/90">
+            Recent activity
+          </h2>
+          <p className="text-xs text-muted-foreground mt-1 font-medium">
+            Your latest transactions — green amounts are income, red are expenses. Click{" "}
+            <strong className="text-foreground">Add</strong> to record a new one.
+          </p>
         </div>
         {isPending ? (
           <p className="text-sm text-muted-foreground">Loading…</p>
         ) : data?.recent.length ? (
           <ul className="divide-y divide-border/10 overflow-hidden rounded-2xl border border-border/30 bg-card/45 backdrop-blur-md shadow-sm">
             {data.recent.map((t) => (
-              <li key={t.id} className="flex items-center justify-between gap-4 px-5 py-3.5 hover:bg-white/5 transition-colors">
+              <li
+                key={t.id}
+                className="flex items-center justify-between gap-4 px-5 py-3.5 hover:bg-white/5 transition-colors"
+              >
                 <div className="min-w-0">
                   <p className="truncate text-sm font-semibold">
                     {t.note || t.categoryName || "Transaction"}

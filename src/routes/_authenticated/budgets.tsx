@@ -152,7 +152,9 @@ function BudgetsPage() {
                       <Trash2 className="size-4 text-destructive" />
                     </Button>
                   </div>
-                  <div className="mt-4"><BudgetBar percent={pct} /></div>
+                  <div className="mt-4">
+                    <BudgetBar percent={pct} />
+                  </div>
                   <p
                     className={`mt-2 text-xs tabular ${
                       left < 0 ? "text-destructive" : "text-muted-foreground"

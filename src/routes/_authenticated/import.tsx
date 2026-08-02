@@ -33,10 +33,14 @@ export const Route = createFileRoute("/_authenticated/import")({
       { title: "Import CSV — Ledgerly" },
       {
         name: "description",
-        content: "Upload a bank statement CSV, map the columns once, and Ledgerly skips duplicates for you.",
+        content:
+          "Upload a bank statement CSV, map the columns once, and Ledgerly skips duplicates for you.",
       },
       { property: "og:title", content: "Import CSV — Ledgerly" },
-      { property: "og:description", content: "Bank statement import with column mapping and duplicate skipping." },
+      {
+        property: "og:description",
+        content: "Bank statement import with column mapping and duplicate skipping.",
+      },
     ],
   }),
   component: ImportPage,
@@ -137,36 +141,39 @@ function ImportPage() {
 
   const col = (name: string) => (name && name !== NONE ? headers.indexOf(name) : -1);
 
-  const parsedRows: { row: ImportRow | null; raw: string[]; problem?: string }[] = body.map((raw) => {
-    const dateRaw = raw[col(map.date)] ?? "";
-    const amountRaw = raw[col(map.amount)] ?? "";
-    const date = normaliseDate(dateRaw);
-    const amountNum = toNumber(amountRaw);
-    if (!date) return { row: null, raw, problem: "Unreadable date" };
-    if (amountNum === null || amountNum === 0) return { row: null, raw, problem: "Unreadable amount" };
+  const parsedRows: { row: ImportRow | null; raw: string[]; problem?: string }[] = body.map(
+    (raw) => {
+      const dateRaw = raw[col(map.date)] ?? "";
+      const amountRaw = raw[col(map.amount)] ?? "";
+      const date = normaliseDate(dateRaw);
+      const amountNum = toNumber(amountRaw);
+      if (!date) return { row: null, raw, problem: "Unreadable date" };
+      if (amountNum === null || amountNum === 0)
+        return { row: null, raw, problem: "Unreadable amount" };
 
-    const typeCell = (raw[col(map.type)] ?? "").toLowerCase();
-    const type =
-      typeCell.includes("credit") || typeCell.includes("income") || typeCell.includes("deposit")
-        ? "income"
-        : typeCell.includes("debit") || typeCell.includes("expense")
-          ? "expense"
-          : amountNum < 0
+      const typeCell = (raw[col(map.type)] ?? "").toLowerCase();
+      const type =
+        typeCell.includes("credit") || typeCell.includes("income") || typeCell.includes("deposit")
+          ? "income"
+          : typeCell.includes("debit") || typeCell.includes("expense")
             ? "expense"
-            : defaultType;
+            : amountNum < 0
+              ? "expense"
+              : defaultType;
 
-    const candidate = {
-      occurred_on: date,
-      amount: Math.abs(amountNum),
-      type,
-      note: (raw[col(map.note)] ?? "").slice(0, 300) || null,
-      category_name: (raw[col(map.category)] ?? "").slice(0, 40) || null,
-    };
-    const parsed = importRow.safeParse(candidate);
-    return parsed.success
-      ? { row: parsed.data, raw }
-      : { row: null, raw, problem: parsed.error.issues[0]?.message ?? "Invalid row" };
-  });
+      const candidate = {
+        occurred_on: date,
+        amount: Math.abs(amountNum),
+        type,
+        note: (raw[col(map.note)] ?? "").slice(0, 300) || null,
+        category_name: (raw[col(map.category)] ?? "").slice(0, 40) || null,
+      };
+      const parsed = importRow.safeParse(candidate);
+      return parsed.success
+        ? { row: parsed.data, raw }
+        : { row: null, raw, problem: parsed.error.issues[0]?.message ?? "Invalid row" };
+    },
+  );
 
   const valid = parsedRows.filter((r) => r.row).map((r) => r.row!) as ImportRow[];
   const invalidCount = parsedRows.length - valid.length;
@@ -186,11 +193,7 @@ function ImportPage() {
     onError: (e) => toast.error(e instanceof Error ? e.message : "Import failed"),
   });
 
-  const mapField = (
-    key: keyof typeof map,
-    label: string,
-    optional = false,
-  ) => (
+  const mapField = (key: keyof typeof map, label: string, optional = false) => (
     <div className="space-y-2">
       <Label>{label}</Label>
       <Select value={map[key] || NONE} onValueChange={(v) => setMap((m) => ({ ...m, [key]: v }))}>

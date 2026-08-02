@@ -18,7 +18,10 @@ export const categoriesQuery = () =>
   queryOptions({ queryKey: ["categories"], queryFn: () => listCategories() });
 
 export const dashboardQuery = (month: string) =>
-  queryOptions({ queryKey: ["dashboard", month], queryFn: () => getDashboard({ data: { month } }) });
+  queryOptions({
+    queryKey: ["dashboard", month],
+    queryFn: () => getDashboard({ data: { month } }),
+  });
 
 export const transactionsQuery = (filters: z.input<typeof transactionFilters>) =>
   queryOptions({

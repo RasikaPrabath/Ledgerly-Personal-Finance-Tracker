@@ -26,7 +26,8 @@ export const Route = createFileRoute("/_authenticated/settings")({
       { title: "Settings — Ledgerly" },
       {
         name: "description",
-        content: "Change your display name, currency, and manage the categories used across Ledgerly.",
+        content:
+          "Change your display name, currency, and manage the categories used across Ledgerly.",
       },
       { property: "og:title", content: "Settings — Ledgerly" },
       { property: "og:description", content: "Profile, currency and category management." },

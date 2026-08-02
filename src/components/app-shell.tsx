@@ -50,13 +50,15 @@ export function AppShell({
   useEffect(() => {
     supabase.auth.getSession().then(({ data: { session } }) => {
       const user = session?.user;
-      const url = user?.user_metadata?.['avatar_url'] || user?.user_metadata?.['picture'] || null;
+      const url = user?.user_metadata?.["avatar_url"] || user?.user_metadata?.["picture"] || null;
       setAvatarUrl(url);
     });
 
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
       const user = session?.user;
-      const url = user?.user_metadata?.['avatar_url'] || user?.user_metadata?.['picture'] || null;
+      const url = user?.user_metadata?.["avatar_url"] || user?.user_metadata?.["picture"] || null;
       setAvatarUrl(url);
     });
 
@@ -78,7 +80,7 @@ export function AppShell({
         {/* Desktop Floating Sidebar */}
         <aside
           className={cn(
-            "hidden lg:flex fixed top-[88px] bottom-4 left-4 z-40 w-64 flex-col rounded-2xl border border-border/40 bg-sidebar/55 backdrop-blur-xl p-4 shadow-xl transition-all"
+            "hidden lg:flex fixed top-[88px] bottom-4 left-4 z-40 w-64 flex-col rounded-2xl border border-border/40 bg-sidebar/55 backdrop-blur-xl p-4 shadow-xl transition-all",
           )}
           style={{ height: "calc(100vh - 110px)" }}
         >
@@ -97,7 +99,10 @@ export function AppShell({
                 key={item.to}
                 to={item.to}
                 className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-muted-foreground transition-all duration-200 hover:bg-sidebar-accent/50 hover:text-foreground"
-                activeProps={{ className: "bg-sidebar-accent/70 border-l-2 border-primary text-foreground font-medium" }}
+                activeProps={{
+                  className:
+                    "bg-sidebar-accent/70 border-l-2 border-primary text-foreground font-medium",
+                }}
               >
                 <item.icon className="size-4" />
                 {item.label}
@@ -114,11 +119,18 @@ export function AppShell({
                 </AvatarFallback>
               </Avatar>
               <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-medium">{profile?.display_name ?? "Your account"}</p>
+                <p className="truncate text-sm font-medium">
+                  {profile?.display_name ?? "Your account"}
+                </p>
                 <p className="text-xs text-muted-foreground">{profile?.currency ?? "LKR"}</p>
               </div>
             </div>
-            <Button variant="secondary" size="sm" className="mt-3 w-full bg-secondary/50 hover:bg-secondary border border-border/40 transition-colors" onClick={signOut}>
+            <Button
+              variant="secondary"
+              size="sm"
+              className="mt-3 w-full bg-secondary/50 hover:bg-secondary border border-border/40 transition-colors"
+              onClick={signOut}
+            >
               Sign out
             </Button>
           </div>
@@ -130,9 +142,13 @@ export function AppShell({
           <main className="flex-1 px-4 pb-28 pt-5 sm:px-6 lg:px-10 lg:py-8 lg:ml-72 ios-slide-in">
             <header className="mb-6 flex flex-wrap items-start justify-between gap-4">
               <div>
-                <h1 className="text-2xl font-bold tracking-tight sm:text-3xl bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/80">{title}</h1>
+                <h1 className="text-2xl font-bold tracking-tight sm:text-3xl bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/80">
+                  {title}
+                </h1>
                 {description && (
-                  <p className="mt-1 max-w-2xl text-xs sm:text-sm text-muted-foreground">{description}</p>
+                  <p className="mt-1 max-w-2xl text-xs sm:text-sm text-muted-foreground">
+                    {description}
+                  </p>
                 )}
               </div>
               {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
@@ -158,7 +174,11 @@ export function AppShell({
           >
             <item.icon className="size-5" />
             <span className="text-[9px] mt-1 font-medium tracking-tight truncate max-w-[64px]">
-              {item.label === "Import CSV" ? "Import" : item.label === "AI insights" ? "Insights" : item.label}
+              {item.label === "Import CSV"
+                ? "Import"
+                : item.label === "AI insights"
+                  ? "Insights"
+                  : item.label}
             </span>
           </Link>
         ))}

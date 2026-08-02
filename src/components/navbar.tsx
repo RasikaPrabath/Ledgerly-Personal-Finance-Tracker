@@ -47,7 +47,9 @@ export function Navbar() {
       setLoading(false);
     });
 
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
       setUser(session?.user ?? null);
       setLoading(false);
     });
@@ -65,7 +67,9 @@ export function Navbar() {
     } else {
       document.body.style.overflow = "";
     }
-    return () => { document.body.style.overflow = ""; };
+    return () => {
+      document.body.style.overflow = "";
+    };
   }, [mobileOpen]);
 
   return (
@@ -142,13 +146,19 @@ export function Navbar() {
                         </div>
                       </DropdownMenuLabel>
                       <DropdownMenuSeparator className="border-t border-border/30" />
-                      <DropdownMenuItem asChild className="focus:bg-white/5 cursor-pointer rounded-lg">
+                      <DropdownMenuItem
+                        asChild
+                        className="focus:bg-white/5 cursor-pointer rounded-lg"
+                      >
                         <Link to="/dashboard" className="flex items-center w-full">
                           <LayoutDashboard className="mr-2 size-4 text-muted-foreground" />
                           <span>Dashboard</span>
                         </Link>
                       </DropdownMenuItem>
-                      <DropdownMenuItem asChild className="focus:bg-white/5 cursor-pointer rounded-lg">
+                      <DropdownMenuItem
+                        asChild
+                        className="focus:bg-white/5 cursor-pointer rounded-lg"
+                      >
                         <Link to="/settings" className="flex items-center w-full">
                           <Settings className="mr-2 size-4 text-muted-foreground" />
                           <span>Settings</span>
@@ -191,13 +201,23 @@ export function Navbar() {
                         Welcome to Ledgerly
                       </DropdownMenuLabel>
                       <DropdownMenuSeparator className="border-t border-border/30" />
-                      <DropdownMenuItem asChild className="focus:bg-white/5 cursor-pointer rounded-lg">
-                        <Link to="/auth" search={{ mode: "signin" }} className="flex items-center w-full">
+                      <DropdownMenuItem
+                        asChild
+                        className="focus:bg-white/5 cursor-pointer rounded-lg"
+                      >
+                        <Link
+                          to="/auth"
+                          search={{ mode: "signin" }}
+                          className="flex items-center w-full"
+                        >
                           <LogIn className="mr-2 size-4 text-muted-foreground" />
                           <span>Sign in</span>
                         </Link>
                       </DropdownMenuItem>
-                      <DropdownMenuItem asChild className="focus:bg-white/5 cursor-pointer rounded-lg">
+                      <DropdownMenuItem
+                        asChild
+                        className="focus:bg-white/5 cursor-pointer rounded-lg"
+                      >
                         <Link to="/auth" className="flex items-center w-full">
                           <UserPlus className="mr-2 size-4 text-muted-foreground" />
                           <span>Get started</span>
@@ -237,8 +257,8 @@ export function Navbar() {
               </a>
             ))}
             <div className="mt-3 pt-3 border-t border-border/20 flex flex-col gap-2">
-              {!loading && (
-                user ? (
+              {!loading &&
+                (user ? (
                   <>
                     <Link
                       to="/dashboard"
@@ -257,7 +277,10 @@ export function Navbar() {
                       Settings
                     </Link>
                     <button
-                      onClick={() => { supabase.auth.signOut(); setMobileOpen(false); }}
+                      onClick={() => {
+                        supabase.auth.signOut();
+                        setMobileOpen(false);
+                      }}
                       className="flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-bold text-destructive hover:bg-destructive/10 transition-all text-left"
                     >
                       <LogOut className="size-4" />
@@ -266,7 +289,11 @@ export function Navbar() {
                   </>
                 ) : (
                   <>
-                    <Link to="/auth" search={{ mode: "signin" }} onClick={() => setMobileOpen(false)}>
+                    <Link
+                      to="/auth"
+                      search={{ mode: "signin" }}
+                      onClick={() => setMobileOpen(false)}
+                    >
                       <Button variant="secondary" className="w-full justify-start gap-2" size="sm">
                         <LogIn className="size-4" /> Sign in
                       </Button>
@@ -277,8 +304,7 @@ export function Navbar() {
                       </Button>
                     </Link>
                   </>
-                )
-              )}
+                ))}
             </div>
           </div>
         </div>

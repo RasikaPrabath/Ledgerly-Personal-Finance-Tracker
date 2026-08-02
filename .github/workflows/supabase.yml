@@ -1,11 +1,11 @@
 name: Supabase Migrations
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'supabase/migrations/**'
-      - '.github/workflows/supabase.yml'
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Type "run" to confirm migration'
+        required: true
 
 concurrency:
   group: supabase-migrations

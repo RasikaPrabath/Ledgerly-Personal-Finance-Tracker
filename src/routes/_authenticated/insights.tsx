@@ -18,10 +18,14 @@ export const Route = createFileRoute("/_authenticated/insights")({
       { title: "AI insights — Ledgerly" },
       {
         name: "description",
-        content: "Generate a plain-language monthly review of your spending habits with three concrete next steps.",
+        content:
+          "Generate a plain-language monthly review of your spending habits with three concrete next steps.",
       },
       { property: "og:title", content: "AI insights — Ledgerly" },
-      { property: "og:description", content: "An AI-written monthly money review with actionable next steps." },
+      {
+        property: "og:description",
+        content: "An AI-written monthly money review with actionable next steps.",
+      },
     ],
   }),
   component: InsightsPage,
@@ -45,7 +49,10 @@ function Markdown({ text }: { text: string }) {
           );
         if (line.startsWith("## "))
           return (
-            <h3 key={i} className="pt-3 text-sm font-semibold uppercase tracking-wider text-primary">
+            <h3
+              key={i}
+              className="pt-3 text-sm font-semibold uppercase tracking-wider text-primary"
+            >
               {line.slice(3)}
             </h3>
           );

@@ -44,7 +44,7 @@ export const bootstrapUser = createServerFn({ method: "POST" })
 export const getProfile = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
-    let { data, error } = await context.supabase
+    const { data, error } = await context.supabase
       .from("profiles")
       .select("id, display_name, currency")
       .eq("id", context.userId)
@@ -53,12 +53,15 @@ export const getProfile = createServerFn({ method: "GET" })
 
     if (!data) {
       const claims = context.claims as any;
-      let displayName = claims?.user_metadata?.['full_name'] || claims?.user_metadata?.['name'] || null;
+      let displayName =
+        claims?.user_metadata?.["full_name"] || claims?.user_metadata?.["name"] || null;
 
       if (!displayName) {
         try {
-          const { data: { user } } = await context.supabase.auth.getUser();
-          displayName = user?.user_metadata?.['full_name'] || user?.user_metadata?.['name'] || null;
+          const {
+            data: { user },
+          } = await context.supabase.auth.getUser();
+          displayName = user?.user_metadata?.["full_name"] || user?.user_metadata?.["name"] || null;
         } catch {
           // Ignore auth api fetch errors
         }
@@ -80,12 +83,15 @@ export const getProfile = createServerFn({ method: "GET" })
 
     if (data && !data.display_name) {
       const claims = context.claims as any;
-      let displayName = claims?.user_metadata?.['full_name'] || claims?.user_metadata?.['name'] || null;
+      let displayName =
+        claims?.user_metadata?.["full_name"] || claims?.user_metadata?.["name"] || null;
 
       if (!displayName) {
         try {
-          const { data: { user } } = await context.supabase.auth.getUser();
-          displayName = user?.user_metadata?.['full_name'] || user?.user_metadata?.['name'] || null;
+          const {
+            data: { user },
+          } = await context.supabase.auth.getUser();
+          displayName = user?.user_metadata?.["full_name"] || user?.user_metadata?.["name"] || null;
         } catch {
           // Ignore
         }
@@ -96,7 +102,7 @@ export const getProfile = createServerFn({ method: "GET" })
           .from("profiles")
           .update({ display_name: displayName })
           .eq("id", context.userId);
-        
+
         if (!updateError) {
           data.display_name = displayName;
         }
@@ -110,16 +116,14 @@ export const updateProfile = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d: unknown) => profileInput.parse(d))
   .handler(async ({ data, context }) => {
-    const { error } = await context.supabase
-      .from("profiles")
-      .upsert(
-        {
-          id: context.userId,
-          display_name: data.display_name ?? null,
-          currency: data.currency.toUpperCase(),
-        },
-        { onConflict: "id" },
-      );
+    const { error } = await context.supabase.from("profiles").upsert(
+      {
+        id: context.userId,
+        display_name: data.display_name ?? null,
+        currency: data.currency.toUpperCase(),
+      },
+      { onConflict: "id" },
+    );
     if (error) throw new Error(error.message);
     return { ok: true };
   });
@@ -176,7 +180,11 @@ export const listTransactions = createServerFn({ method: "GET" })
     if (data.search) query = query.ilike("note", `%${data.search}%`);
 
     const from = (data.page - 1) * data.pageSize;
-    const { data: rows, error, count } = await query
+    const {
+      data: rows,
+      error,
+      count,
+    } = await query
       .order("occurred_on", { ascending: false })
       .order("created_at", { ascending: false })
       .range(from, from + data.pageSize - 1);
@@ -242,7 +250,10 @@ export const listBudgets = createServerFn({ method: "GET" })
   .handler(async ({ data, context }) => {
     const month = monthStart(data.month);
     const [budgets, spend] = await Promise.all([
-      context.supabase.from("budgets").select("id, category_id, month, limit_amount").eq("month", month),
+      context.supabase
+        .from("budgets")
+        .select("id, category_id, month, limit_amount")
+        .eq("month", month),
       context.supabase
         .from("transactions")
         .select("category_id, amount")
@@ -485,7 +496,9 @@ export const getDashboard = createServerFn({ method: "GET" })
     const prevExpense = all
       .filter(
         (t) =>
-          t.type === "expense" && t.occurred_on >= prevMonth && t.occurred_on <= monthEnd(prevMonth),
+          t.type === "expense" &&
+          t.occurred_on >= prevMonth &&
+          t.occurred_on <= monthEnd(prevMonth),
       )
       .reduce((s, t) => s + t.amount, 0);
 

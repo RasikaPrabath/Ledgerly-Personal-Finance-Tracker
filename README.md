@@ -43,7 +43,6 @@ Interview එකේ අහන හැම ප්‍රශ්නයක්‌ටම 
 “Deployment දන්නවද?” -> Live URL එක සහ Docker File එක පෙන්නන්න.
 “Code Quality?” -> Unit Tests ටික පෙන්නන්න.
 
-
 💡🔥 Try කරන්න හොඳ Innovative Project Ideas 6ක්
 
 • Full-Stack E-Commerce Platform
@@ -59,9 +58,6 @@ Interview එකේ අහන හැම ප්‍රශ්නයක්‌ටම 
 
 ඔයා මේ වගේ Project එකක් පටන් ගන්න හිතන් ඉන්නවද?
 Comment කරන්න! 👇
-
-
-
 
 hoda projects ideas tikk denna me requremnt wlt glpenne
 
