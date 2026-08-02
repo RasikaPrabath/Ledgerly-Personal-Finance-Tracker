@@ -17,20 +17,28 @@ function AuthErrorFallback({ error }: { error: Error }) {
   return (
     <div className="min-h-screen flex items-center justify-center bg-background grid-noise text-foreground p-4">
       <div className="max-w-md w-full glass-card p-8 rounded-2xl border border-border/40 text-center shadow-2xl">
-        <h2 className="text-lg font-extrabold text-foreground">Session Error</h2>
+        <h2 className="text-lg font-extrabold text-foreground">Session Required</h2>
         <p className="text-sm text-muted-foreground mt-2 mb-6">
-          Your sign-in session could not be verified. Please sign in again.
+          Your sign-in session could not be verified or has expired. Please sign in to access your finance ledger.
         </p>
-        <a
-          href="/auth"
-          onClick={(e) => {
-            e.preventDefault();
-            window.location.href = "/auth";
-          }}
-          className="inline-flex items-center justify-center rounded-xl bg-primary px-5 py-2.5 text-sm font-bold text-primary-foreground transition-all hover:scale-[1.02] active:scale-[0.98] shadow-md cursor-pointer"
-        >
-          Go to Sign In
-        </a>
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-2">
+          <button
+            onClick={() => {
+              window.location.href = "/auth";
+            }}
+            className="w-full sm:w-auto inline-flex items-center justify-center rounded-xl bg-primary px-5 py-2.5 text-sm font-bold text-primary-foreground transition-all hover:scale-[1.02] active:scale-[0.98] shadow-md cursor-pointer"
+          >
+            Go to Sign In
+          </button>
+          <button
+            onClick={() => {
+              window.location.href = "/";
+            }}
+            className="w-full sm:w-auto inline-flex items-center justify-center rounded-xl border border-input bg-background px-5 py-2.5 text-sm font-bold text-foreground transition-all hover:bg-accent cursor-pointer"
+          >
+            Go Home
+          </button>
+        </div>
       </div>
     </div>
   );
@@ -83,9 +91,6 @@ export const Route = createFileRoute("/_authenticated")({
       if (isRedirect(err)) throw err;
     }
 
-    if (typeof window !== "undefined") {
-      window.location.href = "/auth";
-    }
     throw redirect({ to: "/auth" });
   },
   pendingComponent: AuthPendingFallback,

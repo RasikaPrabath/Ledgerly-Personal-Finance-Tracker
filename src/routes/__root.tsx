@@ -36,36 +36,42 @@ function NotFoundComponent() {
 }
 
 function ErrorComponent({ error }: { error: Error; reset: () => void }) {
-  console.error(error);
+  console.error("[Root Error Component]", error);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          This page didn't load
+    <div className="flex min-h-screen items-center justify-center bg-background grid-noise text-foreground p-4">
+      <div className="max-w-md w-full glass-card p-8 rounded-2xl border border-border/40 text-center shadow-2xl">
+        <h1 className="text-xl font-extrabold tracking-tight text-foreground">
+          Page Couldn't Load
         </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back home.
+        <p className="mt-2 text-sm text-muted-foreground font-medium">
+          Something went wrong loading this view. You can refresh or navigate directly below.
         </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-2">
+        <div className="mt-6 flex flex-col sm:flex-row flex-wrap justify-center gap-2">
           <button
             onClick={() => {
               window.location.reload();
             }}
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 cursor-pointer"
+            className="inline-flex items-center justify-center rounded-xl bg-primary px-4 py-2.5 text-xs font-bold text-primary-foreground transition-all hover:scale-[1.02] active:scale-[0.98] shadow-md cursor-pointer"
           >
-            Try again
+            Refresh Page
           </button>
-          <a
-            href="/"
-            onClick={(e) => {
-              e.preventDefault();
-              window.location.href = "/";
+          <button
+            onClick={() => {
+              window.location.href = window.location.origin + "/auth";
             }}
-            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent cursor-pointer"
+            className="inline-flex items-center justify-center rounded-xl border border-input bg-background px-4 py-2.5 text-xs font-bold text-foreground transition-all hover:bg-accent cursor-pointer"
           >
-            Go home
-          </a>
+            Sign In
+          </button>
+          <button
+            onClick={() => {
+              window.location.href = window.location.origin + "/";
+            }}
+            className="inline-flex items-center justify-center rounded-xl border border-input bg-background px-4 py-2.5 text-xs font-bold text-foreground transition-all hover:bg-accent cursor-pointer"
+          >
+            Go Home
+          </button>
         </div>
       </div>
     </div>
