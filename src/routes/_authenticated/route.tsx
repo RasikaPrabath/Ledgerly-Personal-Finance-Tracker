@@ -1,4 +1,5 @@
 import { createFileRoute, Outlet, redirect, isRedirect } from "@tanstack/react-router";
+import { useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
 
 function AuthPendingFallback() {
@@ -16,6 +17,38 @@ function AuthPendingFallback() {
 
 function AuthErrorFallback({ error }: { error: Error }) {
   console.error("[Auth Route Error]", error);
+
+  useEffect(() => {
+    if (
+      error &&
+      error.message &&
+      (error.message.includes("Failed to fetch dynamically imported module") ||
+        error.message.includes("dynamically imported module"))
+    ) {
+      const reloadKey = "ledgerly_chunk_reload_attempts";
+      try {
+        const attempts = parseInt(sessionStorage.getItem(reloadKey) || "0", 10);
+        if (attempts < 2) {
+          sessionStorage.setItem(reloadKey, (attempts + 1).toString());
+          console.warn(
+            "Chunk load failure detected. Reloading page automatically...",
+            attempts + 1,
+          );
+          window.location.reload();
+        } else {
+          console.error("Chunk load failure: Exceeded max reload attempts.");
+        }
+      } catch (e) {
+        window.location.reload();
+      }
+    } else {
+      try {
+        sessionStorage.removeItem("ledgerly_chunk_reload_attempts");
+      } catch {
+        // Ignore
+      }
+    }
+  }, [error]);
 
   const hasSession = (() => {
     if (typeof window === "undefined") return false;
