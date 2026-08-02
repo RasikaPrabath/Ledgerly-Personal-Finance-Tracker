@@ -16,6 +16,63 @@ function AuthPendingFallback() {
 
 function AuthErrorFallback({ error }: { error: Error }) {
   console.error("[Auth Route Error]", error);
+
+  const hasSession = (() => {
+    if (typeof window === "undefined") return false;
+    try {
+      const lsKeys = Object.keys(localStorage);
+      return lsKeys.some(
+        (k) => (k.startsWith("sb-") && k.endsWith("-auth-token")) || k === "supabase.auth.token",
+      );
+    } catch {
+      return false;
+    }
+  })();
+
+  const handleSignOut = async () => {
+    try {
+      await supabase.auth.signOut();
+    } catch {
+      // Ignore
+    }
+    window.location.href = "/auth";
+  };
+
+  if (hasSession) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-background grid-noise text-foreground p-4">
+        <div className="max-w-md w-full glass-card p-8 rounded-2xl border border-border/40 text-center shadow-2xl">
+          <h2 className="text-lg font-extrabold text-foreground">Something Went Wrong</h2>
+          <p className="text-sm text-muted-foreground mt-2 mb-6 leading-relaxed">
+            Ledgerly encountered an error loading your data. This can happen after a system update
+            or due to a temporary connection issue.
+          </p>
+          {error?.message && (
+            <div className="bg-destructive/10 border border-destructive/20 rounded-xl p-3 mb-6 text-left overflow-x-auto max-h-32">
+              <code className="text-xs font-mono text-destructive">{error.message}</code>
+            </div>
+          )}
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-2">
+            <button
+              onClick={() => {
+                window.location.reload();
+              }}
+              className="w-full sm:w-auto inline-flex items-center justify-center rounded-xl bg-primary px-5 py-2.5 text-sm font-bold text-primary-foreground transition-all hover:scale-[1.02] active:scale-[0.98] shadow-md cursor-pointer"
+            >
+              Refresh Page
+            </button>
+            <button
+              onClick={handleSignOut}
+              className="w-full sm:w-auto inline-flex items-center justify-center rounded-xl border border-input bg-background px-5 py-2.5 text-sm font-bold text-foreground transition-all hover:bg-accent cursor-pointer"
+            >
+              Sign Out & Reconnect
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen flex items-center justify-center bg-background grid-noise text-foreground p-4">
       <div className="max-w-md w-full glass-card p-8 rounded-2xl border border-border/40 text-center shadow-2xl">
