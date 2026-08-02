@@ -173,15 +173,6 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
             {!loading &&
               (user ? (
                 <div className="flex items-center gap-2">
-                  {!isApp && (
-                    <Link
-                      to="/dashboard"
-                      className="text-xs font-bold uppercase tracking-wider text-muted-foreground hover:text-foreground hover:bg-white/5 px-3 py-2 rounded-lg transition-all duration-200 hidden sm:inline-flex items-center gap-1.5"
-                    >
-                      <LayoutDashboard className="size-3.5 text-primary" />
-                      <span>Dashboard</span>
-                    </Link>
-                  )}
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
                       <button
@@ -200,18 +191,12 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
                               {user.email ? user.email.charAt(0) : "U"}
                             </div>
                           )}
-                          <span className="absolute bottom-0 right-0 size-2.5 rounded-full bg-emerald-500 ring-2 ring-background animate-pulse" />
                         </div>
                         <div className="flex flex-col text-left pr-0.5">
-                          <div className="flex items-center gap-1.5">
-                            <span className="text-xs font-extrabold text-foreground leading-none truncate max-w-[120px]">
-                              {user.user_metadata?.["display_name"] || user.email?.split("@")[0] || "Account"}
-                            </span>
-                            <span className="inline-flex items-center px-1.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 shrink-0">
-                              PRO
-                            </span>
-                          </div>
-                          <span className="text-[10px] text-muted-foreground font-semibold leading-tight truncate max-w-[130px] mt-0.5">
+                          <span className="text-xs font-extrabold text-foreground leading-none truncate max-w-[140px]">
+                            {user.user_metadata?.["display_name"] || user.email?.split("@")[0] || "Account"}
+                          </span>
+                          <span className="text-[10px] text-muted-foreground font-semibold leading-tight truncate max-w-[140px] mt-1">
                             {user.email}
                           </span>
                         </div>
