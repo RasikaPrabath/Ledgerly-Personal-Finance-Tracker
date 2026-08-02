@@ -102,7 +102,7 @@ function TransactionsPage() {
     setIsGeneratingPdf(true);
     try {
       const res = await queryClient.fetchQuery(
-        transactionsQuery({ month: targetMonth, page: 1, pageSize: 1000 }),
+        transactionsQuery({ month: targetMonth, page: 1, pageSize: 500 }),
       );
       if (!res?.rows || res.rows.length === 0) {
         toast.error(`No transactions found for ${monthLabel(targetMonth)}`);
