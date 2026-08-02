@@ -128,18 +128,27 @@ function AuthPage() {
   async function google() {
     setBusy(true);
     try {
+      const origin = typeof window !== "undefined" ? window.location.origin : "";
       const { data, error } = await supabase.auth.signInWithOAuth({
         provider: "google",
         options: {
-          redirectTo: `${window.location.origin}/dashboard`,
+          redirectTo: `${origin}/dashboard`,
           queryParams: {
             prompt: "select_account",
           },
         },
       });
       if (error) {
-        toast.error("Google sign-in failed. Try again.");
+        console.error("Google OAuth error:", error);
+        toast.error(error.message || "Google sign-in failed. Please check Supabase configuration.");
+        return;
       }
+      if (data?.url) {
+        window.location.href = data.url;
+      }
+    } catch (err) {
+      console.error("Google OAuth exception:", err);
+      toast.error(err instanceof Error ? err.message : "Google sign-in failed");
     } finally {
       setBusy(false);
     }
