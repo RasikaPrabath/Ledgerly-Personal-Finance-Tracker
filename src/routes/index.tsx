@@ -751,15 +751,24 @@ function Landing() {
               <p className="mt-4 text-muted-foreground max-w-lg mx-auto">
                 Join thousands who've already stopped wondering where their money went.
               </p>
-              <Button
-                asChild
-                size="lg"
-                className="mt-8 hover:scale-[1.03] active:scale-[0.98] transition-all px-10"
-              >
-                <Link to="/auth">
-                  Start for free — no card needed <ArrowRight className="ml-2 size-4" />
-                </Link>
-              </Button>
+              <div className="mt-8 inline-flex flex-col items-center">
+                <Button
+                  asChild
+                  size="lg"
+                  className="rounded-full bg-gradient-to-r from-primary via-emerald-400 to-chart-2 text-primary-foreground font-black text-sm sm:text-base px-8 sm:px-10 h-13 sm:h-14 shadow-[0_0_35px_rgba(34,211,238,0.3)] hover:shadow-[0_0_45px_rgba(52,211,153,0.5)] hover:scale-[1.04] active:scale-[0.98] transition-all duration-300 border border-white/20 group relative overflow-hidden"
+                >
+                  <Link to="/auth" className="flex items-center gap-2.5">
+                    <Sparkles className="size-4.5 text-primary-foreground animate-pulse shrink-0" />
+                    <span>Start tracking for free</span>
+                    <span className="grid size-6 place-items-center rounded-full bg-black/20 group-hover:translate-x-1 transition-transform duration-300">
+                      <ArrowRight className="size-3.5 text-white" />
+                    </span>
+                  </Link>
+                </Button>
+                <p className="mt-3 text-xs text-muted-foreground font-semibold flex items-center gap-1.5">
+                  <ShieldCheck className="size-3.5 text-primary" /> No credit card required · Setup in 30 seconds
+                </p>
+              </div>
             </div>
           </div>
         </section>
