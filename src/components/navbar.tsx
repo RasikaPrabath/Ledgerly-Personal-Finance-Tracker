@@ -292,7 +292,7 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
             {/* Mobile Hamburger button (only on Landing page, hidden in App) */}
             {!isApp && (
               <button
-                className="hidden flex items-center justify-center size-9 rounded-xl bg-white/5 border border-white/10 text-muted-foreground hover:text-foreground hover:border-white/20 transition-all duration-200 focus:outline-none"
+                className="flex sm:hidden items-center justify-center size-9 rounded-xl bg-white/5 border border-white/10 text-muted-foreground hover:text-foreground hover:border-white/20 transition-all duration-200 focus:outline-none"
                 onClick={() => setMobileOpen((v) => !v)}
                 aria-label="Toggle navigation menu"
               >

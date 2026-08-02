@@ -5,12 +5,18 @@ import { supabase } from "@/integrations/supabase/client";
 import {
   ArrowRight,
   BarChart3,
+  Check,
+  ChevronDown,
   FileSpreadsheet,
+  Github,
   Repeat,
   ShieldCheck,
   Sparkles,
   Target,
+  Twitter,
+  Users,
   Wallet,
+  Zap,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Navbar } from "@/components/navbar";
@@ -115,6 +121,94 @@ const checkSessionExists = () => {
     return false;
   }
 };
+
+const FAQS = [
+  {
+    q: "Is Ledgerly really free?",
+    a: "Yes. The Free plan has no time limit and includes unlimited transactions, 6 budget categories, CSV import, recurring rules, and 6-month trend charts. Pro adds AI reviews and more.",
+  },
+  {
+    q: "How does the AI monthly review work?",
+    a: "When you click 'Generate review', Ledgerly sends your real transaction data (no made-up numbers) to Google Gemini 3.6 Flash. The AI returns a personalised markdown report covering where your money went, how it compares to last month, your budget results, and 3 specific action items.",
+  },
+  {
+    q: "Is my financial data private?",
+    a: "Absolutely. Every database table has Row-Level Security enabled. This means your records are enforced at the database level to be readable only by you — not even other authenticated users can see them.",
+  },
+  {
+    q: "Can I import from any bank?",
+    a: "If your bank can export a CSV file (most can via internet banking), you can import it. Ledgerly lets you map any column layout to the required date, amount, and description fields.",
+  },
+  {
+    q: "What happens if I import the same CSV twice?",
+    a: "Nothing bad — Ledgerly generates a deduplication hash for every imported row. Re-importing the same file skips all existing rows and only inserts genuinely new ones.",
+  },
+  {
+    q: "What currencies are supported?",
+    a: "You can set your default currency to LKR, USD, EUR, GBP, INR, AUD, AED, or SGD from Settings. The currency symbol is used for all display formatting across the app.",
+  },
+  {
+    q: "How do recurring rules work?",
+    a: "You define a label, amount, frequency (weekly / monthly / yearly), and start date. Every time you open the Dashboard, Ledgerly materialises any overdue recurring entries as real transactions automatically. They're idempotent — no double-posting.",
+  },
+  {
+    q: "Can I use Ledgerly on mobile?",
+    a: "Yes. The app is fully responsive. On mobile it shows a bottom tab bar with all 7 pages. The landing page collapses to icon-only nav links on small screens.",
+  },
+];
+
+function FaqSection() {
+  const [open, setOpen] = useState<number | null>(null);
+
+  return (
+    <section id="faq" className="py-20 border-t border-white/5 relative overflow-hidden">
+      <div className="absolute top-1/2 left-0 -translate-y-1/2 w-64 h-64 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
+
+      <div className="max-w-3xl mx-auto">
+        <div className="text-center mb-12">
+          <div className="w-fit mx-auto inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-chart-5/30 bg-chart-5/10 text-chart-5 text-xs font-bold tracking-wider uppercase mb-4">
+            <ShieldCheck className="size-3.5" /> FAQ
+          </div>
+          <h2 className="text-3xl sm:text-4xl font-black tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground via-foreground to-foreground/80">
+            Questions & answers
+          </h2>
+          <p className="mt-4 text-muted-foreground text-sm sm:text-base max-w-xl mx-auto font-medium">
+            Everything you need to know before you start tracking.
+          </p>
+        </div>
+
+        <div className="space-y-3">
+          {FAQS.map((faq, i) => (
+            <div
+              key={i}
+              className="glass-card rounded-2xl border border-border/30 overflow-hidden transition-all duration-200 hover:border-border/50"
+            >
+              <button
+                onClick={() => setOpen(open === i ? null : i)}
+                className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left"
+                aria-expanded={open === i}
+              >
+                <span className="text-sm sm:text-base font-bold text-foreground leading-snug">
+                  {faq.q}
+                </span>
+                <ChevronDown
+                  className={`size-5 shrink-0 text-muted-foreground transition-transform duration-300 ${open === i ? "rotate-180 text-primary" : ""}`}
+                />
+              </button>
+              <div
+                className={`overflow-hidden transition-all duration-300 ease-in-out ${open === i ? "max-h-64 opacity-100" : "max-h-0 opacity-0"}`}
+              >
+                <p className="px-6 pb-5 text-sm text-muted-foreground leading-relaxed font-medium">
+                  {faq.a}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
 
 function Landing() {
   const router = useRouter();
@@ -448,6 +542,163 @@ function Landing() {
             ))}
           </div>
         </section>
+
+        {/* ─── PRICING ──────────────────────────────────────────────────── */}
+        <section id="pricing" className="py-20 border-t border-white/5 relative overflow-hidden">
+          {/* Ambient glows */}
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[60vw] h-64 bg-[radial-gradient(circle,oklch(0.78_0.15_162_/_0.08)_0%,transparent_70%)] blur-3xl pointer-events-none" />
+
+          <div className="text-center mb-14">
+            <div className="w-fit mx-auto inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-primary/30 bg-primary/10 text-primary text-xs font-bold tracking-wider uppercase mb-4">
+              <Wallet className="size-3.5" /> Simple Pricing
+            </div>
+            <h2 className="text-3xl sm:text-5xl font-black tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground via-foreground to-foreground/80">
+              Start free. Grow when ready.
+            </h2>
+            <p className="mt-4 text-muted-foreground text-sm sm:text-base max-w-xl mx-auto font-medium">
+              Every core feature is free forever. Pro unlocks AI insights and advanced analytics.
+            </p>
+          </div>
+
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 max-w-5xl mx-auto">
+            {/* Free */}
+            <div className="glass-card rounded-2xl border border-border/30 p-7 flex flex-col relative overflow-hidden hover:-translate-y-1 transition-all duration-300 shadow-lg">
+              <div className="absolute top-0 right-0 w-20 h-20 bg-chart-2/5 rounded-full blur-2xl pointer-events-none" />
+              <div className="mb-6">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-chart-2/30 bg-chart-2/10 text-chart-2 text-[10px] font-bold tracking-widest uppercase">
+                  Free
+                </span>
+                <p className="mt-4 text-4xl font-black tracking-tight text-foreground">$0<span className="text-base font-medium text-muted-foreground ml-1">/mo</span></p>
+                <p className="mt-2 text-sm text-muted-foreground font-medium">Perfect to get started</p>
+              </div>
+              <ul className="flex-1 space-y-3 mb-8">
+                {["Unlimited transactions", "6 budget categories", "CSV import", "Recurring rules", "6-month trend charts", "Community support"].map((f) => (
+                  <li key={f} className="flex items-center gap-2.5 text-sm font-semibold text-muted-foreground">
+                    <Check className="size-4 shrink-0 text-chart-2" />{f}
+                  </li>
+                ))}
+              </ul>
+              <Button asChild variant="secondary" className="w-full font-bold border border-border/40">
+                <Link to="/auth">Get started free</Link>
+              </Button>
+            </div>
+
+            {/* Pro — highlighted */}
+            <div className="glass-card rounded-2xl border border-primary/40 p-7 flex flex-col relative overflow-hidden hover:-translate-y-1 transition-all duration-300 shadow-2xl shadow-primary/10 ring-1 ring-primary/20">
+              <div className="absolute top-0 right-0 w-28 h-28 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
+              <div className="absolute -top-px left-1/2 -translate-x-1/2">
+                <span className="inline-flex items-center gap-1 px-3 py-1 rounded-b-lg bg-primary text-primary-foreground text-[10px] font-black tracking-widest uppercase shadow-lg">
+                  <Zap className="size-3" /> Most popular
+                </span>
+              </div>
+              <div className="mb-6 mt-4">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-primary/30 bg-primary/10 text-primary text-[10px] font-bold tracking-widest uppercase">
+                  Pro
+                </span>
+                <p className="mt-4 text-4xl font-black tracking-tight text-foreground">$6<span className="text-base font-medium text-muted-foreground ml-1">/mo</span></p>
+                <p className="mt-2 text-sm text-muted-foreground font-medium">Billed annually — $72/yr</p>
+              </div>
+              <ul className="flex-1 space-y-3 mb-8">
+                {["Everything in Free", "Unlimited categories", "AI monthly reviews", "12-month trend history", "Priority support", "Early access to new features"].map((f) => (
+                  <li key={f} className="flex items-center gap-2.5 text-sm font-semibold text-muted-foreground">
+                    <Check className="size-4 shrink-0 text-primary" />{f}
+                  </li>
+                ))}
+              </ul>
+              <Button asChild className="w-full font-bold hover:scale-[1.02] active:scale-[0.98] transition-all">
+                <Link to="/auth">Start Pro free trial</Link>
+              </Button>
+            </div>
+
+            {/* Team */}
+            <div className="glass-card rounded-2xl border border-border/30 p-7 flex flex-col relative overflow-hidden hover:-translate-y-1 transition-all duration-300 shadow-lg">
+              <div className="absolute top-0 right-0 w-20 h-20 bg-chart-5/5 rounded-full blur-2xl pointer-events-none" />
+              <div className="mb-6">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-chart-5/30 bg-chart-5/10 text-chart-5 text-[10px] font-bold tracking-widest uppercase">
+                  <Users className="size-3" /> Team
+                </span>
+                <p className="mt-4 text-4xl font-black tracking-tight text-foreground">$18<span className="text-base font-medium text-muted-foreground ml-1">/mo</span></p>
+                <p className="mt-2 text-sm text-muted-foreground font-medium">Up to 5 members</p>
+              </div>
+              <ul className="flex-1 space-y-3 mb-8">
+                {["Everything in Pro", "Shared household accounts", "Per-member budgets", "Admin controls", "Audit log", "Dedicated support"].map((f) => (
+                  <li key={f} className="flex items-center gap-2.5 text-sm font-semibold text-muted-foreground">
+                    <Check className="size-4 shrink-0 text-chart-5" />{f}
+                  </li>
+                ))}
+              </ul>
+              <Button asChild variant="secondary" className="w-full font-bold border border-border/40">
+                <Link to="/auth">Contact us</Link>
+              </Button>
+            </div>
+          </div>
+
+          <p className="text-center text-xs text-muted-foreground mt-8 font-semibold">
+            No credit card required for Free or Pro trial. Cancel anytime.
+          </p>
+        </section>
+
+        {/* ─── ABOUT ────────────────────────────────────────────────────── */}
+        <section id="about" className="py-20 border-t border-white/5 relative overflow-hidden">
+          <div className="absolute bottom-0 right-0 w-[40vw] h-[40vw] bg-[radial-gradient(circle,oklch(0.72_0.13_232_/_0.07)_0%,transparent_70%)] blur-[100px] pointer-events-none" />
+
+          <div className="grid gap-12 lg:grid-cols-2 items-center max-w-5xl mx-auto">
+            {/* Text */}
+            <div>
+              <div className="w-fit inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-chart-2/30 bg-chart-2/10 text-chart-2 text-xs font-bold tracking-wider uppercase mb-5">
+                <Users className="size-3.5" /> About Ledgerly
+              </div>
+              <h2 className="text-3xl sm:text-4xl font-black tracking-tight bg-clip-text text-transparent bg-gradient-to-br from-foreground via-foreground to-foreground/75 leading-tight">
+                Built for people who want to understand money, not fight it.
+              </h2>
+              <p className="mt-5 text-muted-foreground text-sm sm:text-base leading-relaxed font-medium">
+                Ledgerly started as a side project by a small team of engineers tired of spreadsheet
+                juggling and opaque banking apps. We believed personal finance should give you a
+                clear, honest picture — not anxiety.
+              </p>
+              <p className="mt-4 text-muted-foreground text-sm sm:text-base leading-relaxed font-medium">
+                Every feature is designed for one outcome: you finish the month knowing exactly what
+                happened to your money and with a concrete plan for next month.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-4">
+                <a
+                  href="https://github.com/RasikaPrabath/fullcycle-engineer"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-border/40 bg-white/5 text-sm font-bold text-muted-foreground hover:text-foreground hover:border-border/70 transition-all duration-200"
+                >
+                  <Github className="size-4" /> View on GitHub
+                </a>
+                <a
+                  href="https://twitter.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-border/40 bg-white/5 text-sm font-bold text-muted-foreground hover:text-foreground hover:border-border/70 transition-all duration-200"
+                >
+                  <Twitter className="size-4" /> Follow updates
+                </a>
+              </div>
+            </div>
+
+            {/* Stats grid */}
+            <div className="grid grid-cols-2 gap-4">
+              {[
+                { value: "100%", label: "Open source", color: "text-chart-2", border: "border-chart-2/20", bg: "bg-chart-2/5" },
+                { value: "6", label: "Core features", color: "text-primary", border: "border-primary/20", bg: "bg-primary/5" },
+                { value: "0", label: "Ads or tracking", color: "text-chart-5", border: "border-chart-5/20", bg: "bg-chart-5/5" },
+                { value: "MIT", label: "Licensed freely", color: "text-warning", border: "border-warning/20", bg: "bg-warning/5" },
+              ].map((s) => (
+                <div key={s.label} className={`glass-card rounded-2xl border ${s.border} ${s.bg} p-6 flex flex-col items-start hover:-translate-y-0.5 transition-all duration-200`}>
+                  <span className={`text-3xl font-black ${s.color}`}>{s.value}</span>
+                  <span className="mt-2 text-xs font-bold uppercase tracking-wider text-muted-foreground">{s.label}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ─── FAQ ──────────────────────────────────────────────────────── */}
+        <FaqSection />
 
         {/* ─── CTA BANNER ───────────────────────────────────────────────── */}
         <section className="py-16">
