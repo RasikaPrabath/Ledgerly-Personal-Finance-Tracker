@@ -42,6 +42,7 @@ function BudgetsPage() {
   const [month, setMonth] = useState(currentMonth());
   const [categoryId, setCategoryId] = useState("");
   const [limit, setLimit] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
 
   const queryClient = useQueryClient();
   const { data: profile } = useQuery(profileQuery());
@@ -59,17 +60,31 @@ function BudgetsPage() {
 
   const saveMutation = useMutation({
     mutationFn: async () => {
+      setFieldErrors({});
+      const numLimit = limit.trim() === "" ? NaN : Number(limit);
       const parsed = budgetInput.safeParse({
         category_id: categoryId,
         month,
-        limit_amount: Number(limit),
+        limit_amount: numLimit,
       });
-      if (!parsed.success) throw new Error(parsed.error.issues[0]?.message ?? "Check the form");
+
+      if (!parsed.success) {
+        const errors: Record<string, string> = {};
+        for (const issue of parsed.error.issues) {
+          const field = issue.path[0] as string;
+          if (field && !errors[field]) {
+            errors[field] = issue.message;
+          }
+        }
+        setFieldErrors(errors);
+        throw new Error(parsed.error.issues[0]?.message ?? "Please check the form for errors");
+      }
       await save({ data: parsed.data });
     },
     onSuccess: () => {
       invalidate();
       setLimit("");
+      setFieldErrors({});
       toast.success("Budget saved");
     },
     onError: (e) => toast.error(e instanceof Error ? e.message : "Could not save budget"),
@@ -94,11 +109,17 @@ function BudgetsPage() {
     >
       <section className="rounded-2xl border border-border bg-card p-5">
         <h2 className="font-semibold">Set a budget</h2>
-        <div className="mt-4 grid gap-4 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
+        <div className="mt-4 grid gap-4 sm:grid-cols-[1fr_1fr_auto] sm:items-start">
           <div className="space-y-2">
             <Label>Category</Label>
-            <Select value={categoryId} onValueChange={setCategoryId}>
-              <SelectTrigger>
+            <Select
+              value={categoryId}
+              onValueChange={(val) => {
+                setCategoryId(val);
+                if (fieldErrors["category_id"]) setFieldErrors((prev) => ({ ...prev, category_id: "" }));
+              }}
+            >
+              <SelectTrigger className={fieldErrors["category_id"] ? "border-destructive focus-visible:ring-destructive" : ""}>
                 <SelectValue placeholder="Choose a category" />
               </SelectTrigger>
               <SelectContent>
@@ -109,6 +130,9 @@ function BudgetsPage() {
                 ))}
               </SelectContent>
             </Select>
+            {fieldErrors["category_id"] && (
+              <p className="text-xs font-semibold text-destructive mt-1">{fieldErrors["category_id"]}</p>
+            )}
           </div>
           <div className="space-y-2">
             <Label htmlFor="limit">Monthly limit</Label>
@@ -116,11 +140,18 @@ function BudgetsPage() {
               id="limit"
               inputMode="decimal"
               value={limit}
-              onChange={(e) => setLimit(e.target.value)}
+              onChange={(e) => {
+                setLimit(e.target.value);
+                if (fieldErrors["limit_amount"]) setFieldErrors((prev) => ({ ...prev, limit_amount: "" }));
+              }}
               placeholder="25000"
+              className={fieldErrors["limit_amount"] ? "border-destructive focus-visible:ring-destructive" : ""}
             />
+            {fieldErrors["limit_amount"] && (
+              <p className="text-xs font-semibold text-destructive mt-1">{fieldErrors["limit_amount"]}</p>
+            )}
           </div>
-          <Button onClick={() => saveMutation.mutate()} disabled={saveMutation.isPending}>
+          <Button onClick={() => saveMutation.mutate()} disabled={saveMutation.isPending} className="sm:mt-8">
             Save budget
           </Button>
         </div>
@@ -132,7 +163,8 @@ function BudgetsPage() {
         ) : budgets.length ? (
           <ul className="grid gap-4 md:grid-cols-2">
             {budgets.map((b) => {
-              const pct = Math.min(100, Math.round((b.spent / b.limit_amount) * 100));
+              const safeLimit = Math.max(1, b.limit_amount);
+              const pct = Math.min(100, Math.round((b.spent / safeLimit) * 100));
               const left = b.limit_amount - b.spent;
               return (
                 <li key={b.id} className="rounded-2xl border border-border bg-card p-5">

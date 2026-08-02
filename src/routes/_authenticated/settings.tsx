@@ -46,6 +46,8 @@ function SettingsPage() {
   const [catName, setCatName] = useState("");
   const [catKind, setCatKind] = useState<"income" | "expense">("expense");
   const [catColor, setCatColor] = useState("#22c55e");
+  const [profileErrors, setProfileErrors] = useState<Record<string, string>>({});
+  const [catErrors, setCatErrors] = useState<Record<string, string>>({});
 
   useEffect(() => {
     if (!profile) return;
@@ -59,12 +61,24 @@ function SettingsPage() {
 
   const profileMutation = useMutation({
     mutationFn: async () => {
+      setProfileErrors({});
       const parsed = profileInput.safeParse({ display_name: name || null, currency });
-      if (!parsed.success) throw new Error(parsed.error.issues[0]?.message ?? "Check the form");
+      if (!parsed.success) {
+        const errors: Record<string, string> = {};
+        for (const issue of parsed.error.issues) {
+          const field = issue.path[0] as string;
+          if (field && !errors[field]) {
+            errors[field] = issue.message;
+          }
+        }
+        setProfileErrors(errors);
+        throw new Error(parsed.error.issues[0]?.message ?? "Check profile form for errors");
+      }
       await saveProfile({ data: parsed.data });
     },
     onSuccess: () => {
       queryClient.invalidateQueries();
+      setProfileErrors({});
       toast.success("Profile updated");
     },
     onError: (e) => toast.error(e instanceof Error ? e.message : "Could not save"),
@@ -72,13 +86,25 @@ function SettingsPage() {
 
   const categoryMutation = useMutation({
     mutationFn: async () => {
+      setCatErrors({});
       const parsed = categoryInput.safeParse({ name: catName, kind: catKind, color: catColor });
-      if (!parsed.success) throw new Error(parsed.error.issues[0]?.message ?? "Check the form");
+      if (!parsed.success) {
+        const errors: Record<string, string> = {};
+        for (const issue of parsed.error.issues) {
+          const field = issue.path[0] as string;
+          if (field && !errors[field]) {
+            errors[field] = issue.message;
+          }
+        }
+        setCatErrors(errors);
+        throw new Error(parsed.error.issues[0]?.message ?? "Check category form for errors");
+      }
       await addCategory({ data: parsed.data });
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["categories"] });
       setCatName("");
+      setCatErrors({});
       toast.success("Category added");
     },
     onError: (e) => toast.error(e instanceof Error ? e.message : "Could not add category"),
@@ -105,15 +131,28 @@ function SettingsPage() {
               <Input
                 id="dname"
                 value={name}
-                onChange={(e) => setName(e.target.value)}
+                onChange={(e) => {
+                  setName(e.target.value);
+                  if (profileErrors["display_name"]) setProfileErrors((prev) => ({ ...prev, display_name: "" }));
+                }}
                 maxLength={60}
                 placeholder="Nimal Perera"
+                className={profileErrors["display_name"] ? "border-destructive focus-visible:ring-destructive" : ""}
               />
+              {profileErrors["display_name"] && (
+                <p className="text-xs font-semibold text-destructive">{profileErrors["display_name"]}</p>
+              )}
             </div>
             <div className="space-y-2">
               <Label>Currency</Label>
-              <Select value={currency} onValueChange={setCurrency}>
-                <SelectTrigger>
+              <Select
+                value={currency}
+                onValueChange={(v) => {
+                  setCurrency(v);
+                  if (profileErrors["currency"]) setProfileErrors((prev) => ({ ...prev, currency: "" }));
+                }}
+              >
+                <SelectTrigger className={profileErrors["currency"] ? "border-destructive focus-visible:ring-destructive" : ""}>
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -124,6 +163,9 @@ function SettingsPage() {
                   ))}
                 </SelectContent>
               </Select>
+              {profileErrors["currency"] && (
+                <p className="text-xs font-semibold text-destructive">{profileErrors["currency"]}</p>
+              )}
             </div>
             <Button onClick={() => profileMutation.mutate()} disabled={profileMutation.isPending}>
               Save profile
@@ -139,10 +181,17 @@ function SettingsPage() {
               <Input
                 id="cname"
                 value={catName}
-                onChange={(e) => setCatName(e.target.value)}
+                onChange={(e) => {
+                  setCatName(e.target.value);
+                  if (catErrors["name"]) setCatErrors((prev) => ({ ...prev, name: "" }));
+                }}
                 maxLength={40}
                 placeholder="Tuition"
+                className={catErrors["name"] ? "border-destructive focus-visible:ring-destructive" : ""}
               />
+              {catErrors["name"] && (
+                <p className="text-xs font-semibold text-destructive">{catErrors["name"]}</p>
+              )}
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-2">
@@ -163,9 +212,15 @@ function SettingsPage() {
                   id="ccolor"
                   type="color"
                   value={catColor}
-                  onChange={(e) => setCatColor(e.target.value)}
-                  className="h-10 p-1"
+                  onChange={(e) => {
+                    setCatColor(e.target.value);
+                    if (catErrors["color"]) setCatErrors((prev) => ({ ...prev, color: "" }));
+                  }}
+                  className={`h-10 p-1 ${catErrors["color"] ? "border-destructive" : ""}`}
                 />
+                {catErrors["color"] && (
+                  <p className="text-xs font-semibold text-destructive">{catErrors["color"]}</p>
+                )}
               </div>
             </div>
             <Button onClick={() => categoryMutation.mutate()} disabled={categoryMutation.isPending}>

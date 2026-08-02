@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
+import { Calendar, FileText, Tag, Wallet } from "lucide-react";
 import { createTransaction, updateTransaction } from "@/lib/finance.functions";
 import { categoriesQuery } from "@/lib/queries";
 import { transactionInput } from "@/lib/schemas";
@@ -54,6 +55,7 @@ export function TransactionDialog({
   const [date, setDate] = useState(todayISO());
   const [categoryId, setCategoryId] = useState<string>("none");
   const [note, setNote] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
 
   useEffect(() => {
     if (!open) return;
@@ -62,18 +64,32 @@ export function TransactionDialog({
     setDate(existing?.occurred_on ?? todayISO());
     setCategoryId(existing?.category_id ?? "none");
     setNote(existing?.note ?? "");
+    setFieldErrors({});
   }, [open, existing]);
 
   const mutation = useMutation({
     mutationFn: async () => {
+      setFieldErrors({});
+      const numAmount = amount.trim() === "" ? NaN : Number(amount);
       const parsed = transactionInput.safeParse({
         type,
-        amount: Number(amount),
+        amount: numAmount,
         occurred_on: date,
         category_id: categoryId === "none" ? null : categoryId,
         note: note || null,
       });
-      if (!parsed.success) throw new Error(parsed.error.issues[0]?.message ?? "Check the form");
+
+      if (!parsed.success) {
+        const errors: Record<string, string> = {};
+        for (const issue of parsed.error.issues) {
+          const field = issue.path[0] as string;
+          if (field && !errors[field]) {
+            errors[field] = issue.message;
+          }
+        }
+        setFieldErrors(errors);
+        throw new Error(parsed.error.issues[0]?.message ?? "Check the form for errors");
+      }
       if (existing) await update({ data: { ...parsed.data, id: existing.id } });
       else await create({ data: parsed.data });
     },
@@ -92,15 +108,18 @@ export function TransactionDialog({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-md">
-        <DialogHeader>
-          <DialogTitle>{existing ? "Edit transaction" : "Add transaction"}</DialogTitle>
-          <DialogDescription>
+        <DialogHeader className="space-y-1 text-left">
+          <DialogTitle className="text-lg sm:text-xl font-extrabold tracking-tight text-foreground">
+            {existing ? "Edit transaction" : "Add transaction"}
+          </DialogTitle>
+          <DialogDescription className="text-xs sm:text-sm text-muted-foreground font-medium">
             Record what moved, when it moved, and which category it belongs to.
           </DialogDescription>
         </DialogHeader>
 
-        <div className="space-y-4">
-          <div className="grid grid-cols-2 gap-2 rounded-lg bg-secondary p-1">
+        <div className="space-y-4 my-1">
+          {/* Segmented Type Switcher */}
+          <div className="grid grid-cols-2 gap-1.5 rounded-xl bg-card/90 border border-border/80 p-1 shadow-inner">
             {(["expense", "income"] as const).map((t) => (
               <button
                 key={t}
@@ -109,8 +128,10 @@ export function TransactionDialog({
                   setType(t);
                   setCategoryId("none");
                 }}
-                className={`rounded-md px-3 py-2 text-sm font-medium capitalize transition-colors ${
-                  type === t ? "bg-card text-foreground" : "text-muted-foreground"
+                className={`rounded-lg px-3 py-2 text-xs sm:text-sm font-extrabold capitalize transition-all duration-200 cursor-pointer ${
+                  type === t
+                    ? "bg-primary text-primary-foreground shadow-md shadow-primary/20 scale-[1.01]"
+                    : "text-muted-foreground hover:text-foreground hover:bg-white/5"
                 }`}
               >
                 {t}
@@ -118,25 +139,84 @@ export function TransactionDialog({
             ))}
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div className="space-y-2">
-              <Label htmlFor="amount">Amount</Label>
+          <div className="grid gap-3.5 sm:grid-cols-2">
+            <div className="space-y-1.5">
+              <Label htmlFor="amount" className="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
+                <Wallet className="size-3.5 text-primary" /> Amount
+              </Label>
               <Input
                 id="amount"
                 inputMode="decimal"
                 value={amount}
-                onChange={(e) => setAmount(e.target.value)}
+                onChange={(e) => {
+                  setAmount(e.target.value);
+                  if (fieldErrors["amount"]) setFieldErrors((prev) => ({ ...prev, amount: "" }));
+                }}
                 placeholder="0.00"
+                className={fieldErrors["amount"] ? "border-destructive focus-visible:ring-destructive" : ""}
               />
+              {fieldErrors["amount"] && (
+                <p className="text-xs font-semibold text-destructive">{fieldErrors["amount"]}</p>
+              )}
             </div>
-            <div className="space-y-2">
-              <Label htmlFor="date">Date</Label>
-              <Input id="date" type="date" value={date} onChange={(e) => setDate(e.target.value)} />
+            <div className="space-y-1.5">
+              <div className="flex items-center justify-between">
+                <Label htmlFor="date" className="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
+                  <Calendar className="size-3.5 text-primary" /> Date
+                </Label>
+                <div className="flex items-center gap-1">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setDate(todayISO());
+                      if (fieldErrors["occurred_on"]) setFieldErrors((prev) => ({ ...prev, occurred_on: "" }));
+                    }}
+                    className={`px-2 py-0.5 rounded-md text-[10px] font-extrabold transition-all border ${
+                      date === todayISO()
+                        ? "bg-primary text-primary-foreground border-primary"
+                        : "bg-secondary/60 text-muted-foreground border-border/40 hover:text-foreground"
+                    }`}
+                  >
+                    Today
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const d = new Date();
+                      d.setDate(d.getDate() - 1);
+                      const y = d.getFullYear();
+                      const m = String(d.getMonth() + 1).padStart(2, "0");
+                      const day = String(d.getDate()).padStart(2, "0");
+                      const yest = `${y}-${m}-${day}`;
+                      setDate(yest);
+                      if (fieldErrors["occurred_on"]) setFieldErrors((prev) => ({ ...prev, occurred_on: "" }));
+                    }}
+                    className="px-2 py-0.5 rounded-md text-[10px] font-extrabold transition-all bg-secondary/60 text-muted-foreground border border-border/40 hover:text-foreground"
+                  >
+                    Yesterday
+                  </button>
+                </div>
+              </div>
+              <Input
+                id="date"
+                type="date"
+                value={date}
+                onChange={(e) => {
+                  setDate(e.target.value);
+                  if (fieldErrors["occurred_on"]) setFieldErrors((prev) => ({ ...prev, occurred_on: "" }));
+                }}
+                className={fieldErrors["occurred_on"] ? "border-destructive focus-visible:ring-destructive" : ""}
+              />
+              {fieldErrors["occurred_on"] && (
+                <p className="text-xs font-semibold text-destructive">{fieldErrors["occurred_on"]}</p>
+              )}
             </div>
           </div>
 
-          <div className="space-y-2">
-            <Label>Category</Label>
+          <div className="space-y-1.5">
+            <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
+              <Tag className="size-3.5 text-primary" /> Category
+            </Label>
             <Select value={categoryId} onValueChange={setCategoryId}>
               <SelectTrigger>
                 <SelectValue placeholder="Choose a category" />
@@ -152,25 +232,47 @@ export function TransactionDialog({
             </Select>
           </div>
 
-          <div className="space-y-2">
-            <Label htmlFor="note">Note</Label>
+          <div className="space-y-1.5">
+            <div className="flex justify-between items-center">
+              <Label htmlFor="note" className="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
+                <FileText className="size-3.5 text-primary" /> Note
+              </Label>
+              <span className="text-[10px] text-muted-foreground">{note.length}/300</span>
+            </div>
             <Textarea
               id="note"
               value={note}
-              onChange={(e) => setNote(e.target.value)}
+              onChange={(e) => {
+                setNote(e.target.value);
+                if (fieldErrors["note"]) setFieldErrors((prev) => ({ ...prev, note: "" }));
+              }}
               placeholder="Lunch with the team"
               maxLength={300}
               rows={2}
+              className={fieldErrors["note"] ? "border-destructive focus-visible:ring-destructive" : ""}
             />
+            {fieldErrors["note"] && (
+              <p className="text-xs font-semibold text-destructive">{fieldErrors["note"]}</p>
+            )}
           </div>
         </div>
 
-        <DialogFooter>
-          <Button variant="secondary" onClick={() => onOpenChange(false)}>
-            Cancel
-          </Button>
-          <Button onClick={() => mutation.mutate()} disabled={mutation.isPending}>
+        <DialogFooter className="flex-col gap-2 pt-2 sm:space-x-0">
+          <Button
+            type="button"
+            onClick={() => mutation.mutate()}
+            disabled={mutation.isPending}
+            className="w-full h-11 bg-primary hover:bg-primary/95 text-primary-foreground font-extrabold text-sm rounded-xl shadow-lg shadow-primary/20 hover:scale-[1.01] active:scale-[0.99] transition-all cursor-pointer"
+          >
             {existing ? "Save changes" : "Add transaction"}
+          </Button>
+          <Button
+            type="button"
+            variant="ghost"
+            onClick={() => onOpenChange(false)}
+            className="w-full h-10 border border-border/80 bg-card/60 hover:bg-card/90 text-foreground font-bold text-xs sm:text-sm rounded-xl transition-all cursor-pointer"
+          >
+            Cancel
           </Button>
         </DialogFooter>
       </DialogContent>

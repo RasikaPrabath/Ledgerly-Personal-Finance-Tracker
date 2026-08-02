@@ -16,6 +16,7 @@ import {
   addMonthsToMonth,
   advanceDate,
   currentMonth,
+  getDaysInMonth,
   lastNMonths,
   monthEnd,
   monthStart,
@@ -486,7 +487,11 @@ export const getDashboard = createServerFn({ method: "GET" })
 
     const categories = cats.data ?? [];
     const catById = new Map(categories.map((c) => [c.id, c]));
-    const all = (txns.data ?? []).map((t) => ({ ...t, amount: Number(t.amount) }));
+    const all = (txns.data ?? []).map((t) => ({
+      ...t,
+      amount: Number(t.amount),
+      occurred_on: String(t.occurred_on).slice(0, 10),
+    }));
     const inMonth = all.filter((t) => t.occurred_on >= month && t.occurred_on <= monthEnd(month));
 
     const income = inMonth.filter((t) => t.type === "income").reduce((s, t) => s + t.amount, 0);
@@ -536,6 +541,44 @@ export const getDashboard = createServerFn({ method: "GET" })
       spent: byCategory.get(b.category_id) ?? 0,
     }));
 
+    // Daily breakdown for every day of the selected month
+    const endDateStr = monthEnd(month);
+    const totalDaysInMonth = getDaysInMonth(month);
+    const monthPrefix = month.substring(0, 7);
+
+    const dailyMap = new Map<string, { income: number; expense: number }>();
+    for (let d = 1; d <= totalDaysInMonth; d++) {
+      const dayStr = `${monthPrefix}-${String(d).padStart(2, "0")}`;
+      dailyMap.set(dayStr, { income: 0, expense: 0 });
+    }
+
+    for (const t of inMonth) {
+      const entry = dailyMap.get(t.occurred_on);
+      if (entry) {
+        if (t.type === "income") entry.income += t.amount;
+        if (t.type === "expense") entry.expense += t.amount;
+      }
+    }
+
+    const dailyTrend = [...dailyMap.entries()].map(([dateStr, val]) => {
+      const dayNum = Number(dateStr.split("-")[2]);
+      return {
+        date: dateStr,
+        day: `Day ${dayNum}`,
+        shortDay: String(dayNum),
+        income: val.income,
+        expense: val.expense,
+        net: val.income - val.expense,
+      };
+    });
+
+    const today = todayISO();
+    let activeDaysCount = totalDaysInMonth;
+    if (today >= month && today <= endDateStr) {
+      activeDaysCount = Math.max(1, Number(today.split("-")[2]));
+    }
+    const dailyAvgSpend = Math.round(expense / (activeDaysCount || 1));
+
     return {
       month,
       income,
@@ -544,6 +587,9 @@ export const getDashboard = createServerFn({ method: "GET" })
       prevExpense,
       breakdown,
       trend,
+      dailyTrend,
+      dailyAvgSpend,
+      activeDaysCount,
       budgetProgress,
       categories,
       recent: inMonth.slice(0, 8).map((t) => ({

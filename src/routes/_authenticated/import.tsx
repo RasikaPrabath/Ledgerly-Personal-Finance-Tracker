@@ -115,11 +115,20 @@ function ImportPage() {
   const run = useServerFn(importTransactions);
 
   function handleFile(file: File) {
+    if (!file.name.toLowerCase().endsWith(".csv") && file.type !== "text/csv") {
+      toast.error("Please upload a valid CSV file (.csv)");
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      toast.error("CSV file size exceeds 5MB limit");
+      return;
+    }
+
     const reader = new FileReader();
     reader.onload = () => {
       const rows = parseCsv(String(reader.result ?? ""));
       if (rows.length < 2) {
-        toast.error("That CSV has no data rows");
+        toast.error("That CSV file has no data rows");
         return;
       }
       const head = rows[0]!.map((h) => h.trim());
@@ -134,7 +143,10 @@ function ImportPage() {
         type: find(["type", "direction"]) || NONE,
         category: find(["category"]) || NONE,
       });
-      toast.success(`Loaded ${rows.length - 1} rows`);
+      toast.success(`Loaded ${rows.length - 1} rows from ${file.name}`);
+    };
+    reader.onerror = () => {
+      toast.error("Failed to read the file");
     };
     reader.readAsText(file);
   }

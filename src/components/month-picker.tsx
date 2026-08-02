@@ -22,7 +22,7 @@ export function MonthPicker({
 
   return (
     <Select value={value} onValueChange={onChange}>
-      <SelectTrigger className="w-[190px]">
+      <SelectTrigger className="w-full xs:w-[170px] sm:w-[190px]">
         <SelectValue />
       </SelectTrigger>
       <SelectContent>

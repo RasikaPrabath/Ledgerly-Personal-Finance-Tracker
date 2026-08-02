@@ -57,6 +57,7 @@ function RecurringPage() {
   const [frequency, setFrequency] = useState<"weekly" | "monthly" | "yearly">("monthly");
   const [categoryId, setCategoryId] = useState("none");
   const [startDate, setStartDate] = useState(todayISO());
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
 
   const create = useServerFn(createRecurring);
   const update = useServerFn(updateRecurring);
@@ -71,22 +72,36 @@ function RecurringPage() {
 
   const createMutation = useMutation({
     mutationFn: async () => {
+      setFieldErrors({});
+      const numAmount = amount.trim() === "" ? NaN : Number(amount);
       const parsed = recurringInput.safeParse({
         label,
         type,
-        amount: Number(amount),
+        amount: numAmount,
         frequency,
         category_id: categoryId === "none" ? null : categoryId,
         start_date: startDate,
         active: true,
       });
-      if (!parsed.success) throw new Error(parsed.error.issues[0]?.message ?? "Check the form");
+
+      if (!parsed.success) {
+        const errors: Record<string, string> = {};
+        for (const issue of parsed.error.issues) {
+          const field = issue.path[0] as string;
+          if (field && !errors[field]) {
+            errors[field] = issue.message;
+          }
+        }
+        setFieldErrors(errors);
+        throw new Error(parsed.error.issues[0]?.message ?? "Please check the form for errors");
+      }
       await create({ data: parsed.data });
     },
     onSuccess: () => {
       invalidate();
       setLabel("");
       setAmount("");
+      setFieldErrors({});
       toast.success("Recurring rule created");
     },
     onError: (e) => toast.error(e instanceof Error ? e.message : "Could not create rule"),
@@ -153,10 +168,17 @@ function RecurringPage() {
             <Input
               id="label"
               value={label}
-              onChange={(e) => setLabel(e.target.value)}
+              onChange={(e) => {
+                setLabel(e.target.value);
+                if (fieldErrors["label"]) setFieldErrors((prev) => ({ ...prev, label: "" }));
+              }}
               placeholder="Rent"
               maxLength={60}
+              className={fieldErrors["label"] ? "border-destructive focus-visible:ring-destructive" : ""}
             />
+            {fieldErrors["label"] && (
+              <p className="text-xs font-semibold text-destructive">{fieldErrors["label"]}</p>
+            )}
           </div>
           <div className="space-y-2">
             <Label>Type</Label>
@@ -182,9 +204,16 @@ function RecurringPage() {
               id="ramount"
               inputMode="decimal"
               value={amount}
-              onChange={(e) => setAmount(e.target.value)}
+              onChange={(e) => {
+                setAmount(e.target.value);
+                if (fieldErrors["amount"]) setFieldErrors((prev) => ({ ...prev, amount: "" }));
+              }}
               placeholder="45000"
+              className={fieldErrors["amount"] ? "border-destructive focus-visible:ring-destructive" : ""}
             />
+            {fieldErrors["amount"] && (
+              <p className="text-xs font-semibold text-destructive">{fieldErrors["amount"]}</p>
+            )}
           </div>
           <div className="space-y-2">
             <Label>Frequency</Label>
@@ -221,8 +250,15 @@ function RecurringPage() {
               id="start"
               type="date"
               value={startDate}
-              onChange={(e) => setStartDate(e.target.value)}
+              onChange={(e) => {
+                setStartDate(e.target.value);
+                if (fieldErrors["start_date"]) setFieldErrors((prev) => ({ ...prev, start_date: "" }));
+              }}
+              className={fieldErrors["start_date"] ? "border-destructive focus-visible:ring-destructive" : ""}
             />
+            {fieldErrors["start_date"] && (
+              <p className="text-xs font-semibold text-destructive">{fieldErrors["start_date"]}</p>
+            )}
           </div>
         </div>
         <Button

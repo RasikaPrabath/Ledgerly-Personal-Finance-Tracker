@@ -127,7 +127,7 @@ export function AppShell({
   }
 
   return (
-    <div className="min-h-screen flex flex-col grid-noise bg-[oklch(0.07_0.012_245)]">
+    <div className="min-h-screen flex flex-col grid-noise bg-background">
       <Navbar isApp />
 
       <div className="flex-1 flex relative">
@@ -193,19 +193,23 @@ export function AppShell({
         {/* Main Container */}
         <div className="flex flex-col flex-1 min-w-0">
           {/* Main Content Area */}
-          <main className="flex-1 px-4 pb-28 pt-5 sm:px-6 lg:px-10 lg:py-8 lg:ml-72 ios-slide-in">
-            <header className="mb-6 flex flex-wrap items-start justify-between gap-4">
-              <div>
+          <main className="flex-1 px-3.5 pb-28 pt-4 sm:px-6 lg:px-10 lg:py-8 lg:ml-72 ios-slide-in">
+            <header className="mb-6 flex flex-col xs:flex-row items-start xs:items-center justify-between gap-3 sm:gap-4">
+              <div className="min-w-0">
                 <h1 className="text-2xl font-bold tracking-tight sm:text-3xl bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/80">
                   {title}
                 </h1>
                 {description && (
-                  <p className="mt-1 max-w-2xl text-xs sm:text-sm text-muted-foreground">
+                  <p className="mt-1 max-w-2xl text-xs sm:text-sm text-muted-foreground font-medium">
                     {description}
                   </p>
                 )}
               </div>
-              {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
+              {actions && (
+                <div className="flex items-center gap-2 w-full xs:w-auto shrink-0 justify-start xs:justify-end">
+                  {actions}
+                </div>
+              )}
             </header>
             {children}
           </main>
@@ -218,18 +222,25 @@ export function AppShell({
       </div>
 
       {/* Mobile Bottom Tab Bar */}
-      <nav className="fixed bottom-0 left-0 right-0 z-50 h-16 glass-nav flex items-center justify-around px-2 pb-safe-bottom lg:hidden shadow-[0_-8px_24px_rgba(0,0,0,0.15)]">
+      <nav className="fixed bottom-0 left-0 right-0 z-50 h-16 glass-nav flex items-center justify-around px-1 pb-safe-bottom lg:hidden shadow-[0_-8px_24px_rgba(0,0,0,0.3)] border-t border-border/50">
         {MOBILE_NAV.map((item) => (
           <Link
             key={item.to}
             to={item.to}
-            className="flex flex-col items-center justify-center flex-1 py-1 text-muted-foreground transition-colors duration-200"
-            activeProps={{ className: "text-primary font-medium" }}
+            className="flex flex-col items-center justify-center flex-1 min-w-0 py-1 text-muted-foreground transition-all duration-200 hover:text-foreground relative group"
+            activeProps={{ className: "text-primary font-bold" }}
           >
-            <item.icon className="size-6" />
-            <span className="hidden text-[10px] mt-1 font-medium tracking-tight truncate max-w-[64px]">
-              {item.label === "AI insights" ? "Insights" : item.label}
-            </span>
+            {({ isActive }) => (
+              <>
+                <item.icon className={cn("size-5 transition-transform duration-200", isActive && "scale-110")} />
+                <span className="text-[10px] mt-0.5 font-semibold tracking-tight truncate max-w-[58px] text-center leading-tight">
+                  {item.label === "AI insights" ? "Insights" : item.label === "Transactions" ? "Trans." : item.label === "Import CSV" ? "Import" : item.label}
+                </span>
+                {isActive && (
+                  <span className="absolute top-0 w-8 h-[2px] bg-primary rounded-full shadow-[0_0_8px_var(--primary)]" />
+                )}
+              </>
+            )}
           </Link>
         ))}
       </nav>

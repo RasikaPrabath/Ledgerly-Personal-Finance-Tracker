@@ -44,7 +44,11 @@ export const generateMonthlySummary = createServerFn({ method: "POST" })
 
     const currency = profile.data?.currency ?? "LKR";
     const catName = new Map((cats.data ?? []).map((c) => [c.id, c.name]));
-    const rows = (txns.data ?? []).map((t) => ({ ...t, amount: Number(t.amount) }));
+    const rows = (txns.data ?? []).map((t) => ({
+      ...t,
+      amount: Number(t.amount),
+      occurred_on: String(t.occurred_on).slice(0, 10),
+    }));
     const inRange = (m: string) => (t: { occurred_on: string }) =>
       t.occurred_on >= m && t.occurred_on <= monthEnd(m);
 

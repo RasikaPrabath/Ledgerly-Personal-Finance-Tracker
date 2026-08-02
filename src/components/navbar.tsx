@@ -135,8 +135,8 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
     <>
       <nav
         className={`sticky top-0 z-50 w-full transition-all duration-300 ${scrolled
-            ? "glass-nav border-b border-border/30 shadow-2xl shadow-black/40"
-            : "bg-background/20 border-b border-white/5 backdrop-blur-md"
+          ? "glass-nav border-b border-border/30 shadow-2xl shadow-black/40"
+          : "bg-background/20 border-b border-white/5 backdrop-blur-md"
           }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 lg:px-8 py-4">

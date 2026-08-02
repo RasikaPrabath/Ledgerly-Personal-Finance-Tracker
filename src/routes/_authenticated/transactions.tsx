@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { Pencil, Plus, Trash2 } from "lucide-react";
+import { CalendarDays, Download, FileText, LayoutList, Pencil, Plus, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { AppShell } from "@/components/app-shell";
 import { MonthPicker } from "@/components/month-picker";
@@ -25,10 +25,20 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { Label } from "@/components/ui/label";
 import { categoriesQuery, profileQuery, transactionsQuery } from "@/lib/queries";
-import { deleteTransaction } from "@/lib/finance.functions";
-import { currentMonth } from "@/lib/dates";
+import { deleteTransaction, listTransactions } from "@/lib/finance.functions";
+import { currentMonth, monthLabel, todayISO } from "@/lib/dates";
 import { formatMoney } from "@/lib/money";
+import { generateMonthlyPdfReport } from "@/lib/pdf-report";
 
 export const Route = createFileRoute("/_authenticated/transactions")({
   head: () => ({
@@ -51,8 +61,12 @@ function TransactionsPage() {
   const [categoryId, setCategoryId] = useState("all");
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
+  const [viewMode, setViewMode] = useState<"daily" | "table">("daily");
   const [editing, setEditing] = useState<EditableTransaction | null>(null);
   const [dialogOpen, setDialogOpen] = useState(false);
+  const [pdfDialogOpen, setPdfDialogOpen] = useState(false);
+  const [pdfMonth, setPdfMonth] = useState(currentMonth());
+  const [isGeneratingPdf, setIsGeneratingPdf] = useState(false);
 
   const queryClient = useQueryClient();
   const { data: profile } = useQuery(profileQuery());
@@ -66,7 +80,7 @@ function TransactionsPage() {
       ...(categoryId === "all" ? {} : { category_id: categoryId }),
       ...(search.trim() ? { search: search.trim() } : {}),
       page,
-      pageSize: 20,
+      pageSize: 50, // Increase page size for PDF export context
     }),
   );
 
@@ -84,154 +98,372 @@ function TransactionsPage() {
   const catName = new Map(categories.map((c) => [c.id, c.name]));
   const totalPages = data ? Math.max(1, Math.ceil(data.total / data.pageSize)) : 1;
 
+  const handleGeneratePdfForMonth = async (targetMonth: string) => {
+    setIsGeneratingPdf(true);
+    try {
+      const res = await queryClient.fetchQuery(
+        transactionsQuery({ month: targetMonth, page: 1, pageSize: 1000 }),
+      );
+      if (!res?.rows || res.rows.length === 0) {
+        toast.error(`No transactions found for ${monthLabel(targetMonth)}`);
+        setIsGeneratingPdf(false);
+        return;
+      }
+      generateMonthlyPdfReport({
+        month: targetMonth,
+        userDisplayName: profile?.display_name ?? null,
+        userEmail: profile?.id ?? null,
+        currency,
+        transactions: res.rows.map((r) => ({
+          id: r.id,
+          occurred_on: r.occurred_on,
+          type: r.type,
+          amount: r.amount,
+          note: r.note,
+          category_name: r.category_id ? (catName.get(r.category_id) ?? null) : null,
+          source: r.source,
+        })),
+        categories: categories.map((c) => ({
+          id: c.id,
+          name: c.name,
+          kind: c.kind,
+          color: c.color,
+        })),
+      });
+      toast.success(`PDF Statement downloaded for ${monthLabel(targetMonth)}`);
+      setPdfDialogOpen(false);
+    } catch (err) {
+      console.error(err);
+      toast.error("Failed to generate PDF report");
+    } finally {
+      setIsGeneratingPdf(false);
+    }
+  };
+
+  const todayStr = todayISO();
+  const groupedByDay = useMemo(() => {
+    if (!data?.rows) return [];
+    const groups = new Map<
+      string,
+      { date: string; rows: typeof data.rows; income: number; expense: number }
+    >();
+
+    for (const t of data.rows) {
+      if (!groups.has(t.occurred_on)) {
+        groups.set(t.occurred_on, { date: t.occurred_on, rows: [], income: 0, expense: 0 });
+      }
+      const g = groups.get(t.occurred_on)!;
+      g.rows.push(t);
+      if (t.type === "income") g.income += t.amount;
+      if (t.type === "expense") g.expense += t.amount;
+    }
+
+    return [...groups.values()].sort((a, b) => b.date.localeCompare(a.date));
+  }, [data?.rows]);
+
   return (
     <AppShell
       title="Transactions"
-      description="Every record in your ledger, filterable by month, type and category."
+      description="Every record in your ledger, filterable by month, type, category or daily group."
       actions={
-        <Button
-          onClick={() => {
-            setEditing(null);
-            setDialogOpen(true);
-          }}
-        >
-          <Plus className="size-4" /> Add
-        </Button>
+        <div className="flex items-center gap-2">
+          <Button
+            variant="outline"
+            onClick={() => {
+              setPdfMonth(month);
+              setPdfDialogOpen(true);
+            }}
+            className="hover:scale-[1.02] active:scale-[0.98] transition-all font-bold gap-1.5 border-primary/40 text-primary hover:bg-primary/10"
+          >
+            <FileText className="size-4" /> PDF Report
+          </Button>
+          <Button
+            onClick={() => {
+              setEditing(null);
+              setDialogOpen(true);
+            }}
+            className="hover:scale-[1.02] active:scale-[0.98] transition-all font-bold gap-1.5"
+          >
+            <Plus className="size-4" /> Add
+          </Button>
+        </div>
       }
     >
-      <div className="flex flex-wrap gap-3">
-        <MonthPicker
-          value={month}
-          onChange={(m) => {
-            setMonth(m);
-            setPage(1);
-          }}
-        />
-        <Select
-          value={type}
-          onValueChange={(v) => {
-            setType(v as typeof type);
-            setPage(1);
-          }}
-        >
-          <SelectTrigger className="w-[150px]">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="all">All types</SelectItem>
-            <SelectItem value="expense">Expense</SelectItem>
-            <SelectItem value="income">Income</SelectItem>
-          </SelectContent>
-        </Select>
-        <Select
-          value={categoryId}
-          onValueChange={(v) => {
-            setCategoryId(v);
-            setPage(1);
-          }}
-        >
-          <SelectTrigger className="w-[180px]">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="all">All categories</SelectItem>
-            {categories.map((c) => (
-              <SelectItem key={c.id} value={c.id}>
-                {c.name}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-        <Input
-          value={search}
-          onChange={(e) => {
-            setSearch(e.target.value);
-            setPage(1);
-          }}
-          placeholder="Search notes…"
-          className="w-full sm:w-[220px]"
-          maxLength={120}
-        />
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2.5 sm:gap-3 items-stretch sm:items-center w-full md:w-auto">
+          <div className="w-full sm:w-auto">
+            <MonthPicker
+              value={month}
+              onChange={(m) => {
+                setMonth(m);
+                setPage(1);
+              }}
+            />
+          </div>
+          <div className="grid grid-cols-2 gap-2 w-full sm:flex sm:w-auto">
+            <Select
+              value={type}
+              onValueChange={(v) => {
+                setType(v as typeof type);
+                setPage(1);
+              }}
+            >
+              <SelectTrigger className="w-full sm:w-[140px]">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">All types</SelectItem>
+                <SelectItem value="expense">Expense</SelectItem>
+                <SelectItem value="income">Income</SelectItem>
+              </SelectContent>
+            </Select>
+            <Select
+              value={categoryId}
+              onValueChange={(v) => {
+                setCategoryId(v);
+                setPage(1);
+              }}
+            >
+              <SelectTrigger className="w-full sm:w-[170px]">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">All categories</SelectItem>
+                {categories.map((c) => (
+                  <SelectItem key={c.id} value={c.id}>
+                    {c.name}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+          <Input
+            value={search}
+            onChange={(e) => {
+              setSearch(e.target.value);
+              setPage(1);
+            }}
+            placeholder="Search notes…"
+            className="w-full sm:w-[200px]"
+            maxLength={120}
+          />
+        </div>
+
+        {/* View Mode Toggle Switcher */}
+        <div className="flex items-center gap-1 bg-secondary/80 p-1 rounded-xl border border-border/50 w-full sm:w-auto">
+          <button
+            type="button"
+            onClick={() => setViewMode("daily")}
+            className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all cursor-pointer ${
+              viewMode === "daily"
+                ? "bg-primary text-primary-foreground shadow-sm"
+                : "text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            <CalendarDays className="size-3.5" /> Daily Grouped
+          </button>
+          <button
+            type="button"
+            onClick={() => setViewMode("table")}
+            className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all cursor-pointer ${
+              viewMode === "table"
+                ? "bg-primary text-primary-foreground shadow-sm"
+                : "text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            <LayoutList className="size-3.5" /> Table List
+          </button>
+        </div>
       </div>
 
       <div className="mt-6">
         {isPending ? (
-          <p className="text-sm text-muted-foreground">Loading…</p>
+          <p className="text-sm text-muted-foreground font-medium">Loading…</p>
         ) : data && data.rows.length > 0 ? (
           <>
-            <div className="overflow-hidden rounded-2xl border border-border/30 bg-card/45 backdrop-blur-md shadow-sm">
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Date</TableHead>
-                    <TableHead>Note</TableHead>
-                    <TableHead>Category</TableHead>
-                    <TableHead>Source</TableHead>
-                    <TableHead className="text-right">Amount</TableHead>
-                    <TableHead className="w-24" />
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {data.rows.map((t) => (
-                    <TableRow key={t.id}>
-                      <TableCell className="tabular whitespace-nowrap">{t.occurred_on}</TableCell>
-                      <TableCell className="max-w-[240px] truncate">{t.note || "—"}</TableCell>
-                      <TableCell>{t.category_id ? catName.get(t.category_id) : "—"}</TableCell>
-                      <TableCell className="capitalize text-muted-foreground">{t.source}</TableCell>
-                      <TableCell
-                        className={`tabular text-right font-medium ${
-                          t.type === "income" ? "text-primary" : "text-destructive"
-                        }`}
-                      >
-                        {t.type === "income" ? "+" : "-"}
-                        {formatMoney(t.amount, currency)}
-                      </TableCell>
-                      <TableCell>
-                        <div className="flex justify-end gap-1">
-                          <Button
-                            size="icon"
-                            variant="ghost"
-                            aria-label="Edit transaction"
-                            onClick={() => {
-                              setEditing({
-                                id: t.id,
-                                type: t.type,
-                                amount: t.amount,
-                                occurred_on: t.occurred_on,
-                                category_id: t.category_id,
-                                note: t.note,
-                              });
-                              setDialogOpen(true);
-                            }}
-                          >
-                            <Pencil className="size-4" />
-                          </Button>
-                          <Button
-                            size="icon"
-                            variant="ghost"
-                            aria-label="Delete transaction"
-                            onClick={() => removeMutation.mutate(t.id)}
-                          >
-                            <Trash2 className="size-4 text-destructive" />
-                          </Button>
+            {viewMode === "daily" ? (
+              /* Daily Grouped View */
+              <div className="space-y-4">
+                {groupedByDay.map((group) => {
+                  const netDay = group.income - group.expense;
+                  const isToday = group.date === todayStr;
+                  return (
+                    <div
+                      key={group.date}
+                      className="glass-card rounded-2xl overflow-hidden border border-border/40 bg-card/75 backdrop-blur-md shadow-sm"
+                    >
+                      {/* Day Header */}
+                      <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 sm:px-5 py-2.5 sm:py-3 bg-secondary/40 border-b border-border/30">
+                        <div className="flex items-center gap-2 shrink-0">
+                          <span className="text-sm font-extrabold text-foreground">
+                            {isToday ? "Today" : group.date}
+                          </span>
+                          {isToday && (
+                            <span className="text-[10px] font-bold uppercase tracking-wider bg-primary/20 text-primary px-2 py-0.5 rounded-full border border-primary/30 shrink-0">
+                              Current Day
+                            </span>
+                          )}
                         </div>
-                      </TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
-            </div>
+                        <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-xs font-bold tabular ml-auto">
+                          {group.income > 0 && (
+                            <span className="text-primary">+{formatMoney(group.income, currency)}</span>
+                          )}
+                          {group.expense > 0 && (
+                            <span className="text-destructive">-{formatMoney(group.expense, currency)}</span>
+                          )}
+                          <span
+                            className={`px-2 py-0.5 rounded-md border text-[11px] whitespace-nowrap ${
+                              netDay >= 0
+                                ? "bg-primary/10 border-primary/20 text-primary"
+                                : "bg-destructive/10 border-destructive/20 text-destructive"
+                            }`}
+                          >
+                            Net: {netDay >= 0 ? "+" : ""}{formatMoney(netDay, currency)}
+                          </span>
+                        </div>
+                      </div>
 
-            <div className="mt-4 flex items-center justify-between text-sm text-muted-foreground">
+                      {/* Day Transactions List */}
+                      <ul className="divide-y divide-border/20">
+                        {group.rows.map((t) => (
+                          <li
+                            key={t.id}
+                            className="flex items-center justify-between gap-3 px-3.5 sm:px-5 py-3 hover:bg-white/5 transition-colors"
+                          >
+                            <div className="min-w-0 flex-1">
+                              <p className="truncate text-sm font-bold text-foreground">
+                                {t.note || (t.category_id ? catName.get(t.category_id) : "Transaction")}
+                              </p>
+                              <p className="text-xs text-muted-foreground mt-0.5 font-medium flex items-center gap-1.5 flex-wrap">
+                                <span>{t.category_id ? catName.get(t.category_id) : "Uncategorised"}</span>
+                                <span className="opacity-40">•</span>
+                                <span className="capitalize">{t.source}</span>
+                              </p>
+                            </div>
+                            <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+                              <span
+                                className={`tabular text-sm sm:text-base font-extrabold whitespace-nowrap ${
+                                  t.type === "income" ? "text-primary" : "text-destructive"
+                                }`}
+                              >
+                                {t.type === "income" ? "+" : "-"}
+                                {formatMoney(t.amount, currency)}
+                              </span>
+                              <div className="flex items-center gap-0.5">
+                                <Button
+                                  size="icon"
+                                  variant="ghost"
+                                  aria-label="Edit transaction"
+                                  className="size-8 text-muted-foreground hover:text-foreground"
+                                  onClick={() => {
+                                    setEditing({
+                                      id: t.id,
+                                      type: t.type,
+                                      amount: t.amount,
+                                      occurred_on: t.occurred_on,
+                                      category_id: t.category_id,
+                                      note: t.note,
+                                    });
+                                    setDialogOpen(true);
+                                  }}
+                                >
+                                  <Pencil className="size-3.5" />
+                                </Button>
+                                <Button
+                                  size="icon"
+                                  variant="ghost"
+                                  aria-label="Delete transaction"
+                                  className="size-8 text-muted-foreground hover:text-destructive"
+                                  onClick={() => removeMutation.mutate(t.id)}
+                                >
+                                  <Trash2 className="size-3.5 text-destructive" />
+                                </Button>
+                              </div>
+                            </div>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  );
+                })}
+              </div>
+            ) : (
+              /* Table View */
+              <div className="overflow-x-auto rounded-2xl border border-border/30 bg-card/75 backdrop-blur-md shadow-sm">
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Date</TableHead>
+                      <TableHead>Note</TableHead>
+                      <TableHead>Category</TableHead>
+                      <TableHead>Source</TableHead>
+                      <TableHead className="text-right">Amount</TableHead>
+                      <TableHead className="w-24" />
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {data.rows.map((t) => (
+                      <TableRow key={t.id}>
+                        <TableCell className="tabular whitespace-nowrap font-bold">{t.occurred_on}</TableCell>
+                        <TableCell className="max-w-[240px] truncate font-medium">{t.note || "—"}</TableCell>
+                        <TableCell>{t.category_id ? catName.get(t.category_id) : "—"}</TableCell>
+                        <TableCell className="capitalize text-muted-foreground">{t.source}</TableCell>
+                        <TableCell
+                          className={`tabular text-right font-extrabold ${
+                            t.type === "income" ? "text-primary" : "text-destructive"
+                          }`}
+                        >
+                          {t.type === "income" ? "+" : "-"}
+                          {formatMoney(t.amount, currency)}
+                        </TableCell>
+                        <TableCell>
+                          <div className="flex justify-end gap-1">
+                            <Button
+                              size="icon"
+                              variant="ghost"
+                              aria-label="Edit transaction"
+                              onClick={() => {
+                                setEditing({
+                                  id: t.id,
+                                  type: t.type,
+                                  amount: t.amount,
+                                  occurred_on: t.occurred_on,
+                                  category_id: t.category_id,
+                                  note: t.note,
+                                });
+                                setDialogOpen(true);
+                              }}
+                            >
+                              <Pencil className="size-4" />
+                            </Button>
+                            <Button
+                              size="icon"
+                              variant="ghost"
+                              aria-label="Delete transaction"
+                              onClick={() => removeMutation.mutate(t.id)}
+                            >
+                              <Trash2 className="size-4 text-destructive" />
+                            </Button>
+                          </div>
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </div>
+            )}
+
+            <div className="mt-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-muted-foreground font-medium">
               <span>
                 {data.total} record{data.total === 1 ? "" : "s"} · page {data.page} of {totalPages}
               </span>
-              <div className="flex gap-2">
+              <div className="flex gap-2 w-full sm:w-auto justify-end">
                 <Button
                   variant="secondary"
                   size="sm"
                   disabled={page <= 1}
                   onClick={() => setPage((p) => p - 1)}
+                  className="flex-1 sm:flex-none font-bold"
                 >
                   Previous
                 </Button>
@@ -240,6 +472,7 @@ function TransactionsPage() {
                   size="sm"
                   disabled={page >= totalPages}
                   onClick={() => setPage((p) => p + 1)}
+                  className="flex-1 sm:flex-none font-bold"
                 >
                   Next
                 </Button>
@@ -265,6 +498,41 @@ function TransactionsPage() {
       </div>
 
       <TransactionDialog open={dialogOpen} onOpenChange={setDialogOpen} existing={editing} />
+
+      <Dialog open={pdfDialogOpen} onOpenChange={setPdfDialogOpen}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2 font-extrabold text-foreground">
+              <FileText className="size-5 text-primary" /> Generate PDF Statement
+            </DialogTitle>
+            <DialogDescription className="text-xs font-medium text-muted-foreground">
+              Select any month below to generate and download a branded PDF financial statement with category breakdown.
+            </DialogDescription>
+          </DialogHeader>
+
+          <div className="space-y-3 py-3">
+            <div className="space-y-2">
+              <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                Select Month
+              </Label>
+              <MonthPicker value={pdfMonth} onChange={setPdfMonth} months={24} />
+            </div>
+          </div>
+
+          <DialogFooter className="gap-2 sm:gap-0">
+            <Button variant="outline" onClick={() => setPdfDialogOpen(false)}>
+              Cancel
+            </Button>
+            <Button
+              onClick={() => handleGeneratePdfForMonth(pdfMonth)}
+              disabled={isGeneratingPdf}
+              className="font-bold gap-2"
+            >
+              <Download className="size-4" /> Download PDF Statement
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </AppShell>
   );
 }

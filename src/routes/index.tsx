@@ -250,7 +250,7 @@ function Landing() {
   }
 
   return (
-    <div className="min-h-screen grid-noise overflow-x-hidden relative bg-[oklch(0.07_0.012_245)]">
+    <div className="min-h-screen grid-noise overflow-x-hidden relative bg-background">
       {/* ─── Premium Ambient Glowing Blobs ──────────────────────────────── */}
       <div className="absolute top-[-10%] left-[-10%] w-[50vw] h-[50vw] bg-[radial-gradient(circle,oklch(0.78_0.15_162_/_0.15)_0%,transparent_70%)] rounded-full blur-[140px] pointer-events-none" />
       <div className="absolute top-[15%] right-[-15%] w-[45vw] h-[45vw] bg-[radial-gradient(circle,oklch(0.72_0.13_232_/_0.12)_0%,transparent_70%)] rounded-full blur-[120px] pointer-events-none" />
@@ -274,8 +274,16 @@ function Landing() {
         <div className="mx-auto max-w-7xl px-5 lg:px-8 w-full relative z-10 grid gap-8 lg:grid-cols-12 items-center py-2">
           {/* LEFT — Text & CTA */}
           <div className="lg:col-span-7 text-left flex flex-col justify-center lg:max-w-[620px]">
-            <div className="w-fit inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-primary/30 bg-primary/10 text-primary text-xs font-bold tracking-wider uppercase mb-3 shadow-sm shadow-primary/5">
-              <Sparkles className="size-3.5 animate-pulse" /> Personal finance tracker
+            {/* Official Gemini AI Sparkle Badge */}
+            <div className="w-fit inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-blue-500/40 bg-gradient-to-r from-blue-950/40 via-indigo-950/40 to-purple-950/40 text-foreground text-xs font-black tracking-wider uppercase mb-5 shadow-[0_0_30px_rgba(66,133,244,0.3)] hover:shadow-[0_0_40px_rgba(142,84,233,0.5)] transition-all duration-300 backdrop-blur-xl ring-1 ring-blue-400/30 group cursor-pointer">
+              <span className="flex h-2.5 w-2.5 relative">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-blue-400"></span>
+              </span>
+              <Sparkles className="size-4 text-blue-400 animate-pulse shrink-0" />
+              <span className="bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-indigo-300 to-purple-300 font-black text-xs sm:text-sm tracking-widest">
+                POWERED BY GEMINI AI
+              </span>
             </div>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black leading-tight tracking-tight bg-clip-text text-transparent bg-gradient-to-br from-white via-foreground to-foreground/75">
               Know exactly{" "}
@@ -421,7 +429,7 @@ function Landing() {
                 key={item.step}
                 className={`group glass-card p-3 sm:p-8 rounded-xl sm:rounded-2xl border transition-all duration-300 relative overflow-hidden flex flex-col justify-between hover:-translate-y-1 shadow-lg ${item.glow}`}
               >
-                <div className="absolute top-2 right-3 sm:top-4 sm:right-6 text-3xl sm:text-6xl font-black text-white/[0.04] select-none group-hover:text-white/[0.08] transition-colors font-mono">
+                <div className="absolute top-2 right-3 sm:top-4 sm:right-6 text-2xl sm:text-5xl font-black text-muted-foreground/40 group-hover:text-primary transition-all duration-300 font-mono tracking-tighter select-none">
                   {item.step}
                 </div>
 

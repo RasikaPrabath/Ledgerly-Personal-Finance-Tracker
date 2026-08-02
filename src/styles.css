@@ -60,48 +60,71 @@
 
 :root {
   --radius: 0.75rem;
-  --background: oklch(0.04 0.01 245);
-  --foreground: oklch(0.96 0.005 250);
-  --surface: oklch(0.10 0.012 245);
-  --card: oklch(0.08 0.012 245);
-  --card-foreground: oklch(0.96 0.005 250);
-  --popover: oklch(0.08 0.012 245);
-  --popover-foreground: oklch(0.96 0.005 250);
+  --background: oklch(0.14 0.016 250);
+  --foreground: oklch(0.98 0.005 250);
+  --surface: oklch(0.20 0.020 250);
+  --card: oklch(0.18 0.018 250);
+  --card-foreground: oklch(0.98 0.005 250);
+  --popover: oklch(0.19 0.020 250);
+  --popover-foreground: oklch(0.98 0.005 250);
   --primary: oklch(0.78 0.15 162);
-  --primary-foreground: oklch(0.10 0.03 165);
-  --secondary: oklch(0.10 0.012 245);
-  --secondary-foreground: oklch(0.94 0.006 250);
-  --muted: oklch(0.10 0.012 245);
-  --muted-foreground: oklch(0.65 0.022 253);
-  --accent: oklch(0.12 0.014 245);
-  --accent-foreground: oklch(0.96 0.005 250);
+  --primary-foreground: oklch(0.14 0.03 165);
+  --secondary: oklch(0.24 0.022 250);
+  --secondary-foreground: oklch(0.98 0.005 250);
+  --muted: oklch(0.21 0.020 250);
+  --muted-foreground: oklch(0.78 0.025 253);
+  --accent: oklch(0.26 0.025 250);
+  --accent-foreground: oklch(0.98 0.005 250);
   --destructive: oklch(0.65 0.2 20);
   --destructive-foreground: oklch(0.98 0.005 250);
   --positive: oklch(0.78 0.15 162);
-  --positive-foreground: oklch(0.10 0.03 165);
+  --positive-foreground: oklch(0.14 0.03 165);
   --warning: oklch(0.82 0.15 82);
   --warning-foreground: oklch(0.22 0.04 82);
-  --border: oklch(0.14 0.012 245);
-  --input: oklch(0.12 0.012 245);
+  --border: oklch(0.30 0.025 250);
+  --input: oklch(0.24 0.022 250);
   --ring: oklch(0.78 0.15 162);
   --chart-1: oklch(0.78 0.15 162);
   --chart-2: oklch(0.72 0.13 232);
   --chart-3: oklch(0.82 0.15 82);
   --chart-4: oklch(0.7 0.17 340);
   --chart-5: oklch(0.72 0.15 285);
-  --sidebar: oklch(0.06 0.01 245);
-  --sidebar-foreground: oklch(0.94 0.006 250);
+  --sidebar: oklch(0.15 0.016 250);
+  --sidebar-foreground: oklch(0.98 0.005 250);
   --sidebar-primary: oklch(0.78 0.15 162);
-  --sidebar-primary-foreground: oklch(0.10 0.03 165);
-  --sidebar-accent: oklch(0.10 0.012 245);
-  --sidebar-accent-foreground: oklch(0.96 0.005 250);
-  --sidebar-border: oklch(0.12 0.012 245);
+  --sidebar-primary-foreground: oklch(0.14 0.03 165);
+  --sidebar-accent: oklch(0.22 0.020 250);
+  --sidebar-accent-foreground: oklch(0.98 0.005 250);
+  --sidebar-border: oklch(0.28 0.022 250);
   --sidebar-ring: oklch(0.78 0.15 162);
+
+  /* Background Gradient & Glow Overlay Variables */
+  --bg-gradient-1: oklch(0.13 0.016 250);
+  --bg-gradient-2: oklch(0.16 0.018 265);
+  --bg-gradient-3: oklch(0.14 0.015 280);
+  --bg-glow-1: oklch(0.55 0.14 250 / 0.16);
+  --bg-glow-2: oklch(0.60 0.15 265 / 0.14);
+  --bg-glow-3: oklch(0.50 0.12 240 / 0.09);
+
+  /* Glass Card and Nav variables */
+  --glass-bg-start: oklch(0.20 0.020 250 / 0.92);
+  --glass-bg-end: oklch(0.17 0.016 265 / 0.95);
+  --glass-border: oklch(0.75 0.12 250 / 0.20);
+  --glass-glow: oklch(0.60 0.15 250 / 0.08);
+
+  --glass-hover-bg-start: oklch(0.24 0.022 250 / 0.95);
+  --glass-hover-bg-end: oklch(0.20 0.018 265 / 0.95);
+  --glass-hover-border: oklch(0.82 0.15 250 / 0.28);
+  --glass-hover-glow: oklch(0.68 0.15 250 / 0.12);
+
+  --glass-nav-bg-start: oklch(0.18 0.018 250 / 0.95);
+  --glass-nav-bg-end: oklch(0.14 0.014 265 / 0.95);
+  --glass-nav-border: oklch(0.75 0.12 250 / 0.22);
 }
 
 .dark {
-  --background: oklch(0.04 0.01 245);
-  --foreground: oklch(0.96 0.005 250);
+  --background: oklch(0.14 0.016 250);
+  --foreground: oklch(0.98 0.005 250);
 }
 
 @layer base {
@@ -115,9 +138,10 @@
     -webkit-font-smoothing: antialiased;
     background-attachment: fixed;
     background-image:
-      radial-gradient(circle at 15% 15%, oklch(0.72 0.13 232 / 0.07), transparent 50%),
-      radial-gradient(circle at 85% 20%, oklch(0.78 0.15 162 / 0.06), transparent 45%),
-      radial-gradient(circle at 50% 85%, oklch(0.7 0.17 340 / 0.03), transparent 55%);
+      radial-gradient(circle at 15% 15%, var(--bg-glow-1), transparent 50%),
+      radial-gradient(circle at 85% 20%, var(--bg-glow-2), transparent 45%),
+      radial-gradient(circle at 50% 90%, var(--bg-glow-3), transparent 55%),
+      linear-gradient(135deg, var(--bg-gradient-1) 0%, var(--bg-gradient-2) 50%, var(--bg-gradient-3) 100%);
     /* Custom slim scrollbar — Firefox */
     scrollbar-width: thin;
     scrollbar-color: oklch(0.78 0.15 162 / 0.25) transparent;
@@ -138,37 +162,39 @@
 
 @utility grid-noise {
   background-image:
-    radial-gradient(circle at 10% 20%, oklch(0.72 0.13 232 / 0.04), transparent 45%),
-    radial-gradient(circle at 90% 10%, oklch(0.78 0.15 162 / 0.04), transparent 40%),
-    radial-gradient(circle at 50% 80%, oklch(0.7 0.17 340 / 0.02), transparent 50%);
+    radial-gradient(circle at 10% 20%, var(--bg-glow-1), transparent 45%),
+    radial-gradient(circle at 90% 10%, var(--bg-glow-2), transparent 40%),
+    radial-gradient(circle at 50% 80%, var(--bg-glow-3), transparent 50%),
+    linear-gradient(135deg, var(--bg-gradient-1) 0%, var(--bg-gradient-2) 100%);
   background-attachment: fixed;
 }
 
 @utility glass-card {
-  background-color: oklch(0.18 0.02 250 / 0.85);
+  background: linear-gradient(135deg, var(--glass-bg-start) 0%, var(--glass-bg-end) 100%);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid oklch(0.96 0.005 250 / 0.04);
-  box-shadow: 0 10px 40px -10px oklch(0 0 0 / 0.35);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 10px 40px -10px oklch(0 0 0 / 0.4), 0 0 20px var(--glass-glow);
 }
 
 @utility glass-card-hover {
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+
   &:hover {
     transform: translateY(-3px);
-    background-color: oklch(0.18 0.02 250 / 0.92);
-    border-color: oklch(0.78 0.15 162 / 0.15);
+    background: linear-gradient(135deg, var(--glass-hover-bg-start) 0%, var(--glass-hover-bg-end) 100%);
+    border-color: var(--glass-hover-border);
     box-shadow:
       0 16px 40px -10px oklch(0 0 0 / 0.5),
-      0 0 25px 0 oklch(0.78 0.15 162 / 0.04);
+      0 0 25px 0 var(--glass-hover-glow);
   }
 }
 
 @utility glass-nav {
-  background-color: oklch(0.14 0.02 250 / 0.85);
+  background: linear-gradient(90deg, var(--glass-nav-bg-start) 0%, var(--glass-nav-bg-end) 100%);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid oklch(0.96 0.005 250 / 0.05);
+  border-bottom: 1px solid var(--glass-nav-border);
 }
 
 @utility float-slow {
@@ -180,20 +206,24 @@
 }
 
 @keyframes float-slow-anim {
+
   0%,
   100% {
     transform: translateY(0px) rotate(-1deg);
   }
+
   50% {
     transform: translateY(-8px) rotate(1deg);
   }
 }
 
 @keyframes float-medium-anim {
+
   0%,
   100% {
     transform: translateY(0px) rotate(1deg);
   }
+
   50% {
     transform: translateY(-6px) rotate(-1deg);
   }
@@ -228,6 +258,7 @@
     opacity: 0;
     transform: translateY(16px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -239,10 +270,12 @@
 }
 
 @keyframes float-anim {
+
   0%,
   100% {
     transform: translateY(0px);
   }
+
   50% {
     transform: translateY(-8px);
   }
@@ -283,4 +316,86 @@
 
 .no-scrollbar::-webkit-scrollbar {
   display: none;
+}
+
+/* ─── Mobile view — Deep midnight OLED gradient ONLY ───────────────── */
+@media (max-width: 768px) {
+  :root {
+    --background: oklch(0.05 0.010 250);
+    --foreground: oklch(0.98 0.005 250);
+    --surface:    oklch(0.11 0.015 250);
+    --card:       oklch(0.09 0.012 250);
+    --card-foreground: oklch(0.98 0.005 250);
+    --popover:    oklch(0.10 0.014 250);
+    --popover-foreground: oklch(0.98 0.005 250);
+    --secondary:  oklch(0.14 0.016 250);
+    --secondary-foreground: oklch(0.98 0.005 250);
+    --muted:      oklch(0.12 0.014 250);
+    --muted-foreground: oklch(0.78 0.025 253);
+    --accent:     oklch(0.16 0.018 250);
+    --accent-foreground: oklch(0.98 0.005 250);
+    --border:     oklch(0.20 0.018 250);
+    --input:      oklch(0.12 0.014 250);
+    --sidebar:    oklch(0.06 0.010 250);
+    --sidebar-accent:  oklch(0.12 0.014 250);
+    --sidebar-border:  oklch(0.18 0.016 250);
+
+    /* Mobile Ultra Deep Gradient Variables */
+    --bg-gradient-1: oklch(0.04 0.010 250);
+    --bg-gradient-2: oklch(0.07 0.015 265);
+    --bg-gradient-3: oklch(0.05 0.012 285);
+    --bg-glow-1: oklch(0.55 0.15 162 / 0.10);
+    --bg-glow-2: oklch(0.60 0.15 265 / 0.10);
+    --bg-glow-3: oklch(0.50 0.12 240 / 0.06);
+
+    /* Mobile Glass Card and Nav variables */
+    --glass-bg-start: oklch(0.11 0.015 250 / 0.94);
+    --glass-bg-end: oklch(0.08 0.012 265 / 0.97);
+    --glass-border: oklch(0.75 0.12 250 / 0.15);
+    --glass-glow: oklch(0.60 0.15 250 / 0.06);
+
+    --glass-hover-bg-start: oklch(0.14 0.016 250 / 0.96);
+    --glass-hover-bg-end: oklch(0.11 0.014 265 / 0.96);
+    --glass-hover-border: oklch(0.82 0.15 250 / 0.22);
+    --glass-hover-glow: oklch(0.68 0.15 250 / 0.10);
+
+    --glass-nav-bg-start: oklch(0.08 0.012 250 / 0.97);
+    --glass-nav-bg-end: oklch(0.06 0.010 265 / 0.97);
+    --glass-nav-border: oklch(0.75 0.12 250 / 0.18);
+  }
+
+  body {
+    background-color: oklch(0.05 0.010 250) !important;
+    background-image:
+      radial-gradient(circle at 10% 10%, oklch(0.55 0.15 162 / 0.10), transparent 45%),
+      radial-gradient(circle at 90% 25%, oklch(0.60 0.15 265 / 0.10), transparent 50%),
+      radial-gradient(circle at 50% 85%, oklch(0.50 0.12 240 / 0.07), transparent 50%),
+      linear-gradient(160deg, oklch(0.04 0.010 250) 0%, oklch(0.07 0.016 265) 50%, oklch(0.05 0.012 285) 100%) !important;
+  }
+
+  .bg-card {
+    background-image: linear-gradient(135deg, oklch(0.11 0.016 250) 0%, oklch(0.08 0.012 250) 100%) !important;
+    border-color: oklch(0.20 0.018 250) !important;
+    box-shadow: 0 10px 35px oklch(0 0 0 / 0.60), 0 0 15px oklch(0.78 0.15 162 / 0.04) !important;
+  }
+}
+
+/* ─── Prevent iPhone / iOS Safari Auto-Zoom on Form Focus ──────────── */
+@media screen and (max-width: 768px) {
+  input[type="text"],
+  input[type="password"],
+  input[type="email"],
+  input[type="number"],
+  input[type="tel"],
+  input[type="url"],
+  input[type="search"],
+  input[type="date"],
+  input[type="datetime-local"],
+  input[type="month"],
+  input[type="time"],
+  input[type="week"],
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
 }
