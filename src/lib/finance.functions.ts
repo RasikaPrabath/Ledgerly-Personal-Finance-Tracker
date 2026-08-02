@@ -616,3 +616,14 @@ export const getDashboard = createServerFn({ method: "GET" })
       transactionCount: inMonth.length,
     };
   });
+
+export const deleteAllTransactions = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    const { error } = await context.supabase
+      .from("transactions")
+      .delete()
+      .eq("user_id", context.userId);
+    if (error) throw new Error(error.message);
+    return { ok: true };
+  });

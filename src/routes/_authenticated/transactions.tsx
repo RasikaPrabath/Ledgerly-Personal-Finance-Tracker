@@ -33,9 +33,20 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
 import { Label } from "@/components/ui/label";
 import { categoriesQuery, profileQuery, transactionsQuery } from "@/lib/queries";
-import { deleteTransaction, listTransactions } from "@/lib/finance.functions";
+import { deleteAllTransactions, deleteTransaction, listTransactions } from "@/lib/finance.functions";
 import { currentMonth, monthLabel, todayISO } from "@/lib/dates";
 import { formatMoney } from "@/lib/money";
 import { generateMonthlyPdfReport } from "@/lib/pdf-report";
@@ -93,6 +104,18 @@ function TransactionsPage() {
       toast.success("Transaction deleted");
     },
     onError: () => toast.error("Could not delete that transaction"),
+  });
+
+  const clearAll = useServerFn(deleteAllTransactions);
+  const clearAllMutation = useMutation({
+    mutationFn: () => clearAll(),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["transactions"] });
+      queryClient.invalidateQueries({ queryKey: ["dashboard"] });
+      queryClient.invalidateQueries({ queryKey: ["budgets"] });
+      toast.success("All mock transactions cleared!");
+    },
+    onError: () => toast.error("Could not clear transactions"),
   });
 
   const catName = new Map(categories.map((c) => [c.id, c.name]));
@@ -166,7 +189,36 @@ function TransactionsPage() {
       title="Transactions"
       description="Every record in your ledger, filterable by month, type, category or daily group."
       actions={
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 flex-wrap justify-end">
+          <AlertDialog>
+            <AlertDialogTrigger asChild>
+              <Button
+                variant="outline"
+                className="hover:scale-[1.02] active:scale-[0.98] transition-all font-bold gap-1.5 border-destructive/40 text-destructive hover:bg-destructive/10"
+              >
+                <Trash2 className="size-4" /> Clear Mock Data
+              </Button>
+            </AlertDialogTrigger>
+            <AlertDialogContent className="sm:max-w-md">
+              <AlertDialogHeader>
+                <AlertDialogTitle className="text-lg font-extrabold text-foreground">
+                  Clear All Mock Transactions?
+                </AlertDialogTitle>
+                <AlertDialogDescription className="text-xs text-muted-foreground font-medium">
+                  This will permanently remove all mock/sample transaction records so you can start adding your real income and expenses.
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter className="gap-2 sm:gap-0">
+                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                <AlertDialogAction
+                  onClick={() => clearAllMutation.mutate()}
+                  className="bg-destructive text-destructive-foreground hover:bg-destructive/90 font-bold"
+                >
+                  Delete All Data
+                </AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
           <Button
             variant="outline"
             onClick={() => {
