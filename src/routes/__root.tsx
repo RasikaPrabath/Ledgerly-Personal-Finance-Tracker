@@ -98,7 +98,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Manrope:wght@400;500;600&display=swap",
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.png", type: "image/png" },
     ],
   }),
   shellComponent: RootShell,
@@ -126,10 +126,33 @@ function AuthSync() {
   const { queryClient } = Route.useRouteContext();
 
   useEffect(() => {
-    const { data } = supabase.auth.onAuthStateChange((event) => {
+    let lastUserId: string | null | undefined = undefined;
+
+    const { data } = supabase.auth.onAuthStateChange((event, session) => {
+      const currentUserId = session?.user?.id ?? null;
+
+      // On initial run, set lastUserId and do nothing
+      if (lastUserId === undefined) {
+        lastUserId = currentUserId;
+        return;
+      }
+
+      // If user ID hasn't changed, skip to avoid redundant/race invalidations
+      if (currentUserId === lastUserId) {
+        return;
+      }
+
+      lastUserId = currentUserId;
+
       if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
-      router.invalidate();
-      if (event !== "SIGNED_OUT") queryClient.invalidateQueries();
+
+      // Defer router invalidation to prevent conflicting with active transitions
+      setTimeout(() => {
+        router.invalidate();
+        if (event !== "SIGNED_OUT") {
+          queryClient.invalidateQueries();
+        }
+      }, 0);
     });
     return () => data.subscription.unsubscribe();
   }, [router, queryClient]);

@@ -17,6 +17,8 @@ import {
   Repeat,
   Upload,
   Sparkles,
+  HelpCircle,
+  Info,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -29,15 +31,48 @@ import {
 } from "@/components/ui/dropdown-menu";
 
 const NAV_LINKS = [
-  { label: "Features", href: "#features" },
-  { label: "Pricing", href: "#pricing" },
-  { label: "About", href: "#about" },
-  { label: "FAQ", href: "#faq" },
+  { label: "Features", href: "#features", icon: Sparkles },
+  { label: "Pricing", href: "#pricing", icon: Wallet },
+  { label: "About", href: "#about", icon: Info },
+  { label: "FAQ", href: "#faq", icon: HelpCircle },
 ];
 
+async function getGravatarUrl(email: string): Promise<string> {
+  const msgBuffer = new TextEncoder().encode(email.trim().toLowerCase());
+  const hashBuffer = await crypto.subtle.digest("SHA-256", msgBuffer);
+  const hashArray = Array.from(new Uint8Array(hashBuffer));
+  const hashHex = hashArray.map(b => b.toString(16).padStart(2, "0")).join("");
+  return `https://www.gravatar.com/avatar/${hashHex}?d=identicon`;
+}
+
+const getStoredUser = (): { user: User | null; avatarUrl: string | null } => {
+  if (typeof window === "undefined") return { user: null, avatarUrl: null };
+  try {
+    const lsKeys = Object.keys(localStorage);
+    const authKey = lsKeys.find(
+      (k) => (k.startsWith("sb-") && k.endsWith("-auth-token")) || k === "supabase.auth.token"
+    );
+    if (!authKey) return { user: null, avatarUrl: null };
+
+    const rawData = localStorage.getItem(authKey);
+    if (!rawData) return { user: null, avatarUrl: null };
+
+    const parsed = JSON.parse(rawData);
+    const user = parsed.user || parsed.currentSession?.user || null;
+    if (!user) return { user: null, avatarUrl: null };
+
+    const avatarUrl = user.user_metadata?.["avatar_url"] || user.user_metadata?.["picture"] || null;
+    return { user, avatarUrl };
+  } catch {
+    return { user: null, avatarUrl: null };
+  }
+};
+
 export function Navbar({ isApp = false }: { isApp?: boolean }) {
-  const [user, setUser] = useState<User | null>(null);
-  const [loading, setLoading] = useState(true);
+  const stored = getStoredUser();
+  const [user, setUser] = useState<User | null>(stored.user);
+  const [avatarUrl, setAvatarUrl] = useState<string | null>(stored.avatarUrl);
+  const [loading, setLoading] = useState(stored.user === null);
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -47,15 +82,34 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
     };
     window.addEventListener("scroll", handleScroll);
 
+    const updateAvatar = (userVal: User | null) => {
+      if (userVal) {
+        const metadataUrl = userVal.user_metadata?.["avatar_url"] || userVal.user_metadata?.["picture"];
+        if (metadataUrl) {
+          setAvatarUrl(metadataUrl);
+        } else if (userVal.email) {
+          getGravatarUrl(userVal.email).then((url) => setAvatarUrl(url));
+        } else {
+          setAvatarUrl(null);
+        }
+      } else {
+        setAvatarUrl(null);
+      }
+    };
+
     supabase.auth.getSession().then(({ data: { session } }) => {
-      setUser(session?.user ?? null);
+      const u = session?.user ?? null;
+      setUser(u);
+      updateAvatar(u);
       setLoading(false);
     });
 
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((_event, session) => {
-      setUser(session?.user ?? null);
+      const u = session?.user ?? null;
+      setUser(u);
+      updateAvatar(u);
       setLoading(false);
     });
 
@@ -80,11 +134,10 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
   return (
     <>
       <nav
-        className={`sticky top-0 z-50 w-full transition-all duration-300 ${
-          scrolled
+        className={`sticky top-0 z-50 w-full transition-all duration-300 ${scrolled
             ? "glass-nav border-b border-border/30 shadow-2xl shadow-black/40"
             : "bg-background/20 border-b border-white/5 backdrop-blur-md"
-        }`}
+          }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 lg:px-8 py-4">
           {/* Logo */}
@@ -99,14 +152,16 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
 
           {/* Desktop Nav links (Only shown on Landing page, not inside App) */}
           {!isApp && (
-            <div className="hidden md:flex items-center gap-2">
+            <div className="flex items-center gap-1 sm:gap-2">
               {NAV_LINKS.map((link) => (
                 <a
                   key={link.label}
                   href={link.href}
-                  className="px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider text-muted-foreground hover:text-foreground hover:bg-white/5 transition-all duration-200"
+                  className="p-2 sm:px-4 sm:py-2 rounded-lg text-[10px] sm:text-xs font-bold uppercase tracking-wider text-muted-foreground hover:text-foreground hover:bg-white/5 transition-all duration-200 flex items-center justify-center gap-1.5"
+                  title={link.label}
                 >
-                  {link.label}
+                  <link.icon className="size-5 sm:hidden" />
+                  <span className="hidden sm:inline">{link.label}</span>
                 </a>
               ))}
             </div>
@@ -128,10 +183,16 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
                       <button
-                        className="flex items-center justify-center size-9 rounded-xl bg-gradient-to-tr from-primary/10 to-primary/30 text-primary border border-primary/30 hover:border-primary/60 hover:scale-[1.05] transition-all duration-300 shadow-md group focus:outline-none"
+                        className="flex items-center justify-center size-9 rounded-xl bg-gradient-to-tr from-primary/10 to-primary/30 text-primary border border-primary/30 hover:border-primary/60 hover:scale-[1.05] transition-all duration-300 shadow-md group focus:outline-none overflow-hidden"
                         title="User Profile Menu"
                       >
-                        {user.email ? (
+                        {avatarUrl ? (
+                          <img
+                            src={avatarUrl}
+                            alt={user.email || "Profile"}
+                            className="size-full object-cover"
+                          />
+                        ) : user.email ? (
                           <span className="text-xs text-primary font-black uppercase">
                             {user.email.charAt(0)}
                           </span>
@@ -155,70 +216,6 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
                         </div>
                       </DropdownMenuLabel>
                       <DropdownMenuSeparator className="border-t border-border/30 my-1" />
-                      
-                      <DropdownMenuItem
-                        asChild
-                        className="focus:bg-white/5 cursor-pointer rounded-lg px-2.5 py-2 text-xs font-semibold"
-                      >
-                        <Link to="/dashboard" className="flex items-center w-full">
-                          <LayoutDashboard className="mr-2.5 size-4 text-muted-foreground" />
-                          <span>Dashboard</span>
-                        </Link>
-                      </DropdownMenuItem>
-
-                      {/* App shortcuts inside the dropdown for easy mobile access */}
-                      <DropdownMenuItem
-                        asChild
-                        className="focus:bg-white/5 cursor-pointer rounded-lg px-2.5 py-2 text-xs font-semibold"
-                      >
-                        <Link to="/transactions" className="flex items-center w-full">
-                          <ArrowLeftRight className="mr-2.5 size-4 text-muted-foreground" />
-                          <span>Transactions</span>
-                        </Link>
-                      </DropdownMenuItem>
-
-                      <DropdownMenuItem
-                        asChild
-                        className="focus:bg-white/5 cursor-pointer rounded-lg px-2.5 py-2 text-xs font-semibold"
-                      >
-                        <Link to="/budgets" className="flex items-center w-full">
-                          <Target className="mr-2.5 size-4 text-muted-foreground" />
-                          <span>Budgets</span>
-                        </Link>
-                      </DropdownMenuItem>
-
-                      <DropdownMenuItem
-                        asChild
-                        className="focus:bg-white/5 cursor-pointer rounded-lg px-2.5 py-2 text-xs font-semibold"
-                      >
-                        <Link to="/recurring" className="flex items-center w-full">
-                          <Repeat className="mr-2.5 size-4 text-muted-foreground" />
-                          <span>Recurring Bills</span>
-                        </Link>
-                      </DropdownMenuItem>
-
-                      <DropdownMenuItem
-                        asChild
-                        className="focus:bg-white/5 cursor-pointer rounded-lg px-2.5 py-2 text-xs font-semibold"
-                      >
-                        <Link to="/import" className="flex items-center w-full">
-                          <Upload className="mr-2.5 size-4 text-muted-foreground" />
-                          <span>Import CSV</span>
-                        </Link>
-                      </DropdownMenuItem>
-
-                      <DropdownMenuItem
-                        asChild
-                        className="focus:bg-white/5 cursor-pointer rounded-lg px-2.5 py-2 text-xs font-semibold"
-                      >
-                        <Link to="/insights" className="flex items-center w-full">
-                          <Sparkles className="mr-2.5 size-4 text-muted-foreground" />
-                          <span>AI Insights</span>
-                        </Link>
-                      </DropdownMenuItem>
-
-                      <DropdownMenuSeparator className="border-t border-border/30 my-1" />
-
                       <DropdownMenuItem
                         asChild
                         className="focus:bg-white/5 cursor-pointer rounded-lg px-2.5 py-2 text-xs font-semibold"
@@ -228,7 +225,6 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
                           <span>Settings</span>
                         </Link>
                       </DropdownMenuItem>
-
                       <DropdownMenuSeparator className="border-t border-border/30 my-1" />
                       <DropdownMenuItem
                         onClick={() => supabase.auth.signOut()}
@@ -296,7 +292,7 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
             {/* Mobile Hamburger button (only on Landing page, hidden in App) */}
             {!isApp && (
               <button
-                className="md:hidden flex items-center justify-center size-9 rounded-xl bg-white/5 border border-white/10 text-muted-foreground hover:text-foreground hover:border-white/20 transition-all duration-200 focus:outline-none"
+                className="hidden flex items-center justify-center size-9 rounded-xl bg-white/5 border border-white/10 text-muted-foreground hover:text-foreground hover:border-white/20 transition-all duration-200 focus:outline-none"
                 onClick={() => setMobileOpen((v) => !v)}
                 aria-label="Toggle navigation menu"
               >
@@ -308,9 +304,8 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
 
         {/* Mobile menu drawer */}
         <div
-          className={`md:hidden overflow-hidden transition-all duration-300 ease-in-out ${
-            mobileOpen ? "max-h-[400px] opacity-100" : "max-h-0 opacity-0"
-          }`}
+          className={`md:hidden overflow-hidden transition-all duration-300 ease-in-out ${mobileOpen ? "max-h-[400px] opacity-100" : "max-h-0 opacity-0"
+            }`}
         >
           <div className="px-5 pb-5 pt-2 flex flex-col gap-1 border-t border-border/20 bg-background/60 backdrop-blur-xl">
             {NAV_LINKS.map((link) => (

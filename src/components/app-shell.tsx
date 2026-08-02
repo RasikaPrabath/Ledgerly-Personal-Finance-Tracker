@@ -1,6 +1,7 @@
 import { Link, useRouter } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useState, useEffect, type ReactNode } from "react";
+import type { User } from "@supabase/supabase-js";
 import {
   ArrowLeftRight,
   Menu,
@@ -35,8 +36,42 @@ const MOBILE_NAV = [
   { to: "/dashboard", label: "Dashboard", icon: PieChart },
   { to: "/transactions", label: "Transactions", icon: ArrowLeftRight },
   { to: "/budgets", label: "Budgets", icon: Target },
+  { to: "/recurring", label: "Recurring", icon: Repeat },
+  { to: "/import", label: "Import CSV", icon: Upload },
   { to: "/insights", label: "AI insights", icon: Sparkles },
+  { to: "/settings", label: "Settings", icon: Settings },
 ] as const;
+
+async function getGravatarUrl(email: string): Promise<string> {
+  const msgBuffer = new TextEncoder().encode(email.trim().toLowerCase());
+  const hashBuffer = await crypto.subtle.digest("SHA-256", msgBuffer);
+  const hashArray = Array.from(new Uint8Array(hashBuffer));
+  const hashHex = hashArray.map(b => b.toString(16).padStart(2, "0")).join("");
+  return `https://www.gravatar.com/avatar/${hashHex}?d=identicon`;
+}
+
+const getStoredUser = (): { user: User | null; avatarUrl: string | null } => {
+  if (typeof window === "undefined") return { user: null, avatarUrl: null };
+  try {
+    const lsKeys = Object.keys(localStorage);
+    const authKey = lsKeys.find(
+      (k) => (k.startsWith("sb-") && k.endsWith("-auth-token")) || k === "supabase.auth.token"
+    );
+    if (!authKey) return { user: null, avatarUrl: null };
+
+    const rawData = localStorage.getItem(authKey);
+    if (!rawData) return { user: null, avatarUrl: null };
+
+    const parsed = JSON.parse(rawData);
+    const user = parsed.user || parsed.currentSession?.user || null;
+    if (!user) return { user: null, avatarUrl: null };
+
+    const avatarUrl = user.user_metadata?.["avatar_url"] || user.user_metadata?.["picture"] || null;
+    return { user, avatarUrl };
+  } catch {
+    return { user: null, avatarUrl: null };
+  }
+};
 
 export function AppShell({
   title,
@@ -52,21 +87,33 @@ export function AppShell({
   const [open, setOpen] = useState(false);
   const router = useRouter();
   const { data: profile } = useQuery(profileQuery());
-  const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
+  const stored = getStoredUser();
+  const [avatarUrl, setAvatarUrl] = useState<string | null>(stored.avatarUrl);
 
   useEffect(() => {
+    const updateAvatar = (userVal: any) => {
+      if (userVal) {
+        const url = userVal.user_metadata?.["avatar_url"] || userVal.user_metadata?.["picture"] || null;
+        if (url) {
+          setAvatarUrl(url);
+        } else if (userVal.email) {
+          getGravatarUrl(userVal.email).then((gUrl) => setAvatarUrl(gUrl));
+        } else {
+          setAvatarUrl(null);
+        }
+      } else {
+        setAvatarUrl(null);
+      }
+    };
+
     supabase.auth.getSession().then(({ data: { session } }) => {
-      const user = session?.user;
-      const url = user?.user_metadata?.["avatar_url"] || user?.user_metadata?.["picture"] || null;
-      setAvatarUrl(url);
+      updateAvatar(session?.user ?? null);
     });
 
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((_event, session) => {
-      const user = session?.user;
-      const url = user?.user_metadata?.["avatar_url"] || user?.user_metadata?.["picture"] || null;
-      setAvatarUrl(url);
+      updateAvatar(session?.user ?? null);
     });
 
     return () => {
@@ -179,8 +226,8 @@ export function AppShell({
             className="flex flex-col items-center justify-center flex-1 py-1 text-muted-foreground transition-colors duration-200"
             activeProps={{ className: "text-primary font-medium" }}
           >
-            <item.icon className="size-5" />
-            <span className="text-[10px] mt-1 font-medium tracking-tight truncate max-w-[64px]">
+            <item.icon className="size-6" />
+            <span className="hidden text-[10px] mt-1 font-medium tracking-tight truncate max-w-[64px]">
               {item.label === "AI insights" ? "Insights" : item.label}
             </span>
           </Link>

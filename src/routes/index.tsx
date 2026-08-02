@@ -165,7 +165,7 @@ function Landing() {
       <Navbar />
 
       {/* ─── HERO — FULL SCREEN WIDTH BACKGROUND ─────────────────────────── */}
-      <section className="relative min-h-[calc(100vh-64px)] lg:h-[calc(100vh-64px)] shadow-2xl overflow-hidden flex items-center justify-center py-8 lg:py-4">
+      <section className="relative min-h-[calc(100vh-64px)] lg:h-[calc(100vh-64px)] shadow-2xl overflow-hidden flex items-center justify-center py-16 lg:py-4">
         {/* Floating Rounded Background Image Panel (no stretching/zooming, rounded edges) */}
         <div className="absolute inset-y-0 right-0 w-full lg:w-[47vw] pointer-events-none z-0 overflow-hidden lg:rounded-l-[3rem] lg:border-l lg:border-y lg:border-white/10 lg:my-4">
           <img
@@ -184,18 +184,18 @@ function Landing() {
             <div className="w-fit inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-primary/30 bg-primary/10 text-primary text-xs font-bold tracking-wider uppercase mb-3 shadow-sm shadow-primary/5">
               <Sparkles className="size-3.5 animate-pulse" /> Personal finance tracker
             </div>
-            <h1 className="text-4xl font-black leading-tight sm:text-5xl lg:text-6xl tracking-tight bg-clip-text text-transparent bg-gradient-to-br from-white via-foreground to-foreground/75">
+            <h1 className="text-5xl font-black leading-tight sm:text-5xl lg:text-6xl tracking-tight bg-clip-text text-transparent bg-gradient-to-br from-white via-foreground to-foreground/75">
               Know exactly{" "}
               <span className="bg-clip-text text-transparent bg-gradient-to-r from-primary via-chart-2 to-chart-5">
                 where your money went.
               </span>
             </h1>
-            <p className="mt-3 text-sm text-muted-foreground leading-relaxed max-w-xl font-medium">
+            <p className="mt-4 text-base text-muted-foreground leading-relaxed max-w-xl font-medium">
               Log spending in seconds, keep category budgets honest, let recurring bills post
               themselves, and finish each month with an AI-written review of your habits.
             </p>
             {/* Stats Row inside Hero */}
-            <div className="mt-4 grid gap-2 grid-cols-3 max-w-lg">
+            <div className="mt-5 grid gap-2.5 grid-cols-3 max-w-lg">
               {[
                 ["6 months", "trend history"],
                 ["1 click", "AI reviews"],
@@ -203,26 +203,26 @@ function Landing() {
               ].map(([stat, label]) => (
                 <div
                   key={stat}
-                  className="glass-card p-2.5 sm:p-3 rounded-xl border border-border/25 relative overflow-hidden"
+                  className="glass-card p-3 rounded-xl border border-border/25 relative overflow-hidden"
                 >
                   <div className="absolute top-0 right-0 w-8 h-8 bg-primary/5 rounded-full blur-md" />
-                  <dt className="text-sm sm:text-base lg:text-lg font-extrabold text-primary tabular">
+                  <dt className="text-base sm:text-lg lg:text-xl font-extrabold text-primary tabular">
                     {stat}
                   </dt>
-                  <dd className="mt-0.5 text-[8px] sm:text-[9px] text-muted-foreground font-bold uppercase tracking-wider leading-tight">
+                  <dd className="mt-1 text-[10px] sm:text-[11px] text-muted-foreground font-bold uppercase tracking-wider leading-tight">
                     {label}
                   </dd>
                 </div>
               ))}
             </div>
 
-            <div className="mt-5 flex flex-col sm:flex-row flex-wrap gap-3">
+            <div className="mt-6 flex flex-row items-center gap-3">
               {!loading &&
                 (user ? (
                   <Button
                     asChild
                     size="lg"
-                    className="hover:scale-[1.02] active:scale-[0.98] transition-all font-bold w-full sm:w-auto"
+                    className="hover:scale-[1.02] active:scale-[0.98] transition-all font-bold w-full sm:w-auto h-12 sm:h-10 text-[13px] sm:text-sm px-3 whitespace-normal text-center"
                   >
                     <Link to="/dashboard">
                       Go to Dashboard <ArrowRight className="ml-1 size-4" />
@@ -233,17 +233,16 @@ function Landing() {
                     <Button
                       asChild
                       size="lg"
-                      className="hover:scale-[1.02] active:scale-[0.98] transition-all font-bold w-full sm:w-auto"
+                      className="hover:scale-[1.02] active:scale-[0.98] transition-all font-bold flex-1 sm:w-auto h-12 sm:h-10 text-[13px] sm:text-sm px-3 whitespace-normal text-center"
                     >
                       <Link to="/auth">
-                        Start tracking free <ArrowRight className="ml-1 size-4" />
+                        Start tracking free <ArrowRight className="ml-1 size-4 inline" />
                       </Link>
                     </Button>
                     <Button
                       asChild
                       size="lg"
-                      variant="secondary"
-                      className="border border-border/40 hover:bg-secondary/80 hover:scale-[1.02] transition-all w-full sm:w-auto"
+                      className="border border-white/10 bg-white/5 hover:bg-white/10 hover:border-white/20 hover:scale-[1.02] active:scale-[0.98] transition-all text-foreground font-bold flex-1 sm:w-auto h-12 sm:h-10 text-[13px] sm:text-sm px-3 whitespace-normal text-center shadow-lg backdrop-blur-md"
                     >
                       <Link to="/auth" search={{ mode: "signin" }}>
                         I already have an account
@@ -365,11 +364,10 @@ function Landing() {
                 <button
                   key={tab.id}
                   onClick={() => setSelectedTab(tab.id)}
-                  className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 px-2 sm:px-4 rounded-xl text-xs sm:text-sm font-bold transition-all ${
-                    selectedTab === tab.id
-                      ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20 scale-[1.02]"
-                      : "text-muted-foreground hover:text-foreground hover:bg-white/5"
-                  }`}
+                  className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 px-2 sm:px-4 rounded-xl text-xs sm:text-sm font-bold transition-all ${selectedTab === tab.id
+                    ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20 scale-[1.02]"
+                    : "text-muted-foreground hover:text-foreground hover:bg-white/5"
+                    }`}
                 >
                   <span>{tab.icon}</span>
                   <span className="hidden sm:inline">{tab.label}</span>
