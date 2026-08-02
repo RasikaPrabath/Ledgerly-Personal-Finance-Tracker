@@ -127,7 +127,7 @@ export function AppShell({
   }
 
   return (
-    <div className="min-h-screen flex flex-col grid-noise bg-[oklch(0.12_0.02_250)]">
+    <div className="min-h-screen flex flex-col grid-noise bg-[oklch(0.07_0.012_245)]">
       <Navbar isApp />
 
       <div className="flex-1 flex relative">

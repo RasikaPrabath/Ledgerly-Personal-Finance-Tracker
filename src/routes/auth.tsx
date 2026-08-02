@@ -119,7 +119,7 @@ function AuthPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col grid-noise bg-[oklch(0.12_0.02_250)]">
+    <div className="min-h-screen flex flex-col grid-noise bg-[oklch(0.07_0.012_245)]">
       <Navbar />
 
       <main className="flex-1 flex items-center justify-center py-12 px-5">

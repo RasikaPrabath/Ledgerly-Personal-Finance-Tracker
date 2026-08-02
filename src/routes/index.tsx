@@ -250,7 +250,7 @@ function Landing() {
   }
 
   return (
-    <div className="min-h-screen grid-noise overflow-x-hidden relative bg-[oklch(0.12_0.02_250)]">
+    <div className="min-h-screen grid-noise overflow-x-hidden relative bg-[oklch(0.07_0.012_245)]">
       {/* ─── Premium Ambient Glowing Blobs ──────────────────────────────── */}
       <div className="absolute top-[-10%] left-[-10%] w-[50vw] h-[50vw] bg-[radial-gradient(circle,oklch(0.78_0.15_162_/_0.15)_0%,transparent_70%)] rounded-full blur-[140px] pointer-events-none" />
       <div className="absolute top-[15%] right-[-15%] w-[45vw] h-[45vw] bg-[radial-gradient(circle,oklch(0.72_0.13_232_/_0.12)_0%,transparent_70%)] rounded-full blur-[120px] pointer-events-none" />
