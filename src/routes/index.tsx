@@ -577,93 +577,96 @@ function Landing() {
             </p>
           </div>
 
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 max-w-5xl mx-auto">
+          <div className="grid grid-cols-3 gap-2 sm:gap-6 max-w-5xl mx-auto">
             {/* Free — ACTIVE NOW */}
-            <div className="glass-card rounded-2xl border border-primary/50 p-7 flex flex-col relative overflow-hidden hover:-translate-y-1 transition-all duration-300 shadow-2xl shadow-primary/15 ring-1 ring-primary/30">
-              <div className="absolute top-0 right-0 w-28 h-28 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
-              <div className="absolute -top-px left-1/2 -translate-x-1/2">
-                <span className="inline-flex items-center gap-1 px-3 py-1 rounded-b-lg bg-primary text-primary-foreground text-[10px] font-black tracking-widest uppercase shadow-lg">
-                  <Zap className="size-3" /> Active — Live Now
+            <div className="glass-card rounded-xl sm:rounded-2xl border border-primary/50 p-3.5 sm:p-6 flex flex-col relative overflow-hidden hover:-translate-y-1 transition-all duration-300 shadow-2xl shadow-primary/15 ring-1 ring-primary/30">
+              <div className="absolute top-0 right-0 w-20 h-20 bg-primary/10 rounded-full blur-2xl pointer-events-none" />
+              <div className="absolute -top-px left-1/2 -translate-x-1/2 w-full text-center">
+                <span className="inline-flex items-center justify-center gap-1 px-2 sm:px-3 py-0.5 sm:py-1 rounded-b-lg bg-primary text-primary-foreground text-[8px] sm:text-[10px] font-black tracking-widest uppercase shadow-lg truncate max-w-[90%]">
+                  <Zap className="size-2.5 sm:size-3 shrink-0" /> Live
                 </span>
               </div>
-              <div className="mb-6 mt-4">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-primary/30 bg-primary/10 text-primary text-[10px] font-bold tracking-widest uppercase">
-                  Community Free
+              <div className="mb-4 mt-3 text-left">
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border border-primary/30 bg-primary/10 text-primary text-[8px] sm:text-[10px] font-bold tracking-widest uppercase">
+                  Free
                 </span>
-                <p className="mt-4 text-4xl font-black tracking-tight text-foreground">$0<span className="text-base font-medium text-muted-foreground ml-1">/forever</span></p>
-                <p className="mt-2 text-sm text-primary font-bold">Currently active & full access</p>
+                <p className="mt-2 text-2xl sm:text-4xl font-black tracking-tight text-foreground">$0<span className="text-[10px] sm:text-xs font-medium text-muted-foreground ml-0.5">/forever</span></p>
+                <p className="mt-1 text-[10px] sm:text-xs text-primary font-bold truncate">Active & full access</p>
               </div>
-              <ul className="flex-1 space-y-3 mb-8">
+              <ul className="flex-1 space-y-1.5 sm:space-y-3 mb-4 text-left">
                 {[
-                  "Unlimited manual transactions",
-                  "Category budgets & alerts",
-                  "Bank CSV import with deduplication",
-                  "Recurring rules & automated posting",
-                  "6-month trend & cash-flow charts",
-                  "Gemini AI monthly reviews",
+                  "Unlimited transactions",
+                  "Category budgets",
+                  "Bank CSV import",
+                  "Recurring rules",
+                  "6-month trend charts",
+                  "Gemini AI reviews",
                 ].map((f) => (
-                  <li key={f} className="flex items-center gap-2.5 text-sm font-semibold text-foreground">
-                    <Check className="size-4 shrink-0 text-primary" />{f}
+                  <li key={f} className="flex items-center gap-1.5 sm:gap-2.5 text-[10px] sm:text-sm font-semibold text-foreground">
+                    <Check className="size-3 sm:size-4 shrink-0 text-primary" />
+                    <span className="truncate">{f}</span>
                   </li>
                 ))}
               </ul>
-              <Button asChild className="w-full font-bold hover:scale-[1.02] active:scale-[0.98] transition-all">
-                <Link to="/auth">Get started free now</Link>
+              <Button asChild className="w-full font-bold hover:scale-[1.02] active:scale-[0.98] transition-all h-8 sm:h-10 text-[10px] sm:text-xs px-1 sm:px-4">
+                <Link to="/auth">Get started</Link>
               </Button>
             </div>
 
             {/* Pro — COMING SOON */}
-            <div className="glass-card rounded-2xl border border-border/30 p-7 flex flex-col relative overflow-hidden opacity-90 hover:opacity-100 hover:-translate-y-1 transition-all duration-300 shadow-lg">
-              <div className="absolute top-0 right-0 w-20 h-20 bg-chart-2/5 rounded-full blur-2xl pointer-events-none" />
-              <div className="mb-6">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-white/10 bg-white/5 text-muted-foreground text-[10px] font-bold tracking-widest uppercase">
+            <div className="glass-card rounded-xl sm:rounded-2xl border border-border/30 p-3.5 sm:p-6 flex flex-col relative overflow-hidden opacity-90 hover:opacity-100 hover:-translate-y-1 transition-all duration-300 shadow-lg">
+              <div className="absolute top-0 right-0 w-16 h-16 bg-chart-2/5 rounded-full blur-2xl pointer-events-none" />
+              <div className="mb-4 mt-3 text-left">
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border border-white/10 bg-white/5 text-muted-foreground text-[8px] sm:text-[10px] font-bold tracking-widest uppercase">
                   Pro
                 </span>
-                <p className="mt-4 text-4xl font-black tracking-tight text-foreground/80">$6<span className="text-base font-medium text-muted-foreground ml-1">/mo</span></p>
-                <p className="mt-2 text-sm text-muted-foreground font-medium">Advanced insights & exports</p>
+                <p className="mt-2 text-2xl sm:text-4xl font-black tracking-tight text-foreground/80">$6<span className="text-[10px] sm:text-xs font-medium text-muted-foreground ml-0.5">/mo</span></p>
+                <p className="mt-1 text-[10px] sm:text-xs text-muted-foreground font-medium truncate">Advanced insights</p>
               </div>
-              <ul className="flex-1 space-y-3 mb-8">
+              <ul className="flex-1 space-y-1.5 sm:space-y-3 mb-4 text-left">
                 {[
                   "Everything in Free",
-                  "Multi-currency auto conversion",
-                  "Unlimited AI review generations",
-                  "Export analytics to PDF / Excel",
+                  "Multi-currency auto",
+                  "Unlimited AI reviews",
+                  "Export to PDF / Excel",
                   "Priority cloud sync",
                 ].map((f) => (
-                  <li key={f} className="flex items-center gap-2.5 text-sm font-semibold text-muted-foreground">
-                    <Check className="size-4 shrink-0 text-muted-foreground/60" />{f}
+                  <li key={f} className="flex items-center gap-1.5 sm:gap-2.5 text-[10px] sm:text-sm font-semibold text-muted-foreground">
+                    <Check className="size-3 sm:size-4 shrink-0 text-muted-foreground/60" />
+                    <span className="truncate">{f}</span>
                   </li>
                 ))}
               </ul>
-              <Button disabled variant="secondary" className="w-full font-bold border border-border/40 text-muted-foreground opacity-50 pointer-events-none cursor-not-allowed">
+              <Button disabled variant="secondary" className="w-full font-bold border border-border/40 text-muted-foreground opacity-50 pointer-events-none cursor-not-allowed h-8 sm:h-10 text-[10px] sm:text-xs px-1 sm:px-4">
                 Coming Soon
               </Button>
             </div>
 
             {/* Team — COMING SOON */}
-            <div className="glass-card rounded-2xl border border-border/30 p-7 flex flex-col relative overflow-hidden opacity-90 hover:opacity-100 hover:-translate-y-1 transition-all duration-300 shadow-lg">
-              <div className="absolute top-0 right-0 w-20 h-20 bg-chart-5/5 rounded-full blur-2xl pointer-events-none" />
-              <div className="mb-6">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-white/10 bg-white/5 text-muted-foreground text-[10px] font-bold tracking-widest uppercase">
-                  <Users className="size-3" /> Team
+            <div className="glass-card rounded-xl sm:rounded-2xl border border-border/30 p-3.5 sm:p-6 flex flex-col relative overflow-hidden opacity-90 hover:opacity-100 hover:-translate-y-1 transition-all duration-300 shadow-lg">
+              <div className="absolute top-0 right-0 w-16 h-16 bg-chart-5/5 rounded-full blur-2xl pointer-events-none" />
+              <div className="mb-4 mt-3 text-left">
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border border-white/10 bg-white/5 text-muted-foreground text-[8px] sm:text-[10px] font-bold tracking-widest uppercase">
+                  <Users className="size-2.5 sm:size-3 shrink-0" /> Team
                 </span>
-                <p className="mt-4 text-4xl font-black tracking-tight text-foreground/80">$18<span className="text-base font-medium text-muted-foreground ml-1">/mo</span></p>
-                <p className="mt-2 text-sm text-muted-foreground font-medium">Household & joint budgets</p>
+                <p className="mt-2 text-2xl sm:text-4xl font-black tracking-tight text-foreground/80">$18<span className="text-[10px] sm:text-xs font-medium text-muted-foreground ml-0.5">/mo</span></p>
+                <p className="mt-1 text-[10px] sm:text-xs text-muted-foreground font-medium truncate">Joint budgets</p>
               </div>
-              <ul className="flex-1 space-y-3 mb-8">
+              <ul className="flex-1 space-y-1.5 sm:space-y-3 mb-4 text-left">
                 {[
                   "Everything in Pro",
-                  "Shared family & household spaces",
-                  "Role-based permissions",
-                  "Multi-user budget limits",
-                  "Shared CSV bank statements",
+                  "Shared family spaces",
+                  "Role permissions",
+                  "Multi-user limits",
+                  "Shared CSV statements",
                 ].map((f) => (
-                  <li key={f} className="flex items-center gap-2.5 text-sm font-semibold text-muted-foreground">
-                    <Check className="size-4 shrink-0 text-muted-foreground/60" />{f}
+                  <li key={f} className="flex items-center gap-1.5 sm:gap-2.5 text-[10px] sm:text-sm font-semibold text-muted-foreground">
+                    <Check className="size-3 sm:size-4 shrink-0 text-muted-foreground/60" />
+                    <span className="truncate">{f}</span>
                   </li>
                 ))}
               </ul>
-              <Button disabled variant="secondary" className="w-full font-bold border border-border/40 text-muted-foreground opacity-50 pointer-events-none cursor-not-allowed">
+              <Button disabled variant="secondary" className="w-full font-bold border border-border/40 text-muted-foreground opacity-50 pointer-events-none cursor-not-allowed h-8 sm:h-10 text-[10px] sm:text-xs px-1 sm:px-4">
                 Coming Soon
               </Button>
             </div>
