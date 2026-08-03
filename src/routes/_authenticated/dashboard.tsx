@@ -451,6 +451,8 @@ function DashboardPage() {
           </div>
         </section>
 
+      
+
         <section className="glass-card p-4 sm:p-6 rounded-2xl relative overflow-hidden border border-border/40">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_-20%,oklch(0.82_0.15_82_/_0.03),transparent_50%)]" />
           <div className="mb-3 sm:mb-4">
