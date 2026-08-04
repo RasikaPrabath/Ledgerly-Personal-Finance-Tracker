@@ -594,10 +594,10 @@ function TransactionsPage() {
               ? This record will be permanently removed from your ledger.
             </AlertDialogDescription>
           </AlertDialogHeader>
-          <AlertDialogFooter className="flex flex-col-reverse sm:flex-row gap-2 sm:gap-2 mt-5">
+          <AlertDialogFooter className="grid grid-cols-2 gap-2.5 sm:gap-3 mt-5">
             <AlertDialogCancel
               onClick={() => setDeleteTarget(null)}
-              className="w-full sm:w-auto font-bold rounded-xl text-xs sm:text-sm h-10 border-border/60 hover:bg-secondary cursor-pointer"
+              className="w-full font-bold rounded-xl text-xs sm:text-sm h-10 border-border/60 hover:bg-secondary cursor-pointer mt-0"
             >
               Cancel
             </AlertDialogCancel>
@@ -609,9 +609,9 @@ function TransactionsPage() {
                 }
               }}
               disabled={removeMutation.isPending}
-              className="w-full sm:w-auto font-bold rounded-xl bg-destructive text-destructive-foreground hover:bg-destructive/90 text-xs sm:text-sm h-10 gap-2 cursor-pointer shadow-md shadow-destructive/20"
+              className="w-full font-bold rounded-xl bg-destructive text-destructive-foreground hover:bg-destructive/90 text-xs sm:text-sm h-10 gap-2 cursor-pointer shadow-md shadow-destructive/20"
             >
-              {removeMutation.isPending ? "Deleting…" : "Delete Transaction"}
+              {removeMutation.isPending ? "Deleting…" : "Delete"}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
