@@ -33,6 +33,16 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { Label } from "@/components/ui/label";
 import { categoriesQuery, profileQuery, transactionsQuery } from "@/lib/queries";
 import { deleteTransaction, listTransactions } from "@/lib/finance.functions";
@@ -67,6 +77,12 @@ function TransactionsPage() {
   const [pdfDialogOpen, setPdfDialogOpen] = useState(false);
   const [pdfMonth, setPdfMonth] = useState(currentMonth());
   const [isGeneratingPdf, setIsGeneratingPdf] = useState(false);
+  const [deleteTarget, setDeleteTarget] = useState<{
+    id: string;
+    name: string;
+    amount: number;
+    type: "income" | "expense";
+  } | null>(null);
 
   const queryClient = useQueryClient();
   const { data: profile } = useQuery(profileQuery());
@@ -91,8 +107,12 @@ function TransactionsPage() {
       queryClient.invalidateQueries({ queryKey: ["transactions"] });
       queryClient.invalidateQueries({ queryKey: ["dashboard"] });
       toast.success("Transaction deleted");
+      setDeleteTarget(null);
     },
-    onError: () => toast.error("Could not delete that transaction"),
+    onError: () => {
+      toast.error("Could not delete that transaction");
+      setDeleteTarget(null);
+    },
   });
 
   const catName = new Map(categories.map((c) => [c.id, c.name]));
@@ -377,8 +397,15 @@ function TransactionsPage() {
                                   size="icon"
                                   variant="ghost"
                                   aria-label="Delete transaction"
-                                  className="size-8 text-muted-foreground hover:text-destructive"
-                                  onClick={() => removeMutation.mutate(t.id)}
+                                  className="size-8 text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors"
+                                  onClick={() =>
+                                    setDeleteTarget({
+                                      id: t.id,
+                                      name: t.note || (t.category_id ? catName.get(t.category_id) : "Transaction") || "Transaction",
+                                      amount: t.amount,
+                                      type: t.type,
+                                    })
+                                  }
                                 >
                                   <Trash2 className="size-3.5 text-destructive" />
                                 </Button>
@@ -444,7 +471,15 @@ function TransactionsPage() {
                               size="icon"
                               variant="ghost"
                               aria-label="Delete transaction"
-                              onClick={() => removeMutation.mutate(t.id)}
+                              className="size-8 text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors"
+                              onClick={() =>
+                                setDeleteTarget({
+                                  id: t.id,
+                                  name: t.note || (t.category_id ? catName.get(t.category_id) : "Transaction") || "Transaction",
+                                  amount: t.amount,
+                                  type: t.type,
+                                })
+                              }
                             >
                               <Trash2 className="size-4 text-destructive" />
                             </Button>
@@ -537,6 +572,50 @@ function TransactionsPage() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
+      {/* Mobile-Responsive Delete Confirmation Dialog */}
+      <AlertDialog open={!!deleteTarget} onOpenChange={(open) => !open && setDeleteTarget(null)}>
+        <AlertDialogContent className="w-[92vw] max-w-md rounded-2xl p-5 sm:p-6 glass-card border border-border/50 bg-card/95 backdrop-blur-xl shadow-2xl">
+          <AlertDialogHeader className="text-left space-y-2">
+            <AlertDialogTitle className="flex items-center gap-2.5 text-base sm:text-lg font-extrabold text-foreground">
+              <div className="size-9 rounded-xl bg-destructive/15 border border-destructive/30 flex items-center justify-center shrink-0">
+                <Trash2 className="size-4 text-destructive" />
+              </div>
+              Confirm Deletion
+            </AlertDialogTitle>
+            <AlertDialogDescription className="text-xs sm:text-sm font-medium text-muted-foreground leading-relaxed pt-1">
+              Are you sure you want to delete{" "}
+              <span className="font-bold text-foreground">"{deleteTarget?.name}"</span>{" "}
+              {deleteTarget && (
+                <span className={`font-extrabold ${deleteTarget.type === "income" ? "text-primary" : "text-destructive"}`}>
+                  ({deleteTarget.type === "income" ? "+" : "-"}{formatMoney(deleteTarget.amount, currency)})
+                </span>
+              )}
+              ? This record will be permanently removed from your ledger.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter className="flex flex-col-reverse sm:flex-row gap-2 sm:gap-2 mt-5">
+            <AlertDialogCancel
+              onClick={() => setDeleteTarget(null)}
+              className="w-full sm:w-auto font-bold rounded-xl text-xs sm:text-sm h-10 border-border/60 hover:bg-secondary cursor-pointer"
+            >
+              Cancel
+            </AlertDialogCancel>
+            <AlertDialogAction
+              onClick={(e) => {
+                e.preventDefault();
+                if (deleteTarget) {
+                  removeMutation.mutate(deleteTarget.id);
+                }
+              }}
+              disabled={removeMutation.isPending}
+              className="w-full sm:w-auto font-bold rounded-xl bg-destructive text-destructive-foreground hover:bg-destructive/90 text-xs sm:text-sm h-10 gap-2 cursor-pointer shadow-md shadow-destructive/20"
+            >
+              {removeMutation.isPending ? "Deleting…" : "Delete Transaction"}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </AppShell>
   );
 }
