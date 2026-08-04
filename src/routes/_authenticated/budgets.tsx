@@ -17,6 +17,16 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { budgetsQuery, categoriesQuery, profileQuery } from "@/lib/queries";
 import { deleteBudget, upsertBudget } from "@/lib/finance.functions";
 import { budgetInput } from "@/lib/schemas";
@@ -43,6 +53,7 @@ function BudgetsPage() {
   const [categoryId, setCategoryId] = useState("");
   const [limit, setLimit] = useState("");
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+  const [deleteTarget, setDeleteTarget] = useState<{ id: string; name: string } | null>(null);
 
   const queryClient = useQueryClient();
   const { data: profile } = useQuery(profileQuery());
@@ -95,6 +106,11 @@ function BudgetsPage() {
     onSuccess: () => {
       invalidate();
       toast.success("Budget removed");
+      setDeleteTarget(null);
+    },
+    onError: () => {
+      toast.error("Could not delete budget");
+      setDeleteTarget(null);
     },
   });
 
@@ -179,7 +195,13 @@ function BudgetsPage() {
                       size="icon"
                       variant="ghost"
                       aria-label="Remove budget"
-                      onClick={() => removeMutation.mutate(b.id)}
+                      className="size-8 text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors"
+                      onClick={() =>
+                        setDeleteTarget({
+                          id: b.id,
+                          name: catName.get(b.category_id) ?? "Category",
+                        })
+                      }
                     >
                       <Trash2 className="size-4 text-destructive" />
                     </Button>
@@ -207,6 +229,44 @@ function BudgetsPage() {
           />
         )}
       </section>
+
+      {/* Delete Budget Confirmation Dialog */}
+      <AlertDialog open={!!deleteTarget} onOpenChange={(open) => !open && setDeleteTarget(null)}>
+        <AlertDialogContent className="w-[92vw] max-w-md rounded-2xl p-5 sm:p-6 glass-card border border-border/50 bg-card/95 backdrop-blur-xl shadow-2xl">
+          <AlertDialogHeader className="text-left space-y-2">
+            <AlertDialogTitle className="flex items-center gap-2.5 text-base sm:text-lg font-extrabold text-foreground">
+              <div className="size-9 rounded-xl bg-destructive/15 border border-destructive/30 flex items-center justify-center shrink-0">
+                <Trash2 className="size-4 text-destructive" />
+              </div>
+              Delete Budget Ceiling?
+            </AlertDialogTitle>
+            <AlertDialogDescription className="text-xs sm:text-sm font-medium text-muted-foreground leading-relaxed pt-1">
+              Are you sure you want to remove the monthly spending limit for{" "}
+              <span className="font-bold text-foreground">"{deleteTarget?.name}"</span>?
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter className="flex flex-col-reverse sm:flex-row gap-2 sm:gap-2 mt-5">
+            <AlertDialogCancel
+              onClick={() => setDeleteTarget(null)}
+              className="w-full sm:w-auto font-bold rounded-xl text-xs sm:text-sm h-10 border-border/60 hover:bg-secondary cursor-pointer"
+            >
+              Cancel
+            </AlertDialogCancel>
+            <AlertDialogAction
+              onClick={(e) => {
+                e.preventDefault();
+                if (deleteTarget) {
+                  removeMutation.mutate(deleteTarget.id);
+                }
+              }}
+              disabled={removeMutation.isPending}
+              className="w-full sm:w-auto font-bold rounded-xl bg-destructive text-destructive-foreground hover:bg-destructive/90 text-xs sm:text-sm h-10 gap-2 cursor-pointer shadow-md shadow-destructive/20"
+            >
+              {removeMutation.isPending ? "Deleting…" : "Delete Budget"}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </AppShell>
   );
 }

@@ -32,7 +32,10 @@ export const transactionInput = z.object({
   type: txnType,
   amount,
   occurred_on: isoDate,
-  category_id: z.string().uuid("Invalid category ID").nullable().optional(),
+  category_id: z
+    .string({ required_error: "Please select a category" })
+    .min(1, "Please select a category")
+    .uuid("Please select a valid category"),
   note: z
     .string()
     .trim()

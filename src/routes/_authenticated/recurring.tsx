@@ -17,6 +17,16 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { categoriesQuery, profileQuery, recurringQuery } from "@/lib/queries";
 import {
   createRecurring,
@@ -58,6 +68,7 @@ function RecurringPage() {
   const [categoryId, setCategoryId] = useState("none");
   const [startDate, setStartDate] = useState(todayISO());
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+  const [deleteTarget, setDeleteTarget] = useState<{ id: string; name: string } | null>(null);
 
   const create = useServerFn(createRecurring);
   const update = useServerFn(updateRecurring);
@@ -130,6 +141,11 @@ function RecurringPage() {
     onSuccess: () => {
       invalidate();
       toast.success("Rule deleted");
+      setDeleteTarget(null);
+    },
+    onError: () => {
+      toast.error("Could not delete rule");
+      setDeleteTarget(null);
     },
   });
 
@@ -304,7 +320,8 @@ function RecurringPage() {
                     size="icon"
                     variant="ghost"
                     aria-label="Delete rule"
-                    onClick={() => removeMutation.mutate(r.id)}
+                    className="size-8 text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors"
+                    onClick={() => setDeleteTarget({ id: r.id, name: r.label })}
                   >
                     <Trash2 className="size-4 text-destructive" />
                   </Button>
@@ -319,6 +336,44 @@ function RecurringPage() {
           />
         )}
       </section>
+
+      {/* Delete Recurring Rule Confirmation Dialog */}
+      <AlertDialog open={!!deleteTarget} onOpenChange={(open) => !open && setDeleteTarget(null)}>
+        <AlertDialogContent className="w-[92vw] max-w-md rounded-2xl p-5 sm:p-6 glass-card border border-border/50 bg-card/95 backdrop-blur-xl shadow-2xl">
+          <AlertDialogHeader className="text-left space-y-2">
+            <AlertDialogTitle className="flex items-center gap-2.5 text-base sm:text-lg font-extrabold text-foreground">
+              <div className="size-9 rounded-xl bg-destructive/15 border border-destructive/30 flex items-center justify-center shrink-0">
+                <Trash2 className="size-4 text-destructive" />
+              </div>
+              Delete Recurring Rule?
+            </AlertDialogTitle>
+            <AlertDialogDescription className="text-xs sm:text-sm font-medium text-muted-foreground leading-relaxed pt-1">
+              Are you sure you want to delete the recurring rule for{" "}
+              <span className="font-bold text-foreground">"{deleteTarget?.name}"</span>? No future transactions will be generated.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter className="flex flex-col-reverse sm:flex-row gap-2 sm:gap-2 mt-5">
+            <AlertDialogCancel
+              onClick={() => setDeleteTarget(null)}
+              className="w-full sm:w-auto font-bold rounded-xl text-xs sm:text-sm h-10 border-border/60 hover:bg-secondary cursor-pointer"
+            >
+              Cancel
+            </AlertDialogCancel>
+            <AlertDialogAction
+              onClick={(e) => {
+                e.preventDefault();
+                if (deleteTarget) {
+                  removeMutation.mutate(deleteTarget.id);
+                }
+              }}
+              disabled={removeMutation.isPending}
+              className="w-full sm:w-auto font-bold rounded-xl bg-destructive text-destructive-foreground hover:bg-destructive/90 text-xs sm:text-sm h-10 gap-2 cursor-pointer shadow-md shadow-destructive/20"
+            >
+              {removeMutation.isPending ? "Deleting…" : "Delete Rule"}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </AppShell>
   );
 }

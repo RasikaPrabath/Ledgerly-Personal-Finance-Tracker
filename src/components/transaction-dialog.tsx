@@ -71,11 +71,12 @@ export function TransactionDialog({
     mutationFn: async () => {
       setFieldErrors({});
       const numAmount = amount.trim() === "" ? NaN : Number(amount);
+      const selectedCat = categoryId === "none" ? "" : categoryId;
       const parsed = transactionInput.safeParse({
         type,
         amount: numAmount,
         occurred_on: date,
-        category_id: categoryId === "none" ? null : categoryId,
+        category_id: selectedCat,
         note: note || null,
       });
 
@@ -224,12 +225,17 @@ export function TransactionDialog({
             <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
               <Tag className="size-3.5 text-primary" /> Category
             </Label>
-            <Select value={categoryId} onValueChange={setCategoryId}>
-              <SelectTrigger>
+            <Select
+              value={categoryId}
+              onValueChange={(v) => {
+                setCategoryId(v);
+                if (fieldErrors["category_id"]) setFieldErrors((prev) => ({ ...prev, category_id: "" }));
+              }}
+            >
+              <SelectTrigger className={fieldErrors["category_id"] ? "border-destructive focus-visible:ring-destructive" : ""}>
                 <SelectValue placeholder="Choose a category" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="none">Uncategorised</SelectItem>
                 {visible.map((c) => (
                   <SelectItem key={c.id} value={c.id}>
                     {c.name}
@@ -237,6 +243,9 @@ export function TransactionDialog({
                 ))}
               </SelectContent>
             </Select>
+            {fieldErrors["category_id"] && (
+              <p className="text-xs font-semibold text-destructive">{fieldErrors["category_id"]}</p>
+            )}
           </div>
 
           <div className="space-y-1.5">

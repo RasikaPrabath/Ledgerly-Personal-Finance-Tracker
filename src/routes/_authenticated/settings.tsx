@@ -15,6 +15,16 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { categoriesQuery, profileQuery } from "@/lib/queries";
 import { createCategory, deleteCategory, updateProfile } from "@/lib/finance.functions";
 import { categoryInput, profileInput } from "@/lib/schemas";
@@ -48,6 +58,7 @@ function SettingsPage() {
   const [catColor, setCatColor] = useState("#22c55e");
   const [profileErrors, setProfileErrors] = useState<Record<string, string>>({});
   const [catErrors, setCatErrors] = useState<Record<string, string>>({});
+  const [deleteTarget, setDeleteTarget] = useState<{ id: string; name: string } | null>(null);
 
   useEffect(() => {
     if (!profile) return;
@@ -116,8 +127,12 @@ function SettingsPage() {
       queryClient.invalidateQueries({ queryKey: ["categories"] });
       queryClient.invalidateQueries({ queryKey: ["dashboard"] });
       toast.success("Category deleted");
+      setDeleteTarget(null);
     },
-    onError: () => toast.error("Could not delete that category"),
+    onError: () => {
+      toast.error("Could not delete that category");
+      setDeleteTarget(null);
+    },
   });
 
   return (
@@ -252,7 +267,8 @@ function SettingsPage() {
                 size="icon"
                 variant="ghost"
                 aria-label={`Delete ${c.name}`}
-                onClick={() => deleteMutation.mutate(c.id)}
+                className="size-8 text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors"
+                onClick={() => setDeleteTarget({ id: c.id, name: c.name })}
               >
                 <Trash2 className="size-4 text-destructive" />
               </Button>
@@ -263,6 +279,44 @@ function SettingsPage() {
           <p className="mt-4 text-sm text-muted-foreground">No categories yet.</p>
         )}
       </section>
+
+      {/* Delete Category Confirmation Dialog */}
+      <AlertDialog open={!!deleteTarget} onOpenChange={(open) => !open && setDeleteTarget(null)}>
+        <AlertDialogContent className="w-[92vw] max-w-md rounded-2xl p-5 sm:p-6 glass-card border border-border/50 bg-card/95 backdrop-blur-xl shadow-2xl">
+          <AlertDialogHeader className="text-left space-y-2">
+            <AlertDialogTitle className="flex items-center gap-2.5 text-base sm:text-lg font-extrabold text-foreground">
+              <div className="size-9 rounded-xl bg-destructive/15 border border-destructive/30 flex items-center justify-center shrink-0">
+                <Trash2 className="size-4 text-destructive" />
+              </div>
+              Delete Category?
+            </AlertDialogTitle>
+            <AlertDialogDescription className="text-xs sm:text-sm font-medium text-muted-foreground leading-relaxed pt-1">
+              Are you sure you want to delete the category{" "}
+              <span className="font-bold text-foreground">"{deleteTarget?.name}"</span>? Linked transactions will become uncategorised, and associated budget limits will be removed.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter className="flex flex-col-reverse sm:flex-row gap-2 sm:gap-2 mt-5">
+            <AlertDialogCancel
+              onClick={() => setDeleteTarget(null)}
+              className="w-full sm:w-auto font-bold rounded-xl text-xs sm:text-sm h-10 border-border/60 hover:bg-secondary cursor-pointer"
+            >
+              Cancel
+            </AlertDialogCancel>
+            <AlertDialogAction
+              onClick={(e) => {
+                e.preventDefault();
+                if (deleteTarget) {
+                  deleteMutation.mutate(deleteTarget.id);
+                }
+              }}
+              disabled={deleteMutation.isPending}
+              className="w-full sm:w-auto font-bold rounded-xl bg-destructive text-destructive-foreground hover:bg-destructive/90 text-xs sm:text-sm h-10 gap-2 cursor-pointer shadow-md shadow-destructive/20"
+            >
+              {deleteMutation.isPending ? "Deleting…" : "Delete Category"}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </AppShell>
   );
 }
