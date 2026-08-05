@@ -156,9 +156,11 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
                       <ChevronDown className="size-3.5 text-slate-300" />
                     </button>
                   </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end" className="w-56 rounded-2xl border border-slate-600/50 bg-[#111b2e] p-1 shadow-xl">
-                    <DropdownMenuLabel className="px-3 py-2 text-xs font-bold uppercase tracking-[0.2em] text-sky-300">
-                      {user.email}
+                  <DropdownMenuContent align="end" className="w-64 rounded-2xl border border-slate-600/50 bg-[#111b2e] p-1 shadow-xl">
+                    <DropdownMenuLabel className="px-3 py-2 text-xs font-semibold text-sky-300 normal-case tracking-normal">
+                      <span className="block max-w-full whitespace-normal break-all leading-relaxed" title={user.email ?? "Account"}>
+                        {user.email ?? "Account"}
+                      </span>
                     </DropdownMenuLabel>
                     <DropdownMenuSeparator className="bg-slate-600/40" />
                     <DropdownMenuItem asChild>
