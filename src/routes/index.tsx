@@ -617,21 +617,32 @@ function Landing() {
       <FaqSection />
 
       {/* ─── CTA BANNER SECTION ───────────────────────────────────────────── */}
-      <section className="py-16 px-4 sm:px-8 bg-gradient-to-r from-[#006853] to-[#00846B] text-white text-center">
-        <div className="mx-auto max-w-4xl space-y-6">
-          <Sparkles className="size-8 text-[#00D09C] mx-auto animate-pulse" />
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
+      <section className="py-20 px-4 sm:px-8 bg-gradient-to-br from-[#0f3830] via-[#006853] to-[#00846B] text-white text-center relative overflow-hidden border-t border-[#0f3830]">
+        {/* Ambient Glowing Blobs */}
+        <div className="absolute -top-24 -left-24 size-72 bg-[#00D09C]/20 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-24 -right-24 size-72 bg-[#3b82f6]/20 rounded-full blur-3xl pointer-events-none" />
+
+        <div className="mx-auto max-w-4xl space-y-6 relative z-10">
+          <div className="w-fit mx-auto inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/20 bg-white/10 text-white text-xs font-black uppercase tracking-wider backdrop-blur-md">
+            <Sparkles className="size-4 text-[#00D09C] animate-pulse" />
+            <span>FINANCIAL FREEDOM STARTS HERE</span>
+          </div>
+
+          <h2 className="text-3xl sm:text-5xl font-black text-white tracking-tight leading-tight drop-shadow-sm">
             Ready to take control?
           </h2>
-          <p className="text-emerald-100 text-base sm:text-lg max-w-xl mx-auto">
-            Join thousands who've already stopped wondering where their money went.
+
+          <p className="text-emerald-100 text-sm sm:text-lg max-w-xl mx-auto leading-relaxed font-medium">
+            Join thousands who have already stopped wondering where their money went.
           </p>
-          <div>
+
+          <div className="pt-2">
             <Link
               to="/auth"
-              className="inline-flex items-center justify-center px-8 py-3.5 rounded-xl bg-white text-[#006853] hover:bg-emerald-50 font-black text-base shadow-lg transition-all"
+              className="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-white hover:bg-emerald-50 text-[#006853] font-black text-base sm:text-lg shadow-2xl transition-all duration-300 hover:scale-[1.03] active:scale-[0.98] cursor-pointer"
             >
-              Start tracking for free
+              <span>Start tracking for free</span>
+              <ArrowRight className="size-5 text-[#006853]" />
             </Link>
           </div>
         </div>
