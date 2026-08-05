@@ -322,31 +322,31 @@ function Landing() {
 
             {/* Metrics Row (Centered on mobile) */}
             <div className="grid grid-cols-3 gap-2 sm:gap-4 pt-16 sm:pt-2 mt-32 sm:mt-0 max-w-[310px] sm:max-w-md mx-auto sm:mx-0">
-              {/* Card 1: Soft Emerald Pastel */}
-              <div className="group relative bg-gradient-to-br from-[#e0f2ec] to-[#c8e9dd] border border-[#00846B]/40 max-sm:rounded-full sm:rounded-xl px-3 py-2.5 sm:p-4 text-center sm:text-left backdrop-blur-md shadow-md hover:shadow-xl hover:scale-[1.03] transition-all duration-300 overflow-hidden">
-                <div className="flex items-center justify-center sm:justify-start gap-1.5 text-xs sm:text-lg font-black text-[#00846B] whitespace-nowrap">
-                  <BarChart3 className="size-3.5 sm:size-4.5 text-[#00846B] shrink-0" />
+              {/* Card 1: Midnight Emerald Glass */}
+              <div className="group relative bg-gradient-to-br from-[#0f3830] to-[#06241e] border border-emerald-500/40 max-sm:rounded-full sm:rounded-xl px-3 py-2.5 sm:p-4 text-center sm:text-left backdrop-blur-md shadow-lg hover:shadow-2xl hover:scale-[1.03] transition-all duration-300 overflow-hidden">
+                <div className="flex items-center justify-center sm:justify-start gap-1.5 text-xs sm:text-lg font-black text-emerald-300 whitespace-nowrap">
+                  <BarChart3 className="size-3.5 sm:size-4.5 text-emerald-400 shrink-0" />
                   <span>6 months</span>
                 </div>
-                <div className="text-[8px] sm:text-[10px] font-extrabold text-[#0f3830] tracking-wider uppercase mt-0.5 whitespace-nowrap">TREND HISTORY</div>
+                <div className="text-[8px] sm:text-[10px] font-extrabold text-emerald-200/90 tracking-wider uppercase mt-0.5 whitespace-nowrap">TREND HISTORY</div>
               </div>
 
-              {/* Card 2: Soft Sky Blue Pastel */}
-              <div className="group relative bg-gradient-to-br from-[#e0edff] to-[#c8deff] border border-[#1A56DB]/40 max-sm:rounded-full sm:rounded-xl px-3 py-2.5 sm:p-4 text-center sm:text-left backdrop-blur-md shadow-md hover:shadow-xl hover:scale-[1.03] transition-all duration-300 overflow-hidden">
-                <div className="flex items-center justify-center sm:justify-start gap-1.5 text-xs sm:text-lg font-black text-[#1A56DB] whitespace-nowrap">
-                  <Sparkles className="size-3.5 sm:size-4.5 text-[#1A56DB] animate-pulse shrink-0" />
+              {/* Card 2: Deep Indigo Blue Glass */}
+              <div className="group relative bg-gradient-to-br from-[#1e3a8a] to-[#0f172a] border border-blue-400/40 max-sm:rounded-full sm:rounded-xl px-3 py-2.5 sm:p-4 text-center sm:text-left backdrop-blur-md shadow-lg hover:shadow-2xl hover:scale-[1.03] transition-all duration-300 overflow-hidden">
+                <div className="flex items-center justify-center sm:justify-start gap-1.5 text-xs sm:text-lg font-black text-blue-300 whitespace-nowrap">
+                  <Sparkles className="size-3.5 sm:size-4.5 text-amber-300 animate-pulse shrink-0" />
                   <span>1 click</span>
                 </div>
-                <div className="text-[8px] sm:text-[10px] font-extrabold text-[#1e3a8a] tracking-wider uppercase mt-0.5 whitespace-nowrap">AI REVIEWS</div>
+                <div className="text-[8px] sm:text-[10px] font-extrabold text-blue-200/90 tracking-wider uppercase mt-0.5 whitespace-nowrap">AI REVIEWS</div>
               </div>
 
-              {/* Card 3: Soft Amber Gold Pastel */}
-              <div className="group relative bg-gradient-to-br from-[#fef3c7] to-[#fde68a] border border-amber-500/40 max-sm:rounded-full sm:rounded-xl px-3 py-2.5 sm:p-4 text-center sm:text-left backdrop-blur-md shadow-md hover:shadow-xl hover:scale-[1.03] transition-all duration-300 overflow-hidden">
-                <div className="flex items-center justify-center sm:justify-start gap-1.5 text-xs sm:text-lg font-black text-[#b45309] whitespace-nowrap">
-                  <FileSpreadsheet className="size-3.5 sm:size-4.5 text-[#b45309] shrink-0" />
+              {/* Card 3: Deep Violet Indigo Glass */}
+              <div className="group relative bg-gradient-to-br from-[#4c1d95] to-[#1e1b4b] border border-purple-400/40 max-sm:rounded-full sm:rounded-xl px-3 py-2.5 sm:p-4 text-center sm:text-left backdrop-blur-md shadow-lg hover:shadow-2xl hover:scale-[1.03] transition-all duration-300 overflow-hidden">
+                <div className="flex items-center justify-center sm:justify-start gap-1.5 text-xs sm:text-lg font-black text-purple-300 whitespace-nowrap">
+                  <FileSpreadsheet className="size-3.5 sm:size-4.5 text-purple-300 shrink-0" />
                   <span>0 dupes</span>
                 </div>
-                <div className="text-[8px] sm:text-[10px] font-extrabold text-[#78350f] tracking-wider uppercase mt-0.5 whitespace-nowrap">CSV IMPORTS</div>
+                <div className="text-[8px] sm:text-[10px] font-extrabold text-purple-200/90 tracking-wider uppercase mt-0.5 whitespace-nowrap">CSV IMPORTS</div>
               </div>
             </div>
 
