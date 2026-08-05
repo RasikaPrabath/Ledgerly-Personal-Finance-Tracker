@@ -283,44 +283,47 @@ function Landing() {
           />
         </div>
 
-        <div className="mx-auto max-w-7xl px-5 lg:px-8 w-full relative z-20 py-12 md:py-20">
-          <div className="max-w-2xl text-left flex flex-col justify-center space-y-6 -mt-8 md:-mt-16">
-            {/* Premium Badge */}
-            <div className="w-fit inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[#00846B]/30 bg-white/80 text-[#0f3830] text-xs font-bold tracking-wider uppercase backdrop-blur-xs">
-              <span className="size-2 rounded-full bg-[#3b82f6] animate-pulse" />
-              <Sparkles className="size-3.5 text-[#3b82f6]" />
-              <span>POWERED BY GEMINI AI</span>
+        <div className="mx-auto max-w-7xl px-5 lg:px-8 w-full relative z-20 pt-2 pb-10 sm:py-10 md:py-20">
+          <div className="max-w-2xl text-left flex flex-col justify-center space-y-4 sm:space-y-6">
+            {/* Header Block (Separated & moved up on mobile) */}
+            <div className="space-y-2 sm:space-y-4 -mt-12 sm:mt-0">
+              {/* Premium Badge */}
+              <div className="w-fit inline-flex items-center gap-1.5 sm:gap-2 px-2.5 py-0.5 sm:px-3.5 sm:py-1 rounded-full border border-[#00846B]/30 bg-white/80 text-[#0f3830] text-[10px] sm:text-xs font-bold tracking-wider uppercase backdrop-blur-xs">
+                <span className="size-1.5 sm:size-2 rounded-full bg-[#3b82f6] animate-pulse" />
+                <Sparkles className="size-3 sm:size-3.5 text-[#3b82f6]" />
+                <span>POWERED BY GEMINI AI</span>
+              </div>
+
+              {/* Main Headline */}
+              <h1 className="text-2xl sm:text-5xl lg:text-[56px] font-black leading-[1.15] sm:leading-[1.1] tracking-tight text-[#0f3830]">
+                Know exactly <span className="text-[#00846B]">where</span><br />
+                <span className="text-[#1A56DB] bg-gradient-to-r from-[#1A56DB] to-[#2563EB] bg-clip-text text-transparent">your money went.</span>
+              </h1>
             </div>
 
-            {/* Main Headline */}
-            <h1 className="text-4xl sm:text-5xl lg:text-[56px] font-black leading-[1.1] tracking-tight text-[#0f3830]">
-              Know exactly <span className="text-[#00846B]">where</span><br />
-              <span className="text-[#1A56DB] bg-gradient-to-r from-[#1A56DB] to-[#2563EB] bg-clip-text text-transparent">your money went.</span>
-            </h1>
-
-            {/* Subheadline */}
-            <p className="text-base sm:text-lg text-[#2e4742] leading-relaxed font-semibold max-w-[500px]">
+            {/* Subheadline (Narrower max-width) */}
+            <p className="text-xs sm:text-base text-[#2e4742] leading-relaxed font-medium sm:font-semibold max-w-[310px] sm:max-w-[420px]">
               Log spending in seconds, keep category budgets honest, let recurring bills post themselves, and finish each month with an AI-written review of your habits.
             </p>
 
-            {/* Metrics Row from the screenshot */}
-            <div className="flex flex-wrap gap-4 pt-2">
-              <div className="bg-white/60 border border-[#d2e9e2] rounded-xl p-3 text-left w-36 backdrop-blur-xs">
-                <div className="text-lg font-black text-[#00846B]">6 months</div>
-                <div className="text-[10px] font-bold text-gray-500 tracking-wider uppercase mt-0.5">TREND HISTORY</div>
+            {/* Metrics Row (Pushed further down on mobile) */}
+            <div className="grid grid-cols-3 gap-2 sm:gap-4 pt-16 sm:pt-2 mt-32 sm:mt-0 max-w-[310px] sm:max-w-md">
+              <div className="bg-white/60 border border-[#d2e9e2] rounded-lg sm:rounded-xl p-2 sm:p-3 text-left backdrop-blur-xs">
+                <div className="text-xs sm:text-lg font-black text-[#00846B] whitespace-nowrap">6 months</div>
+                <div className="text-[8px] sm:text-[10px] font-bold text-gray-500 tracking-wider uppercase mt-0.5 whitespace-nowrap">TREND HISTORY</div>
               </div>
-              <div className="bg-white/60 border border-[#d2e9e2] rounded-xl p-3 text-left w-36 backdrop-blur-xs">
-                <div className="text-lg font-black text-[#00846B]">1 click</div>
-                <div className="text-[10px] font-bold text-gray-500 tracking-wider uppercase mt-0.5">AI REVIEWS</div>
+              <div className="bg-white/60 border border-[#d2e9e2] rounded-lg sm:rounded-xl p-2 sm:p-3 text-left backdrop-blur-xs">
+                <div className="text-xs sm:text-lg font-black text-[#00846B] whitespace-nowrap">1 click</div>
+                <div className="text-[8px] sm:text-[10px] font-bold text-gray-500 tracking-wider uppercase mt-0.5 whitespace-nowrap">AI REVIEWS</div>
               </div>
-              <div className="bg-white/60 border border-[#d2e9e2] rounded-xl p-3 text-left w-36 backdrop-blur-xs">
-                <div className="text-lg font-black text-[#00846B]">0 dupes</div>
-                <div className="text-[10px] font-bold text-gray-500 tracking-wider uppercase mt-0.5">CSV IMPORTS</div>
+              <div className="bg-white/60 border border-[#d2e9e2] rounded-lg sm:rounded-xl p-2 sm:p-3 text-left backdrop-blur-xs">
+                <div className="text-xs sm:text-lg font-black text-[#00846B] whitespace-nowrap">0 dupes</div>
+                <div className="text-[8px] sm:text-[10px] font-bold text-gray-500 tracking-wider uppercase mt-0.5 whitespace-nowrap">CSV IMPORTS</div>
               </div>
             </div>
 
-            {/* Action Buttons */}
-            <div className="flex flex-wrap gap-4 pt-2">
+            {/* Action Buttons (Below metrics tabs) */}
+            <div className="flex flex-wrap gap-3 sm:gap-4 pt-3 mt-3 sm:mt-0">
               {user ? (
                 <Link
                   to="/dashboard"
@@ -404,8 +407,8 @@ function Landing() {
                     key={tab.id}
                     onClick={() => setActiveTabId(tab.id)}
                     className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 shrink-0 cursor-pointer ${isActive
-                        ? "bg-[#00846B] text-white shadow-md scale-[1.02]"
-                        : "text-gray-600 hover:text-[#005944] hover:bg-[#e6f7f2]"
+                      ? "bg-[#00846B] text-white shadow-md scale-[1.02]"
+                      : "text-gray-600 hover:text-[#005944] hover:bg-[#e6f7f2]"
                       }`}
                   >
                     <IconComponent className="size-4" />
