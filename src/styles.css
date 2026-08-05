@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&family=Inter:wght@400;500;600;700;800&display=swap');
 @import "tailwindcss";
 @source "../src";
 @import "tw-animate-css";
@@ -5,12 +6,13 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Design system — "financial console".
- * Dark deep-slate surfaces, mint accent for positive cash flow,
- * amber for warning, coral for overruns. All colors are oklch tokens.
+ * Premium Design System — "Credit Karma / Mint Financial Theme"
+ * Premium Font Stack: Plus Jakarta Sans & Inter
+ * Curated Harmonious Font Color Tones: Deep Emerald (#005944), Luxury Purple (#2D1E54), Slate Mint (#2e4742)
  */
 
 @theme inline {
+  --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -59,72 +61,89 @@
 }
 
 :root {
-  --radius: 0.75rem;
-  --background: oklch(0.14 0.016 250);
-  --foreground: oklch(0.98 0.005 250);
-  --surface: oklch(0.20 0.020 250);
-  --card: oklch(0.18 0.018 250);
-  --card-foreground: oklch(0.98 0.005 250);
-  --popover: oklch(0.19 0.020 250);
-  --popover-foreground: oklch(0.98 0.005 250);
-  --primary: oklch(0.78 0.15 162);
-  --primary-foreground: oklch(0.14 0.03 165);
-  --secondary: oklch(0.24 0.022 250);
-  --secondary-foreground: oklch(0.98 0.005 250);
-  --muted: oklch(0.21 0.020 250);
-  --muted-foreground: oklch(0.78 0.025 253);
-  --accent: oklch(0.26 0.025 250);
-  --accent-foreground: oklch(0.98 0.005 250);
-  --destructive: oklch(0.65 0.2 20);
-  --destructive-foreground: oklch(0.98 0.005 250);
-  --positive: oklch(0.78 0.15 162);
-  --positive-foreground: oklch(0.14 0.03 165);
-  --warning: oklch(0.82 0.15 82);
-  --warning-foreground: oklch(0.22 0.04 82);
-  --border: oklch(0.30 0.025 250);
-  --input: oklch(0.24 0.022 250);
-  --ring: oklch(0.78 0.15 162);
-  --chart-1: oklch(0.78 0.15 162);
-  --chart-2: oklch(0.72 0.13 232);
-  --chart-3: oklch(0.82 0.15 82);
-  --chart-4: oklch(0.7 0.17 340);
-  --chart-5: oklch(0.72 0.15 285);
-  --sidebar: oklch(0.15 0.016 250);
-  --sidebar-foreground: oklch(0.98 0.005 250);
-  --sidebar-primary: oklch(0.78 0.15 162);
-  --sidebar-primary-foreground: oklch(0.14 0.03 165);
-  --sidebar-accent: oklch(0.22 0.020 250);
-  --sidebar-accent-foreground: oklch(0.98 0.005 250);
-  --sidebar-border: oklch(0.28 0.022 250);
-  --sidebar-ring: oklch(0.78 0.15 162);
+  --radius: 0.625rem;
+  /* Mint & White Light Theme Palette */
+  --background: #f4faf8;
+  --foreground: #0e332c;
+  --surface: #ffffff;
+  --card: #ffffff;
+  --card-foreground: #0e332c;
+  --popover: #ffffff;
+  --popover-foreground: #0e332c;
+  
+  /* Credit Karma / Mint Teal Accent */
+  --primary: #00846b;
+  --primary-hover: #00705a;
+  --primary-foreground: #ffffff;
+  
+  --secondary: #e6f7f2;
+  --secondary-foreground: #004d3d;
+  
+  --muted: #edf7f4;
+  --muted-foreground: #526b64;
+  
+  --accent: #d8f3ec;
+  --accent-foreground: #004d3d;
+  
+  /* Mint Pop Accent */
+  --mint-pop: #00d09c;
+  --deep-purple: #2d1e54;
+  
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --positive: #059669;
+  --positive-foreground: #ffffff;
+  --warning: #d97706;
+  --warning-foreground: #ffffff;
+  
+  --border: #d2e9e2;
+  --input: #e2f2ed;
+  --ring: #00846b;
+  
+  --chart-1: #00846b;
+  --chart-2: #00d09c;
+  --chart-3: #2d1e54;
+  --chart-4: #0284c7;
+  --chart-5: #059669;
+  
+  --sidebar: #ffffff;
+  --sidebar-foreground: #0e332c;
+  --sidebar-primary: #00846b;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e6f7f2;
+  --sidebar-accent-foreground: #004d3d;
+  --sidebar-border: #d2e9e2;
+  --sidebar-ring: #00846b;
 
-  /* Background Gradient & Glow Overlay Variables */
-  --bg-gradient-1: oklch(0.13 0.016 250);
-  --bg-gradient-2: oklch(0.16 0.018 265);
-  --bg-gradient-3: oklch(0.14 0.015 280);
-  --bg-glow-1: oklch(0.55 0.14 250 / 0.16);
-  --bg-glow-2: oklch(0.60 0.15 265 / 0.14);
-  --bg-glow-3: oklch(0.50 0.12 240 / 0.09);
+  /* Gradient & Glow Overlay Variables */
+  --bg-gradient-1: #eaf8f4;
+  --bg-gradient-2: #f4faf8;
+  --bg-gradient-3: #e1f5ef;
+  --bg-glow-1: rgba(0, 208, 156, 0.15);
+  --bg-glow-2: rgba(0, 132, 107, 0.10);
+  --bg-glow-3: rgba(45, 30, 84, 0.05);
 
   /* Glass Card and Nav variables */
-  --glass-bg-start: oklch(0.20 0.020 250 / 0.92);
-  --glass-bg-end: oklch(0.17 0.016 265 / 0.95);
-  --glass-border: oklch(0.75 0.12 250 / 0.20);
-  --glass-glow: oklch(0.60 0.15 250 / 0.08);
+  --glass-bg-start: rgba(255, 255, 255, 0.98);
+  --glass-bg-end: rgba(244, 250, 248, 0.98);
+  --glass-border: rgba(0, 132, 107, 0.15);
+  --glass-glow: rgba(0, 208, 156, 0.08);
 
-  --glass-hover-bg-start: oklch(0.24 0.022 250 / 0.95);
-  --glass-hover-bg-end: oklch(0.20 0.018 265 / 0.95);
-  --glass-hover-border: oklch(0.82 0.15 250 / 0.28);
-  --glass-hover-glow: oklch(0.68 0.15 250 / 0.12);
+  --glass-hover-bg-start: rgba(255, 255, 255, 1);
+  --glass-hover-bg-end: rgba(230, 247, 242, 0.95);
+  --glass-hover-border: rgba(0, 132, 107, 0.35);
+  --glass-hover-glow: rgba(0, 208, 156, 0.15);
 
-  --glass-nav-bg-start: oklch(0.18 0.018 250 / 0.95);
-  --glass-nav-bg-end: oklch(0.14 0.014 265 / 0.95);
-  --glass-nav-border: oklch(0.75 0.12 250 / 0.22);
+  --glass-nav-bg-start: rgba(255, 255, 255, 0.98);
+  --glass-nav-bg-end: rgba(255, 255, 255, 0.95);
+  --glass-nav-border: rgba(210, 233, 226, 0.8);
 }
 
 .dark {
-  --background: oklch(0.14 0.016 250);
-  --foreground: oklch(0.98 0.005 250);
+  --background: #0d1a17;
+  --foreground: #f4faf8;
+  --card: #132420;
+  --card-foreground: #f4faf8;
 }
 
 @layer base {
@@ -132,26 +151,25 @@
     border-color: var(--color-border);
   }
 
-  body {
+  html, body {
+    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     background-color: var(--color-background);
     color: var(--color-foreground);
     -webkit-font-smoothing: antialiased;
-    background-attachment: fixed;
-    background-image:
-      radial-gradient(circle at 15% 15%, var(--bg-glow-1), transparent 50%),
-      radial-gradient(circle at 85% 20%, var(--bg-glow-2), transparent 45%),
-      radial-gradient(circle at 50% 90%, var(--bg-glow-3), transparent 55%),
-      linear-gradient(135deg, var(--bg-gradient-1) 0%, var(--bg-gradient-2) 50%, var(--bg-gradient-3) 100%);
-    /* Custom slim scrollbar — Firefox */
-    scrollbar-width: thin;
-    scrollbar-color: oklch(0.78 0.15 162 / 0.25) transparent;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
 
-  h1,
-  h2,
-  h3 {
-    letter-spacing: -0.025em;
-    font-family: "Sora", sans-serif;
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    letter-spacing: -0.03em;
+    font-weight: 800;
+    color: #005944;
+  }
+
+  p {
+    color: #2e4742;
+    line-height: 1.65;
   }
 }
 
@@ -160,133 +178,33 @@
   font-feature-settings: "tnum";
 }
 
-@utility grid-noise {
-  background-image:
-    radial-gradient(circle at 10% 20%, var(--bg-glow-1), transparent 45%),
-    radial-gradient(circle at 90% 10%, var(--bg-glow-2), transparent 40%),
-    radial-gradient(circle at 50% 80%, var(--bg-glow-3), transparent 50%),
-    linear-gradient(135deg, var(--bg-gradient-1) 0%, var(--bg-gradient-2) 100%);
-  background-attachment: fixed;
-}
-
 @utility glass-card {
-  background: linear-gradient(135deg, var(--glass-bg-start) 0%, var(--glass-bg-end) 100%);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--glass-border);
-  box-shadow: 0 10px 40px -10px oklch(0 0 0 / 0.4), 0 0 20px var(--glass-glow);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 20px -2px rgba(0, 89, 68, 0.06), 0 2px 6px -1px rgba(0, 0, 0, 0.03);
 }
 
 @utility glass-card-hover {
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 
   &:hover {
-    transform: translateY(-3px);
-    background: linear-gradient(135deg, var(--glass-hover-bg-start) 0%, var(--glass-hover-bg-end) 100%);
-    border-color: var(--glass-hover-border);
-    box-shadow:
-      0 16px 40px -10px oklch(0 0 0 / 0.5),
-      0 0 25px 0 var(--glass-hover-glow);
+    transform: translateY(-2px);
+    border-color: rgba(0, 132, 107, 0.4);
+    box-shadow: 0 12px 30px -4px rgba(0, 89, 68, 0.12), 0 4px 10px -2px rgba(0, 0, 0, 0.05);
   }
 }
 
 @utility glass-nav {
-  background: linear-gradient(90deg, var(--glass-nav-bg-start) 0%, var(--glass-nav-bg-end) 100%);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid var(--glass-nav-border);
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid #e2f2ed;
 }
 
-@utility float-slow {
-  animation: float-slow-anim 7s ease-in-out infinite;
-}
-
-@utility float-medium {
-  animation: float-medium-anim 5s ease-in-out infinite;
-}
-
-@keyframes float-slow-anim {
-
-  0%,
-  100% {
-    transform: translateY(0px) rotate(-1deg);
-  }
-
-  50% {
-    transform: translateY(-8px) rotate(1deg);
-  }
-}
-
-@keyframes float-medium-anim {
-
-  0%,
-  100% {
-    transform: translateY(0px) rotate(1deg);
-  }
-
-  50% {
-    transform: translateY(-6px) rotate(-1deg);
-  }
-}
-
-@utility text-glow-primary {
-  text-shadow: none;
-}
-
-@utility text-glow-positive {
-  text-shadow: none;
-}
-
-@utility text-glow-negative {
-  text-shadow: none;
-}
-
-@utility text-glow-chart-2 {
-  text-shadow: none;
-}
-
-@utility text-glow-warning {
-  text-shadow: none;
-}
-
-@utility ios-slide-in {
-  animation: ios-slide-in-anim 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-@keyframes ios-slide-in-anim {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@utility float-slow {
-  animation: float-anim 8s ease-in-out infinite;
-}
-
-@keyframes float-anim {
-
-  0%,
-  100% {
-    transform: translateY(0px);
-  }
-
-  50% {
-    transform: translateY(-8px);
-  }
-}
-
-/* ─── Custom slim scrollbar ──────────────────────────────────────── */
-
-/* Chromium / Safari */
+/* Custom slim scrollbar */
 ::-webkit-scrollbar {
-  width: 5px;
-  height: 5px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
@@ -294,21 +212,14 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: oklch(0.78 0.15 162 / 0.25);
+  background: rgba(0, 132, 107, 0.25);
   border-radius: 999px;
-  transition: background 0.2s ease;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: oklch(0.78 0.15 162 / 0.6);
-  box-shadow: 0 0 6px oklch(0.78 0.15 162 / 0.35);
+  background: rgba(0, 132, 107, 0.6);
 }
 
-::-webkit-scrollbar-corner {
-  background: transparent;
-}
-
-/* ─── Hide scrollbar visually (keeps scroll functionality) ──────── */
 @utility no-scrollbar {
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -318,69 +229,7 @@
   display: none;
 }
 
-/* ─── Mobile view — Deep midnight OLED gradient ONLY ───────────────── */
-@media (max-width: 768px) {
-  :root {
-    --background: oklch(0.05 0.010 250);
-    --foreground: oklch(0.98 0.005 250);
-    --surface:    oklch(0.11 0.015 250);
-    --card:       oklch(0.09 0.012 250);
-    --card-foreground: oklch(0.98 0.005 250);
-    --popover:    oklch(0.10 0.014 250);
-    --popover-foreground: oklch(0.98 0.005 250);
-    --secondary:  oklch(0.14 0.016 250);
-    --secondary-foreground: oklch(0.98 0.005 250);
-    --muted:      oklch(0.12 0.014 250);
-    --muted-foreground: oklch(0.78 0.025 253);
-    --accent:     oklch(0.16 0.018 250);
-    --accent-foreground: oklch(0.98 0.005 250);
-    --border:     oklch(0.20 0.018 250);
-    --input:      oklch(0.12 0.014 250);
-    --sidebar:    oklch(0.06 0.010 250);
-    --sidebar-accent:  oklch(0.12 0.014 250);
-    --sidebar-border:  oklch(0.18 0.016 250);
-
-    /* Mobile Ultra Deep Gradient Variables */
-    --bg-gradient-1: oklch(0.04 0.010 250);
-    --bg-gradient-2: oklch(0.07 0.015 265);
-    --bg-gradient-3: oklch(0.05 0.012 285);
-    --bg-glow-1: oklch(0.55 0.15 162 / 0.10);
-    --bg-glow-2: oklch(0.60 0.15 265 / 0.10);
-    --bg-glow-3: oklch(0.50 0.12 240 / 0.06);
-
-    /* Mobile Glass Card and Nav variables */
-    --glass-bg-start: oklch(0.11 0.015 250 / 0.94);
-    --glass-bg-end: oklch(0.08 0.012 265 / 0.97);
-    --glass-border: oklch(0.75 0.12 250 / 0.15);
-    --glass-glow: oklch(0.60 0.15 250 / 0.06);
-
-    --glass-hover-bg-start: oklch(0.14 0.016 250 / 0.96);
-    --glass-hover-bg-end: oklch(0.11 0.014 265 / 0.96);
-    --glass-hover-border: oklch(0.82 0.15 250 / 0.22);
-    --glass-hover-glow: oklch(0.68 0.15 250 / 0.10);
-
-    --glass-nav-bg-start: oklch(0.08 0.012 250 / 0.97);
-    --glass-nav-bg-end: oklch(0.06 0.010 265 / 0.97);
-    --glass-nav-border: oklch(0.75 0.12 250 / 0.18);
-  }
-
-  body {
-    background-color: oklch(0.05 0.010 250) !important;
-    background-image:
-      radial-gradient(circle at 10% 10%, oklch(0.55 0.15 162 / 0.10), transparent 45%),
-      radial-gradient(circle at 90% 25%, oklch(0.60 0.15 265 / 0.10), transparent 50%),
-      radial-gradient(circle at 50% 85%, oklch(0.50 0.12 240 / 0.07), transparent 50%),
-      linear-gradient(160deg, oklch(0.04 0.010 250) 0%, oklch(0.07 0.016 265) 50%, oklch(0.05 0.012 285) 100%) !important;
-  }
-
-  .bg-card {
-    background-image: linear-gradient(135deg, oklch(0.11 0.016 250) 0%, oklch(0.08 0.012 250) 100%) !important;
-    border-color: oklch(0.20 0.018 250) !important;
-    box-shadow: 0 10px 35px oklch(0 0 0 / 0.60), 0 0 15px oklch(0.78 0.15 162 / 0.04) !important;
-  }
-}
-
-/* ─── Prevent iPhone / iOS Safari Auto-Zoom on Form Focus ──────────── */
+/* Form input prevention of iOS zoom */
 @media screen and (max-width: 768px) {
   input[type="text"],
   input[type="password"],
