@@ -271,13 +271,13 @@ function Landing() {
       <Navbar />
 
       {/* ─── 100% FULL DISPLAY HERO SECTION WITH HIGH-RESOLUTION BACKGROUND ────────────── */}
-      <section className="relative w-full min-h-[520px] sm:min-h-[640px] lg:h-[calc(100vh-64px)] lg:min-h-[700px] flex items-center overflow-hidden border-b border-white/80 bg-[#c9e3d8]">
+      <section className="relative w-full min-h-[520px] sm:min-h-[calc(100vh-64px)] lg:h-[calc(100vh-64px)] lg:min-h-[700px] flex items-center overflow-hidden border-b border-white/80 bg-[#c9e3d8]">
         {/* Background Image spanning the entire hero section */}
-        <div className="absolute inset-0 w-full h-full z-10 overflow-hidden">
+        <div className="absolute inset-0 w-full h-full z-10 overflow-hidden bg-[#c9e3d8]">
           <img
-            src="/images/Gemini_Generated_Image_dcdwidcdwidcdwid.png"
+            src="/images/Gemini_Generated_Image_dcdwidcdwidcdwid.jpg"
             alt="Credit Karma & Mint Reimagined Hero Banner"
-            className="w-full h-full object-cover object-[78%_center] lg:object-right max-sm:scale-90 max-sm:origin-right transition-transform"
+            className="w-full h-full object-cover object-[78%_center] lg:object-right -translate-y-8 lg:-translate-y-16 transition-transform"
             loading="eager"
             fetchPriority="high"
           />
@@ -285,8 +285,8 @@ function Landing() {
           <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-white via-white/60 to-transparent pointer-events-none" />
         </div>
 
-        <div className="mx-auto max-w-7xl px-5 lg:px-8 w-full relative z-20 pt-6 pb-10 sm:py-10 md:py-20">
-          <div className="max-w-2xl text-left flex flex-col justify-center space-y-4 sm:space-y-6">
+        <div className="mx-auto max-w-7xl px-5 lg:px-8 w-full relative z-20 pt-6 sm:pt-2 pb-10 sm:py-10 md:py-20">
+          <div className="max-w-2xl text-left flex flex-col justify-center space-y-4 sm:space-y-6 lg:-mt-12">
             {/* Header Block */}
             <div className="space-y-2 sm:space-y-4 pt-2 sm:pt-0">
               {/* Premium Badge */}
