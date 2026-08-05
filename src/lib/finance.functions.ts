@@ -163,6 +163,34 @@ export const deleteCategory = createServerFn({ method: "POST" })
     return { ok: true };
   });
 
+export const updateCategory = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) =>
+    z
+      .object({
+        id: z.string().uuid(),
+        name: z
+          .string()
+          .trim()
+          .min(1, "Category name is required")
+          .max(40, "Category name cannot exceed 40 characters"),
+        kind: z.enum(["income", "expense"]),
+        color: z
+          .string()
+          .regex(/^#[0-9a-fA-F]{6}$/, "Please select a valid hex color code"),
+      })
+      .parse(d)
+  )
+  .handler(async ({ data, context }) => {
+    const { error } = await context.supabase
+      .from("categories")
+      .update({ name: data.name, kind: data.kind, color: data.color })
+      .eq("id", data.id)
+      .eq("user_id", context.userId);
+    if (error) throw new Error(error.message);
+    return { ok: true };
+  });
+
 /* ------------------------------- transactions ----------------------------- */
 
 export const listTransactions = createServerFn({ method: "GET" })

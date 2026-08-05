@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { Plus, Trash2 } from "lucide-react";
+import { Pencil, Plus, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { AppShell } from "@/components/app-shell";
 import { Button } from "@/components/ui/button";
@@ -25,8 +25,9 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { categoriesQuery, profileQuery } from "@/lib/queries";
-import { createCategory, deleteCategory, updateProfile } from "@/lib/finance.functions";
+import { createCategory, deleteCategory, updateCategory, updateProfile } from "@/lib/finance.functions";
 import { categoryInput, profileInput } from "@/lib/schemas";
 import { CURRENCIES } from "@/lib/money";
 
@@ -69,6 +70,54 @@ function SettingsPage() {
   const saveProfile = useServerFn(updateProfile);
   const addCategory = useServerFn(createCategory);
   const removeCategory = useServerFn(deleteCategory);
+  const editCategory = useServerFn(updateCategory);
+
+  const [editingCategory, setEditingCategory] = useState<{
+    id: string;
+    name: string;
+    kind: "income" | "expense";
+    color: string;
+  } | null>(null);
+  const [editCatName, setEditCatName] = useState("");
+  const [editCatKind, setEditCatKind] = useState<"income" | "expense">("expense");
+  const [editCatColor, setEditCatColor] = useState("#22c55e");
+  const [editCatErrors, setEditCatErrors] = useState<Record<string, string>>({});
+
+  const handleEditCatClick = (c: any) => {
+    setEditingCategory(c);
+    setEditCatName(c.name);
+    setEditCatKind(c.kind);
+    setEditCatColor(c.color);
+    setEditCatErrors({});
+  };
+
+  const editMutation = useMutation({
+    mutationFn: async () => {
+      if (!editingCategory) return;
+      setEditCatErrors({});
+      const parsed = categoryInput.safeParse({ name: editCatName, kind: editCatKind, color: editCatColor });
+      if (!parsed.success) {
+        const errors: Record<string, string> = {};
+        for (const issue of parsed.error.issues) {
+          const field = issue.path[0] as string;
+          if (field && !errors[field]) {
+            errors[field] = issue.message;
+          }
+        }
+        setEditCatErrors(errors);
+        throw new Error(parsed.error.issues[0]?.message ?? "Check category form for errors");
+      }
+      await editCategory({ data: { id: editingCategory.id, ...parsed.data } });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["categories"] });
+      queryClient.invalidateQueries({ queryKey: ["dashboard"] });
+      setEditingCategory(null);
+      setEditCatErrors({});
+      toast.success("Category updated");
+    },
+    onError: (e) => toast.error(e instanceof Error ? e.message : "Could not update category"),
+  });
 
   const profileMutation = useMutation({
     mutationFn: async () => {
@@ -263,15 +312,26 @@ function SettingsPage() {
                   <span className="text-xs capitalize text-muted-foreground">{c.kind}</span>
                 </span>
               </span>
-              <Button
-                size="icon"
-                variant="ghost"
-                aria-label={`Delete ${c.name}`}
-                className="size-8 text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors"
-                onClick={() => setDeleteTarget({ id: c.id, name: c.name })}
-              >
-                <Trash2 className="size-4 text-destructive" />
-              </Button>
+              <div className="flex items-center gap-1 shrink-0">
+                <Button
+                  size="icon"
+                  variant="ghost"
+                  aria-label={`Edit ${c.name}`}
+                  className="size-8 text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors cursor-pointer"
+                  onClick={() => handleEditCatClick(c)}
+                >
+                  <Pencil className="size-4 text-primary" />
+                </Button>
+                <Button
+                  size="icon"
+                  variant="ghost"
+                  aria-label={`Delete ${c.name}`}
+                  className="size-8 text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors cursor-pointer"
+                  onClick={() => setDeleteTarget({ id: c.id, name: c.name })}
+                >
+                  <Trash2 className="size-4 text-destructive" />
+                </Button>
+              </div>
             </li>
           ))}
         </ul>
@@ -317,6 +377,83 @@ function SettingsPage() {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
+
+      {/* Edit Category Dialog */}
+      <Dialog open={!!editingCategory} onOpenChange={(open) => !open && setEditingCategory(null)}>
+        <DialogContent className="w-[92vw] max-w-md rounded-2xl p-5 sm:p-6 glass-card border border-border/50 bg-card/95 backdrop-blur-xl shadow-2xl">
+          <DialogHeader>
+            <DialogTitle className="font-extrabold text-foreground">Edit Category</DialogTitle>
+            <DialogDescription className="text-muted-foreground font-medium text-xs">
+              Modify the properties of category <strong className="text-foreground">"{editingCategory?.name}"</strong>.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="space-y-4 py-4">
+            <div className="space-y-2">
+              <Label htmlFor="edit-cname" className="font-bold text-foreground">Name</Label>
+              <Input
+                id="edit-cname"
+                value={editCatName}
+                onChange={(e) => {
+                  setEditCatName(e.target.value);
+                  if (editCatErrors["name"]) setEditCatErrors((prev) => ({ ...prev, name: "" }));
+                }}
+                maxLength={40}
+                placeholder="Category Name"
+                className={editCatErrors["name"] ? "border-destructive focus-visible:ring-destructive font-semibold" : "font-semibold"}
+              />
+              {editCatErrors["name"] && (
+                <p className="text-xs font-semibold text-destructive">{editCatErrors["name"]}</p>
+              )}
+            </div>
+            <div className="grid grid-cols-2 gap-4">
+              <div className="space-y-2">
+                <Label className="font-bold text-foreground">Kind</Label>
+                <Select value={editCatKind} onValueChange={(v) => setEditCatKind(v as typeof editCatKind)}>
+                  <SelectTrigger className="font-semibold">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="expense">Expense</SelectItem>
+                    <SelectItem value="income">Income</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="edit-ccolor" className="font-bold text-foreground">Colour</Label>
+                <Input
+                  id="edit-ccolor"
+                  type="color"
+                  value={editCatColor}
+                  onChange={(e) => {
+                    setEditCatColor(e.target.value);
+                    if (editCatErrors["color"]) setEditCatErrors((prev) => ({ ...prev, color: "" }));
+                  }}
+                  className={`h-10 p-1 cursor-pointer ${editCatErrors["color"] ? "border-destructive" : ""}`}
+                />
+                {editCatErrors["color"] && (
+                  <p className="text-xs font-semibold text-destructive">{editCatErrors["color"]}</p>
+                )}
+              </div>
+            </div>
+          </div>
+          <DialogFooter className="grid grid-cols-2 gap-2.5 sm:gap-3 mt-2">
+            <Button
+              variant="outline"
+              className="font-bold rounded-xl h-10 border-border/60 hover:bg-secondary cursor-pointer mt-0"
+              onClick={() => setEditingCategory(null)}
+            >
+              Cancel
+            </Button>
+            <Button
+              onClick={() => editMutation.mutate()}
+              disabled={editMutation.isPending}
+              className="font-bold rounded-xl h-10 gap-2 cursor-pointer shadow-md bg-primary text-primary-foreground hover:bg-primary/95"
+            >
+              {editMutation.isPending ? "Saving…" : "Save Changes"}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </AppShell>
   );
 }
