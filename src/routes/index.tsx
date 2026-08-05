@@ -294,30 +294,29 @@ function Landing() {
             </div>
           </div>
 
-          {/* White shade / gradient fade on the image bottom edge for desktop view */}
-          <div className="absolute inset-x-0 bottom-0 h-16 sm:h-20 lg:h-24 bg-gradient-to-t from-white via-white/50 lg:via-white/85 to-transparent pointer-events-none" />
+
         </div>
 
-        <div className="mx-auto max-w-7xl px-5 lg:px-8 w-full relative z-20 pt-2 sm:pt-2 pb-10 sm:py-10 md:py-20">
-          <div className="max-w-2xl text-left flex flex-col justify-center space-y-4 sm:space-y-6 max-sm:-translate-y-10 lg:-mt-12">
+        <div className="mx-auto max-w-7xl px-5 lg:px-8 w-full relative z-20 pt-10 sm:pt-2 pb-10 sm:py-10 md:py-20">
+          <div className="max-w-2xl text-left flex flex-col justify-center space-y-4 sm:space-y-6 max-sm:translate-y-6 lg:-mt-12">
             {/* Header Block */}
-            <div className="space-y-2 sm:space-y-4 pt-0">
+            <div className="space-y-2 sm:space-y-4 pt-2 sm:pt-0">
               {/* Premium Badge */}
-              <div className="w-fit inline-flex items-center gap-1.5 sm:gap-2 px-2.5 py-0.5 sm:px-3.5 sm:py-1 rounded-full border border-[#00846B]/30 bg-white/80 text-[#0f3830] text-[10px] sm:text-xs font-bold tracking-wider uppercase backdrop-blur-xs">
+              <div className="w-fit inline-flex items-center gap-1.5 sm:gap-2 px-2.5 py-0.5 sm:px-3.5 sm:py-1 rounded-full border border-[#00846B]/30 bg-white/80 text-[#0f3830] text-[10px] sm:text-xs font-bold tracking-wider uppercase backdrop-blur-xs max-sm:-translate-y-10">
                 <span className="size-1.5 sm:size-2 rounded-full bg-[#3b82f6] animate-pulse" />
                 <Sparkles className="size-3 sm:size-3.5 text-[#3b82f6]" />
                 <span>POWERED BY GEMINI AI</span>
               </div>
 
               {/* Main Headline */}
-              <h1 className="text-2xl sm:text-5xl lg:text-[56px] font-black leading-[1.15] sm:leading-[1.1] tracking-tight text-[#0f3830]">
+              <h1 className="text-2xl sm:text-5xl lg:text-[56px] font-black leading-[1.15] sm:leading-[1.1] tracking-tight text-[#0f3830] max-sm:-translate-y-8">
                 Know exactly <span className="text-[#00846B]">where</span><br />
                 <span className="text-[#1A56DB] bg-gradient-to-r from-[#1A56DB] to-[#2563EB] bg-clip-text text-transparent">your money went.</span>
               </h1>
             </div>
 
             {/* Subheadline (Full width layout on mobile) */}
-            <p className="text-xs sm:text-base text-[#2e4742] leading-relaxed font-medium sm:font-semibold max-w-full sm:max-w-[380px]">
+            <p className="text-xs sm:text-base text-[#2e4742] leading-relaxed font-medium sm:font-semibold max-w-full sm:max-w-[380px] max-sm:-translate-y-8">
               Log spending in seconds, keep category budgets honest, let recurring bills post themselves, and finish each month with an AI-written review of your habits.
             </p>
 
