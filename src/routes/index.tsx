@@ -271,7 +271,7 @@ function Landing() {
       <Navbar />
 
       {/* ─── 100% FULL DISPLAY HERO SECTION WITH HIGH-RESOLUTION BACKGROUND ────────────── */}
-      <section className="relative w-full min-h-[660px] sm:min-h-[calc(100vh-64px)] lg:h-[calc(100vh-64px)] lg:min-h-[700px] flex items-center overflow-hidden border-b border-white/80 bg-[#c9e3d8] lg:bg-white">
+      <section className="relative w-full min-h-[800px] sm:min-h-[calc(100vh-64px)] lg:h-[calc(100vh-64px)] lg:min-h-[700px] flex items-center overflow-hidden border-b border-white/80 bg-[#c9e3d8] lg:bg-white">
         {/* Background Image spanning the entire hero section */}
         <div className="absolute inset-0 w-full h-full z-10 overflow-hidden bg-[#c9e3d8] lg:bg-white">
           <img
