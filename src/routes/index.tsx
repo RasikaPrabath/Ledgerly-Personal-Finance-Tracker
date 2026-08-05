@@ -277,10 +277,23 @@ function Landing() {
           <img
             src="/images/Gemini_Generated_Image_dcdwidcdwidcdwid.jpg"
             alt="Credit Karma & Mint Reimagined Hero Banner"
-            className="w-full h-full object-cover object-[78%_center] lg:object-right translate-y-4 lg:-translate-y-16 transition-transform"
+            className="w-full h-full object-cover object-[78%_center] lg:object-right translate-y-4 lg:-translate-y-16 max-sm:scale-108 transition-transform"
             loading="eager"
             fetchPriority="high"
           />
+
+          {/* Floating badges in top-right space for mobile & desktop */}
+          <div className="absolute top-4 right-4 sm:top-6 sm:right-8 lg:top-8 lg:right-12 z-20 flex flex-col items-end gap-2 pointer-events-none">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full bg-white/90 border border-[#00846B]/30 text-[#00846B] text-[11px] sm:text-xs font-black shadow-md backdrop-blur-md">
+              <Sparkles className="size-3.5 sm:size-4 text-[#00846B] animate-pulse" />
+              <span>AI Spend Advisor</span>
+            </div>
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3.5 sm:py-1.5 rounded-xl bg-[#0f3830]/90 text-emerald-300 text-[10px] sm:text-xs font-bold shadow-xs backdrop-blur-md">
+              <ShieldCheck className="size-3 sm:size-3.5 text-emerald-400" />
+              <span>Bank-Grade Security</span>
+            </div>
+          </div>
+
           {/* Subtle white shade / gradient fade on the image bottom edge */}
           <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-white via-white/60 to-transparent pointer-events-none" />
         </div>

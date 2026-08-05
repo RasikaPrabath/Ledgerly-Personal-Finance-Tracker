@@ -16,7 +16,8 @@ import {
   Target,
   Repeat,
   FileSpreadsheet,
-  CheckCircle2,
+  BarChart3,
+  ShieldCheck,
   Menu,
   X,
   Info,
@@ -38,13 +39,13 @@ const NAV_LINKS = [
   { label: "FAQ", href: "#faq", icon: HelpCircle },
 ];
 
-const INTUIT_FAMILY = [
-  { name: "INTUIT", color: "#0077C5", bold: true, isBrand: true },
-  { name: "turbotax", color: "#D52B1E", hasIcon: true },
-  { name: "Credit Karma", color: "#00846B", active: true },
-  { name: "Mint", color: "#00D09C", isMint: true },
-  { name: "QuickBooks", color: "#2CA01C" },
-  { name: "MailChimp", color: "#FFE01B" },
+const LEDGERLY_CAPABILITIES = [
+  { label: "Gemini 3.6 AI", icon: Sparkles, color: "text-[#3b82f6]" },
+  { label: "Cash Flow Trends", icon: BarChart3, color: "text-[#00846B]" },
+  { label: "Category Budgets", icon: Target, color: "text-[#00846B]" },
+  { label: "Auto Bills", icon: Repeat, color: "text-[#00846B]" },
+  { label: "CSV Import", icon: FileSpreadsheet, color: "text-[#00846B]" },
+  { label: "Bank Security", icon: ShieldCheck, color: "text-[#00846B]" },
 ];
 
 async function getGravatarUrl(email: string): Promise<string> {
@@ -125,61 +126,37 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
 
   return (
     <header className="w-full z-50 bg-white sticky top-0 border-b border-gray-200 shadow-xs">
-      {/* Top Intuit Ecosystem Ribbon */}
-      <div className="w-full bg-white border-b border-gray-100 py-1.5 px-4 sm:px-8">
+      {/* Top Ledgerly Capabilities Ribbon */}
+      <div className="w-full bg-[#f4faf8] border-b border-[#e2f2ed] py-1.5 px-4 sm:px-8">
         <div className="mx-auto max-w-7xl flex items-center justify-between">
-          <div className="flex items-center gap-4 sm:gap-6 overflow-x-auto no-scrollbar text-xs">
-            {INTUIT_FAMILY.map((item, idx) => (
-              <div
-                key={idx}
-                className={`flex items-center gap-1 cursor-pointer transition-opacity shrink-0 ${
-                  item.active ? "font-bold opacity-100" : "opacity-75 hover:opacity-100"
-                }`}
-              >
-                {item.isBrand && (
-                  <span className="font-extrabold text-sm tracking-tight text-[#0077C5]">
-                    INTUIT
-                  </span>
-                )}
-                {item.hasIcon && (
-                  <div className="flex items-center gap-1 text-[#D52B1E] font-bold text-xs">
-                    <CheckCircle2 className="size-3.5 fill-[#D52B1E] text-white" />
-                    <span>turbotax</span>
-                  </div>
-                )}
-                {item.name === "Credit Karma" && (
-                  <span className="font-semibold text-[#1e293b] text-xs flex items-center gap-1">
-                    <span className="inline-block size-2 rounded-full bg-[#00846B]"></span>
-                    Credit Karma
-                  </span>
-                )}
-                {item.isMint && (
-                  <span className="font-semibold text-[#00846B] text-xs flex items-center gap-0.5">
-                    <span className="text-[#00D09C] font-bold">🌿</span> Mint
-                  </span>
-                )}
-                {item.name === "QuickBooks" && (
-                  <span className="font-semibold text-[#2CA01C] text-xs">
-                    QuickBooks
-                  </span>
-                )}
-                {item.name === "MailChimp" && (
-                  <span className="font-semibold text-[#475569] text-xs">
-                    Mailchimp
-                  </span>
-                )}
-              </div>
-            ))}
+          <div className="flex items-center gap-3 sm:gap-5 overflow-x-auto no-scrollbar text-xs">
+            <span className="font-extrabold text-[11px] tracking-wider text-[#00846B] flex items-center gap-1 shrink-0 uppercase">
+              LEDGERLY ECOSYSTEM
+            </span>
+            <span className="text-gray-300">|</span>
+            {LEDGERLY_CAPABILITIES.map((item) => {
+              const IconComp = item.icon;
+              return (
+                <div
+                  key={item.label}
+                  className="flex items-center gap-1.5 font-bold text-[#0f3830] text-xs shrink-0 hover:text-[#00846B] transition-colors"
+                >
+                  <IconComp className={`size-3.5 ${item.color}`} />
+                  <span>{item.label}</span>
+                </div>
+              );
+            })}
           </div>
 
-          <div className="hidden sm:block text-[11px] font-semibold text-gray-500">
-            Credit Karma & Mint Engine
+          <div className="hidden sm:flex items-center gap-1.5 text-[11px] font-extrabold text-[#00846B]">
+            <Sparkles className="size-3.5 text-[#3b82f6] animate-pulse" />
+            <span>AI Financial Intelligence</span>
           </div>
         </div>
       </div>
 
       {/* Main Navigation Bar */}
-      <nav className="w-full bg-white py-3 px-4 sm:px-8">
+      <nav className="relative w-full bg-white py-3 px-4 sm:px-8">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4">
           {/* Brand Logo */}
           <Link to="/" className="flex items-center gap-2 group shrink-0">
@@ -307,17 +284,19 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
           </div>
         </div>
 
-        {/* Mobile Dropdown Navigation Menu */}
+        {/* Mobile Floating Side Glass Navigation Menu */}
         {mobileMenuOpen && (
-          <div className="md:hidden mt-3 pt-3 border-t border-gray-200 space-y-1 px-1 pb-2">
+          <div className="md:hidden absolute top-full right-2 mt-2 w-56 z-50 bg-white/40 backdrop-blur-2xl border border-white/60 shadow-[0_12px_40px_-8px_rgba(0,0,0,0.18)] rounded-3xl p-2.5 space-y-1 animate-in fade-in zoom-in-95 slide-in-from-top-3 duration-200">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold text-gray-800 hover:bg-[#e6f7f2]"
+                className="flex items-center gap-3 px-3 py-2.5 rounded-2xl text-sm font-extrabold text-[#0f3830] hover:bg-white/50 hover:text-[#00846B] transition-all active:scale-[0.98]"
               >
-                <link.icon className="size-4 text-[#00846B]" />
+                <div className="size-8 rounded-xl bg-[#00846B] text-white flex items-center justify-center font-bold shadow-xs shrink-0">
+                  <link.icon className="size-4" />
+                </div>
                 <span>{link.label}</span>
               </a>
             ))}
