@@ -303,21 +303,21 @@ function Landing() {
             {/* Header Block */}
             <div className="space-y-2 sm:space-y-4 pt-2 sm:pt-0">
               {/* Premium Badge */}
-              <div className="w-fit inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1 sm:px-3.5 sm:py-1 rounded-full border border-[#00846B]/30 bg-white/80 text-[#0f3830] text-[11px] sm:text-xs font-bold tracking-wider uppercase backdrop-blur-xs max-sm:-translate-y-10">
+              <div className="w-fit inline-flex items-center gap-1.5 sm:gap-2 px-2.5 py-0.5 sm:px-3.5 sm:py-1 rounded-full border border-[#00846B]/30 bg-white/80 text-[#0f3830] text-[10px] sm:text-xs font-bold tracking-wider uppercase backdrop-blur-xs max-sm:-translate-y-10">
                 <span className="size-1.5 sm:size-2 rounded-full bg-[#3b82f6] animate-pulse" />
-                <Sparkles className="size-3.5 text-[#3b82f6]" />
+                <Sparkles className="size-3 sm:size-3.5 text-[#3b82f6]" />
                 <span>POWERED BY GEMINI AI</span>
               </div>
 
               {/* Main Headline */}
-              <h1 className="text-3xl sm:text-5xl lg:text-[56px] font-black leading-[1.15] sm:leading-[1.1] tracking-tight text-[#0f3830] max-sm:-translate-y-8">
+              <h1 className="text-2xl sm:text-5xl lg:text-[56px] font-black leading-[1.15] sm:leading-[1.1] tracking-tight text-[#0f3830] max-sm:-translate-y-8">
                 Know exactly <span className="text-[#00846B]">where</span><br />
                 <span className="text-[#1A56DB] bg-gradient-to-r from-[#1A56DB] to-[#2563EB] bg-clip-text text-transparent">your money went.</span>
               </h1>
             </div>
 
-            {/* Subheadline (Narrower width & vertically tall) */}
-            <p className="text-sm sm:text-base text-[#2e4742] leading-relaxed font-medium sm:font-semibold max-w-[260px] sm:max-w-[360px] max-sm:-translate-y-8">
+            {/* Subheadline (Full width layout on mobile) */}
+            <p className="text-xs sm:text-base text-[#2e4742] leading-relaxed font-medium sm:font-semibold max-w-full sm:max-w-[380px] max-sm:-translate-y-8">
               Log spending in seconds, keep category budgets honest, let recurring bills post themselves, and finish each month with an AI-written review of your habits.
             </p>
 
