@@ -271,7 +271,7 @@ function Landing() {
       <Navbar />
 
       {/* ─── 100% FULL DISPLAY HERO SECTION WITH HIGH-RESOLUTION BACKGROUND ────────────── */}
-      <section className="relative w-full min-h-[calc(100vh-64px)] lg:h-[calc(100vh-64px)] lg:min-h-[700px] flex items-center overflow-hidden border-b border-[#d2e9e2] bg-[#c9e3d8]">
+      <section className="relative w-full min-h-[calc(100vh-64px)] lg:h-[calc(100vh-64px)] lg:min-h-[700px] flex items-center overflow-hidden border-b border-white/80 bg-[#c9e3d8]">
         {/* Background Image spanning the entire hero section */}
         <div className="absolute inset-0 w-full h-full z-10">
           <img
@@ -281,6 +281,8 @@ function Landing() {
             loading="eager"
             fetchPriority="high"
           />
+          {/* Subtle white shade / gradient fade on the image bottom edge */}
+          <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-white via-white/60 to-transparent pointer-events-none" />
         </div>
 
         <div className="mx-auto max-w-7xl px-5 lg:px-8 w-full relative z-20 pt-2 pb-10 sm:py-10 md:py-20">
@@ -301,13 +303,13 @@ function Landing() {
               </h1>
             </div>
 
-            {/* Subheadline (Narrower max-width) */}
-            <p className="text-xs sm:text-base text-[#2e4742] leading-relaxed font-medium sm:font-semibold max-w-[310px] sm:max-w-[420px]">
+            {/* Subheadline (Narrower width & vertically tall) */}
+            <p className="text-xs sm:text-base text-[#2e4742] leading-relaxed font-medium sm:font-semibold max-w-[230px] sm:max-w-[360px]">
               Log spending in seconds, keep category budgets honest, let recurring bills post themselves, and finish each month with an AI-written review of your habits.
             </p>
 
-            {/* Metrics Row (Pushed further down on mobile) */}
-            <div className="grid grid-cols-3 gap-2 sm:gap-4 pt-16 sm:pt-2 mt-32 sm:mt-0 max-w-[310px] sm:max-w-md">
+            {/* Metrics Row (Centered on mobile) */}
+            <div className="grid grid-cols-3 gap-2 sm:gap-4 pt-16 sm:pt-2 mt-32 sm:mt-0 max-w-[310px] sm:max-w-md mx-auto sm:mx-0">
               <div className="bg-white/60 border border-[#d2e9e2] rounded-lg sm:rounded-xl p-2 sm:p-3 text-left backdrop-blur-xs">
                 <div className="text-xs sm:text-lg font-black text-[#00846B] whitespace-nowrap">6 months</div>
                 <div className="text-[8px] sm:text-[10px] font-bold text-gray-500 tracking-wider uppercase mt-0.5 whitespace-nowrap">TREND HISTORY</div>
@@ -322,26 +324,26 @@ function Landing() {
               </div>
             </div>
 
-            {/* Action Buttons (Below metrics tabs) */}
-            <div className="flex flex-wrap gap-3 sm:gap-4 pt-3 mt-3 sm:mt-0">
+            {/* Action Buttons (ONLY buttons centered on mobile) */}
+            <div className="flex flex-wrap justify-center sm:justify-start gap-2 sm:gap-4 pt-3 mt-3 sm:mt-0 w-full sm:w-auto">
               {user ? (
                 <Link
                   to="/dashboard"
-                  className="inline-flex items-center justify-center px-8 py-4 bg-[#00846B] hover:bg-[#00705a] text-white font-bold text-base rounded-xl transition-all duration-300 shadow-md hover:shadow-lg hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+                  className="inline-flex items-center justify-center px-4 py-2.5 sm:px-8 sm:py-4 bg-[#00846B] hover:bg-[#00705a] text-white font-bold text-xs sm:text-base rounded-lg sm:rounded-xl transition-all duration-300 shadow-lg shadow-[#00846B]/30 hover:shadow-xl hover:shadow-[#00846B]/40 hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
                 >
-                  Go to dashboard <ArrowRight className="ml-2 size-5" />
+                  Go to dashboard <ArrowRight className="ml-1.5 sm:ml-2 size-3.5 sm:size-5" />
                 </Link>
               ) : (
                 <>
                   <Link
                     to="/auth"
-                    className="inline-flex items-center justify-center px-8 py-4 bg-[#00846B] hover:bg-[#00705a] text-white font-bold text-base rounded-xl transition-all duration-300 shadow-md hover:shadow-lg hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+                    className="inline-flex items-center justify-center px-4 py-2.5 sm:px-8 sm:py-4 bg-[#00846B] hover:bg-[#00705a] text-white font-bold text-xs sm:text-base rounded-lg sm:rounded-xl transition-all duration-300 shadow-lg shadow-[#00846B]/30 hover:shadow-xl hover:shadow-[#00846B]/40 hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
                   >
-                    Start tracking free <ArrowRight className="ml-2 size-5" />
+                    Start tracking free <ArrowRight className="ml-1.5 sm:ml-2 size-3.5 sm:size-5" />
                   </Link>
                   <Link
                     to="/auth"
-                    className="inline-flex items-center justify-center px-8 py-4 border border-[#d2e9e2] bg-white/70 hover:bg-white text-[#0f3830] font-bold text-base rounded-xl transition-all duration-300 shadow-xs hover:shadow-md hover:scale-[1.02] active:scale-[0.98] cursor-pointer backdrop-blur-xs"
+                    className="inline-flex items-center justify-center px-4 py-2.5 sm:px-8 sm:py-4 border border-white/70 bg-white/80 hover:bg-white text-[#0f3830] font-bold text-xs sm:text-base rounded-lg sm:rounded-xl transition-all duration-300 shadow-lg shadow-black/10 hover:shadow-xl hover:shadow-black/15 hover:scale-[1.02] active:scale-[0.98] cursor-pointer backdrop-blur-md"
                   >
                     I have an account
                   </Link>
