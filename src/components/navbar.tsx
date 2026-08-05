@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import type { User } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
 import {
@@ -71,6 +71,7 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
   const [avatarUrl, setAvatarUrl] = useState<string | null>(stored.avatarUrl);
   const [loading, setLoading] = useState(stored.user === null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const updateAvatar = (userVal: User | null) => {
@@ -109,6 +110,26 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
       subscription.unsubscribe();
     };
   }, []);
+
+  useEffect(() => {
+    const onDocPointer = (e: PointerEvent | TouchEvent | MouseEvent) => {
+      if (!mobileMenuOpen) return;
+      const target = e.target as Node | null;
+      if (menuRef.current && target && !menuRef.current.contains(target)) {
+        setMobileMenuOpen(false);
+      }
+    };
+
+    document.addEventListener("pointerdown", onDocPointer as EventListener);
+    document.addEventListener("touchstart", onDocPointer as EventListener);
+    document.addEventListener("click", onDocPointer as EventListener);
+
+    return () => {
+      document.removeEventListener("pointerdown", onDocPointer as EventListener);
+      document.removeEventListener("touchstart", onDocPointer as EventListener);
+      document.removeEventListener("click", onDocPointer as EventListener);
+    };
+  }, [mobileMenuOpen]);
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-slate-700/40 bg-[#0b1220]/95 backdrop-blur-xl">
@@ -239,8 +260,13 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
 
         {mobileMenuOpen && (
           <>
-            <div className="fixed inset-0 z-40 bg-slate-950/40 md:hidden" onClick={() => setMobileMenuOpen(false)} />
-            <div className="absolute right-2 top-full z-50 mt-2 w-60 rounded-3xl border border-slate-600/50 bg-[#111b2e] p-2.5 shadow-2xl md:hidden">
+            <div
+              className="fixed inset-0 z-60 bg-slate-950/40 md:hidden"
+              onClick={() => setMobileMenuOpen(false)}
+              onPointerDown={() => setMobileMenuOpen(false)}
+              onTouchStart={() => setMobileMenuOpen(false)}
+            />
+            <div ref={menuRef} className="absolute right-2 top-full z-70 mt-2 w-60 rounded-3xl border border-slate-600/50 bg-[#111b2e] p-2.5 shadow-2xl md:hidden">
               {NAV_LINKS.map((link) => (
                 <a
                   key={link.label}
