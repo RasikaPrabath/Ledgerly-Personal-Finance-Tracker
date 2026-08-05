@@ -322,17 +322,31 @@ function Landing() {
 
             {/* Metrics Row (Centered on mobile) */}
             <div className="grid grid-cols-3 gap-2 sm:gap-4 pt-16 sm:pt-2 mt-32 sm:mt-0 max-w-[310px] sm:max-w-md mx-auto sm:mx-0">
-              <div className="bg-white/60 border border-[#d2e9e2] rounded-lg sm:rounded-xl p-2 sm:p-3 text-left backdrop-blur-xs">
-                <div className="text-xs sm:text-lg font-black text-[#00846B] whitespace-nowrap">6 months</div>
-                <div className="text-[8px] sm:text-[10px] font-bold text-gray-500 tracking-wider uppercase mt-0.5 whitespace-nowrap">TREND HISTORY</div>
+              {/* Card 1: Soft Emerald Pastel */}
+              <div className="group relative bg-gradient-to-br from-[#e0f2ec] to-[#c8e9dd] border border-[#00846B]/40 max-sm:rounded-full sm:rounded-xl px-3 py-2.5 sm:p-4 text-center sm:text-left backdrop-blur-md shadow-md hover:shadow-xl hover:scale-[1.03] transition-all duration-300 overflow-hidden">
+                <div className="flex items-center justify-center sm:justify-start gap-1.5 text-xs sm:text-lg font-black text-[#00846B] whitespace-nowrap">
+                  <BarChart3 className="size-3.5 sm:size-4.5 text-[#00846B] shrink-0" />
+                  <span>6 months</span>
+                </div>
+                <div className="text-[8px] sm:text-[10px] font-extrabold text-[#0f3830] tracking-wider uppercase mt-0.5 whitespace-nowrap">TREND HISTORY</div>
               </div>
-              <div className="bg-white/60 border border-[#d2e9e2] rounded-lg sm:rounded-xl p-2 sm:p-3 text-left backdrop-blur-xs">
-                <div className="text-xs sm:text-lg font-black text-[#00846B] whitespace-nowrap">1 click</div>
-                <div className="text-[8px] sm:text-[10px] font-bold text-gray-500 tracking-wider uppercase mt-0.5 whitespace-nowrap">AI REVIEWS</div>
+
+              {/* Card 2: Soft Sky Blue Pastel */}
+              <div className="group relative bg-gradient-to-br from-[#e0edff] to-[#c8deff] border border-[#1A56DB]/40 max-sm:rounded-full sm:rounded-xl px-3 py-2.5 sm:p-4 text-center sm:text-left backdrop-blur-md shadow-md hover:shadow-xl hover:scale-[1.03] transition-all duration-300 overflow-hidden">
+                <div className="flex items-center justify-center sm:justify-start gap-1.5 text-xs sm:text-lg font-black text-[#1A56DB] whitespace-nowrap">
+                  <Sparkles className="size-3.5 sm:size-4.5 text-[#1A56DB] animate-pulse shrink-0" />
+                  <span>1 click</span>
+                </div>
+                <div className="text-[8px] sm:text-[10px] font-extrabold text-[#1e3a8a] tracking-wider uppercase mt-0.5 whitespace-nowrap">AI REVIEWS</div>
               </div>
-              <div className="bg-white/60 border border-[#d2e9e2] rounded-lg sm:rounded-xl p-2 sm:p-3 text-left backdrop-blur-xs">
-                <div className="text-xs sm:text-lg font-black text-[#00846B] whitespace-nowrap">0 dupes</div>
-                <div className="text-[8px] sm:text-[10px] font-bold text-gray-500 tracking-wider uppercase mt-0.5 whitespace-nowrap">CSV IMPORTS</div>
+
+              {/* Card 3: Soft Amber Gold Pastel */}
+              <div className="group relative bg-gradient-to-br from-[#fef3c7] to-[#fde68a] border border-amber-500/40 max-sm:rounded-full sm:rounded-xl px-3 py-2.5 sm:p-4 text-center sm:text-left backdrop-blur-md shadow-md hover:shadow-xl hover:scale-[1.03] transition-all duration-300 overflow-hidden">
+                <div className="flex items-center justify-center sm:justify-start gap-1.5 text-xs sm:text-lg font-black text-[#b45309] whitespace-nowrap">
+                  <FileSpreadsheet className="size-3.5 sm:size-4.5 text-[#b45309] shrink-0" />
+                  <span>0 dupes</span>
+                </div>
+                <div className="text-[8px] sm:text-[10px] font-extrabold text-[#78350f] tracking-wider uppercase mt-0.5 whitespace-nowrap">CSV IMPORTS</div>
               </div>
             </div>
 

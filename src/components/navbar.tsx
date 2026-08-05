@@ -286,21 +286,28 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
 
         {/* Mobile Floating Side Glass Navigation Menu */}
         {mobileMenuOpen && (
-          <div className="md:hidden absolute top-full right-2 mt-2 w-56 z-50 bg-white/40 backdrop-blur-2xl border border-white/60 shadow-[0_12px_40px_-8px_rgba(0,0,0,0.18)] rounded-3xl p-2.5 space-y-1 animate-in fade-in zoom-in-95 slide-in-from-top-3 duration-200">
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center gap-3 px-3 py-2.5 rounded-2xl text-sm font-extrabold text-[#0f3830] hover:bg-white/50 hover:text-[#00846B] transition-all active:scale-[0.98]"
-              >
-                <div className="size-8 rounded-xl bg-[#00846B] text-white flex items-center justify-center font-bold shadow-xs shrink-0">
-                  <link.icon className="size-4" />
-                </div>
-                <span>{link.label}</span>
-              </a>
-            ))}
-          </div>
+          <>
+            {/* Backdrop overlay to close menu on outside click/touch */}
+            <div
+              className="md:hidden fixed inset-0 z-40 bg-transparent"
+              onClick={() => setMobileMenuOpen(false)}
+            />
+            <div className="md:hidden absolute top-full right-2 mt-2 w-56 z-50 bg-white/40 backdrop-blur-2xl border border-white/60 shadow-[0_12px_40px_-8px_rgba(0,0,0,0.18)] rounded-3xl p-2.5 space-y-1 animate-in fade-in zoom-in-95 slide-in-from-top-3 duration-200">
+              {NAV_LINKS.map((link) => (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-center gap-3 px-3 py-2.5 rounded-2xl text-sm font-extrabold text-[#0f3830] hover:bg-white/50 hover:text-[#00846B] transition-all active:scale-[0.98]"
+                >
+                  <div className="size-8 rounded-xl bg-[#00846B] text-white flex items-center justify-center font-bold shadow-xs shrink-0">
+                    <link.icon className="size-4" />
+                  </div>
+                  <span>{link.label}</span>
+                </a>
+              ))}
+            </div>
+          </>
         )}
       </nav>
     </header>
