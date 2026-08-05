@@ -351,25 +351,25 @@ function Landing() {
             </div>
 
             {/* Action Buttons (ONLY buttons centered on mobile) */}
-            <div className="flex flex-wrap justify-center sm:justify-start gap-2 sm:gap-4 pt-3 mt-3 sm:mt-0 w-full sm:w-auto">
+            <div className="flex flex-wrap justify-center sm:justify-start gap-4 sm:gap-5 pt-3 mt-3 sm:mt-0 w-full sm:w-auto">
               {user ? (
                 <Link
                   to="/dashboard"
-                  className="inline-flex items-center justify-center px-4 py-2.5 sm:px-8 sm:py-4 bg-[#00846B] hover:bg-[#00705a] text-white font-bold text-xs sm:text-base rounded-lg sm:rounded-xl transition-all duration-300 shadow-lg shadow-[#00846B]/30 hover:shadow-xl hover:shadow-[#00846B]/40 hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+                  className="inline-flex items-center justify-center px-6 py-3.5 sm:px-8 sm:py-4 max-sm:bg-[#d2efe4] max-sm:hover:bg-[#c2e9dc] max-sm:text-[#05382c] max-sm:border-2 max-sm:border-[#00846B]/40 max-sm:rounded-full sm:bg-[#00846B] sm:hover:bg-[#00705a] sm:text-white sm:rounded-xl font-extrabold text-xs sm:text-base transition-all duration-300 shadow-lg shadow-[#00846B]/25 hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
                 >
-                  Go to dashboard <ArrowRight className="ml-1.5 sm:ml-2 size-3.5 sm:size-5" />
+                  Go to dashboard <ArrowRight className="ml-1.5 sm:ml-2 size-4 sm:size-5" />
                 </Link>
               ) : (
                 <>
                   <Link
                     to="/auth"
-                    className="inline-flex items-center justify-center px-4 py-2.5 sm:px-8 sm:py-4 bg-[#00846B] hover:bg-[#00705a] text-white font-bold text-xs sm:text-base rounded-lg sm:rounded-xl transition-all duration-300 shadow-lg shadow-[#00846B]/30 hover:shadow-xl hover:shadow-[#00846B]/40 hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+                    className="inline-flex items-center justify-center px-6 py-3.5 sm:px-8 sm:py-4 max-sm:bg-[#d2efe4] max-sm:hover:bg-[#c2e9dc] max-sm:text-[#05382c] max-sm:border-2 max-sm:border-[#00846B]/40 max-sm:rounded-full sm:bg-[#00846B] sm:hover:bg-[#00705a] sm:text-white sm:rounded-xl font-extrabold text-xs sm:text-base transition-all duration-300 shadow-lg shadow-[#00846B]/25 hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
                   >
-                    Start tracking free <ArrowRight className="ml-1.5 sm:ml-2 size-3.5 sm:size-5" />
+                    Start tracking free <ArrowRight className="ml-1.5 sm:ml-2 size-4 sm:size-5" />
                   </Link>
                   <Link
                     to="/auth"
-                    className="inline-flex items-center justify-center px-4 py-2.5 sm:px-8 sm:py-4 border border-white/70 bg-white/80 hover:bg-white text-[#0f3830] font-bold text-xs sm:text-base rounded-lg sm:rounded-xl transition-all duration-300 shadow-lg shadow-black/10 hover:shadow-xl hover:shadow-black/15 hover:scale-[1.02] active:scale-[0.98] cursor-pointer backdrop-blur-md"
+                    className="inline-flex items-center justify-center px-6 py-3.5 sm:px-8 sm:py-4 max-sm:bg-[#dbeafe] max-sm:hover:bg-[#bfdbfe] max-sm:text-[#1e3a8a] max-sm:border-2 max-sm:border-[#1A56DB]/40 max-sm:rounded-full sm:bg-white/80 sm:hover:bg-white sm:text-[#0f3830] sm:border sm:border-white/80 sm:rounded-xl font-extrabold text-xs sm:text-base transition-all duration-300 shadow-md backdrop-blur-md hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
                   >
                     I have an account
                   </Link>
@@ -416,11 +416,11 @@ function Landing() {
       <section className="py-16 sm:py-24 px-4 sm:px-8 bg-[#f4faf8] border-b border-[#e2f2ed]">
         <div className="mx-auto max-w-7xl">
           <div className="text-center max-w-3xl mx-auto mb-12">
-            <h2 className="text-3xl sm:text-4xl font-black text-[#2D1E54] tracking-tight">
-              Popular Mint features have made the leap to Credit Karma
+            <h2 className="text-3xl sm:text-4xl font-black text-[#0f3830] tracking-tight">
+              Everything you loved about Mint, reimagined for Ledgerly
             </h2>
             <p className="mt-3 text-base text-gray-600 font-medium">
-              Select an attribute tab below to inspect live capabilities.
+              Explore interactive feature tabs below to inspect live capabilities.
             </p>
           </div>
 
