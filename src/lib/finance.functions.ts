@@ -206,7 +206,7 @@ export const listTransactions = createServerFn({ method: "GET" })
     try {
       let query = context.supabase
         .from("transactions")
-        .select("id, type, amount, occurred_on, note, source, category_id", { count: "exact" });
+        .select("id, type, amount, occurred_on, note, source, category_id, created_at", { count: "exact" });
 
       if (data.month && data.month.trim()) {
         const mStart = monthStart(data.month);
@@ -226,6 +226,7 @@ export const listTransactions = createServerFn({ method: "GET" })
         count,
       } = await query
         .order("occurred_on", { ascending: false })
+        .order("created_at", { ascending: false })
         .range(from, from + pageSize - 1);
       if (error) {
         console.error("[listTransactions] Supabase query error:", error);
@@ -519,10 +520,11 @@ export const getDashboard = createServerFn({ method: "GET" })
     const [txns, cats, budgets] = await Promise.all([
       context.supabase
         .from("transactions")
-        .select("id, type, amount, occurred_on, note, category_id")
+        .select("id, type, amount, occurred_on, note, category_id, created_at")
         .gte("occurred_on", windowStart)
         .lte("occurred_on", monthEnd(month))
-        .order("occurred_on", { ascending: false }),
+        .order("occurred_on", { ascending: false })
+        .order("created_at", { ascending: false }),
       context.supabase.from("categories").select("id, name, kind, color"),
       context.supabase.from("budgets").select("id, category_id, limit_amount").eq("month", month),
     ]);

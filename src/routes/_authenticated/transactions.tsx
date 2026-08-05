@@ -178,7 +178,15 @@ function TransactionsPage() {
       if (t.type === "expense") g.expense += t.amount;
     }
 
-    return [...groups.values()].sort((a, b) => b.date.localeCompare(a.date));
+    const result = [...groups.values()].sort((a, b) => b.date.localeCompare(a.date));
+    for (const group of result) {
+      group.rows.sort((a, b) => {
+        const timeA = (a as { created_at?: string }).created_at || "";
+        const timeB = (b as { created_at?: string }).created_at || "";
+        return timeB.localeCompare(timeA);
+      });
+    }
+    return result;
   }, [data?.rows]);
 
   return (

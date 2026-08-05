@@ -189,15 +189,14 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
               (user ? (
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
-                    <button className="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-gray-300 bg-white hover:bg-gray-50 text-xs font-semibold text-gray-800 transition-all shadow-xs">
-                      <div className="size-6 rounded-full overflow-hidden bg-[#00846B] text-white flex items-center justify-center font-bold text-[10px]">
+                    <button className="flex items-center gap-1.5 p-1 pr-2 rounded-full border border-gray-300 bg-white hover:bg-gray-50 transition-all shadow-xs cursor-pointer">
+                      <div className="size-7 rounded-full overflow-hidden bg-[#00846B] text-white flex items-center justify-center font-bold text-xs">
                         {avatarUrl ? (
                           <img src={avatarUrl} alt="Avatar" className="size-full object-cover" />
                         ) : (
                           user.email?.charAt(0).toUpperCase()
                         )}
                       </div>
-                      <span className="truncate max-w-[100px]">{user.email?.split("@")[0]}</span>
                       <ChevronDown className="size-3.5 text-gray-500" />
                     </button>
                   </DropdownMenuTrigger>

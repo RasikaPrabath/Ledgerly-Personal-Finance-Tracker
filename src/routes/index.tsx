@@ -322,31 +322,31 @@ function Landing() {
 
             {/* Metrics Row (Centered on mobile) */}
             <div className="grid grid-cols-3 gap-2 sm:gap-4 pt-16 sm:pt-2 mt-32 sm:mt-0 max-w-[310px] sm:max-w-md mx-auto sm:mx-0">
-              {/* Card 1: Midnight Emerald Glass */}
-              <div className="group relative bg-gradient-to-br from-[#0f3830] to-[#06241e] border border-emerald-500/40 max-sm:rounded-full sm:rounded-xl px-3 py-2.5 sm:p-4 text-center sm:text-left backdrop-blur-md shadow-lg hover:shadow-2xl hover:scale-[1.03] transition-all duration-300 overflow-hidden">
-                <div className="flex items-center justify-center sm:justify-start gap-1.5 text-xs sm:text-lg font-black text-emerald-300 whitespace-nowrap">
-                  <BarChart3 className="size-3.5 sm:size-4.5 text-emerald-400 shrink-0" />
+              {/* Card 1 */}
+              <div className="group relative max-sm:bg-gradient-to-br max-sm:from-[#0f3830] max-sm:to-[#06241e] max-sm:border max-sm:border-emerald-500/40 max-sm:shadow-lg sm:bg-[#e6f4ef] sm:border sm:border-[#00846B]/30 sm:shadow-xs max-sm:rounded-full sm:rounded-xl px-3 py-2.5 sm:p-3.5 text-center sm:text-left backdrop-blur-md transition-all duration-200 overflow-hidden">
+                <div className="flex items-center justify-center sm:justify-start gap-1.5 text-xs sm:text-lg font-black max-sm:text-emerald-300 sm:text-[#00846B] whitespace-nowrap">
+                  <BarChart3 className="size-3.5 sm:size-4.5 max-sm:text-emerald-400 sm:text-[#00846B] shrink-0" />
                   <span>6 months</span>
                 </div>
-                <div className="text-[8px] sm:text-[10px] font-extrabold text-emerald-200/90 tracking-wider uppercase mt-0.5 whitespace-nowrap">TREND HISTORY</div>
+                <div className="text-[8px] sm:text-[10px] font-extrabold max-sm:text-emerald-200/90 sm:text-[#0f3830] tracking-wider uppercase mt-0.5 whitespace-nowrap">TREND HISTORY</div>
               </div>
 
-              {/* Card 2: Deep Indigo Blue Glass */}
-              <div className="group relative bg-gradient-to-br from-[#1e3a8a] to-[#0f172a] border border-blue-400/40 max-sm:rounded-full sm:rounded-xl px-3 py-2.5 sm:p-4 text-center sm:text-left backdrop-blur-md shadow-lg hover:shadow-2xl hover:scale-[1.03] transition-all duration-300 overflow-hidden">
-                <div className="flex items-center justify-center sm:justify-start gap-1.5 text-xs sm:text-lg font-black text-blue-300 whitespace-nowrap">
-                  <Sparkles className="size-3.5 sm:size-4.5 text-amber-300 animate-pulse shrink-0" />
+              {/* Card 2 */}
+              <div className="group relative max-sm:bg-gradient-to-br max-sm:from-[#1e3a8a] max-sm:to-[#0f172a] max-sm:border max-sm:border-blue-400/40 max-sm:shadow-lg sm:bg-[#e6f4ef] sm:border sm:border-[#00846B]/30 sm:shadow-xs max-sm:rounded-full sm:rounded-xl px-3 py-2.5 sm:p-3.5 text-center sm:text-left backdrop-blur-md transition-all duration-200 overflow-hidden">
+                <div className="flex items-center justify-center sm:justify-start gap-1.5 text-xs sm:text-lg font-black max-sm:text-blue-300 sm:text-[#00846B] whitespace-nowrap">
+                  <Sparkles className="size-3.5 sm:size-4.5 max-sm:text-amber-300 sm:text-[#3b82f6] animate-pulse shrink-0" />
                   <span>1 click</span>
                 </div>
-                <div className="text-[8px] sm:text-[10px] font-extrabold text-blue-200/90 tracking-wider uppercase mt-0.5 whitespace-nowrap">AI REVIEWS</div>
+                <div className="text-[8px] sm:text-[10px] font-extrabold max-sm:text-blue-200/90 sm:text-[#0f3830] tracking-wider uppercase mt-0.5 whitespace-nowrap">AI REVIEWS</div>
               </div>
 
-              {/* Card 3: Deep Violet Indigo Glass */}
-              <div className="group relative bg-gradient-to-br from-[#4c1d95] to-[#1e1b4b] border border-purple-400/40 max-sm:rounded-full sm:rounded-xl px-3 py-2.5 sm:p-4 text-center sm:text-left backdrop-blur-md shadow-lg hover:shadow-2xl hover:scale-[1.03] transition-all duration-300 overflow-hidden">
-                <div className="flex items-center justify-center sm:justify-start gap-1.5 text-xs sm:text-lg font-black text-purple-300 whitespace-nowrap">
-                  <FileSpreadsheet className="size-3.5 sm:size-4.5 text-purple-300 shrink-0" />
+              {/* Card 3 */}
+              <div className="group relative max-sm:bg-gradient-to-br max-sm:from-[#4c1d95] max-sm:to-[#1e1b4b] max-sm:border max-sm:border-purple-400/40 max-sm:shadow-lg sm:bg-[#e6f4ef] sm:border sm:border-[#00846B]/30 sm:shadow-xs max-sm:rounded-full sm:rounded-xl px-3 py-2.5 sm:p-3.5 text-center sm:text-left backdrop-blur-md transition-all duration-200 overflow-hidden">
+                <div className="flex items-center justify-center sm:justify-start gap-1.5 text-xs sm:text-lg font-black max-sm:text-purple-300 sm:text-[#00846B] whitespace-nowrap">
+                  <FileSpreadsheet className="size-3.5 sm:size-4.5 max-sm:text-purple-300 sm:text-[#00846B] shrink-0" />
                   <span>0 dupes</span>
                 </div>
-                <div className="text-[8px] sm:text-[10px] font-extrabold text-purple-200/90 tracking-wider uppercase mt-0.5 whitespace-nowrap">CSV IMPORTS</div>
+                <div className="text-[8px] sm:text-[10px] font-extrabold max-sm:text-purple-200/90 sm:text-[#0f3830] tracking-wider uppercase mt-0.5 whitespace-nowrap">CSV IMPORTS</div>
               </div>
             </div>
 
@@ -355,7 +355,7 @@ function Landing() {
               {user ? (
                 <Link
                   to="/dashboard"
-                  className="inline-flex items-center justify-center px-6 py-3.5 sm:px-8 sm:py-4 max-sm:bg-[#d2efe4] max-sm:hover:bg-[#c2e9dc] max-sm:text-[#05382c] max-sm:border-2 max-sm:border-[#00846B]/40 max-sm:rounded-full sm:bg-[#00846B] sm:hover:bg-[#00705a] sm:text-white sm:rounded-xl font-extrabold text-xs sm:text-base transition-all duration-300 shadow-lg shadow-[#00846B]/25 hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+                  className="inline-flex items-center justify-center px-6 py-3.5 sm:px-8 sm:py-4 max-sm:bg-[#d2efe4] max-sm:hover:bg-[#c2e9dc] max-sm:text-[#05382c] max-sm:border-2 max-sm:border-[#00846B]/40 max-sm:rounded-full sm:bg-[#00846B] sm:hover:bg-[#00705a] sm:text-white sm:rounded-xl font-extrabold text-xs sm:text-base transition-all duration-300 shadow-lg shadow-[#00846B]/30 hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
                 >
                   Go to dashboard <ArrowRight className="ml-1.5 sm:ml-2 size-4 sm:size-5" />
                 </Link>
@@ -363,13 +363,13 @@ function Landing() {
                 <>
                   <Link
                     to="/auth"
-                    className="inline-flex items-center justify-center px-6 py-3.5 sm:px-8 sm:py-4 max-sm:bg-[#d2efe4] max-sm:hover:bg-[#c2e9dc] max-sm:text-[#05382c] max-sm:border-2 max-sm:border-[#00846B]/40 max-sm:rounded-full sm:bg-[#00846B] sm:hover:bg-[#00705a] sm:text-white sm:rounded-xl font-extrabold text-xs sm:text-base transition-all duration-300 shadow-lg shadow-[#00846B]/25 hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+                    className="inline-flex items-center justify-center px-6 py-3.5 sm:px-8 sm:py-4 max-sm:bg-[#d2efe4] max-sm:hover:bg-[#c2e9dc] max-sm:text-[#05382c] max-sm:border-2 max-sm:border-[#00846B]/40 max-sm:rounded-full sm:bg-[#00846B] sm:hover:bg-[#00705a] sm:text-white sm:rounded-xl font-extrabold text-xs sm:text-base transition-all duration-300 shadow-lg shadow-[#00846B]/30 hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
                   >
                     Start tracking free <ArrowRight className="ml-1.5 sm:ml-2 size-4 sm:size-5" />
                   </Link>
                   <Link
                     to="/auth"
-                    className="inline-flex items-center justify-center px-6 py-3.5 sm:px-8 sm:py-4 max-sm:bg-[#dbeafe] max-sm:hover:bg-[#bfdbfe] max-sm:text-[#1e3a8a] max-sm:border-2 max-sm:border-[#1A56DB]/40 max-sm:rounded-full sm:bg-white/80 sm:hover:bg-white sm:text-[#0f3830] sm:border sm:border-white/80 sm:rounded-xl font-extrabold text-xs sm:text-base transition-all duration-300 shadow-md backdrop-blur-md hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+                    className="inline-flex items-center justify-center px-6 py-3.5 sm:px-8 sm:py-4 max-sm:bg-[#dbeafe] max-sm:hover:bg-[#bfdbfe] max-sm:text-[#1e3a8a] max-sm:border-2 max-sm:border-[#1A56DB]/40 max-sm:rounded-full sm:bg-[#e6f4ef] sm:hover:bg-[#d8efe5] sm:text-[#0f3830] sm:border sm:border-[#00846B]/30 sm:rounded-xl font-extrabold text-xs sm:text-base transition-all duration-300 shadow-xs hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
                   >
                     I have an account
                   </Link>
