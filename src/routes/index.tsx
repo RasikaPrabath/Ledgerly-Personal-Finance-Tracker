@@ -271,9 +271,9 @@ function Landing() {
       <Navbar />
 
       {/* ─── 100% FULL DISPLAY HERO SECTION WITH HIGH-RESOLUTION BACKGROUND ────────────── */}
-      <section className="relative w-full min-h-[660px] sm:min-h-[calc(100vh-64px)] lg:h-[calc(100vh-64px)] lg:min-h-[700px] flex items-center overflow-hidden border-b border-white/80 bg-[#c9e3d8]">
+      <section className="relative w-full min-h-[660px] sm:min-h-[calc(100vh-64px)] lg:h-[calc(100vh-64px)] lg:min-h-[700px] flex items-center overflow-hidden border-b border-white/80 bg-[#c9e3d8] lg:bg-white">
         {/* Background Image spanning the entire hero section */}
-        <div className="absolute inset-0 w-full h-full z-10 overflow-hidden bg-[#c9e3d8]">
+        <div className="absolute inset-0 w-full h-full z-10 overflow-hidden bg-[#c9e3d8] lg:bg-white">
           <img
             src="/images/Gemini_Generated_Image_dcdwidcdwidcdwid.jpg"
             alt="Credit Karma & Mint Reimagined Hero Banner"
@@ -294,8 +294,8 @@ function Landing() {
             </div>
           </div>
 
-          {/* Subtle white shade / gradient fade on the image bottom edge */}
-          <div className="absolute inset-x-0 bottom-0 h-16 sm:h-20 bg-gradient-to-t from-white via-white/40 to-transparent pointer-events-none" />
+          {/* White shade / gradient fade on the image bottom edge for desktop view */}
+          <div className="absolute inset-x-0 bottom-0 h-16 sm:h-20 lg:h-24 bg-gradient-to-t from-white via-white/50 lg:via-white/85 to-transparent pointer-events-none" />
         </div>
 
         <div className="mx-auto max-w-7xl px-5 lg:px-8 w-full relative z-20 pt-10 sm:pt-2 pb-10 sm:py-10 md:py-20">
