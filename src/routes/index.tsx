@@ -277,13 +277,13 @@ function Landing() {
           <img
             src="/images/Gemini_Generated_Image_dcdwidcdwidcdwid.jpg"
             alt="Credit Karma & Mint Reimagined Hero Banner"
-            className="w-full h-full object-cover object-[78%_center] lg:object-right translate-y-4 lg:-translate-y-16 max-sm:scale-108 transition-transform"
+            className="w-full h-full object-cover object-[78%_center] lg:object-right max-sm:translate-y-16 sm:translate-y-4 lg:-translate-y-16 max-sm:scale-120 transition-transform"
             loading="eager"
             fetchPriority="high"
           />
 
           {/* Floating badges in top-right space for mobile & desktop */}
-          <div className="absolute top-4 right-4 sm:top-6 sm:right-8 lg:top-8 lg:right-12 z-20 flex flex-col items-end gap-2 pointer-events-none">
+          <div className="absolute top-12 right-4 sm:top-14 sm:right-8 lg:top-16 lg:right-12 z-20 flex flex-col items-end gap-2 pointer-events-none">
             <div className="inline-flex items-center gap-1.5 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full bg-white/90 border border-[#00846B]/30 text-[#00846B] text-[11px] sm:text-xs font-black shadow-md backdrop-blur-md">
               <Sparkles className="size-3.5 sm:size-4 text-[#00846B] animate-pulse" />
               <span>AI Spend Advisor</span>
@@ -298,8 +298,8 @@ function Landing() {
           <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-white via-white/60 to-transparent pointer-events-none" />
         </div>
 
-        <div className="mx-auto max-w-7xl px-5 lg:px-8 w-full relative z-20 pt-6 sm:pt-2 pb-10 sm:py-10 md:py-20">
-          <div className="max-w-2xl text-left flex flex-col justify-center space-y-4 sm:space-y-6 lg:-mt-12">
+        <div className="mx-auto max-w-7xl px-5 lg:px-8 w-full relative z-20 pt-10 sm:pt-2 pb-10 sm:py-10 md:py-20">
+          <div className="max-w-2xl text-left flex flex-col justify-center space-y-4 sm:space-y-6 max-sm:translate-y-6 lg:-mt-12">
             {/* Header Block */}
             <div className="space-y-2 sm:space-y-4 pt-2 sm:pt-0">
               {/* Premium Badge */}
