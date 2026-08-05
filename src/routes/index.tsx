@@ -277,7 +277,7 @@ function Landing() {
           <img
             src="/images/Gemini_Generated_Image_dcdwidcdwidcdwid.jpg"
             alt="Credit Karma & Mint Reimagined Hero Banner"
-            className="w-full h-full object-cover object-[78%_center] lg:object-right -translate-y-8 lg:-translate-y-16 transition-transform"
+            className="w-full h-full object-cover object-[78%_center] lg:object-right translate-y-4 lg:-translate-y-16 transition-transform"
             loading="eager"
             fetchPriority="high"
           />
