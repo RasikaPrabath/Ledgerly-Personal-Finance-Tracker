@@ -425,17 +425,17 @@ function Landing() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 lg:gap-8">
             {FEATURES.map((feat, idx) => (
               <div
                 key={idx}
-                className="bg-[#f8faf9] rounded-none p-6 border-2 border-[#d2e9e2] hover:border-[#00846B] transition-colors duration-200 space-y-3"
+                className="bg-[#f8faf9] rounded-none p-3.5 sm:p-5 lg:p-6 border-2 border-[#d2e9e2] hover:border-[#00846B] transition-colors duration-200 space-y-1.5 sm:space-y-2.5 lg:space-y-3"
               >
-                <div className="size-11 rounded-none bg-[#e6f7f2] text-[#00846B] flex items-center justify-center">
-                  <feat.icon className="size-5.5" />
+                <div className="size-8 sm:size-10 lg:size-11 rounded-none bg-[#e6f7f2] text-[#00846B] flex items-center justify-center">
+                  <feat.icon className="size-4 sm:size-5 lg:size-5.5" />
                 </div>
-                <h3 className="text-lg font-bold text-[#0f3830]">{feat.title}</h3>
-                <p className="text-sm text-gray-600 font-normal leading-relaxed">{feat.body}</p>
+                <h3 className="text-sm sm:text-base lg:text-lg font-bold text-[#0f3830]">{feat.title}</h3>
+                <p className="text-xs sm:text-sm text-gray-600 font-normal leading-relaxed">{feat.body}</p>
               </div>
             ))}
           </div>
