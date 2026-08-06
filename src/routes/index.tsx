@@ -351,7 +351,7 @@ function Landing() {
             </div>
 
             {/* Bottom Controls & Action Buttons Block */}
-            <div className="space-y-3 sm:space-y-4 pt-16 sm:pt-20 lg:pt-0 mt-6 sm:mt-8 lg:mt-3">
+            <div className="space-y-3 sm:space-y-4 pt-2 sm:pt-4 lg:pt-0 mt-1 sm:mt-2 lg:mt-3">
               {/* Metrics Row - Kept down below */}
               <div className="grid grid-cols-3 gap-2 sm:gap-4 lg:gap-5 max-w-[340px] sm:max-w-md lg:max-w-xl">
                 <div className="bg-white/95 backdrop-blur-md border border-[#00846B]/30 rounded-none p-3 lg:p-4 text-center sm:text-left shadow-xs">
@@ -411,7 +411,7 @@ function Landing() {
       </section>
 
       {/* ─── SECTION: FEATURES ─────────────────────────────────────────────── */}
-      <section id="features" className="py-16 sm:py-20 px-4 sm:px-8 bg-white border-b border-[#e2f2ed]">
+      <section id="features" className="pt-2 pb-12 sm:pt-3 sm:pb-16 px-4 sm:px-8 bg-white border-b border-[#e2f2ed]">
         <div className="mx-auto max-w-7xl">
           <div className="text-center max-w-3xl mx-auto mb-14">
             <div className="w-fit mx-auto inline-flex items-center gap-1.5 px-3 py-1 rounded-none border border-[#00846B]/30 bg-[#e6f7f2] text-[#00846B] text-xs font-semibold uppercase mb-4">
