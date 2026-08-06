@@ -296,13 +296,13 @@ function Landing() {
 
       {/* ─── HERO SECTION WITH SIMPLE TYPOGRAPHY ────────────────────────────── */}
       {/* ─── HERO SECTION WITH SIMPLE TYPOGRAPHY ────────────────────────────── */}
-      <section className="relative w-full min-h-[880px] sm:min-h-[calc(100vh-64px)] lg:h-[calc(100vh-64px)] lg:min-h-[700px] flex items-stretch pt-4 sm:pt-6 lg:pt-8 overflow-hidden border-b border-white/80 bg-[#c9e3d8] lg:bg-white">
+      <section className="relative w-full min-h-0 py-6 sm:py-8 lg:py-0 sm:min-h-[calc(100vh-64px)] lg:h-[calc(100vh-64px)] lg:min-h-[700px] flex items-stretch pt-4 sm:pt-6 lg:pt-8 overflow-hidden border-b border-white/80 bg-[#c9e3d8] lg:bg-white">
         {/* Background Image spanning the entire hero section */}
-        <div className="absolute -top-[19%] -left-[19%] w-[138%] h-[138%] z-10 overflow-hidden bg-[#c9e3d8] lg:bg-white">
+        <div className="absolute inset-0 w-full h-full z-10 overflow-hidden bg-[#c9e3d8] lg:bg-white flex items-start justify-center lg:block">
           <img
             src="/images/Gemini_Generated_Image_dcdwidcdwidcdwid.jpg"
             alt="Credit Karma & Mint Reimagined Hero Banner"
-            className="w-full h-full object-cover object-[78%_100%] origin-bottom -translate-y-48 scale-[0.75] lg:object-right lg:-translate-y-72 lg:scale-[0.75] lg:origin-top transition-transform"
+            className="w-full h-auto max-h-[360px] sm:max-h-[440px] object-contain -mt-4 sm:-mt-6 lg:mt-0 lg:w-full lg:h-full lg:max-h-none lg:object-cover lg:object-right lg:-translate-y-12 lg:scale-100 transition-transform"
             loading="eager"
             fetchPriority="high"
           />
@@ -345,13 +345,13 @@ function Landing() {
               </h1>
 
               {/* Simple Subheadline - Positioned at top */}
-              <p className="text-sm sm:text-base lg:text-lg text-gray-800 leading-relaxed font-medium max-w-full sm:max-w-[480px] lg:max-w-[540px]">
+              <p className="text-sm sm:text-base lg:text-lg text-gray-800 leading-relaxed font-medium max-w-[210px] sm:max-w-[260px] lg:max-w-[300px]">
                 Log spending in seconds, keep category budgets honest, let recurring bills post themselves, and finish each month with an AI-written review of your habits.
               </p>
             </div>
 
             {/* Bottom Controls & Action Buttons Block */}
-            <div className="space-y-3 sm:space-y-4 pt-96 sm:pt-80 lg:pt-0 mt-auto lg:mt-3">
+            <div className="space-y-3 sm:space-y-4 pt-4 sm:pt-6 lg:pt-0 mt-2 sm:mt-4 lg:mt-3">
               {/* Metrics Row - Kept down below */}
               <div className="grid grid-cols-3 gap-2 sm:gap-4 lg:gap-5 max-w-[340px] sm:max-w-md lg:max-w-xl">
                 <div className="bg-white/95 backdrop-blur-md border border-[#00846B]/30 rounded-none p-3 lg:p-4 text-center sm:text-left shadow-xs">
