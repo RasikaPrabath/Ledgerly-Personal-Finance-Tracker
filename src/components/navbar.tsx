@@ -136,12 +136,12 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
       <nav className="px-4 py-3 sm:px-8">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4">
           <Link to="/" className="flex items-center gap-2.5 shrink-0">
-            <span className="grid size-10 place-items-center rounded-2xl bg-gradient-to-br from-cyan-500 via-sky-500 to-indigo-500 text-white shadow-sm">
+            <span className="grid size-10 place-items-center rounded-2xl bg-gradient-to-br from-[#00846B] via-emerald-600 to-[#005944] text-white shadow-sm">
               <Wallet className="size-5" />
             </span>
             <div className="leading-tight">
               <p className="text-lg font-black tracking-tight text-slate-50">Ledgerly</p>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-sky-300/80">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-emerald-400/90">
                 finance, refined
               </p>
             </div>
@@ -153,7 +153,7 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
                 <a
                   key={link.label}
                   href={link.href}
-                  className="text-sm font-semibold uppercase tracking-[0.2em] text-slate-300 transition-colors hover:text-sky-300"
+                  className="text-sm font-semibold uppercase tracking-[0.2em] text-slate-300 transition-colors hover:text-emerald-400"
                 >
                   {link.label}
                 </a>
@@ -166,8 +166,8 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
               (user ? (
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
-                    <button className="flex items-center gap-1.5 rounded-full border border-slate-600/50 bg-[#111b2e] p-1 pr-2 shadow-sm transition-all hover:border-sky-400/60 hover:bg-[#16233b]">
-                      <div className="flex size-8 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-cyan-500 to-indigo-500 text-xs font-black text-white">
+                    <button className="flex items-center gap-1.5 rounded-full border border-slate-600/50 bg-[#111b2e] p-1 pr-2 shadow-sm transition-all hover:border-emerald-500/60 hover:bg-[#16233b]">
+                      <div className="flex size-8 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-[#00846B] to-emerald-700 text-xs font-black text-white">
                         {avatarUrl ? (
                           <img src={avatarUrl} alt="Avatar" className="size-full object-cover" />
                         ) : (
@@ -212,7 +212,7 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
                 <>
                   <Link
                     to="/auth"
-                    className="hidden rounded-none bg-gradient-to-r from-cyan-500 via-sky-500 to-indigo-500 px-4 py-2 text-xs font-bold text-white shadow-sm transition-all hover:brightness-110 sm:inline-flex"
+                    className="hidden rounded-none bg-gradient-to-r from-[#00846B] via-emerald-600 to-[#005944] px-4 py-2 text-xs font-bold text-white shadow-sm transition-all hover:brightness-110 sm:inline-flex"
                   >
                     Get started free
                   </Link>
@@ -223,22 +223,22 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
                         className="flex size-9 items-center justify-center rounded-none border border-slate-600/50 bg-[#111b2e] text-slate-100 transition-all hover:bg-[#16233b] focus:outline-none"
                         title="User Sign In Menu"
                       >
-                        <UserIcon className="size-4 text-sky-400" />
+                        <UserIcon className="size-4 text-emerald-400" />
                       </button>
                     </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end" className="mt-2 w-48 rounded-none border border-white/20 bg-[#0b1329]/80 backdrop-blur-xl backdrop-saturate-150 p-1.5 shadow-2xl shadow-cyan-950/50">
-                      <DropdownMenuLabel className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.24em] text-sky-300 border-b border-white/10 mb-1">
+                    <DropdownMenuContent align="end" className="mt-2 w-48 rounded-none border border-white/20 bg-[#0b1329]/80 backdrop-blur-xl backdrop-saturate-150 p-1.5 shadow-2xl shadow-emerald-950/50">
+                      <DropdownMenuLabel className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.24em] text-emerald-300 border-b border-white/10 mb-1">
                         Welcome to Ledgerly
                       </DropdownMenuLabel>
-                      <DropdownMenuItem asChild className="cursor-pointer rounded-none px-3 py-2.5 text-xs font-semibold text-slate-100 transition-all hover:bg-cyan-500/20 hover:text-sky-300">
+                      <DropdownMenuItem asChild className="cursor-pointer rounded-none px-3 py-2.5 text-xs font-semibold text-slate-100 transition-all hover:bg-emerald-500/20 hover:text-emerald-300">
                         <Link to="/auth" search={{ mode: "signin" }} className="flex w-full items-center">
-                          <LogIn className="mr-2.5 size-4 text-sky-400" />
+                          <LogIn className="mr-2.5 size-4 text-emerald-400" />
                           Sign in
                         </Link>
                       </DropdownMenuItem>
-                      <DropdownMenuItem asChild className="cursor-pointer rounded-none px-3 py-2.5 text-xs font-semibold text-slate-100 transition-all hover:bg-cyan-500/20 hover:text-sky-300">
+                      <DropdownMenuItem asChild className="cursor-pointer rounded-none px-3 py-2.5 text-xs font-semibold text-slate-100 transition-all hover:bg-emerald-500/20 hover:text-emerald-300">
                         <Link to="/auth" search={{ mode: "signup" }} className="flex w-full items-center">
-                          <UserPlus className="mr-2.5 size-4 text-sky-400" />
+                          <UserPlus className="mr-2.5 size-4 text-emerald-400" />
                           Get started
                         </Link>
                       </DropdownMenuItem>
@@ -270,9 +270,9 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
                   key={link.label}
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center gap-3 rounded-none px-3 py-2.5 text-sm font-semibold text-slate-100 transition-all hover:bg-cyan-500/20 hover:text-sky-300"
+                  className="flex items-center gap-3 rounded-none px-3 py-2.5 text-sm font-semibold text-slate-100 transition-all hover:bg-emerald-500/20 hover:text-emerald-300"
                 >
-                  <div className="flex size-8 items-center justify-center rounded-none bg-gradient-to-r from-cyan-500 to-indigo-500 text-white">
+                  <div className="flex size-8 items-center justify-center rounded-none bg-gradient-to-br from-[#00846B] via-emerald-600 to-[#005944] text-white">
                     <link.icon className="size-4" />
                   </div>
                   <span>{link.label}</span>
