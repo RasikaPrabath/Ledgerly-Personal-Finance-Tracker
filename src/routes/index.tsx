@@ -345,7 +345,7 @@ function Landing() {
               </h1>
 
               {/* Simple Subheadline - Positioned at top */}
-              <p className="text-xs sm:text-sm lg:text-base text-gray-800 leading-relaxed font-medium max-w-[280px] sm:max-w-[380px] lg:max-w-[440px]">
+              <p className="text-xs sm:text-sm lg:text-base text-gray-800 leading-relaxed font-medium max-w-[210px] sm:max-w-[290px] lg:max-w-[340px]">
                 Log spending in seconds, keep category budgets honest, let recurring bills post themselves, and finish each month with an AI-written review of your habits.
               </p>
             </div>
@@ -380,25 +380,25 @@ function Landing() {
               </div>
 
               {/* Action Buttons */}
-              <div className="flex flex-wrap justify-center sm:justify-start gap-4 sm:gap-5 pt-2 sm:pt-3 lg:pt-2">
+              <div className="flex flex-row flex-nowrap items-center justify-start gap-2.5 sm:gap-4 pt-2 sm:pt-3 lg:pt-2 w-full max-w-full sm:max-w-md">
                 {user ? (
                   <Link
                     to="/dashboard"
-                    className="inline-flex items-center justify-center px-6 py-3.5 sm:px-7 sm:py-3.5 lg:px-8 lg:py-4 bg-[#00846B] hover:bg-[#00705a] text-white rounded-none font-semibold text-sm sm:text-base lg:text-lg transition-colors shadow-sm cursor-pointer"
+                    className="inline-flex items-center justify-center px-6 py-3 sm:px-7 sm:py-3.5 lg:px-8 lg:py-4 bg-[#00846B] hover:bg-[#00705a] text-white rounded-none font-semibold text-xs sm:text-base lg:text-lg transition-colors shadow-sm cursor-pointer whitespace-nowrap"
                   >
-                    Go to dashboard <ArrowRight className="ml-2 size-4.5 lg:size-5" />
+                    Go to dashboard <ArrowRight className="ml-2 size-4 lg:size-5" />
                   </Link>
                 ) : (
                   <>
                     <Link
                       to="/auth"
-                      className="inline-flex items-center justify-center px-6 py-3.5 sm:px-7 sm:py-3.5 lg:px-8 lg:py-4 bg-[#00846B] hover:bg-[#00705a] text-white rounded-none font-semibold text-sm sm:text-base lg:text-lg transition-colors shadow-sm cursor-pointer"
+                      className="flex-1 inline-flex items-center justify-center px-3.5 py-3 sm:px-6 sm:py-3.5 lg:px-7 lg:py-4 bg-[#00846B] hover:bg-[#00705a] text-white rounded-none font-semibold text-xs sm:text-base lg:text-lg transition-colors shadow-sm cursor-pointer whitespace-nowrap text-center"
                     >
-                      Start tracking free <ArrowRight className="ml-2 size-4.5 lg:size-5" />
+                      Start tracking free <ArrowRight className="ml-1.5 size-3.5 sm:size-4 lg:size-5" />
                     </Link>
                     <Link
                       to="/auth"
-                      className="inline-flex items-center justify-center px-6 py-3.5 sm:px-7 sm:py-3.5 lg:px-8 lg:py-4 bg-white hover:bg-[#f0faf7] text-[#0f3830] border border-[#00846B]/30 rounded-none font-semibold text-sm sm:text-base lg:text-lg transition-colors shadow-xs cursor-pointer"
+                      className="flex-1 inline-flex items-center justify-center px-3.5 py-3 sm:px-6 sm:py-3.5 lg:px-7 lg:py-4 bg-white hover:bg-[#f0faf7] text-[#0f3830] border border-[#00846B]/30 rounded-none font-semibold text-xs sm:text-base lg:text-lg transition-colors shadow-xs cursor-pointer whitespace-nowrap text-center"
                     >
                       I have an account
                     </Link>
