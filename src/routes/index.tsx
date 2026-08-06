@@ -298,11 +298,11 @@ function Landing() {
       {/* ─── HERO SECTION WITH SIMPLE TYPOGRAPHY ────────────────────────────── */}
       <section className="relative w-full min-h-[880px] sm:min-h-[calc(100vh-64px)] lg:h-[calc(100vh-64px)] lg:min-h-[700px] flex items-stretch pt-4 sm:pt-6 lg:pt-8 overflow-hidden border-b border-white/80 bg-[#c9e3d8] lg:bg-white">
         {/* Background Image spanning the entire hero section */}
-        <div className="absolute inset-0 w-full h-full z-10 overflow-hidden bg-[#c9e3d8] lg:bg-white">
+        <div className="absolute -top-[19%] -left-[19%] w-[138%] h-[138%] z-10 overflow-hidden bg-[#c9e3d8] lg:bg-white">
           <img
             src="/images/Gemini_Generated_Image_dcdwidcdwidcdwid.jpg"
             alt="Credit Karma & Mint Reimagined Hero Banner"
-            className="w-full h-full object-cover object-[80%_65%] scale-100 lg:object-[85%_50%] lg:scale-100 transition-transform"
+            className="w-full h-full object-cover object-[78%_100%] origin-bottom -translate-y-48 scale-[0.75] lg:object-right lg:-translate-y-72 lg:scale-[0.75] lg:origin-top transition-transform"
             loading="eager"
             fetchPriority="high"
           />
