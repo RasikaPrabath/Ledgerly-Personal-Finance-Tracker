@@ -348,28 +348,28 @@ function Landing() {
             <div className="space-y-3 sm:space-y-4 pt-2 sm:pt-4 lg:pt-0 mt-1 sm:mt-2 lg:mt-3">
               {/* Metrics Row - Kept down below */}
               <div className="grid grid-cols-3 gap-2 sm:gap-4 lg:gap-5 max-w-[340px] sm:max-w-md lg:max-w-xl">
-                <div className="bg-white/95 lg:bg-[#e6f7f2]/90 backdrop-blur-md border border-[#00846B]/30 lg:border-[#00846B]/40 rounded-none p-3 lg:p-4 text-center sm:text-left shadow-xs transition-colors">
-                  <div className="flex items-center justify-center sm:justify-start gap-1.5 text-xs sm:text-base lg:text-lg font-bold text-[#005944]">
-                    <BarChart3 className="size-4 lg:size-5 shrink-0 text-[#005944]" />
+                <div className="bg-white/95 lg:bg-[#e2f4ee]/85 backdrop-blur-md border border-[#00846B]/30 lg:border-[#00846B]/40 rounded-none p-3 lg:p-4 text-center sm:text-left shadow-xs lg:shadow-sm transition-all">
+                  <div className="flex items-center justify-center sm:justify-start gap-1.5 text-xs sm:text-base lg:text-lg font-black text-[#0f3830]">
+                    <BarChart3 className="size-4 lg:size-5 shrink-0 text-[#00846B]" />
                     <span>6 months</span>
                   </div>
-                  <div className="text-[10px] lg:text-xs font-semibold text-[#005944] uppercase mt-0.5 lg:mt-1">TREND HISTORY</div>
+                  <div className="text-[10px] lg:text-xs font-bold text-[#005944] uppercase tracking-wide mt-0.5 lg:mt-1">TREND HISTORY</div>
                 </div>
 
-                <div className="bg-white/95 lg:bg-[#e6f7f2]/90 backdrop-blur-md border border-[#00846B]/30 lg:border-[#00846B]/40 rounded-none p-3 lg:p-4 text-center sm:text-left shadow-xs transition-colors">
-                  <div className="flex items-center justify-center sm:justify-start gap-1.5 text-xs sm:text-base lg:text-lg font-bold text-[#005944]">
-                    <Sparkles className="size-4 lg:size-5 shrink-0 text-[#005944]" />
+                <div className="bg-white/95 lg:bg-[#e2f4ee]/85 backdrop-blur-md border border-[#00846B]/30 lg:border-[#00846B]/40 rounded-none p-3 lg:p-4 text-center sm:text-left shadow-xs lg:shadow-sm transition-all">
+                  <div className="flex items-center justify-center sm:justify-start gap-1.5 text-xs sm:text-base lg:text-lg font-black text-[#0f3830]">
+                    <Sparkles className="size-4 lg:size-5 shrink-0 text-[#00846B]" />
                     <span>1 click</span>
                   </div>
-                  <div className="text-[10px] lg:text-xs font-semibold text-[#005944] uppercase mt-0.5 lg:mt-1">AI REVIEWS</div>
+                  <div className="text-[10px] lg:text-xs font-bold text-[#005944] uppercase tracking-wide mt-0.5 lg:mt-1">AI REVIEWS</div>
                 </div>
 
-                <div className="bg-white/95 lg:bg-[#e6f7f2]/90 backdrop-blur-md border border-[#00846B]/30 lg:border-[#00846B]/40 rounded-none p-3 lg:p-4 text-center sm:text-left shadow-xs transition-colors">
-                  <div className="flex items-center justify-center sm:justify-start gap-1.5 text-xs sm:text-base lg:text-lg font-bold text-[#005944]">
-                    <FileSpreadsheet className="size-4 lg:size-5 shrink-0 text-[#005944]" />
+                <div className="bg-white/95 lg:bg-[#e2f4ee]/85 backdrop-blur-md border border-[#00846B]/30 lg:border-[#00846B]/40 rounded-none p-3 lg:p-4 text-center sm:text-left shadow-xs lg:shadow-sm transition-all">
+                  <div className="flex items-center justify-center sm:justify-start gap-1.5 text-xs sm:text-base lg:text-lg font-black text-[#0f3830]">
+                    <FileSpreadsheet className="size-4 lg:size-5 shrink-0 text-[#00846B]" />
                     <span>0 dupes</span>
                   </div>
-                  <div className="text-[10px] lg:text-xs font-semibold text-[#005944] uppercase mt-0.5 lg:mt-1">CSV IMPORTS</div>
+                  <div className="text-[10px] lg:text-xs font-bold text-[#005944] uppercase tracking-wide mt-0.5 lg:mt-1">CSV IMPORTS</div>
                 </div>
               </div>
 
