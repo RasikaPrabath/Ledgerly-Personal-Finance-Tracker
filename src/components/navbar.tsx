@@ -264,17 +264,15 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
               onPointerDown={() => setMobileMenuOpen(false)}
               onTouchStart={() => setMobileMenuOpen(false)}
             />
-            <div ref={menuRef} className="absolute right-2 top-full z-70 mt-2 w-60 rounded-2xl border border-white/20 bg-[#0b1329]/80 backdrop-blur-xl backdrop-saturate-150 p-2.5 shadow-2xl md:hidden">
+            <div ref={menuRef} className="absolute right-2 top-full z-70 mt-2 w-48 rounded-2xl border border-white/20 bg-[#0b1329]/80 backdrop-blur-xl backdrop-saturate-150 p-1.5 shadow-2xl shadow-emerald-950/50 md:hidden">
               {NAV_LINKS.map((link) => (
                 <a
                   key={link.label}
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-100 transition-all hover:bg-emerald-500/20 hover:text-emerald-300"
+                  className="flex w-full items-center rounded-xl px-3 py-2.5 text-xs font-semibold text-slate-100 transition-all hover:bg-emerald-500/20 hover:text-emerald-300 hover:backdrop-blur-md"
                 >
-                  <div className="flex size-8 items-center justify-center rounded-full bg-gradient-to-br from-[#00846B] via-emerald-600 to-[#005944] text-white">
-                    <link.icon className="size-4" />
-                  </div>
+                  <link.icon className="mr-2.5 size-4 text-emerald-400 shrink-0" />
                   <span>{link.label}</span>
                 </a>
               ))}
