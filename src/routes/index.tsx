@@ -295,13 +295,14 @@ function Landing() {
       <Navbar />
 
       {/* ─── HERO SECTION WITH SIMPLE TYPOGRAPHY ────────────────────────────── */}
-      <section className="relative w-full min-h-[650px] sm:min-h-[calc(100vh-64px)] lg:h-[calc(100vh-64px)] lg:min-h-[700px] flex items-stretch pt-4 sm:pt-6 lg:pt-8 overflow-hidden border-b border-white/80 bg-[#c9e3d8] lg:bg-white">
+      {/* ─── HERO SECTION WITH SIMPLE TYPOGRAPHY ────────────────────────────── */}
+      <section className="relative w-full min-h-[780px] sm:min-h-[calc(100vh-64px)] lg:h-[calc(100vh-64px)] lg:min-h-[700px] flex items-stretch pt-4 sm:pt-6 lg:pt-8 overflow-hidden border-b border-white/80 bg-[#c9e3d8] lg:bg-white">
         {/* Background Image spanning the entire hero section */}
         <div className="absolute inset-0 w-full h-full z-10 overflow-hidden bg-[#c9e3d8] lg:bg-white">
           <img
             src="/images/Gemini_Generated_Image_dcdwidcdwidcdwid.jpg"
             alt="Credit Karma & Mint Reimagined Hero Banner"
-            className="w-full h-full object-cover object-[78%_25%] lg:object-right lg:-translate-y-16 lg:scale-105 lg:origin-top transition-transform"
+            className="w-full h-full object-cover object-[78%_100%] origin-bottom scale-100 lg:object-right lg:-translate-y-16 lg:scale-105 lg:origin-top transition-transform"
             loading="eager"
             fetchPriority="high"
           />
@@ -331,7 +332,7 @@ function Landing() {
               <div className="w-fit inline-flex items-center gap-2 text-xs lg:text-sm font-black uppercase tracking-wider">
                 <GeminiLogo className="size-5 lg:size-6 shrink-0" />
                 <span className="text-[#0f3830] font-extrabold">POWERED BY</span>
-                <span className="bg-gradient-to-r from-[#4285F4] via-[#9B51E0] to-[#EA4335] bg-clip-text text-transparent font-black text-sm lg:text-lg tracking-widest border-b-2 border-[#9B51E0]">
+                <span className="bg-gradient-to-r from-[#4285F4] via-[#9B51E0] to-[#EA4335] bg-clip-text text-transparent font-black text-sm lg:text-lg tracking-widest">
                   GEMINI
                 </span>
                 <span className="text-[#9B51E0] font-black text-xs lg:text-sm">AI</span>
@@ -349,8 +350,8 @@ function Landing() {
               </p>
             </div>
 
-            {/* Bottom Controls & Action Buttons Block - Pushed lower down on mobile view */}
-            <div className="space-y-3 sm:space-y-4 pt-64 sm:pt-80 lg:pt-0 mt-auto lg:mt-3">
+            {/* Bottom Controls & Action Buttons Block */}
+            <div className="space-y-3 sm:space-y-4 pt-72 sm:pt-80 lg:pt-0 mt-auto lg:mt-3">
               {/* Metrics Row - Kept down below */}
               <div className="grid grid-cols-3 gap-2 sm:gap-4 lg:gap-5 max-w-[340px] sm:max-w-md lg:max-w-xl">
                 <div className="bg-white/95 backdrop-blur-md border border-[#00846B]/30 rounded-none p-3 lg:p-4 text-center sm:text-left shadow-xs">
