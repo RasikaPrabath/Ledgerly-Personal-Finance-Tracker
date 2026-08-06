@@ -177,34 +177,33 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
                       <ChevronDown className="size-3.5 text-slate-300" />
                     </button>
                   </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end" className="w-64 rounded-2xl border border-slate-600/50 bg-[#111b2e] p-1 shadow-xl">
-                    <DropdownMenuLabel className="px-3 py-2 text-xs font-semibold text-sky-300 normal-case tracking-normal">
-                      <span className="block max-w-full whitespace-normal break-all leading-relaxed" title={user.email ?? "Account"}>
+                  <DropdownMenuContent align="end" className="w-64 rounded-none border border-white/20 bg-[#0b1329]/80 backdrop-blur-xl backdrop-saturate-150 p-1.5 shadow-2xl shadow-cyan-950/50">
+                    <DropdownMenuLabel className="px-3 py-2.5 text-xs font-semibold text-sky-300 normal-case tracking-normal border-b border-white/10 mb-1">
+                      <span className="block max-w-full whitespace-normal break-all leading-relaxed font-bold" title={user.email ?? "Account"}>
                         {user.email ?? "Account"}
                       </span>
                     </DropdownMenuLabel>
-                    <DropdownMenuSeparator className="bg-slate-600/40" />
                     <DropdownMenuItem asChild>
-                      <Link to="/dashboard" className="flex w-full items-center rounded-lg px-3 py-2 text-xs font-semibold text-slate-100/90 hover:bg-slate-700/60 hover:text-sky-300">
-                        <LayoutDashboard className="mr-2 size-4 text-sky-400" />
+                      <Link to="/dashboard" className="flex w-full items-center rounded-none px-3 py-2.5 text-xs font-semibold text-slate-100 transition-all hover:bg-cyan-500/20 hover:text-sky-300 hover:backdrop-blur-md">
+                        <LayoutDashboard className="mr-2.5 size-4 text-sky-400" />
                         Dashboard
                       </Link>
                     </DropdownMenuItem>
                     <DropdownMenuItem asChild>
-                      <Link to="/transactions" className="flex w-full items-center rounded-lg px-3 py-2 text-xs font-semibold text-slate-100/90 hover:bg-slate-700/60 hover:text-sky-300">
-                        <ArrowLeftRight className="mr-2 size-4 text-sky-400" />
+                      <Link to="/transactions" className="flex w-full items-center rounded-none px-3 py-2.5 text-xs font-semibold text-slate-100 transition-all hover:bg-cyan-500/20 hover:text-sky-300 hover:backdrop-blur-md">
+                        <ArrowLeftRight className="mr-2.5 size-4 text-sky-400" />
                         Transactions
                       </Link>
                     </DropdownMenuItem>
                     <DropdownMenuItem asChild>
-                      <Link to="/settings" className="flex w-full items-center rounded-lg px-3 py-2 text-xs font-semibold text-slate-100/90 hover:bg-slate-700/60 hover:text-sky-300">
-                        <Settings className="mr-2 size-4 text-sky-400" />
+                      <Link to="/settings" className="flex w-full items-center rounded-none px-3 py-2.5 text-xs font-semibold text-slate-100 transition-all hover:bg-cyan-500/20 hover:text-sky-300 hover:backdrop-blur-md">
+                        <Settings className="mr-2.5 size-4 text-sky-400" />
                         Settings
                       </Link>
                     </DropdownMenuItem>
-                    <DropdownMenuSeparator className="bg-slate-600/40" />
-                    <DropdownMenuItem onClick={() => supabase.auth.signOut()} className="flex w-full cursor-pointer items-center rounded-lg px-3 py-2 text-xs font-semibold text-red-400 hover:bg-red-500/10">
-                      <LogOut className="mr-2 size-4" />
+                    <DropdownMenuSeparator className="bg-white/10 my-1" />
+                    <DropdownMenuItem onClick={() => supabase.auth.signOut()} className="flex w-full cursor-pointer items-center rounded-none px-3 py-2.5 text-xs font-semibold text-red-400 hover:bg-red-500/20 transition-all">
+                      <LogOut className="mr-2.5 size-4" />
                       Sign out
                     </DropdownMenuItem>
                   </DropdownMenuContent>
@@ -213,7 +212,7 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
                 <>
                   <Link
                     to="/auth"
-                    className="hidden rounded-full bg-gradient-to-r from-cyan-500 via-sky-500 to-indigo-500 px-4 py-2 text-xs font-black text-white shadow-sm transition-all hover:brightness-110 sm:inline-flex"
+                    className="hidden rounded-none bg-gradient-to-r from-cyan-500 via-sky-500 to-indigo-500 px-4 py-2 text-xs font-bold text-white shadow-sm transition-all hover:brightness-110 sm:inline-flex"
                   >
                     Get started free
                   </Link>
@@ -221,26 +220,25 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
                       <button
-                        className="flex size-9 items-center justify-center rounded-full border border-slate-600/50 bg-[#111b2e] text-slate-100 transition-all hover:bg-[#16233b] focus:outline-none"
+                        className="flex size-9 items-center justify-center rounded-none border border-slate-600/50 bg-[#111b2e] text-slate-100 transition-all hover:bg-[#16233b] focus:outline-none"
                         title="User Sign In Menu"
                       >
                         <UserIcon className="size-4 text-sky-400" />
                       </button>
                     </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end" className="mt-2 w-48 rounded-2xl border border-slate-600/50 bg-[#111b2e] p-1 shadow-xl">
-                      <DropdownMenuLabel className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.24em] text-sky-300">
+                    <DropdownMenuContent align="end" className="mt-2 w-48 rounded-none border border-white/20 bg-[#0b1329]/80 backdrop-blur-xl backdrop-saturate-150 p-1.5 shadow-2xl shadow-cyan-950/50">
+                      <DropdownMenuLabel className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.24em] text-sky-300 border-b border-white/10 mb-1">
                         Welcome to Ledgerly
                       </DropdownMenuLabel>
-                      <DropdownMenuSeparator className="bg-slate-600/40" />
-                      <DropdownMenuItem asChild className="cursor-pointer rounded-lg px-3 py-2 text-xs font-bold text-slate-100/90 hover:bg-slate-700/60 hover:text-sky-300">
+                      <DropdownMenuItem asChild className="cursor-pointer rounded-none px-3 py-2.5 text-xs font-semibold text-slate-100 transition-all hover:bg-cyan-500/20 hover:text-sky-300">
                         <Link to="/auth" search={{ mode: "signin" }} className="flex w-full items-center">
-                          <LogIn className="mr-2 size-4 text-sky-400" />
+                          <LogIn className="mr-2.5 size-4 text-sky-400" />
                           Sign in
                         </Link>
                       </DropdownMenuItem>
-                      <DropdownMenuItem asChild className="cursor-pointer rounded-lg px-3 py-2 text-xs font-bold text-slate-100/90 hover:bg-slate-700/60 hover:text-sky-300">
+                      <DropdownMenuItem asChild className="cursor-pointer rounded-none px-3 py-2.5 text-xs font-semibold text-slate-100 transition-all hover:bg-cyan-500/20 hover:text-sky-300">
                         <Link to="/auth" search={{ mode: "signup" }} className="flex w-full items-center">
-                          <UserPlus className="mr-2 size-4 text-sky-400" />
+                          <UserPlus className="mr-2.5 size-4 text-sky-400" />
                           Get started
                         </Link>
                       </DropdownMenuItem>
@@ -251,7 +249,7 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
 
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="flex size-9 items-center justify-center rounded-full border border-slate-600/50 bg-[#111b2e] text-slate-100 transition-all hover:bg-[#16233b] md:hidden"
+              className="flex size-9 items-center justify-center rounded-none border border-slate-600/50 bg-[#111b2e] text-slate-100 transition-all hover:bg-[#16233b] md:hidden"
             >
               {mobileMenuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
             </button>
@@ -266,15 +264,15 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
               onPointerDown={() => setMobileMenuOpen(false)}
               onTouchStart={() => setMobileMenuOpen(false)}
             />
-            <div ref={menuRef} className="absolute right-2 top-full z-70 mt-2 w-60 rounded-3xl border border-slate-600/50 bg-[#111b2e] p-2.5 shadow-2xl md:hidden">
+            <div ref={menuRef} className="absolute right-2 top-full z-70 mt-2 w-60 rounded-none border border-white/20 bg-[#0b1329]/80 backdrop-blur-xl backdrop-saturate-150 p-2.5 shadow-2xl md:hidden">
               {NAV_LINKS.map((link) => (
                 <a
                   key={link.label}
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-extrabold text-slate-100/90 transition-all hover:bg-slate-700/60 hover:text-sky-300"
+                  className="flex items-center gap-3 rounded-none px-3 py-2.5 text-sm font-semibold text-slate-100 transition-all hover:bg-cyan-500/20 hover:text-sky-300"
                 >
-                  <div className="flex size-8 items-center justify-center rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-500 text-white">
+                  <div className="flex size-8 items-center justify-center rounded-none bg-gradient-to-r from-cyan-500 to-indigo-500 text-white">
                     <link.icon className="size-4" />
                   </div>
                   <span>{link.label}</span>
