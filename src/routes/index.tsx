@@ -339,7 +339,7 @@ function Landing() {
               </h1>
 
               {/* Simple Subheadline - Positioned at top */}
-              <p className="text-xs sm:text-sm lg:text-base text-gray-800 leading-relaxed font-medium max-w-[210px] sm:max-w-[290px] lg:max-w-[340px]">
+              <p className="text-xs sm:text-sm lg:text-base text-gray-800 leading-relaxed font-medium max-w-full sm:max-w-[290px] lg:max-w-[340px]">
                 Log spending in seconds, keep category budgets honest, let recurring bills post themselves, and finish each month with an AI-written review of your habits.
               </p>
             </div>
