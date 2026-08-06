@@ -135,13 +135,13 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
     <header className="sticky top-0 z-50 w-full border-b border-slate-700/40 bg-[#0b1220]/95 backdrop-blur-xl">
       <nav className="px-4 py-3 sm:px-8">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4">
-          <Link to="/" className="flex items-center gap-2.5 shrink-0">
-            <span className="grid size-10 place-items-center rounded-2xl bg-gradient-to-br from-[#00846B] via-emerald-600 to-[#005944] text-white shadow-sm">
-              <Wallet className="size-5" />
+          <Link to="/" className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+            <span className="grid size-8 sm:size-10 place-items-center rounded-xl sm:rounded-2xl bg-gradient-to-br from-[#00846B] via-emerald-600 to-[#005944] text-white shadow-sm">
+              <Wallet className="size-4 sm:size-5" />
             </span>
             <div className="leading-tight">
-              <p className="text-lg font-black tracking-tight text-slate-50">Ledgerly</p>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-emerald-400/90">
+              <p className="text-base sm:text-lg font-black tracking-tight text-white">Ledgerly</p>
+              <p className="text-[9px] sm:text-[11px] font-semibold uppercase tracking-[0.24em] text-white">
                 finance, refined
               </p>
             </div>

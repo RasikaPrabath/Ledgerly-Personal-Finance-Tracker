@@ -197,7 +197,7 @@ const FAQS = [
   },
 ];
 
-function GeminiLogo({ className = "size-4" }: { className?: string }) {
+function GeminiLogo({ className = "size-4", color }: { className?: string; color?: string }) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -215,7 +215,7 @@ function GeminiLogo({ className = "size-4" }: { className?: string }) {
       </defs>
       <path
         d="M12 0C12 6.627 6.627 12 0 12C6.627 12 12 17.373 12 24C12 17.373 17.373 12 24 12C17.373 12 12 6.627 12 0Z"
-        fill="url(#gemini-sparkle-grad)"
+        fill={color || "url(#gemini-sparkle-grad)"}
       />
     </svg>
   );
@@ -307,21 +307,7 @@ function Landing() {
             fetchPriority="high"
           />
 
-          {/* Floating badges in top-right space */}
-          <div className="absolute top-12 right-4 sm:top-14 sm:right-8 lg:top-16 lg:right-12 z-20 hidden sm:flex flex-col items-end gap-2 pointer-events-none">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-none bg-white/95 border-2 border-[#00846B]/40 text-[#00846B] text-xs font-semibold shadow-sm backdrop-blur-md">
-              <Sparkles className="size-3.5 text-[#00846B]" />
-              <span>AI Spend Advisor</span>
-            </div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-none bg-[#0f3830]/95 text-emerald-300 text-xs font-semibold shadow-xs backdrop-blur-md">
-              <ShieldCheck className="size-3.5 text-emerald-400" />
-              <span>Bank-Grade Security</span>
-            </div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-none bg-white/95 border-2 border-blue-500/40 text-blue-700 text-xs font-semibold shadow-xs backdrop-blur-md">
-              <Zap className="size-3.5 text-blue-600" />
-              <span>Instant Bank CSV Import</span>
-            </div>
-          </div>
+
         </div>
 
         <div className="mx-auto max-w-7xl px-5 lg:px-8 w-full relative z-20 h-full flex flex-col justify-between pt-0 pb-4 sm:pb-6 lg:pb-8">
@@ -329,13 +315,13 @@ function Landing() {
             {/* Top Text Block - Anchored cleanly at top of hero section */}
             <div className="space-y-2 sm:space-y-3 lg:space-y-4 pt-1 sm:pt-2">
               {/* 2D Highlighted Gemini AI Label (NO SURROUNDING BOX) */}
-              <div className="w-fit inline-flex items-center gap-2 text-xs lg:text-sm font-black uppercase tracking-wider">
-                <GeminiLogo className="size-5 lg:size-6 shrink-0" />
-                <span className="text-[#0f3830] font-extrabold">POWERED BY</span>
-                <span className="bg-gradient-to-r from-[#4285F4] via-[#9B51E0] to-[#EA4335] bg-clip-text text-transparent font-black text-sm lg:text-lg tracking-widest">
+              <div className="w-fit inline-flex items-center gap-2 text-xs lg:text-sm font-black uppercase tracking-wider text-[#00846B]">
+                <GeminiLogo className="size-5 lg:size-6 shrink-0" color="#00846B" />
+                <span className="font-extrabold text-[#00846B]">POWERED BY</span>
+                <span className="text-[#00846B] font-black text-sm lg:text-lg tracking-widest">
                   GEMINI
                 </span>
-                <span className="text-[#9B51E0] font-black text-xs lg:text-sm">AI</span>
+                <span className="text-[#00846B] font-black text-xs lg:text-sm">AI</span>
               </div>
 
               {/* Main Simple Headline - Positioned at top */}
