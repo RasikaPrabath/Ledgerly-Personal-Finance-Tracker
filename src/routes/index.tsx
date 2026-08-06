@@ -333,7 +333,7 @@ function Landing() {
               </div>
 
               {/* Main Simple Headline - Positioned at top */}
-              <h1 className="text-3xl sm:text-5xl lg:text-[54px] xl:text-[60px] font-extrabold leading-[1.15] lg:leading-[1.12] tracking-tight text-[#0f3830]">
+              <h1 className="text-3xl sm:text-5xl lg:text-[54px] xl:text-[60px] font-extrabold leading-[1.15] lg:leading-[1.12] tracking-tight text-[#0f3830] max-w-[210px] sm:max-w-none">
                 Know exactly <span className="text-[#00846B]">where</span><br />
                 <span className="text-[#005944]">your money went.</span>
               </h1>
