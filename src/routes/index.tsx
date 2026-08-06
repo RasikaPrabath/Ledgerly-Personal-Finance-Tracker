@@ -324,7 +324,7 @@ function Landing() {
         </div>
 
         <div className="mx-auto max-w-7xl px-5 lg:px-8 w-full relative z-20 h-full flex flex-col justify-between pt-0 pb-4 sm:pb-6 lg:pb-8">
-          <div className="max-w-2xl lg:max-w-3xl text-left flex flex-col justify-between space-y-8 sm:space-y-12 lg:space-y-16 h-full">
+          <div className="max-w-2xl lg:max-w-3xl text-left flex flex-col justify-between lg:justify-start space-y-4 sm:space-y-6 lg:space-y-8 h-full">
             {/* Top Text Block - Anchored cleanly at top of hero section */}
             <div className="space-y-2 sm:space-y-3 lg:space-y-4 pt-1 sm:pt-2">
               {/* 2D Highlighted Gemini AI Label (NO SURROUNDING BOX) */}
@@ -349,8 +349,8 @@ function Landing() {
               </p>
             </div>
 
-            {/* Bottom Controls & Action Buttons Block - Pushed maximum lower down */}
-            <div className="space-y-4 sm:space-y-5 pt-52 sm:pt-72 lg:pt-96 mt-auto">
+            {/* Bottom Controls & Action Buttons Block - Pushed lower down on mobile view */}
+            <div className="space-y-3 sm:space-y-4 pt-64 sm:pt-80 lg:pt-0 mt-auto lg:mt-3">
               {/* Metrics Row - Kept down below */}
               <div className="grid grid-cols-3 gap-2 sm:gap-4 lg:gap-5 max-w-[340px] sm:max-w-md lg:max-w-xl">
                 <div className="bg-white/95 backdrop-blur-md border border-[#00846B]/30 rounded-none p-3 lg:p-4 text-center sm:text-left shadow-xs">
@@ -378,8 +378,8 @@ function Landing() {
                 </div>
               </div>
 
-              {/* Action Buttons - Kept down below */}
-              <div className="flex flex-wrap justify-center sm:justify-start gap-4 sm:gap-5 pt-6 sm:pt-8">
+              {/* Action Buttons */}
+              <div className="flex flex-wrap justify-center sm:justify-start gap-4 sm:gap-5 pt-2 sm:pt-3 lg:pt-2">
                 {user ? (
                   <Link
                     to="/dashboard"
