@@ -299,15 +299,23 @@ function Landing() {
       <section className="relative w-full min-h-0 py-6 sm:py-8 lg:py-0 sm:min-h-[calc(100vh-64px)] lg:h-[calc(100vh-64px)] lg:min-h-[700px] flex items-stretch pt-4 sm:pt-6 lg:pt-8 overflow-hidden border-b border-gray-100 bg-white">
         {/* Background Image spanning the entire hero section */}
         <div className="absolute inset-0 w-full h-full z-10 overflow-hidden bg-white flex items-start justify-center lg:block">
+          {/* Mobile View Image */}
           <img
             src="/images/Gemini_Generated_Image_dcdwidcdwidcdwid.jpg"
-            alt="Credit Karma & Mint Reimagined Hero Banner"
-            className="w-full h-auto max-h-[360px] sm:max-h-[440px] object-contain -mt-4 sm:-mt-6 lg:mt-0 lg:w-full lg:h-full lg:max-h-none lg:object-cover lg:object-right lg:-translate-y-12 lg:scale-100 transition-transform"
+            alt="Ledgerly Hero Mobile Banner"
+            className="w-full h-auto max-h-[360px] sm:max-h-[440px] object-contain -mt-4 sm:-mt-6 lg:hidden transition-transform"
             loading="eager"
             fetchPriority="high"
           />
 
-
+          {/* Desktop View Image */}
+          <img
+            src="/images/hero_desktop_banner.png"
+            alt="Ledgerly Hero Desktop Banner"
+            className="hidden lg:block lg:w-full lg:h-full lg:object-cover lg:object-right lg:-translate-y-6 lg:scale-105 transition-transform"
+            loading="eager"
+            fetchPriority="high"
+          />
         </div>
 
         <div className="mx-auto max-w-7xl px-5 lg:px-8 w-full relative z-20 h-full flex flex-col justify-between pt-0 pb-4 sm:pb-6 lg:pb-8">
@@ -325,7 +333,7 @@ function Landing() {
               </div>
 
               {/* Main Simple Headline - Positioned at top */}
-              <h1 className="text-2xl sm:text-4xl lg:text-[44px] font-bold leading-[1.18] lg:leading-[1.15] tracking-tight text-[#0f3830]">
+              <h1 className="text-3xl sm:text-5xl lg:text-[54px] xl:text-[60px] font-extrabold leading-[1.15] lg:leading-[1.12] tracking-tight text-[#0f3830]">
                 Know exactly <span className="text-[#00846B]">where</span><br />
                 <span className="text-[#005944]">your money went.</span>
               </h1>
@@ -340,7 +348,7 @@ function Landing() {
             <div className="space-y-3 sm:space-y-4 pt-2 sm:pt-4 lg:pt-0 mt-1 sm:mt-2 lg:mt-3">
               {/* Metrics Row - Kept down below */}
               <div className="grid grid-cols-3 gap-2 sm:gap-4 lg:gap-5 max-w-[340px] sm:max-w-md lg:max-w-xl">
-                <div className="bg-white/95 backdrop-blur-md border border-[#00846B]/30 rounded-none p-3 lg:p-4 text-center sm:text-left shadow-xs">
+                <div className="bg-white/95 lg:bg-[#e6f7f2]/90 backdrop-blur-md border border-[#00846B]/30 lg:border-[#00846B]/40 rounded-none p-3 lg:p-4 text-center sm:text-left shadow-xs transition-colors">
                   <div className="flex items-center justify-center sm:justify-start gap-1.5 text-xs sm:text-base lg:text-lg font-bold text-[#005944]">
                     <BarChart3 className="size-4 lg:size-5 shrink-0 text-[#005944]" />
                     <span>6 months</span>
@@ -348,7 +356,7 @@ function Landing() {
                   <div className="text-[10px] lg:text-xs font-semibold text-[#005944] uppercase mt-0.5 lg:mt-1">TREND HISTORY</div>
                 </div>
 
-                <div className="bg-white/95 backdrop-blur-md border border-[#00846B]/30 rounded-none p-3 lg:p-4 text-center sm:text-left shadow-xs">
+                <div className="bg-white/95 lg:bg-[#e6f7f2]/90 backdrop-blur-md border border-[#00846B]/30 lg:border-[#00846B]/40 rounded-none p-3 lg:p-4 text-center sm:text-left shadow-xs transition-colors">
                   <div className="flex items-center justify-center sm:justify-start gap-1.5 text-xs sm:text-base lg:text-lg font-bold text-[#005944]">
                     <Sparkles className="size-4 lg:size-5 shrink-0 text-[#005944]" />
                     <span>1 click</span>
@@ -356,7 +364,7 @@ function Landing() {
                   <div className="text-[10px] lg:text-xs font-semibold text-[#005944] uppercase mt-0.5 lg:mt-1">AI REVIEWS</div>
                 </div>
 
-                <div className="bg-white/95 backdrop-blur-md border border-[#00846B]/30 rounded-none p-3 lg:p-4 text-center sm:text-left shadow-xs">
+                <div className="bg-white/95 lg:bg-[#e6f7f2]/90 backdrop-blur-md border border-[#00846B]/30 lg:border-[#00846B]/40 rounded-none p-3 lg:p-4 text-center sm:text-left shadow-xs transition-colors">
                   <div className="flex items-center justify-center sm:justify-start gap-1.5 text-xs sm:text-base lg:text-lg font-bold text-[#005944]">
                     <FileSpreadsheet className="size-4 lg:size-5 shrink-0 text-[#005944]" />
                     <span>0 dupes</span>
