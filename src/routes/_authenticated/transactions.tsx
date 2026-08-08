@@ -217,7 +217,7 @@ function TransactionsPage() {
         </div>
       }
     >
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2.5 sm:gap-3 items-stretch sm:items-center w-full md:w-auto">
           <div className="w-full sm:w-auto">
             <MonthPicker
@@ -282,22 +282,20 @@ function TransactionsPage() {
           <button
             type="button"
             onClick={() => setViewMode("daily")}
-            className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all cursor-pointer ${
-              viewMode === "daily"
-                ? "bg-primary text-primary-foreground shadow-sm"
-                : "text-muted-foreground hover:text-foreground"
-            }`}
+            className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all cursor-pointer ${viewMode === "daily"
+              ? "bg-primary text-primary-foreground shadow-sm"
+              : "text-muted-foreground hover:text-foreground"
+              }`}
           >
             <CalendarDays className="size-3.5" /> Daily Grouped
           </button>
           <button
             type="button"
             onClick={() => setViewMode("table")}
-            className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all cursor-pointer ${
-              viewMode === "table"
-                ? "bg-primary text-primary-foreground shadow-sm"
-                : "text-muted-foreground hover:text-foreground"
-            }`}
+            className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all cursor-pointer ${viewMode === "table"
+              ? "bg-primary text-primary-foreground shadow-sm"
+              : "text-muted-foreground hover:text-foreground"
+              }`}
           >
             <LayoutList className="size-3.5" /> Table List
           </button>
@@ -344,11 +342,10 @@ function TransactionsPage() {
                             <span className="text-destructive">-{formatMoney(group.expense, currency)}</span>
                           )}
                           <span
-                            className={`px-2 py-0.5 rounded-md border text-[11px] whitespace-nowrap ${
-                              netDay >= 0
-                                ? "bg-primary/10 border-primary/20 text-primary"
-                                : "bg-destructive/10 border-destructive/20 text-destructive"
-                            }`}
+                            className={`px-2 py-0.5 rounded-md border text-[11px] whitespace-nowrap ${netDay >= 0
+                              ? "bg-primary/10 border-primary/20 text-primary"
+                              : "bg-destructive/10 border-destructive/20 text-destructive"
+                              }`}
                           >
                             Net: {netDay >= 0 ? "+" : ""}{formatMoney(netDay, currency)}
                           </span>
@@ -374,9 +371,8 @@ function TransactionsPage() {
                             </div>
                             <div className="flex items-center gap-2 sm:gap-3 shrink-0">
                               <span
-                                className={`tabular text-sm sm:text-base font-extrabold whitespace-nowrap ${
-                                  t.type === "income" ? "text-primary" : "text-destructive"
-                                }`}
+                                className={`tabular text-sm sm:text-base font-extrabold whitespace-nowrap ${t.type === "income" ? "text-primary" : "text-destructive"
+                                  }`}
                               >
                                 {t.type === "income" ? "+" : "-"}
                                 {formatMoney(t.amount, currency)}
@@ -415,7 +411,7 @@ function TransactionsPage() {
                                     })
                                   }
                                 >
-                                  <Trash2 className="size-3.5 text-destructive" />
+                                  <Trash2 className="size-3.5" />
                                 </Button>
                               </div>
                             </div>
@@ -448,9 +444,8 @@ function TransactionsPage() {
                         <TableCell>{t.category_id ? catName.get(t.category_id) : "—"}</TableCell>
                         <TableCell className="capitalize text-muted-foreground">{t.source}</TableCell>
                         <TableCell
-                          className={`tabular text-right font-extrabold ${
-                            t.type === "income" ? "text-primary" : "text-destructive"
-                          }`}
+                          className={`tabular text-right font-extrabold ${t.type === "income" ? "text-primary" : "text-destructive"
+                            }`}
                         >
                           {t.type === "income" ? "+" : "-"}
                           {formatMoney(t.amount, currency)}
@@ -489,7 +484,7 @@ function TransactionsPage() {
                                 })
                               }
                             >
-                              <Trash2 className="size-4 text-destructive" />
+                              <Trash2 className="size-4" />
                             </Button>
                           </div>
                         </TableCell>
@@ -617,7 +612,7 @@ function TransactionsPage() {
                 }
               }}
               disabled={removeMutation.isPending}
-              className="w-full font-bold rounded-xl bg-destructive text-destructive-foreground hover:bg-destructive/90 text-xs sm:text-sm h-10 gap-2 cursor-pointer shadow-md shadow-destructive/20"
+              className="w-full font-bold rounded-xl bg-primary text-primary-foreground hover:bg-primary/90 text-xs sm:text-sm h-10 gap-2 cursor-pointer shadow-md shadow-primary/20"
             >
               {removeMutation.isPending ? "Deleting…" : "Delete"}
             </AlertDialogAction>
