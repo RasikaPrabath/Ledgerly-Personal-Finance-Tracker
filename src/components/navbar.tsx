@@ -143,18 +143,18 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
   }, [mobileMenuOpen]);
 
   return (
-    <header className="sticky top-0 z-50 w-full" style={{background: 'linear-gradient(180deg, #021f17 0%, #031f15 100%)'}}>
+    <header className="sticky top-0 z-50 w-full" style={{ background: 'linear-gradient(180deg, #021f17 0%, #031f15 100%)' }}>
       <nav className="relative px-4 py-3.5 sm:px-8">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4">
           <Link to="/" className="flex items-center gap-2.5 sm:gap-3 shrink-0 group">
-            <span className="relative grid size-9 sm:size-11 place-items-center rounded-xl sm:rounded-2xl text-white transition-all duration-300 group-hover:scale-110" style={{background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.15)'}}>
+            <span className="relative grid size-9 sm:size-11 place-items-center rounded-xl sm:rounded-2xl text-white transition-all duration-300 group-hover:scale-110" style={{ background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.15)' }}>
               <Wallet className="size-4 sm:size-5" />
             </span>
             <div className="leading-tight">
-              <p className="text-base sm:text-xl font-black tracking-tight text-white flex items-center gap-1.5" style={{textShadow: '0 0 20px rgba(0,208,156,0.3)'}}>
+              <p className="text-base sm:text-xl font-black tracking-tight text-white flex items-center gap-1.5" style={{ textShadow: '0 0 20px rgba(0,208,156,0.3)' }}>
                 Ledgerly
               </p>
-              <p className="text-[9px] sm:text-[10px] font-black uppercase tracking-[0.3em]" style={{color: '#ffffff', textShadow: '0 0 10px rgba(255,255,255,0.3)'}}>
+              <p className="text-[9px] sm:text-[10px] font-black uppercase tracking-[0.3em]" style={{ color: '#ffffff', textShadow: '0 0 10px rgba(255,255,255,0.3)' }}>
                 finance, refined
               </p>
             </div>
@@ -168,7 +168,7 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
                   href={link.href}
                   className="group relative text-[11px] font-black uppercase tracking-[0.22em] text-white/70 hover:text-white transition-all duration-200 px-4 py-2 rounded-lg overflow-hidden"
                 >
-                  <span className="absolute inset-0 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200" style={{background: 'linear-gradient(135deg, rgba(0,208,156,0.12), rgba(0,208,156,0.05))', border: '1px solid rgba(0,208,156,0.25)'}} />
+                  <span className="absolute inset-0 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200" style={{ background: 'linear-gradient(135deg, rgba(0,208,156,0.12), rgba(0,208,156,0.05))', border: '1px solid rgba(0,208,156,0.25)' }} />
                   <span className="relative z-10">{link.label}</span>
                 </a>
               ))}
@@ -181,8 +181,8 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
               (user ? (
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
-                    <button className="flex items-center gap-2 rounded-full p-1 pr-3 transition-all duration-200 hover:scale-[1.03] cursor-pointer" style={{background: 'rgba(0,208,156,0.08)', border: '1px solid rgba(0,208,156,0.25)', boxShadow: '0 0 12px rgba(0,208,156,0.1)' }}>
-                      <div className="flex size-8 items-center justify-center overflow-hidden rounded-full text-xs font-black text-[#010d09] ring-2 ring-[#00d09c]/60" style={{background: 'linear-gradient(135deg, #00ffc4, #00d09c)'}}>
+                    <button className="flex items-center gap-2 rounded-full p-1 pr-3 transition-all duration-200 hover:scale-[1.03] cursor-pointer" style={{ background: 'rgba(0,208,156,0.08)', border: '1px solid rgba(0,208,156,0.25)', boxShadow: '0 0 12px rgba(0,208,156,0.1)' }}>
+                      <div className="flex size-8 items-center justify-center overflow-hidden rounded-full text-xs font-black text-[#010d09] ring-2 ring-[#00d09c]/60" style={{ background: 'linear-gradient(135deg, #00ffc4, #00d09c)' }}>
                         {avatarUrl ? (
                           <img src={avatarUrl} alt="Avatar" className="size-full object-cover" />
                         ) : (
@@ -192,7 +192,7 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
                       <ChevronDown className="size-3.5 text-[#00d09c]" />
                     </button>
                   </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end" sideOffset={12} className="w-56 rounded-2xl p-1.5" style={{background: 'linear-gradient(180deg, rgba(1,26,18,0.75) 0%, rgba(1,13,9,0.75) 100%)', border: '1px solid rgba(0,208,156,0.2)', boxShadow: '0 25px 60px rgba(0,0,0,0.6), 0 0 40px rgba(0,208,156,0.05)', backdropFilter: 'blur(16px)'}}>
+                  <DropdownMenuContent align="end" sideOffset={12} className="w-56 rounded-2xl p-1.5" style={{ background: 'linear-gradient(180deg, rgba(1,26,18,0.75) 0%, rgba(1,13,9,0.75) 100%)', border: '1px solid rgba(0,208,156,0.2)', boxShadow: '0 25px 60px rgba(0,0,0,0.6), 0 0 40px rgba(0,208,156,0.05)', backdropFilter: 'blur(16px)' }}>
                     <DropdownMenuLabel className="px-3 py-1.5 text-xs font-bold text-white normal-case tracking-normal border-b border-white/10 mb-1">
                       <span className="block max-w-full whitespace-normal break-all leading-relaxed font-bold" title={user.email ?? "Account"}>
                         {user.email ?? "Account"}
@@ -227,8 +227,8 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
                 <>
                   <Link
                     to="/auth"
-                    className="hidden px-5 py-2 text-xs font-black transition-all duration-200 hover:scale-[1.04] active:scale-95 sm:inline-flex items-center justify-center cursor-pointer rounded-full"
-                    style={{background: 'linear-gradient(135deg, #00ffc4, #00d09c)', color: '#010d09', boxShadow: '0 0 20px rgba(0,208,156,0.35), 0 4px 15px rgba(0,0,0,0.3)'}}
+                    className="hidden px-5 py-2 text-xs font-black transition-all duration-200 hover:scale-[1.04] active:scale-95 sm:inline-flex items-center justify-center cursor-pointer rounded-full text-white/70 hover:text-white"
+                    style={{ border: '1px solid rgba(0,208,156,0.4)', background: 'transparent' }}
                   >
                     Get started free
                   </Link>
@@ -242,19 +242,19 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
                         <UserIcon className="size-4 text-white" />
                       </button>
                     </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end" sideOffset={12} className="w-52 rounded-2xl p-1.5" style={{background: 'linear-gradient(180deg, rgba(1,26,18,0.75) 0%, rgba(1,13,9,0.75) 100%)', border: '1px solid rgba(0,208,156,0.2)', boxShadow: '0 25px 60px rgba(0,0,0,0.6), 0 0 40px rgba(0,208,156,0.05)', backdropFilter: 'blur(16px)'}}>
-                      <DropdownMenuLabel className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.2em] text-[#00d09c] border-b border-white/10 mb-1">
+                    <DropdownMenuContent align="end" sideOffset={12} className="w-52 rounded-2xl p-1.5" style={{ background: 'linear-gradient(180deg, rgba(1,26,18,0.75) 0%, rgba(1,13,9,0.75) 100%)', border: '1px solid rgba(0,208,156,0.2)', boxShadow: '0 25px 60px rgba(0,0,0,0.6), 0 0 40px rgba(0,208,156,0.05)', backdropFilter: 'blur(16px)' }}>
+                      <DropdownMenuLabel className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.2em] text-white/70 border-b border-white/10 mb-1">
                         WELCOME TO LEDGERLY
                       </DropdownMenuLabel>
                       <DropdownMenuItem asChild className="cursor-pointer rounded-xl px-3 py-2 text-xs font-bold text-white transition-all hover:bg-[#00d09c]/20 group">
                         <Link to="/auth" search={{ mode: "signin" }} className="flex w-full items-center">
-                          <LogIn className="mr-2.5 size-4 text-[#00d09c] shrink-0 transition-colors" />
+                          <LogIn className="mr-2.5 size-4 text-white shrink-0 transition-colors" />
                           Sign in
                         </Link>
                       </DropdownMenuItem>
                       <DropdownMenuItem asChild className="cursor-pointer rounded-xl px-3 py-2 text-xs font-bold text-white transition-all hover:bg-[#00d09c]/20 group">
                         <Link to="/auth" search={{ mode: "signup" }} className="flex w-full items-center">
-                          <UserPlus className="mr-2.5 size-4 text-[#00d09c] shrink-0 transition-colors" />
+                          <UserPlus className="mr-2.5 size-4 text-white shrink-0 transition-colors" />
                           Get started
                         </Link>
                       </DropdownMenuItem>
@@ -283,7 +283,7 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
             <div
               ref={mobileMenuRef}
               className="absolute right-3 top-[calc(100%+8px)] z-70 w-60 rounded-2xl p-2 md:hidden"
-              style={{background: 'linear-gradient(180deg, rgba(1,26,18,0.75) 0%, rgba(1,13,9,0.75) 100%)', border: '1px solid rgba(0,208,156,0.2)', boxShadow: '0 30px 70px rgba(0,0,0,0.6), 0 0 40px rgba(0,208,156,0.05)', backdropFilter: 'blur(16px)'}}
+              style={{ background: 'linear-gradient(180deg, rgba(1,26,18,0.75) 0%, rgba(1,13,9,0.75) 100%)', border: '1px solid rgba(0,208,156,0.2)', boxShadow: '0 30px 70px rgba(0,0,0,0.6), 0 0 40px rgba(0,208,156,0.05)', backdropFilter: 'blur(16px)' }}
             >
               <div className="px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.2em] text-white/60 border-b border-white/10 mb-1">
                 Navigation

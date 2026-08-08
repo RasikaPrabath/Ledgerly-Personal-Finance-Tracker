@@ -96,7 +96,7 @@ export const generateMonthlySummary = createServerFn({ method: "POST" })
       `Budgets for this month: ${JSON.stringify(budgetLines)}`,
       "",
       "Write the review with these sections: '## The headline', '## Where the money went', " +
-        "'## Compared with last month', '## Budgets', '## What to do next'.",
+      "'## Compared with last month', '## Budgets', '## What to do next'.",
     ].join("\n");
 
     let text = "";
@@ -139,7 +139,7 @@ export const generateMonthlySummary = createServerFn({ method: "POST" })
               break;
             }
           }
-        } catch {}
+        } catch { }
       }
     }
 

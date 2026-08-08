@@ -428,10 +428,10 @@ function DashboardPage() {
                     paddingAngle={5}
                     cornerRadius={8}
                   >
-                    {data.breakdown.map((slice, idx) => (
+                    {data.breakdown.map((slice) => (
                       <Cell
                         key={slice.id}
-                        fill={IOS_PIE_COLORS[idx % IOS_PIE_COLORS.length]}
+                        fill={slice.color}
                         stroke="var(--card)"
                         strokeWidth={3}
                       />

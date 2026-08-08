@@ -372,7 +372,7 @@ function Landing() {
                 {user ? (
                   <Link
                     to="/dashboard"
-                    className="inline-flex items-center justify-center px-6 py-3 sm:px-7 sm:py-3.5 lg:px-8 lg:py-4 bg-[#00846B] hover:bg-[#00705a] text-white rounded-none font-semibold text-xs sm:text-base lg:text-lg transition-colors shadow-sm cursor-pointer whitespace-nowrap"
+                    className="inline-flex items-center justify-center px-6 py-3 sm:px-7 sm:py-3.5 lg:px-8 lg:py-4 bg-[#0a4a35] hover:bg-[#0d5c43] text-white rounded-none font-semibold text-xs sm:text-base lg:text-lg transition-colors shadow-sm cursor-pointer whitespace-nowrap"
                   >
                     Go to dashboard <ArrowRight className="ml-2 size-4 lg:size-5" />
                   </Link>
@@ -380,7 +380,7 @@ function Landing() {
                   <>
                     <Link
                       to="/auth"
-                      className="flex-1 inline-flex items-center justify-center px-3.5 py-3 sm:px-6 sm:py-3.5 lg:px-7 lg:py-4 bg-[#00846B] hover:bg-[#00705a] text-white rounded-none font-semibold text-xs sm:text-base lg:text-lg transition-colors shadow-sm cursor-pointer whitespace-nowrap text-center"
+                      className="flex-1 inline-flex items-center justify-center px-3.5 py-3 sm:px-6 sm:py-3.5 lg:px-7 lg:py-4 bg-[#0a4a35] hover:bg-[#0d5c43] text-white rounded-none font-semibold text-xs sm:text-base lg:text-lg transition-colors shadow-sm cursor-pointer whitespace-nowrap text-center"
                     >
                       Start tracking free <ArrowRight className="ml-1.5 size-3.5 sm:size-4 lg:size-5" />
                     </Link>
