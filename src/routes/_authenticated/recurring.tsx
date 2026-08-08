@@ -367,7 +367,7 @@ function RecurringPage() {
                 }
               }}
               disabled={removeMutation.isPending}
-              className="w-full font-bold rounded-xl bg-destructive text-destructive-foreground hover:bg-destructive/90 text-xs sm:text-sm h-10 gap-2 cursor-pointer shadow-md shadow-destructive/20"
+              className="w-full font-bold rounded-xl bg-primary text-primary-foreground hover:bg-primary/90 text-xs sm:text-sm h-10 gap-2 cursor-pointer shadow-none"
             >
               {removeMutation.isPending ? "Deleting…" : "Delete"}
             </AlertDialogAction>
