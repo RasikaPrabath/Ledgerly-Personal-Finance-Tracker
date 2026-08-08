@@ -123,16 +123,12 @@
   --bg-glow-2: rgba(0, 132, 107, 0.10);
   --bg-glow-3: rgba(45, 30, 84, 0.05);
 
-  /* Glass Card and Nav variables */
-  --glass-bg-start: rgba(255, 255, 255, 0.98);
-  --glass-bg-end: rgba(244, 250, 248, 0.98);
-  --glass-border: rgba(0, 132, 107, 0.15);
-  --glass-glow: rgba(0, 208, 156, 0.08);
-
-  --glass-hover-bg-start: rgba(255, 255, 255, 1);
-  --glass-hover-bg-end: rgba(230, 247, 242, 0.95);
-  --glass-hover-border: rgba(0, 132, 107, 0.35);
-  --glass-hover-glow: rgba(0, 208, 156, 0.15);
+  /* Glass Card and Nav variables for Light Mode */
+  --glass-bg-gradient: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(240, 250, 246, 0.85) 100%);
+  --glass-border-color: rgba(255, 255, 255, 0.95);
+  --glass-card-shadow: 0 10px 30px -5px rgba(0, 89, 68, 0.07), inset 0 1px 1px 0 rgba(255, 255, 255, 0.9);
+  --glass-hover-border-color: rgba(0, 208, 156, 0.45);
+  --glass-hover-shadow: 0 20px 40px -10px rgba(0, 89, 68, 0.15), inset 0 1px 2px 0 rgba(255, 255, 255, 1);
 
   --glass-nav-bg-start: rgba(255, 255, 255, 0.98);
   --glass-nav-bg-end: rgba(255, 255, 255, 0.95);
@@ -140,10 +136,75 @@
 }
 
 .dark {
-  --background: #0d1a17;
-  --foreground: #f4faf8;
-  --card: #132420;
-  --card-foreground: #f4faf8;
+  --background: #020b08;
+  --foreground: #e6f4f0;
+  --surface: #051410;
+  --card: #071914;
+  --card-foreground: #e6f4f0;
+  --popover: #071914;
+  --popover-foreground: #e6f4f0;
+
+  --primary: #00a887;
+  --primary-hover: #00d09c;
+  --primary-foreground: #ffffff;
+
+  --secondary: #0c2620;
+  --secondary-foreground: #8ef7da;
+
+  --muted: #0a211b;
+  --muted-foreground: #7d9e95;
+
+  --accent: #0f3027;
+  --accent-foreground: #8ef7da;
+
+  --mint-pop: #00d09c;
+  --deep-purple: #9d8ec4;
+
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --positive: #10b981;
+  --positive-foreground: #ffffff;
+  --warning: #f59e0b;
+  --warning-foreground: #ffffff;
+
+  --border: #0e2e25;
+  --input: #12382d;
+  --ring: #00a887;
+
+  --chart-1: #00d09c;
+  --chart-2: #00a887;
+  --chart-3: #a78bfa;
+  --chart-4: #38bdf8;
+  --chart-5: #34d399;
+
+  --sidebar: #04120e;
+  --sidebar-foreground: #e6f4f0;
+  --sidebar-primary: #00a887;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #0c2620;
+  --sidebar-accent-foreground: #8ef7da;
+  --sidebar-border: #0e2e25;
+  --sidebar-ring: #00a887;
+
+  /* Gradient & Glow Overlay Variables for Dark Mode */
+  --bg-gradient-1: #04100d;
+  --bg-gradient-2: #020b08;
+  --bg-gradient-3: #010705;
+  --bg-glow-1: rgba(0, 208, 156, 0.10);
+  --bg-glow-2: rgba(0, 168, 135, 0.12);
+  --bg-glow-3: rgba(157, 142, 196, 0.08);
+
+  /* Glassmorphism iOS Tokens for Dark Mode */
+  --glass-bg-gradient: linear-gradient(135deg, rgba(12, 36, 29, 0.82) 0%, rgba(6, 20, 16, 0.90) 100%);
+  --glass-border-color: rgba(0, 208, 156, 0.24);
+  --glass-card-shadow: 0 14px 40px -10px rgba(0, 0, 0, 0.7), inset 0 1px 1px 0 rgba(255, 255, 255, 0.14);
+
+  --glass-hover-border-color: rgba(0, 208, 156, 0.55);
+  --glass-hover-shadow: 0 24px 50px -10px rgba(0, 0, 0, 0.85), 0 0 25px rgba(0, 208, 156, 0.20), inset 0 1px 2px 0 rgba(255, 255, 255, 0.25);
+
+  --glass-nav-bg-start: rgba(2, 11, 8, 0.98);
+  --glass-nav-bg-end: rgba(2, 11, 8, 0.95);
+  --glass-nav-border: rgba(14, 46, 37, 0.8);
 }
 
 @layer base {
@@ -166,10 +227,16 @@
     font-weight: 800;
     color: #005944;
   }
+  .dark h1, .dark h2, .dark h3, .dark h4, .dark h5, .dark h6 {
+    color: #e6f4f0;
+  }
 
   p {
     color: #2e4742;
     line-height: 1.65;
+  }
+  .dark p {
+    color: #9ebdb5;
   }
 }
 
@@ -179,18 +246,21 @@
 }
 
 @utility glass-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  box-shadow: 0 4px 20px -2px rgba(0, 89, 68, 0.06), 0 2px 6px -1px rgba(0, 0, 0, 0.03);
+  background: var(--glass-bg-gradient);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--glass-border-color);
+  box-shadow: var(--glass-card-shadow);
+  position: relative;
 }
 
 @utility glass-card-hover {
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 
   &:hover {
-    transform: translateY(-2px);
-    border-color: rgba(0, 132, 107, 0.4);
-    box-shadow: 0 12px 30px -4px rgba(0, 89, 68, 0.12), 0 4px 10px -2px rgba(0, 0, 0, 0.05);
+    transform: translateY(-3px) scale(1.008);
+    border-color: var(--glass-hover-border-color);
+    box-shadow: var(--glass-hover-shadow);
   }
 }
 

@@ -2,7 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { AlertTriangle, CalendarDays, Plus, RefreshCw, Sparkles, TrendingDown, TrendingUp, Wallet } from "lucide-react";
+import { AlertTriangle, CalendarDays, Plus, RefreshCw, Sparkles, TrendingDown, TrendingUp, Wallet, Sun, Moon } from "lucide-react";
+import { useTheme } from "@/hooks/use-theme";
 import {
   Area,
   AreaChart,
@@ -55,22 +56,34 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
   component: DashboardPage,
 });
 
+const IOS_PIE_COLORS = [
+  "#FF5B4a", // iOS Coral
+  "#00E5FF", // Electric Cyan
+  "#9D4EDD", // iOS Purple
+  "#FFB703", // Golden Amber
+  "#00D09C", // Emerald Mint
+  "#FF7A00", // Sunset Orange
+  "#FF4081", // Neon Pink
+  "#38BDF8", // Sky Blue
+  "#7000FF", // Deep Violet
+];
+
 const ChartTooltip = ({ active, payload, label, currency }: any) => {
   if (active && payload && payload.length) {
     return (
-      <div className="glass-card px-3.5 py-2.5 rounded-xl text-xs font-semibold shadow-2xl border border-border/45 backdrop-blur-md relative overflow-hidden bg-card/90">
-        {label && <p className="text-muted-foreground mb-1.5 font-bold tracking-tight">{label}</p>}
+      <div className="glass-card px-4 py-3 rounded-2xl text-xs font-semibold shadow-2xl border border-white/20 dark:border-[#00d09c]/30 backdrop-blur-xl relative overflow-hidden bg-card/95 text-foreground">
+        {label && <p className="text-muted-foreground/80 mb-2 font-extrabold tracking-wider uppercase text-[10px]">{label}</p>}
         <div className="space-y-1.5">
           {payload.map((pld: any) => (
-            <p key={pld.name || pld.dataKey} className="flex items-center justify-between gap-4">
-              <span className="flex items-center gap-1.5 text-muted-foreground font-medium">
+            <p key={pld.name || pld.dataKey} className="flex items-center justify-between gap-5">
+              <span className="flex items-center gap-2 text-muted-foreground font-medium">
                 <span
-                  className="size-2 rounded-full inline-block"
+                  className="size-2.5 rounded-full inline-block shadow-sm"
                   style={{ backgroundColor: pld.color || pld.fill }}
                 />
-                <span>{pld.name || "Amount"}:</span>
+                <span className="font-bold text-foreground">{pld.name || "Amount"}:</span>
               </span>
-              <span className="text-foreground tabular font-bold">
+              <span className="text-foreground tabular font-black">
                 {formatMoney(pld.value, currency)}
               </span>
             </p>
@@ -91,6 +104,7 @@ function DashboardPage() {
   const { data: profile } = useQuery(profileQuery());
   const { data, isPending, isError, refetch } = useQuery(dashboardQuery(month));
   const currency = profile?.currency ?? "LKR";
+  const { toggleTheme } = useTheme();
 
   useEffect(() => {
     materialize({})
@@ -174,6 +188,16 @@ function DashboardPage() {
       actions={
         <>
           <MonthPicker value={month} onChange={setMonth} />
+          <Button
+            variant="outline"
+            size="icon"
+            onClick={toggleTheme}
+            className="rounded-xl border border-border/60 hover:bg-accent/40 cursor-pointer shrink-0"
+            title="Toggle Dark/Light Mode"
+          >
+            <Sun className="size-4 text-amber-400 hidden dark:block" />
+            <Moon className="size-4 text-primary block dark:hidden" />
+          </Button>
           <Button
             onClick={() => setDialogOpen(true)}
             className="hover:scale-[1.02] active:scale-[0.98] transition-all font-bold gap-1.5"
@@ -263,13 +287,23 @@ function DashboardPage() {
         <div className="mt-3 sm:mt-4 h-64 sm:h-72 min-h-[250px]">
           <ResponsiveContainer width="100%" height="100%" minHeight={250}>
             <BarChart data={data?.dailyTrend ?? []} margin={{ left: -14, right: 4, top: 8 }}>
-              <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" opacity={0.3} vertical={false} />
+              <defs>
+                <linearGradient id="dailyIncomeGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#00D09C" stopOpacity={1} />
+                  <stop offset="100%" stopColor="#00846B" stopOpacity={0.7} />
+                </linearGradient>
+                <linearGradient id="dailyExpenseGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#FF5B4A" stopOpacity={1} />
+                  <stop offset="100%" stopColor="#D93829" stopOpacity={0.7} />
+                </linearGradient>
+              </defs>
+              <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" opacity={0.25} vertical={false} />
               <XAxis dataKey="shortDay" stroke="var(--muted-foreground)" fontSize={10} tickLine={false} />
               <YAxis stroke="var(--muted-foreground)" fontSize={10} tickLine={false} axisLine={false} tickFormatter={(v: number) => formatCompact(v, "")} />
-              <Tooltip content={<ChartTooltip currency={currency} />} />
-              <Legend iconType="circle" iconSize={8} />
-              <Bar dataKey="income" name="Income" fill="var(--chart-1)" radius={[4, 4, 0, 0]} />
-              <Bar dataKey="expense" name="Expense" fill="var(--chart-2)" radius={[4, 4, 0, 0]} />
+              <Tooltip content={<ChartTooltip currency={currency} />} cursor={{ fill: "rgba(0, 208, 156, 0.08)", radius: 8 }} />
+              <Legend iconType="circle" iconSize={8} wrapperStyle={{ fontSize: "11px", fontWeight: 700 }} />
+              <Bar dataKey="income" name="Income" fill="url(#dailyIncomeGrad)" radius={[6, 6, 0, 0]} />
+              <Bar dataKey="expense" name="Expense" fill="url(#dailyExpenseGrad)" radius={[6, 6, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>
@@ -291,22 +325,22 @@ function DashboardPage() {
               <AreaChart data={trend} margin={{ left: -14, right: 4, top: 8 }}>
                 <defs>
                   <linearGradient id="colorIncome" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="var(--chart-1)" stopOpacity={0.25} />
-                    <stop offset="95%" stopColor="var(--chart-1)" stopOpacity={0} />
+                    <stop offset="5%" stopColor="#00D09C" stopOpacity={0.35} />
+                    <stop offset="95%" stopColor="#00D09C" stopOpacity={0} />
                   </linearGradient>
                   <linearGradient id="colorExpense" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="var(--chart-2)" stopOpacity={0.25} />
-                    <stop offset="95%" stopColor="var(--chart-2)" stopOpacity={0} />
+                    <stop offset="5%" stopColor="#FF5B4A" stopOpacity={0.35} />
+                    <stop offset="95%" stopColor="#FF5B4A" stopOpacity={0} />
                   </linearGradient>
                   <linearGradient id="colorNet" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="var(--chart-3)" stopOpacity={0.2} />
-                    <stop offset="95%" stopColor="var(--chart-3)" stopOpacity={0} />
+                    <stop offset="5%" stopColor="#9D4EDD" stopOpacity={0.3} />
+                    <stop offset="95%" stopColor="#9D4EDD" stopOpacity={0} />
                   </linearGradient>
                 </defs>
                 <CartesianGrid
                   stroke="var(--border)"
                   strokeDasharray="3 3"
-                  opacity={0.3}
+                  opacity={0.25}
                   vertical={false}
                 />
                 <XAxis
@@ -322,31 +356,34 @@ function DashboardPage() {
                   axisLine={false}
                   tickFormatter={(v: number) => formatCompact(v, "")}
                 />
-                <Tooltip content={<ChartTooltip currency={currency} />} />
-                <Legend iconType="circle" iconSize={8} />
+                <Tooltip content={<ChartTooltip currency={currency} />} cursor={{ stroke: "rgba(0, 208, 156, 0.35)", strokeWidth: 1.5, strokeDasharray: "4 4" }} />
+                <Legend iconType="circle" iconSize={8} wrapperStyle={{ fontSize: "11px", fontWeight: 700 }} />
                 <Area
                   type="monotone"
                   dataKey="income"
-                  stroke="var(--chart-1)"
-                  strokeWidth={2.5}
+                  stroke="#00D09C"
+                  strokeWidth={3}
                   fillOpacity={1}
                   fill="url(#colorIncome)"
+                  activeDot={{ r: 5, strokeWidth: 0 }}
                 />
                 <Area
                   type="monotone"
                   dataKey="expense"
-                  stroke="var(--chart-2)"
-                  strokeWidth={2.5}
+                  stroke="#FF5B4A"
+                  strokeWidth={3}
                   fillOpacity={1}
                   fill="url(#colorExpense)"
+                  activeDot={{ r: 5, strokeWidth: 0 }}
                 />
                 <Area
                   type="monotone"
                   dataKey="net"
-                  stroke="var(--chart-3)"
-                  strokeWidth={2.5}
+                  stroke="#9D4EDD"
+                  strokeWidth={3}
                   fillOpacity={1}
                   fill="url(#colorNet)"
+                  activeDot={{ r: 5, strokeWidth: 0 }}
                 />
               </AreaChart>
             </ResponsiveContainer>
@@ -364,28 +401,42 @@ function DashboardPage() {
             </p>
           </div>
           {data?.breakdown.length ? (
-            <div className="mt-3 sm:mt-4 h-64 sm:h-72">
+            <div className="mt-3 sm:mt-4 h-64 sm:h-72 relative flex items-center justify-center">
+              {/* iOS Ring Center Display */}
+              <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none pb-8 sm:pb-9">
+                <span className="text-[10px] sm:text-xs font-extrabold uppercase tracking-widest text-muted-foreground/80">
+                  Total Spent
+                </span>
+                <span className="text-base sm:text-lg font-black tracking-tight text-foreground tabular mt-0.5">
+                  {formatMoney(
+                    data.breakdown.reduce((sum, b) => sum + b.total, 0),
+                    currency,
+                  )}
+                </span>
+              </div>
+
               <ResponsiveContainer width="100%" height="100%">
                 <PieChart>
                   <Pie
                     data={data.breakdown}
                     dataKey="total"
                     nameKey="name"
-                    innerRadius={50}
-                    outerRadius={80}
-                    paddingAngle={3}
+                    innerRadius={62}
+                    outerRadius={90}
+                    paddingAngle={5}
+                    cornerRadius={8}
                   >
-                    {data.breakdown.map((slice) => (
+                    {data.breakdown.map((slice, idx) => (
                       <Cell
                         key={slice.id}
-                        fill={slice.color}
-                        stroke="oklch(0.215 0.021 252)"
-                        strokeWidth={2}
+                        fill={IOS_PIE_COLORS[idx % IOS_PIE_COLORS.length]}
+                        stroke="var(--card)"
+                        strokeWidth={3}
                       />
                     ))}
                   </Pie>
                   <Tooltip content={<ChartTooltip currency={currency} />} />
-                  <Legend iconType="circle" iconSize={8} />
+                  <Legend iconType="circle" iconSize={8} wrapperStyle={{ fontSize: "11px", fontWeight: 700 }} />
                 </PieChart>
               </ResponsiveContainer>
             </div>
@@ -415,18 +466,18 @@ function DashboardPage() {
               <BarChart data={trend} margin={{ left: -14, right: 4, top: 8 }}>
                 <defs>
                   <linearGradient id="barIncome" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="var(--chart-1)" stopOpacity={1} />
-                    <stop offset="100%" stopColor="var(--chart-1)" stopOpacity={0.6} />
+                    <stop offset="0%" stopColor="#00D09C" stopOpacity={1} />
+                    <stop offset="100%" stopColor="#00846B" stopOpacity={0.7} />
                   </linearGradient>
                   <linearGradient id="barExpense" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="var(--chart-2)" stopOpacity={1} />
-                    <stop offset="100%" stopColor="var(--chart-2)" stopOpacity={0.6} />
+                    <stop offset="0%" stopColor="#FF5B4A" stopOpacity={1} />
+                    <stop offset="100%" stopColor="#D93829" stopOpacity={0.7} />
                   </linearGradient>
                 </defs>
                 <CartesianGrid
                   stroke="var(--border)"
                   strokeDasharray="3 3"
-                  opacity={0.3}
+                  opacity={0.25}
                   vertical={false}
                 />
                 <XAxis
@@ -442,10 +493,10 @@ function DashboardPage() {
                   axisLine={false}
                   tickFormatter={(v: number) => formatCompact(v, "")}
                 />
-                <Tooltip content={<ChartTooltip currency={currency} />} />
-                <Legend iconType="circle" iconSize={8} />
-                <Bar dataKey="income" fill="url(#barIncome)" radius={[6, 6, 0, 0]} />
-                <Bar dataKey="expense" fill="url(#barExpense)" radius={[6, 6, 0, 0]} />
+                <Tooltip content={<ChartTooltip currency={currency} />} cursor={{ fill: "rgba(0, 208, 156, 0.08)", radius: 8 }} />
+                <Legend iconType="circle" iconSize={8} wrapperStyle={{ fontSize: "11px", fontWeight: 700 }} />
+                <Bar dataKey="income" name="Income" fill="url(#barIncome)" radius={[8, 8, 0, 0]} />
+                <Bar dataKey="expense" name="Expense" fill="url(#barExpense)" radius={[8, 8, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
