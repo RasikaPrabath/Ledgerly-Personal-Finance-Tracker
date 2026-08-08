@@ -104,7 +104,7 @@ function DashboardPage() {
   const { data: profile } = useQuery(profileQuery());
   const { data, isPending, isError, refetch } = useQuery(dashboardQuery(month));
   const currency = profile?.currency ?? "LKR";
-  const { toggleTheme } = useTheme();
+  const { theme, toggleTheme } = useTheme();
 
   useEffect(() => {
     materialize({})
@@ -193,6 +193,18 @@ function DashboardPage() {
             className="hover:scale-[1.02] active:scale-[0.98] transition-all font-bold gap-1.5"
           >
             <Plus className="size-4" /> Add
+          </Button>
+          <Button
+            variant="outline"
+            onClick={toggleTheme}
+            title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+            className="rounded-xl border border-border/60 hover:bg-accent transition-all gap-2"
+          >
+            {theme === 'dark' ? (
+              <><Moon className="size-4 text-slate-300" /><span>Dark Mode</span></>
+            ) : (
+              <><Sun className="size-4 text-yellow-500" /><span>Light Mode</span></>
+            )}
           </Button>
         </>
       }
@@ -492,7 +504,7 @@ function DashboardPage() {
           </div>
         </section>
 
-      
+
 
         <section className="glass-card p-4 sm:p-6 rounded-2xl relative overflow-hidden border border-border/40">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_-20%,oklch(0.82_0.15_82_/_0.03),transparent_50%)]" />
@@ -585,9 +597,8 @@ function DashboardPage() {
                   </p>
                 </div>
                 <span
-                  className={`tabular text-sm font-extrabold shrink-0 ${
-                    t.type === "income" ? "text-primary" : "text-destructive"
-                  }`}
+                  className={`tabular text-sm font-extrabold shrink-0 ${t.type === "income" ? "text-primary" : "text-destructive"
+                    }`}
                 >
                   {t.type === "income" ? "+" : "-"}
                   {formatMoney(t.amount, currency)}

@@ -192,7 +192,7 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
                       <ChevronDown className="size-3.5 text-[#00d09c]" />
                     </button>
                   </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end" sideOffset={12} className="w-56 rounded-2xl p-1.5" style={{background: 'linear-gradient(180deg, #011a12 0%, #010d09 100%)', border: '1px solid rgba(0,208,156,0.3)', boxShadow: '0 25px 60px rgba(0,0,0,0.7), 0 0 40px rgba(0,208,156,0.08)'}}>
+                  <DropdownMenuContent align="end" sideOffset={12} className="w-56 rounded-2xl p-1.5" style={{background: 'linear-gradient(180deg, rgba(1,26,18,0.75) 0%, rgba(1,13,9,0.75) 100%)', border: '1px solid rgba(0,208,156,0.2)', boxShadow: '0 25px 60px rgba(0,0,0,0.6), 0 0 40px rgba(0,208,156,0.05)', backdropFilter: 'blur(16px)'}}>
                     <DropdownMenuLabel className="px-3 py-1.5 text-xs font-bold text-white normal-case tracking-normal border-b border-white/10 mb-1">
                       <span className="block max-w-full whitespace-normal break-all leading-relaxed font-bold" title={user.email ?? "Account"}>
                         {user.email ?? "Account"}
@@ -200,19 +200,19 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
                     </DropdownMenuLabel>
                     <DropdownMenuItem asChild>
                       <Link to="/dashboard" className="flex w-full items-center rounded-xl px-3 py-2 text-xs font-bold text-white transition-all hover:bg-[#00d09c]/20 hover:text-white group cursor-pointer">
-                        <LayoutDashboard className="mr-2.5 size-4 text-[#00d09c] shrink-0 transition-colors" />
+                        <LayoutDashboard className="mr-2.5 size-4 text-white/80 shrink-0 transition-colors" />
                         Dashboard
                       </Link>
                     </DropdownMenuItem>
                     <DropdownMenuItem asChild>
                       <Link to="/transactions" className="flex w-full items-center rounded-xl px-3 py-2 text-xs font-bold text-white transition-all hover:bg-[#00d09c]/20 hover:text-white group cursor-pointer">
-                        <ArrowLeftRight className="mr-2.5 size-4 text-[#00d09c] shrink-0 transition-colors" />
+                        <ArrowLeftRight className="mr-2.5 size-4 text-white/80 shrink-0 transition-colors" />
                         Transactions
                       </Link>
                     </DropdownMenuItem>
                     <DropdownMenuItem asChild>
                       <Link to="/settings" className="flex w-full items-center rounded-xl px-3 py-2 text-xs font-bold text-white transition-all hover:bg-[#00d09c]/20 hover:text-white group cursor-pointer">
-                        <Settings className="mr-2.5 size-4 text-[#00d09c] shrink-0 transition-colors" />
+                        <Settings className="mr-2.5 size-4 text-white/80 shrink-0 transition-colors" />
                         Settings
                       </Link>
                     </DropdownMenuItem>
@@ -242,7 +242,7 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
                         <UserIcon className="size-4 text-white" />
                       </button>
                     </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end" sideOffset={12} className="w-52 rounded-2xl p-1.5" style={{background: 'linear-gradient(180deg, #011a12 0%, #010d09 100%)', border: '1px solid rgba(0,208,156,0.3)', boxShadow: '0 25px 60px rgba(0,0,0,0.7), 0 0 40px rgba(0,208,156,0.08)'}}>
+                    <DropdownMenuContent align="end" sideOffset={12} className="w-52 rounded-2xl p-1.5" style={{background: 'linear-gradient(180deg, rgba(1,26,18,0.75) 0%, rgba(1,13,9,0.75) 100%)', border: '1px solid rgba(0,208,156,0.2)', boxShadow: '0 25px 60px rgba(0,0,0,0.6), 0 0 40px rgba(0,208,156,0.05)', backdropFilter: 'blur(16px)'}}>
                       <DropdownMenuLabel className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.2em] text-[#00d09c] border-b border-white/10 mb-1">
                         WELCOME TO LEDGERLY
                       </DropdownMenuLabel>
@@ -283,9 +283,9 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
             <div
               ref={mobileMenuRef}
               className="absolute right-3 top-[calc(100%+8px)] z-70 w-60 rounded-2xl p-2 md:hidden"
-              style={{background: 'linear-gradient(180deg, #011a12 0%, #010d09 100%)', border: '1px solid rgba(0,208,156,0.3)', boxShadow: '0 30px 70px rgba(0,0,0,0.8), 0 0 40px rgba(0,208,156,0.1)'}}
+              style={{background: 'linear-gradient(180deg, rgba(1,26,18,0.75) 0%, rgba(1,13,9,0.75) 100%)', border: '1px solid rgba(0,208,156,0.2)', boxShadow: '0 30px 70px rgba(0,0,0,0.6), 0 0 40px rgba(0,208,156,0.05)', backdropFilter: 'blur(16px)'}}
             >
-              <div className="px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#00d09c] border-b border-white/10 mb-1">
+              <div className="px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.2em] text-white/60 border-b border-white/10 mb-1">
                 Navigation
               </div>
 
@@ -298,7 +298,7 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
                       onClick={() => setMobileMenuOpen(false)}
                       className="flex w-full items-center rounded-xl px-3 py-2.5 text-xs font-bold text-white transition-all hover:bg-[#00d09c]/20 group cursor-pointer"
                     >
-                      <item.icon className="mr-2.5 size-4 text-[#00d09c] shrink-0" />
+                      <item.icon className="mr-2.5 size-4 text-white/80 shrink-0" />
                       <span>{item.label}</span>
                     </Link>
                   ))}
@@ -327,7 +327,7 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
                       onClick={() => setMobileMenuOpen(false)}
                       className="flex w-full items-center rounded-xl px-3 py-2.5 text-xs font-bold text-white transition-all hover:bg-[#00d09c]/20 group cursor-pointer"
                     >
-                      <link.icon className="mr-2.5 size-4 text-[#00d09c] shrink-0" />
+                      <link.icon className="mr-2.5 size-4 text-white/80 shrink-0" />
                       <span>{link.label}</span>
                     </a>
                   ))}
@@ -338,7 +338,7 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
                       onClick={() => setMobileMenuOpen(false)}
                       className="flex w-full items-center rounded-xl px-3 py-2.5 text-xs font-bold text-white transition-all hover:bg-[#00d09c]/20 cursor-pointer"
                     >
-                      <LayoutDashboard className="mr-2.5 size-4 text-[#00d09c] shrink-0" />
+                      <LayoutDashboard className="mr-2.5 size-4 text-white shrink-0" />
                       <span>Dashboard</span>
                     </Link>
                   ) : (
@@ -349,14 +349,14 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
                         onClick={() => setMobileMenuOpen(false)}
                         className="flex w-full items-center rounded-xl px-3 py-2.5 text-xs font-bold text-white transition-all hover:bg-[#00d09c]/20 cursor-pointer"
                       >
-                        <LogIn className="mr-2.5 size-4 text-[#00d09c] shrink-0" />
+                        <LogIn className="mr-2.5 size-4 text-white shrink-0" />
                         <span>Sign in</span>
                       </Link>
                       <Link
                         to="/auth"
                         search={{ mode: "signup" }}
                         onClick={() => setMobileMenuOpen(false)}
-                        className="flex w-full items-center rounded-xl px-3 py-2.5 text-xs font-bold text-[#00d09c] hover:bg-[#00d09c]/20 transition-all cursor-pointer"
+                        className="flex w-full items-center rounded-xl px-3 py-2.5 text-xs font-bold text-white hover:bg-white/10 transition-all cursor-pointer"
                       >
                         <UserPlus className="mr-2.5 size-4 shrink-0" />
                         <span>Get started</span>

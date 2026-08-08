@@ -1,46 +1,61 @@
 import { useEffect, useState } from "react";
 
-export type Theme = "light" | "dark" | "system";
+export type Theme = "light" | "dark";
 
-export function useTheme() {
-  const [theme, setThemeState] = useState<Theme>(() => {
-    if (typeof window !== "undefined") {
-      const stored = localStorage.getItem("theme") as Theme;
-      if (stored) return stored;
-      return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-    }
-    return "dark";
-  });
+function getStorageKey(userId?: string) {
+  return userId ? `theme_${userId}` : "theme_guest";
+}
+
+function getInitialTheme(userId?: string): Theme {
+  if (typeof window === "undefined") return "dark";
+  const key = getStorageKey(userId);
+  const stored = localStorage.getItem(key) as Theme;
+  if (stored === "light" || stored === "dark") return stored;
+  // Auto-detect from OS preference if no saved preference
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
+
+export function useTheme(userId?: string) {
+  const [theme, setThemeState] = useState<Theme>(() => getInitialTheme(userId));
+
+  // When userId changes (login/logout), reload that user's saved theme
+  useEffect(() => {
+    const userTheme = getInitialTheme(userId);
+    setThemeState(userTheme);
+    applyTheme(userTheme);
+  }, [userId]);
 
   useEffect(() => {
     applyTheme(theme);
-
-    if (typeof window === "undefined") return;
-    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
-
-    const handleChange = () => {
-      const stored = localStorage.getItem("theme");
-      if (!stored || stored === "system") {
-        applyTheme("system");
-      }
-    };
-
-    mediaQuery.addEventListener("change", handleChange);
-    return () => mediaQuery.removeEventListener("change", handleChange);
   }, [theme]);
 
+  // Listen for OS preference changes (only if no manual preference saved)
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+    const handleChange = (e: MediaQueryListEvent) => {
+      const key = getStorageKey(userId);
+      const stored = localStorage.getItem(key);
+      if (!stored) {
+        const next: Theme = e.matches ? "dark" : "light";
+        setThemeState(next);
+        applyTheme(next);
+      }
+    };
+    mediaQuery.addEventListener("change", handleChange);
+    return () => mediaQuery.removeEventListener("change", handleChange);
+  }, [userId]);
+
   const setTheme = (newTheme: Theme) => {
+    const key = getStorageKey(userId);
+    localStorage.setItem(key, newTheme);
     setThemeState(newTheme);
-    if (typeof window !== "undefined") {
-      localStorage.setItem("theme", newTheme);
-    }
     applyTheme(newTheme);
   };
 
   const toggleTheme = () => {
-    const isDark = document.documentElement.classList.contains("dark");
-    const nextTheme = isDark ? "light" : "dark";
-    setTheme(nextTheme);
+    const next: Theme = theme === "dark" ? "light" : "dark";
+    setTheme(next);
   };
 
   return { theme, setTheme, toggleTheme };
@@ -49,14 +64,7 @@ export function useTheme() {
 export function applyTheme(theme: Theme) {
   if (typeof window === "undefined") return;
   const root = document.documentElement;
-  const stored = localStorage.getItem("theme");
-  const currentTheme = theme || (stored as Theme) || "system";
-
-  const isDark =
-    currentTheme === "dark" ||
-    (currentTheme === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
-
-  if (isDark) {
+  if (theme === "dark") {
     root.classList.add("dark");
   } else {
     root.classList.remove("dark");
