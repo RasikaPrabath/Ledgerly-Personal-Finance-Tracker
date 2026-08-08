@@ -133,28 +133,28 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
   }, [mobileMenuOpen]);
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-slate-700/40 bg-[#0b1220]/95 backdrop-blur-xl">
-      <nav className="px-4 py-3 sm:px-8">
+    <header className="sticky top-0 z-50 w-full border-b border-[#00846B]/40 bg-[#030712]/95 backdrop-blur-3xl shadow-2xl shadow-black/80 transition-all">
+      <nav className="relative px-4 py-3 sm:px-8">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4">
-          <Link to="/" className="flex items-center gap-2 sm:gap-2.5 shrink-0">
-            <span className="grid size-8 sm:size-10 place-items-center rounded-xl sm:rounded-2xl bg-gradient-to-br from-[#00846B] via-emerald-600 to-[#005944] text-white shadow-sm">
+          <Link to="/" className="flex items-center gap-2 sm:gap-2.5 shrink-0 group">
+            <span className="grid size-8 sm:size-10 place-items-center rounded-xl sm:rounded-2xl bg-gradient-to-br from-[#00846B] via-emerald-600 to-[#005944] text-white shadow-md shadow-[#00846B]/30 ring-1 ring-white/20 transition-transform group-hover:scale-105">
               <Wallet className="size-4 sm:size-5" />
             </span>
             <div className="leading-tight">
               <p className="text-base sm:text-lg font-black tracking-tight text-white">Ledgerly</p>
-              <p className="text-[9px] sm:text-[11px] font-semibold uppercase tracking-[0.24em] text-white">
+              <p className="text-[9px] sm:text-[11px] font-semibold uppercase tracking-[0.24em] text-white/80">
                 finance, refined
               </p>
             </div>
           </Link>
 
           {!isApp && (
-            <div className="hidden items-center gap-7 md:flex">
+            <div className="hidden items-center gap-3 md:flex">
               {NAV_LINKS.map((link) => (
                 <a
                   key={link.label}
                   href={link.href}
-                  className="text-sm font-semibold uppercase tracking-[0.2em] text-slate-300 transition-colors hover:text-white"
+                  className="text-xs font-bold uppercase tracking-[0.2em] text-slate-300 transition-all hover:text-white px-3.5 py-1.5 rounded-full hover:bg-white/10 hover:backdrop-blur-md"
                 >
                   {link.label}
                 </a>
@@ -167,7 +167,7 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
               (user ? (
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
-                    <button className="flex items-center gap-1.5 rounded-full border border-slate-700/60 bg-[#111b2e] p-1 pr-2.5 shadow-sm transition-all hover:border-emerald-500/60 hover:bg-[#16233b] cursor-pointer">
+                    <button className="flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 backdrop-blur-md p-1 pr-2.5 shadow-md transition-all hover:border-emerald-400/60 hover:bg-white/20 cursor-pointer">
                       <div className="flex size-7.5 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-[#00846B] to-emerald-700 text-xs font-black text-white">
                         {avatarUrl ? (
                           <img src={avatarUrl} alt="Avatar" className="size-full object-cover" />
@@ -178,7 +178,7 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
                       <ChevronDown className="size-3.5 text-slate-300" />
                     </button>
                   </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end" sideOffset={22} className="w-52 rounded-2xl border border-white/20 bg-[#0b1329]/80 backdrop-blur-xl backdrop-saturate-150 p-1.5 shadow-2xl shadow-slate-950/80">
+                  <DropdownMenuContent align="end" sideOffset={22} className="w-52 rounded-2xl border border-white/20 bg-[#0b1329]/85 backdrop-blur-2xl backdrop-saturate-150 p-1.5 shadow-2xl shadow-slate-950/80">
                     <DropdownMenuLabel className="px-3 py-1.5 text-xs font-bold text-white normal-case tracking-normal border-b border-white/10 mb-1">
                       <span className="block max-w-full whitespace-normal break-all leading-relaxed font-bold" title={user.email ?? "Account"}>
                         {user.email ?? "Account"}
@@ -213,7 +213,7 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
                 <>
                   <Link
                     to="/auth"
-                    className="hidden rounded-none border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold text-white shadow-sm transition-all hover:bg-white/20 sm:inline-flex"
+                    className="hidden rounded-full border border-white/30 bg-white/15 backdrop-blur-md px-5 py-2 text-xs font-extrabold text-white shadow-lg shadow-black/20 transition-all hover:bg-white/25 hover:border-white/50 hover:scale-105 active:scale-95 sm:inline-flex items-center justify-center cursor-pointer"
                   >
                     Get started free
                   </Link>
@@ -221,13 +221,13 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
                       <button
-                        className="flex size-9 items-center justify-center rounded-full border border-slate-700/60 bg-[#111b2e] text-white transition-all hover:bg-[#16233b] hover:border-slate-500/80 focus:outline-none cursor-pointer"
+                        className="flex size-9 items-center justify-center rounded-full border border-white/20 bg-white/10 backdrop-blur-md text-white transition-all hover:bg-white/20 hover:border-white/30 focus:outline-none cursor-pointer"
                         title="User Sign In Menu"
                       >
                         <UserIcon className="size-4 text-white" />
                       </button>
                     </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end" sideOffset={22} className="w-48 rounded-2xl border border-white/20 bg-[#0b1329]/80 backdrop-blur-xl backdrop-saturate-150 p-1.5 shadow-2xl shadow-slate-950/80">
+                    <DropdownMenuContent align="end" sideOffset={22} className="w-48 rounded-2xl border border-white/20 bg-[#0b1329]/85 backdrop-blur-2xl backdrop-saturate-150 p-1.5 shadow-2xl shadow-slate-950/80">
                       <DropdownMenuLabel className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.2em] text-white border-b border-white/10 mb-1">
                         WELCOME TO LEDGERLY
                       </DropdownMenuLabel>
@@ -251,7 +251,7 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
             <button
               ref={mobileToggleRef}
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="flex size-9 items-center justify-center rounded-full border border-slate-700/60 bg-[#111b2e] text-white transition-all hover:bg-[#16233b] hover:border-slate-500/80 md:hidden cursor-pointer"
+              className="flex size-9 items-center justify-center rounded-full border border-white/20 bg-white/10 backdrop-blur-md text-white transition-all hover:bg-white/20 md:hidden cursor-pointer"
               title="Mobile Menu Navigation"
             >
               {mobileMenuOpen ? <X className="size-4.5 text-white" /> : <Menu className="size-4.5 text-white" />}

@@ -291,7 +291,7 @@ function Landing() {
   const activeTab = (ATTRIBUTES_TABS.find((t) => t.id === activeTabId) || ATTRIBUTES_TABS[0])!;
 
   return (
-    <div className="min-h-screen bg-[#f8faf9] text-[#0f3830] font-sans antialiased overflow-x-hidden">
+    <div className="min-h-screen bg-[#f8faf9] text-[#0f3830] font-sans antialiased overflow-x-clip">
       <Navbar />
 
       {/* ─── HERO SECTION WITH SIMPLE TYPOGRAPHY ────────────────────────────── */}
@@ -346,30 +346,24 @@ function Landing() {
 
             {/* Bottom Controls & Action Buttons Block */}
             <div className="space-y-3 sm:space-y-4 pt-2 sm:pt-4 lg:pt-0 mt-1 sm:mt-2 lg:mt-3">
-              {/* Metrics Row - Kept down below */}
-              <div className="grid grid-cols-3 gap-2 sm:gap-4 lg:gap-5 max-w-[340px] sm:max-w-md lg:max-w-xl">
-                <div className="bg-white/95 lg:bg-[#e2f4ee]/85 backdrop-blur-md border border-[#00846B]/30 lg:border-[#00846B]/40 rounded-none p-3 lg:p-4 text-center sm:text-left shadow-xs lg:shadow-sm transition-all">
-                  <div className="flex items-center justify-center sm:justify-start gap-1.5 text-xs sm:text-base lg:text-lg font-black text-[#0f3830]">
-                    <BarChart3 className="size-4 lg:size-5 shrink-0 text-[#00846B]" />
-                    <span>6 months</span>
-                  </div>
-                  <div className="text-[10px] lg:text-xs font-bold text-[#005944] uppercase tracking-wide mt-0.5 lg:mt-1">TREND HISTORY</div>
+              {/* Metrics Row - Modern Floating Glass Pill Badges */}
+              <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 sm:gap-3 max-w-[360px] sm:max-w-md lg:max-w-xl py-1">
+                <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full bg-white/90 lg:bg-[#e2f4ee]/70 border border-[#00846B]/30 hover:border-[#00846B] shadow-xs transition-all">
+                  <BarChart3 className="size-3.5 sm:size-4 shrink-0 text-[#00846B]" />
+                  <span className="text-xs sm:text-sm font-black text-[#0f3830] whitespace-nowrap">6 months</span>
+                  <span className="text-[9px] sm:text-[10px] font-bold text-[#005944] uppercase tracking-wider whitespace-nowrap">TREND HISTORY</span>
                 </div>
 
-                <div className="bg-white/95 lg:bg-[#e2f4ee]/85 backdrop-blur-md border border-[#00846B]/30 lg:border-[#00846B]/40 rounded-none p-3 lg:p-4 text-center sm:text-left shadow-xs lg:shadow-sm transition-all">
-                  <div className="flex items-center justify-center sm:justify-start gap-1.5 text-xs sm:text-base lg:text-lg font-black text-[#0f3830]">
-                    <Sparkles className="size-4 lg:size-5 shrink-0 text-[#00846B]" />
-                    <span>1 click</span>
-                  </div>
-                  <div className="text-[10px] lg:text-xs font-bold text-[#005944] uppercase tracking-wide mt-0.5 lg:mt-1">AI REVIEWS</div>
+                <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full bg-white/90 lg:bg-[#e2f4ee]/70 border border-[#00846B]/30 hover:border-[#00846B] shadow-xs transition-all">
+                  <Sparkles className="size-3.5 sm:size-4 shrink-0 text-[#00846B]" />
+                  <span className="text-xs sm:text-sm font-black text-[#0f3830] whitespace-nowrap">1 click</span>
+                  <span className="text-[9px] sm:text-[10px] font-bold text-[#005944] uppercase tracking-wider whitespace-nowrap">AI REVIEWS</span>
                 </div>
 
-                <div className="bg-white/95 lg:bg-[#e2f4ee]/85 backdrop-blur-md border border-[#00846B]/30 lg:border-[#00846B]/40 rounded-none p-3 lg:p-4 text-center sm:text-left shadow-xs lg:shadow-sm transition-all">
-                  <div className="flex items-center justify-center sm:justify-start gap-1.5 text-xs sm:text-base lg:text-lg font-black text-[#0f3830]">
-                    <FileSpreadsheet className="size-4 lg:size-5 shrink-0 text-[#00846B]" />
-                    <span>0 dupes</span>
-                  </div>
-                  <div className="text-[10px] lg:text-xs font-bold text-[#005944] uppercase tracking-wide mt-0.5 lg:mt-1">CSV IMPORTS</div>
+                <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full bg-white/90 lg:bg-[#e2f4ee]/70 border border-[#00846B]/30 hover:border-[#00846B] shadow-xs transition-all">
+                  <FileSpreadsheet className="size-3.5 sm:size-4 shrink-0 text-[#00846B]" />
+                  <span className="text-xs sm:text-sm font-black text-[#0f3830] whitespace-nowrap">0 dupes</span>
+                  <span className="text-[9px] sm:text-[10px] font-bold text-[#005944] uppercase tracking-wider whitespace-nowrap">CSV IMPORTS</span>
                 </div>
               </div>
 
