@@ -7,12 +7,26 @@ export function useTheme() {
     if (typeof window !== "undefined") {
       const stored = localStorage.getItem("theme") as Theme;
       if (stored) return stored;
+      return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
     }
-    return "light";
+    return "dark";
   });
 
   useEffect(() => {
     applyTheme(theme);
+
+    if (typeof window === "undefined") return;
+    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+
+    const handleChange = () => {
+      const stored = localStorage.getItem("theme");
+      if (!stored || stored === "system") {
+        applyTheme("system");
+      }
+    };
+
+    mediaQuery.addEventListener("change", handleChange);
+    return () => mediaQuery.removeEventListener("change", handleChange);
   }, [theme]);
 
   const setTheme = (newTheme: Theme) => {
@@ -25,7 +39,8 @@ export function useTheme() {
 
   const toggleTheme = () => {
     const isDark = document.documentElement.classList.contains("dark");
-    setTheme(isDark ? "light" : "dark");
+    const nextTheme = isDark ? "light" : "dark";
+    setTheme(nextTheme);
   };
 
   return { theme, setTheme, toggleTheme };
@@ -34,9 +49,12 @@ export function useTheme() {
 export function applyTheme(theme: Theme) {
   if (typeof window === "undefined") return;
   const root = document.documentElement;
+  const stored = localStorage.getItem("theme");
+  const currentTheme = theme || (stored as Theme) || "system";
+
   const isDark =
-    theme === "dark" ||
-    (theme === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    currentTheme === "dark" ||
+    (currentTheme === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
 
   if (isDark) {
     root.classList.add("dark");

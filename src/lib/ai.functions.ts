@@ -7,7 +7,7 @@ import { addMonthsToMonth, monthEnd, monthLabel, monthStart } from "@/lib/dates"
 
 const monthArg = z.object({ month: z.string().regex(/^\d{4}-\d{2}-\d{2}$/) });
 
-const MODEL = "gemini-3.5-flash";
+const MODEL = "gemini-3.6-flash";
 
 export const getSummaries = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
@@ -83,28 +83,80 @@ export const generateMonthlySummary = createServerFn({ method: "POST" })
       spent: thisMonth.byCategory[catName.get(b.category_id) ?? ""] ?? 0,
     }));
 
-    const { text } = await generateText({
-      model: google(MODEL),
-      system:
-        "You are a careful personal-finance coach. Write in plain, warm English for a non-accountant. " +
-        "Use short markdown sections and bullet points. Never invent numbers that are not in the data. " +
-        "Always end with a section '## What to do next' containing exactly 3 concrete, specific actions.",
-      prompt: [
-        `Currency: ${currency}`,
-        `Month reviewed: ${monthLabel(month)}`,
-        `This month: ${JSON.stringify(thisMonth)}`,
-        `Previous month (${monthLabel(prev)}): ${JSON.stringify(lastMonth)}`,
-        `Budgets for this month: ${JSON.stringify(budgetLines)}`,
-        "",
-        "Write the review with these sections: '## The headline', '## Where the money went', " +
-          "'## Compared with last month', '## Budgets', '## What to do next'.",
-      ].join("\n"),
-    });
+    const systemPrompt =
+      "You are a careful personal-finance coach. Write in plain, warm English for a non-accountant. " +
+      "Use short markdown sections and bullet points. Never invent numbers that are not in the data. " +
+      "Always end with a section '## What to do next' containing exactly 3 concrete, specific actions.";
+
+    const promptStr = [
+      `Currency: ${currency}`,
+      `Month reviewed: ${monthLabel(month)}`,
+      `This month: ${JSON.stringify(thisMonth)}`,
+      `Previous month (${monthLabel(prev)}): ${JSON.stringify(lastMonth)}`,
+      `Budgets for this month: ${JSON.stringify(budgetLines)}`,
+      "",
+      "Write the review with these sections: '## The headline', '## Where the money went', " +
+        "'## Compared with last month', '## Budgets', '## What to do next'.",
+    ].join("\n");
+
+    let text = "";
+    let usedModel = MODEL;
+
+    // Primary attempt using google(MODEL)
+    try {
+      const res = await generateText({
+        model: google(MODEL),
+        system: systemPrompt,
+        prompt: promptStr,
+      });
+      text = res.text;
+    } catch {
+      // Fallback loop trying valid endpoint models
+      const fallbacks = ["gemini-2.0-flash", "gemini-1.5-flash", "gemini-1.5-pro"];
+      for (const fbModel of fallbacks) {
+        try {
+          const resp = await fetch(
+            `https://generativelanguage.googleapis.com/v1beta/models/${fbModel}:generateContent?key=${apiKey}`,
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                contents: [
+                  {
+                    role: "user",
+                    parts: [{ text: `${systemPrompt}\n\n${promptStr}` }],
+                  },
+                ],
+              }),
+            },
+          );
+          if (resp.ok) {
+            const json = await resp.json();
+            const candidateText = json.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (candidateText) {
+              text = candidateText;
+              usedModel = fbModel;
+              break;
+            }
+          }
+        } catch {}
+      }
+    }
+
+    if (!text) {
+      throw new Error("Could not generate summary using Gemini AI API.");
+    }
 
     const { error } = await context.supabase
       .from("ai_summaries")
       .upsert(
-        { user_id: context.userId, month, content: text, model: MODEL },
+        {
+          user_id: context.userId,
+          month,
+          content: text,
+          model: usedModel,
+          created_at: new Date().toISOString(),
+        },
         { onConflict: "user_id,month" },
       );
     if (error) throw new Error(error.message);

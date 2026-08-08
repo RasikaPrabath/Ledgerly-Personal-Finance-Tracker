@@ -189,16 +189,6 @@ function DashboardPage() {
         <>
           <MonthPicker value={month} onChange={setMonth} />
           <Button
-            variant="outline"
-            size="icon"
-            onClick={toggleTheme}
-            className="rounded-xl border border-border/60 hover:bg-accent/40 cursor-pointer shrink-0"
-            title="Toggle Dark/Light Mode"
-          >
-            <Sun className="size-4 text-amber-400 hidden dark:block" />
-            <Moon className="size-4 text-primary block dark:hidden" />
-          </Button>
-          <Button
             onClick={() => setDialogOpen(true)}
             className="hover:scale-[1.02] active:scale-[0.98] transition-all font-bold gap-1.5"
           >

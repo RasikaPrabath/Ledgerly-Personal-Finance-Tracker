@@ -70,42 +70,42 @@
   --card-foreground: #0e332c;
   --popover: #ffffff;
   --popover-foreground: #0e332c;
-  
+
   /* Credit Karma / Mint Teal Accent */
   --primary: #00846b;
   --primary-hover: #00705a;
   --primary-foreground: #ffffff;
-  
+
   --secondary: #e6f7f2;
   --secondary-foreground: #004d3d;
-  
+
   --muted: #edf7f4;
   --muted-foreground: #526b64;
-  
+
   --accent: #d8f3ec;
   --accent-foreground: #004d3d;
-  
+
   /* Mint Pop Accent */
   --mint-pop: #00d09c;
   --deep-purple: #2d1e54;
-  
+
   --destructive: #dc2626;
   --destructive-foreground: #ffffff;
   --positive: #059669;
   --positive-foreground: #ffffff;
   --warning: #d97706;
   --warning-foreground: #ffffff;
-  
+
   --border: #d2e9e2;
   --input: #e2f2ed;
   --ring: #00846b;
-  
+
   --chart-1: #00846b;
   --chart-2: #00d09c;
   --chart-3: #2d1e54;
   --chart-4: #0284c7;
   --chart-5: #059669;
-  
+
   --sidebar: #ffffff;
   --sidebar-foreground: #0e332c;
   --sidebar-primary: #00846b;
@@ -136,25 +136,25 @@
 }
 
 .dark {
-  --background: #020b08;
-  --foreground: #e6f4f0;
-  --surface: #051410;
-  --card: #071914;
-  --card-foreground: #e6f4f0;
-  --popover: #071914;
-  --popover-foreground: #e6f4f0;
+  --background: #080c0a;
+  --foreground: #f0f6f4;
+  --surface: #0c120f;
+  --card: #0e1411;
+  --card-foreground: #f0f6f4;
+  --popover: #0e1411;
+  --popover-foreground: #f0f6f4;
 
   --primary: #00a887;
   --primary-hover: #00d09c;
   --primary-foreground: #ffffff;
 
-  --secondary: #0c2620;
+  --secondary: #121c18;
   --secondary-foreground: #8ef7da;
 
-  --muted: #0a211b;
-  --muted-foreground: #7d9e95;
+  --muted: #101815;
+  --muted-foreground: #8aa098;
 
-  --accent: #0f3027;
+  --accent: #15221d;
   --accent-foreground: #8ef7da;
 
   --mint-pop: #00d09c;
@@ -167,8 +167,8 @@
   --warning: #f59e0b;
   --warning-foreground: #ffffff;
 
-  --border: #0e2e25;
-  --input: #12382d;
+  --border: #1a2420;
+  --input: #1d2a25;
   --ring: #00a887;
 
   --chart-1: #00d09c;
@@ -177,34 +177,34 @@
   --chart-4: #38bdf8;
   --chart-5: #34d399;
 
-  --sidebar: #04120e;
-  --sidebar-foreground: #e6f4f0;
+  --sidebar: #060a08;
+  --sidebar-foreground: #f0f6f4;
   --sidebar-primary: #00a887;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #0c2620;
+  --sidebar-accent: #121c18;
   --sidebar-accent-foreground: #8ef7da;
-  --sidebar-border: #0e2e25;
+  --sidebar-border: #1a2420;
   --sidebar-ring: #00a887;
 
   /* Gradient & Glow Overlay Variables for Dark Mode */
-  --bg-gradient-1: #04100d;
-  --bg-gradient-2: #020b08;
-  --bg-gradient-3: #010705;
-  --bg-glow-1: rgba(0, 208, 156, 0.10);
-  --bg-glow-2: rgba(0, 168, 135, 0.12);
-  --bg-glow-3: rgba(157, 142, 196, 0.08);
+  --bg-gradient-1: #0c120f;
+  --bg-gradient-2: #080c0a;
+  --bg-gradient-3: #040705;
+  --bg-glow-1: rgba(0, 208, 156, 0.06);
+  --bg-glow-2: rgba(0, 168, 135, 0.08);
+  --bg-glow-3: rgba(157, 142, 196, 0.05);
 
-  /* Glassmorphism iOS Tokens for Dark Mode */
-  --glass-bg-gradient: linear-gradient(135deg, rgba(12, 36, 29, 0.82) 0%, rgba(6, 20, 16, 0.90) 100%);
-  --glass-border-color: rgba(0, 208, 156, 0.24);
-  --glass-card-shadow: 0 14px 40px -10px rgba(0, 0, 0, 0.7), inset 0 1px 1px 0 rgba(255, 255, 255, 0.14);
+  /* Glassmorphism Tokens for Dark Mode */
+  --glass-bg-gradient: linear-gradient(135deg, rgba(14, 20, 17, 0.95) 0%, rgba(8, 12, 10, 0.98) 100%);
+  --glass-border-color: rgba(255, 255, 255, 0.10);
+  --glass-card-shadow: 0 14px 40px -10px rgba(0, 0, 0, 0.8), inset 0 1px 1px 0 rgba(255, 255, 255, 0.08);
 
-  --glass-hover-border-color: rgba(0, 208, 156, 0.55);
-  --glass-hover-shadow: 0 24px 50px -10px rgba(0, 0, 0, 0.85), 0 0 25px rgba(0, 208, 156, 0.20), inset 0 1px 2px 0 rgba(255, 255, 255, 0.25);
+  --glass-hover-border-color: rgba(0, 208, 156, 0.45);
+  --glass-hover-shadow: 0 24px 50px -10px rgba(0, 0, 0, 0.9), inset 0 1px 2px 0 rgba(255, 255, 255, 0.15);
 
-  --glass-nav-bg-start: rgba(2, 11, 8, 0.98);
-  --glass-nav-bg-end: rgba(2, 11, 8, 0.95);
-  --glass-nav-border: rgba(14, 46, 37, 0.8);
+  --glass-nav-bg-start: rgba(8, 12, 10, 0.98);
+  --glass-nav-bg-end: rgba(8, 12, 10, 0.95);
+  --glass-nav-border: rgba(26, 36, 32, 0.8);
 }
 
 @layer base {
@@ -212,7 +212,8 @@
     border-color: var(--color-border);
   }
 
-  html, body {
+  html,
+  body {
     font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     background-color: var(--color-background);
     color: var(--color-foreground);
@@ -221,13 +222,24 @@
     text-rendering: optimizeLegibility;
   }
 
-  h1, h2, h3, h4, h5, h6 {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     font-family: 'Plus Jakarta Sans', sans-serif;
     letter-spacing: -0.03em;
     font-weight: 800;
     color: #005944;
   }
-  .dark h1, .dark h2, .dark h3, .dark h4, .dark h5, .dark h6 {
+
+  .dark h1,
+  .dark h2,
+  .dark h3,
+  .dark h4,
+  .dark h5,
+  .dark h6 {
     color: #e6f4f0;
   }
 
@@ -235,6 +247,7 @@
     color: #2e4742;
     line-height: 1.65;
   }
+
   .dark p {
     color: #9ebdb5;
   }
@@ -246,29 +259,25 @@
 }
 
 @utility glass-card {
-  background: var(--glass-bg-gradient);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border: 1px solid var(--glass-border-color);
-  box-shadow: var(--glass-card-shadow);
+  background: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 20px -2px rgba(0, 89, 68, 0.05), 0 2px 6px -1px rgba(0, 0, 0, 0.03);
   position: relative;
 }
 
 @utility glass-card-hover {
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 
   &:hover {
-    transform: translateY(-3px) scale(1.008);
-    border-color: var(--glass-hover-border-color);
-    box-shadow: var(--glass-hover-shadow);
+    transform: translateY(-2px);
+    border-color: rgba(0, 208, 156, 0.4);
+    box-shadow: 0 12px 30px -4px rgba(0, 89, 68, 0.1), 0 4px 10px -2px rgba(0, 0, 0, 0.05);
   }
 }
 
 @utility glass-nav {
-  background: rgba(255, 255, 255, 0.98);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid #e2f2ed;
+  background: var(--card);
+  border-color: var(--border);
 }
 
 /* Custom slim scrollbar */
@@ -301,6 +310,7 @@
 
 /* Form input prevention of iOS zoom */
 @media screen and (max-width: 768px) {
+
   input[type="text"],
   input[type="password"],
   input[type="email"],

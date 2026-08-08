@@ -135,8 +135,8 @@ function RootShell({ children }: { children: ReactNode }) {
             __html: `
               (function() {
                 try {
-                  var theme = localStorage.getItem('theme') || 'light';
-                  var isDark = theme === 'dark' || (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+                  var stored = localStorage.getItem('theme');
+                  var isDark = stored ? (stored === 'dark') : window.matchMedia('(prefers-color-scheme: dark)').matches;
                   if (isDark) document.documentElement.classList.add('dark');
                   else document.documentElement.classList.remove('dark');
                 } catch (e) {}

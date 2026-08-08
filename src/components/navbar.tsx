@@ -143,10 +143,7 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
   }, [mobileMenuOpen]);
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-[#00140e] transition-all">
-      {/* Ambient Deep Forest Glow Effect */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-2/3 h-full bg-[#00d09c]/10 blur-3xl pointer-events-none" />
-
+    <header className="sticky top-0 z-50 w-full bg-[#080c0a] transition-all">
       <nav className="relative px-4 py-3 sm:px-8">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4">
           <Link to="/" className="flex items-center gap-2 sm:gap-2.5 shrink-0 group">
@@ -202,7 +199,7 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
                       <ChevronDown className="size-3.5 text-white" />
                     </button>
                   </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end" sideOffset={12} className="w-52 rounded-2xl border border-white/20 bg-[#00140e] p-1.5 shadow-2xl shadow-black">
+                  <DropdownMenuContent align="end" sideOffset={12} className="w-52 rounded-2xl border border-white/20 bg-[#080c0a] p-1.5 shadow-2xl shadow-black">
                     <DropdownMenuLabel className="px-3 py-1.5 text-xs font-bold text-white normal-case tracking-normal border-b border-white/10 mb-1">
                       <span className="block max-w-full whitespace-normal break-all leading-relaxed font-bold" title={user.email ?? "Account"}>
                         {user.email ?? "Account"}
@@ -251,7 +248,7 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
                         <UserIcon className="size-4 text-white" />
                       </button>
                     </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end" sideOffset={12} className="w-48 rounded-2xl border border-white/20 bg-[#00140e] p-1.5 shadow-2xl shadow-black">
+                    <DropdownMenuContent align="end" sideOffset={12} className="w-48 rounded-2xl border border-white/20 bg-[#080c0a] p-1.5 shadow-2xl shadow-black">
                       <DropdownMenuLabel className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.2em] text-white border-b border-white/10 mb-1">
                         WELCOME TO LEDGERLY
                       </DropdownMenuLabel>
@@ -291,7 +288,7 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
             />
             <div
               ref={mobileMenuRef}
-              className="absolute right-3 top-[calc(100%+8px)] z-70 w-56 rounded-2xl border border-white/20 bg-[#00140e] p-2 shadow-2xl shadow-black md:hidden"
+              className="absolute right-3 top-[calc(100%+8px)] z-70 w-56 rounded-2xl border border-white/20 bg-[#080c0a] p-2 shadow-2xl shadow-black md:hidden"
             >
               <div className="px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.2em] text-white/70 border-b border-white/10 mb-1">
                 Navigation

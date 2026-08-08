@@ -273,21 +273,21 @@ export function TransactionDialog({
           </div>
         </div>
 
-        <DialogFooter className="flex-col gap-2 pt-2 sm:space-x-0">
+        <DialogFooter className="grid grid-cols-2 gap-3 pt-3 sm:space-x-0">
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() => onOpenChange(false)}
+            className="w-full h-10 border border-border bg-card hover:bg-secondary text-foreground font-bold text-xs sm:text-sm rounded-xl transition-all cursor-pointer shadow-none"
+          >
+            Cancel
+          </Button>
           <Button
             type="submit"
             disabled={mutation.isPending}
-            className="w-full h-11 bg-primary hover:bg-primary/95 text-primary-foreground font-extrabold text-sm rounded-xl shadow-lg shadow-primary/20 hover:scale-[1.01] active:scale-[0.99] transition-all cursor-pointer"
+            className="w-full h-10 bg-primary hover:bg-[var(--primary-hover)] text-primary-foreground font-extrabold text-xs sm:text-sm rounded-xl transition-all cursor-pointer shadow-none border-0"
           >
             {existing ? "Save changes" : "Add transaction"}
-          </Button>
-          <Button
-            type="button"
-            variant="ghost"
-            onClick={() => onOpenChange(false)}
-            className="w-full h-10 border border-border/80 bg-card/60 hover:bg-card/90 text-foreground font-bold text-xs sm:text-sm rounded-xl transition-all cursor-pointer"
-          >
-            Cancel
           </Button>
         </DialogFooter>
         </form>

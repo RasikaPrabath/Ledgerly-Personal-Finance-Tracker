@@ -129,19 +129,14 @@ export function AppShell({
   }
 
   return (
-    <div className="min-h-screen flex flex-col grid-noise bg-background relative overflow-hidden">
-      {/* iOS Glassmorphism Prism Ambient Orbs */}
-      <div className="fixed top-24 left-1/4 size-[480px] bg-emerald-500/10 rounded-full blur-[140px] pointer-events-none z-0 dark:bg-[#00d09c]/12 animate-pulse" />
-      <div className="fixed bottom-20 right-1/4 size-[450px] bg-purple-500/10 rounded-full blur-[140px] pointer-events-none z-0 dark:bg-[#9d8ec4]/10" />
-      <div className="fixed top-1/2 right-10 size-[320px] bg-cyan-500/10 rounded-full blur-[120px] pointer-events-none z-0 dark:bg-[#00e5ff]/10" />
-
+    <div className="min-h-screen flex flex-col grid-noise bg-background">
       <Navbar isApp />
 
       <div className="flex-1 flex relative">
-        {/* Desktop Floating Sidebar */}
+        {/* Desktop Sidebar */}
         <aside
           className={cn(
-            "hidden lg:flex fixed top-[88px] bottom-4 left-4 z-40 w-64 flex-col rounded-2xl border border-border/40 bg-sidebar/55 backdrop-blur-xl p-4 shadow-xl transition-all",
+            "hidden lg:flex fixed top-[88px] bottom-4 left-4 z-40 w-64 flex-col rounded-3xl border border-border/40 bg-card p-4 shadow-xl transition-all",
           )}
           style={{ height: "calc(100vh - 110px)" }}
         >
@@ -242,7 +237,7 @@ export function AppShell({
       </div>
 
       {/* Mobile Bottom Tab Bar */}
-      <nav className="fixed bottom-0 left-0 right-0 z-50 h-16 glass-nav flex items-center justify-around px-1 pb-safe-bottom lg:hidden shadow-[0_-8px_24px_rgba(0,0,0,0.3)] border-t border-border/50">
+      <nav className="fixed bottom-0 left-0 right-0 z-50 h-16 bg-card border-t border-border flex items-center justify-around px-1 pb-safe-bottom lg:hidden shadow-2xl">
         {MOBILE_NAV.map((item) => (
           <Link
             key={item.to}

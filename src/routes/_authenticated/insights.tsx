@@ -118,7 +118,7 @@ function InsightsPage() {
             <article key={s.id} className="rounded-2xl border border-border bg-card p-6">
               <header className="mb-4 flex flex-wrap items-center justify-between gap-2">
                 <h2 className="text-lg font-semibold">{monthLabel(s.month)}</h2>
-                <span className="text-xs text-muted-foreground">
+                <span className="text-xs text-muted-foreground font-medium">
                   generated {new Date(s.created_at).toLocaleDateString()}
                 </span>
               </header>
