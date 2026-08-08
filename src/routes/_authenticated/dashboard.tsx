@@ -104,7 +104,7 @@ function DashboardPage() {
   const { data: profile } = useQuery(profileQuery());
   const { data, isPending, isError, refetch } = useQuery(dashboardQuery(month));
   const currency = profile?.currency ?? "LKR";
-  const { theme, toggleTheme } = useTheme();
+  const { theme, toggleTheme } = useTheme(profile?.id);
 
   useEffect(() => {
     materialize({})

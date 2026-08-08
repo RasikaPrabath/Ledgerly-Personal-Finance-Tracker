@@ -82,7 +82,7 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const mobileMenuRef = useRef<HTMLDivElement | null>(null);
   const mobileToggleRef = useRef<HTMLButtonElement | null>(null);
-  const { toggleTheme } = useTheme();
+  const { toggleTheme } = useTheme(user?.id);
 
   useEffect(() => {
     const updateAvatar = (userVal: User | null) => {
