@@ -277,14 +277,14 @@ function TransactionsPage() {
           />
         </div>
 
-        {/* View Mode Toggle Switcher */}
-        <div className="flex items-center gap-1 bg-secondary/80 p-1 rounded-lg border border-border/50 w-full sm:w-auto">
+        {/* View Mode Toggle Switcher - Modern Pill Tabs */}
+        <div className="flex items-center gap-1.5 bg-secondary/60 dark:bg-card/80 p-1 rounded-full border border-border/60 w-full sm:w-auto">
           <button
             type="button"
             onClick={() => setViewMode("daily")}
-            className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-extrabold transition-all cursor-pointer ${viewMode === "daily"
-              ? "bg-secondary text-foreground shadow-sm"
-              : "text-muted-foreground hover:text-foreground"
+            className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-4 py-1.5 rounded-full text-xs transition-all duration-200 cursor-pointer ${viewMode === "daily"
+              ? "bg-[#0a4a35] text-white dark:bg-[#00d09c] dark:text-slate-950 font-extrabold shadow-md scale-[1.02]"
+              : "text-muted-foreground hover:text-foreground font-semibold hover:bg-black/5 dark:hover:bg-white/5"
               }`}
           >
             <CalendarDays className="size-3.5" /> Daily Grouped
@@ -292,9 +292,9 @@ function TransactionsPage() {
           <button
             type="button"
             onClick={() => setViewMode("table")}
-            className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-extrabold transition-all cursor-pointer ${viewMode === "table"
-              ? "bg-secondary text-foreground shadow-sm"
-              : "text-muted-foreground hover:text-foreground"
+            className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-4 py-1.5 rounded-full text-xs transition-all duration-200 cursor-pointer ${viewMode === "table"
+              ? "bg-[#0a4a35] text-white dark:bg-[#00d09c] dark:text-slate-950 font-extrabold shadow-md scale-[1.02]"
+              : "text-muted-foreground hover:text-foreground font-semibold hover:bg-black/5 dark:hover:bg-white/5"
               }`}
           >
             <LayoutList className="size-3.5" /> Table List
