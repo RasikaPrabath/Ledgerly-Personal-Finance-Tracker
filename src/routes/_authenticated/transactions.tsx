@@ -116,6 +116,7 @@ function TransactionsPage() {
   });
 
   const catName = new Map(categories.map((c) => [c.id, c.name]));
+  const catColor = new Map(categories.map((c) => [c.id, c.color]));
   const totalPages = data ? Math.max(1, Math.ceil(data.total / data.pageSize)) : 1;
 
   const handleGeneratePdfForMonth = async (targetMonth: string) => {
@@ -314,6 +315,13 @@ function TransactionsPage() {
             {viewMode === "daily" ? (
               /* Daily Grouped View */
               <div className="space-y-4">
+                {/* Desktop Column Header */}
+                <div className="hidden md:flex items-center justify-between px-5 py-2.5 bg-secondary/30 rounded-xl border border-border/20 text-xs font-extrabold uppercase tracking-wider text-muted-foreground/80">
+                  <div className="w-2/5 pl-1">Transaction</div>
+                  <div className="w-1/5 text-center">Category & Source</div>
+                  <div className="w-2/5 text-right pr-20">Amount</div>
+                </div>
+
                 {groupedByDay.map((group) => {
                   const netDay = group.income - group.expense;
                   const isToday = group.date === todayStr;
@@ -359,17 +367,32 @@ function TransactionsPage() {
                             key={t.id}
                             className="flex items-center justify-between gap-3 px-3.5 sm:px-5 py-3 hover:bg-white/5 transition-colors"
                           >
-                            <div className="min-w-0 flex-1">
+                            <div className="min-w-0 flex-1 md:w-2/5">
                               <p className="truncate text-sm font-bold text-foreground">
                                 {t.note || (t.category_id ? catName.get(t.category_id) : "Transaction")}
                               </p>
-                              <p className="text-xs text-muted-foreground mt-0.5 font-medium flex items-center gap-1.5 flex-wrap">
+                              <p className="text-xs text-muted-foreground mt-0.5 font-medium flex items-center gap-1.5 flex-wrap md:hidden">
                                 <span>{t.category_id ? catName.get(t.category_id) : "Uncategorised"}</span>
                                 <span className="opacity-40">•</span>
                                 <span className="capitalize">{t.source}</span>
                               </p>
                             </div>
-                            <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+
+                            {/* Middle section for desktop to fill empty space */}
+                            <div className="hidden md:flex items-center justify-center gap-3.5 md:w-1/5 px-2">
+                              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-secondary/40 dark:bg-[#152e25]/30 border border-border/20 shadow-xs">
+                                <span 
+                                  className="size-2 rounded-full shrink-0" 
+                                  style={{ backgroundColor: (t.category_id ? catColor.get(t.category_id) : undefined) || '#94a3b8' }} 
+                                />
+                                <span className="text-foreground/90 font-bold">{t.category_id ? catName.get(t.category_id) : "Uncategorised"}</span>
+                              </div>
+                              <span className="inline-flex items-center px-2.5 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-widest bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 shadow-2xs">
+                                {t.source}
+                              </span>
+                            </div>
+
+                            <div className="flex items-center gap-2 sm:gap-3 md:w-2/5 justify-end shrink-0">
                               <span
                                 className={`tabular text-sm sm:text-base font-extrabold whitespace-nowrap ${t.type === "income" ? "text-primary" : "text-destructive"
                                   }`}
