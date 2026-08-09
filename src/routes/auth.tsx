@@ -314,7 +314,7 @@ function AuthPage() {
                             }}
                             placeholder="Nimal Perera"
                             maxLength={60}
-                            className={`pl-10 h-10.5 sm:h-11 bg-[#f8faf9] border-0 shadow-none focus-visible:ring-0 focus-visible:ring-offset-0 text-[#0f3830] font-semibold text-xs sm:text-sm placeholder:text-gray-400 rounded-xl md:rounded-none transition-all ${fieldErrors["name"] ? "ring-1 ring-red-500" : ""
+                            className={`pl-10 h-10.5 sm:h-11 bg-[#f8faf9] border-0 shadow-none focus-visible:ring-0 focus-visible:ring-offset-0 text-[#0f3830] font-semibold text-base sm:text-sm placeholder:text-gray-400 rounded-xl md:rounded-none transition-all ${fieldErrors["name"] ? "ring-1 ring-red-500" : ""
                               }`}
                           />
                         </div>
@@ -342,7 +342,7 @@ function AuthPage() {
                           placeholder="you@example.com"
                           maxLength={255}
                           required
-                          className={`pl-10 h-10.5 sm:h-11 bg-[#f8faf9] border-0 shadow-none focus-visible:ring-0 focus-visible:ring-offset-0 text-[#0f3830] font-semibold text-xs sm:text-sm placeholder:text-gray-400 rounded-xl md:rounded-none transition-all ${fieldErrors["email"] ? "ring-1 ring-red-500" : ""
+                          className={`pl-10 h-10.5 sm:h-11 bg-[#f8faf9] border-0 shadow-none focus-visible:ring-0 focus-visible:ring-offset-0 text-[#0f3830] font-semibold text-base sm:text-sm placeholder:text-gray-400 rounded-xl md:rounded-none transition-all ${fieldErrors["email"] ? "ring-1 ring-red-500" : ""
                             }`}
                         />
                       </div>
@@ -376,7 +376,7 @@ function AuthPage() {
                           placeholder="••••••••"
                           maxLength={72}
                           required
-                          className={`pl-10 h-10.5 sm:h-11 bg-[#f8faf9] border-0 shadow-none focus-visible:ring-0 focus-visible:ring-offset-0 text-[#0f3830] font-semibold text-xs sm:text-sm placeholder:text-gray-400 rounded-xl md:rounded-none transition-all ${fieldErrors["password"] ? "ring-1 ring-red-500" : ""
+                          className={`pl-10 h-10.5 sm:h-11 bg-[#f8faf9] border-0 shadow-none focus-visible:ring-0 focus-visible:ring-offset-0 text-[#0f3830] font-semibold text-base sm:text-sm placeholder:text-gray-400 rounded-xl md:rounded-none transition-all ${fieldErrors["password"] ? "ring-1 ring-red-500" : ""
                             }`}
                         />
                       </div>

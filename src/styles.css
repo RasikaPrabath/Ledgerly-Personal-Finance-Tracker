@@ -310,19 +310,7 @@
 
 /* Form input prevention of iOS zoom */
 @media screen and (max-width: 768px) {
-
-  input[type="text"],
-  input[type="password"],
-  input[type="email"],
-  input[type="number"],
-  input[type="tel"],
-  input[type="url"],
-  input[type="search"],
-  input[type="date"],
-  input[type="datetime-local"],
-  input[type="month"],
-  input[type="time"],
-  input[type="week"],
+  input,
   select,
   textarea {
     font-size: 16px !important;
