@@ -201,7 +201,7 @@ function TransactionsPage() {
               setPdfMonth(month);
               setPdfDialogOpen(true);
             }}
-            className="hover:scale-[1.02] active:scale-[0.98] transition-all font-bold gap-1.5 border-primary/40 text-primary hover:bg-primary/10"
+            className="hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-white dark:bg-white/5 backdrop-blur-md border border-gray-200 dark:border-white/20 text-gray-700 dark:text-foreground hover:bg-gray-50 dark:hover:bg-white/10 hover:border-emerald-500 dark:hover:border-emerald-400/60 hover:text-emerald-700 dark:hover:text-emerald-300 shadow-none"
           >
             <FileText className="size-4" /> PDF Report
           </Button>
@@ -210,7 +210,7 @@ function TransactionsPage() {
               setEditing(null);
               setDialogOpen(true);
             }}
-            className="hover:scale-[1.02] active:scale-[0.98] transition-all font-bold gap-1.5"
+            className="hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-emerald-500/20 dark:bg-emerald-400/15 backdrop-blur-md border border-emerald-500/60 text-emerald-800 dark:text-emerald-300 hover:bg-emerald-500/35 dark:hover:bg-emerald-400/25 hover:border-emerald-600 dark:hover:border-emerald-400/70 shadow-none"
           >
             <Plus className="size-4" /> Add
           </Button>
@@ -612,7 +612,7 @@ function TransactionsPage() {
                 }
               }}
               disabled={removeMutation.isPending}
-              className="w-full font-bold rounded-xl bg-red-600 text-white hover:bg-red-700 text-xs sm:text-sm h-10 gap-2 cursor-pointer shadow-none"
+              className="w-full font-bold rounded-xl bg-red-700 text-white hover:bg-red-800 text-xs sm:text-sm h-10 gap-2 cursor-pointer shadow-none border-0 outline-none focus-visible:ring-0 focus-visible:ring-offset-0"
             >
               {removeMutation.isPending ? "Deleting…" : "Delete"}
             </AlertDialogAction>

@@ -167,7 +167,11 @@ function BudgetsPage() {
               <p className="text-xs font-semibold text-destructive mt-1">{fieldErrors["limit_amount"]}</p>
             )}
           </div>
-          <Button onClick={() => saveMutation.mutate()} disabled={saveMutation.isPending} className="sm:mt-8">
+          <Button
+            onClick={() => saveMutation.mutate()}
+            disabled={saveMutation.isPending}
+            className="sm:mt-8 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-emerald-500/20 dark:bg-emerald-400/15 backdrop-blur-md border border-emerald-500/60 text-emerald-800 dark:text-emerald-300 hover:bg-emerald-500/35 dark:hover:bg-emerald-400/25 hover:border-emerald-600 dark:hover:border-emerald-400/70 shadow-none"
+          >
             Save budget
           </Button>
         </div>
@@ -260,7 +264,7 @@ function BudgetsPage() {
                 }
               }}
               disabled={removeMutation.isPending}
-              className="w-full font-bold rounded-xl bg-red-600 text-white hover:bg-red-700 text-xs sm:text-sm h-10 gap-2 cursor-pointer shadow-none"
+              className="w-full font-bold rounded-xl bg-red-700 text-white hover:bg-red-800 text-xs sm:text-sm h-10 gap-2 cursor-pointer shadow-none border-0 outline-none focus-visible:ring-0 focus-visible:ring-offset-0"
             >
               {removeMutation.isPending ? "Deleting…" : "Delete"}
             </AlertDialogAction>

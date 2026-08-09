@@ -279,14 +279,14 @@ export function TransactionDialog({
               type="button"
               variant="outline"
               onClick={() => onOpenChange(false)}
-              className="w-full h-8 sm:h-10 border border-border bg-card hover:bg-secondary text-foreground font-bold text-xs sm:text-sm rounded-lg transition-all cursor-pointer shadow-none"
+              className="w-full h-8 sm:h-10 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-white dark:bg-white/5 backdrop-blur-md border border-gray-200 dark:border-white/20 text-gray-700 dark:text-foreground hover:bg-gray-50 dark:hover:bg-white/10 hover:border-emerald-500 dark:hover:border-emerald-400/60 hover:text-emerald-700 dark:hover:text-emerald-300 shadow-none rounded-lg text-xs sm:text-sm cursor-pointer"
             >
               Cancel
             </Button>
             <Button
               type="submit"
               disabled={mutation.isPending}
-              className="w-full h-8 sm:h-10 bg-primary hover:bg-[var(--primary-hover)] text-primary-foreground font-extrabold text-xs sm:text-sm rounded-lg transition-all cursor-pointer shadow-none border-0"
+              className="w-full h-8 sm:h-10 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-emerald-500/20 dark:bg-emerald-400/15 backdrop-blur-md border border-emerald-500/60 text-emerald-800 dark:text-emerald-300 hover:bg-emerald-500/35 dark:hover:bg-emerald-400/25 hover:border-emerald-600 dark:hover:border-emerald-400/70 shadow-none rounded-lg text-xs sm:text-sm cursor-pointer"
             >
               {existing ? "Save changes" : "Add transaction"}
             </Button>
