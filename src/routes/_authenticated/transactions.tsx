@@ -542,35 +542,41 @@ function TransactionsPage() {
       <TransactionDialog open={dialogOpen} onOpenChange={setDialogOpen} existing={editing} />
 
       <Dialog open={pdfDialogOpen} onOpenChange={setPdfDialogOpen}>
-        <DialogContent className="sm:max-w-md">
-          <DialogHeader>
-            <DialogTitle className="flex items-center gap-2 font-extrabold text-foreground">
+        <DialogContent className="w-[90vw] max-w-[350px] sm:w-full sm:max-w-md p-3.5 sm:p-6 gap-2.5 sm:gap-4 max-h-[92vh] overflow-y-auto mx-auto">
+          <DialogHeader className="space-y-0.5 text-left">
+            <DialogTitle className="text-base sm:text-xl font-extrabold tracking-tight text-foreground flex items-center gap-2">
               <FileText className="size-5 text-primary" /> Generate PDF Statement
             </DialogTitle>
-            <DialogDescription className="text-xs font-medium text-muted-foreground">
+            <DialogDescription className="text-[11px] sm:text-sm text-muted-foreground font-medium">
               Select any month below to generate and download a branded PDF financial statement with category breakdown.
             </DialogDescription>
           </DialogHeader>
 
-          <div className="space-y-3 py-3">
+          <div className="space-y-3 py-1">
             <div className="space-y-2">
-              <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+              <Label className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-muted-foreground">
                 Select Month
               </Label>
               <MonthPicker value={pdfMonth} onChange={setPdfMonth} months={24} />
             </div>
           </div>
 
-          <DialogFooter className="gap-2 sm:gap-0">
-            <Button variant="outline" onClick={() => setPdfDialogOpen(false)}>
+          <DialogFooter className="flex flex-row items-center gap-2 pt-2 sm:pt-3 sm:space-x-0">
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => setPdfDialogOpen(false)}
+              className="w-1/3 min-w-[75px] h-9 sm:h-10 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1 bg-white dark:bg-white/5 backdrop-blur-md border border-gray-200 dark:border-white/20 text-gray-700 dark:text-foreground hover:bg-gray-50 dark:hover:bg-white/10 hover:border-emerald-500 dark:hover:border-emerald-400/60 hover:text-emerald-700 dark:hover:text-emerald-300 shadow-none rounded-lg text-xs sm:text-sm cursor-pointer shrink-0"
+            >
               Cancel
             </Button>
             <Button
+              type="button"
               onClick={() => handleGeneratePdfForMonth(pdfMonth)}
               disabled={isGeneratingPdf}
-              className="font-bold gap-2"
+              className="w-2/3 flex-1 h-9 sm:h-10 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-emerald-500/20 dark:bg-emerald-400/15 backdrop-blur-md border border-emerald-500/60 text-emerald-800 dark:text-emerald-300 hover:bg-emerald-500/35 dark:hover:bg-emerald-400/25 hover:border-emerald-600 dark:hover:border-emerald-400/70 shadow-none rounded-lg text-[11px] sm:text-xs cursor-pointer px-2 sm:px-3"
             >
-              <Download className="size-4" /> Download PDF Statement
+              <Download className="size-3.5 sm:size-4 shrink-0" /> Download PDF Statement
             </Button>
           </DialogFooter>
         </DialogContent>
