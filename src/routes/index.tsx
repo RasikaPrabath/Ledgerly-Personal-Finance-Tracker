@@ -365,17 +365,31 @@ function Landing() {
                   <span className="text-xs sm:text-sm font-black text-[#0f3830] whitespace-nowrap">0 dupes</span>
                   <span className="text-[9px] sm:text-[10px] font-bold text-[#0a4a35] uppercase tracking-wider whitespace-nowrap">CSV IMPORTS</span>
                 </div>
+
+                <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full bg-white/90 lg:bg-[#e2f4ee]/70 border border-[#0a4a35]/30 hover:border-[#0a4a35] shadow-xs transition-all">
+                  <ShieldCheck className="size-3.5 sm:size-4 shrink-0 text-[#0a4a35]" />
+                  <span className="text-xs sm:text-sm font-black text-[#0f3830] whitespace-nowrap">100% private</span>
+                  <span className="text-[9px] sm:text-[10px] font-bold text-[#0a4a35] uppercase tracking-wider whitespace-nowrap">RLS SECURE</span>
+                </div>
               </div>
 
               {/* Action Buttons */}
-              <div className="flex flex-row flex-nowrap items-center justify-start gap-2.5 sm:gap-4 pt-2 sm:pt-3 lg:pt-2 w-full max-w-full sm:max-w-md">
+              <div className="flex flex-row flex-wrap sm:flex-nowrap items-center justify-start gap-2.5 sm:gap-4 pt-2 sm:pt-3 lg:pt-2 w-full max-w-full sm:max-w-md">
                 {user ? (
-                  <Link
-                    to="/dashboard"
-                    className="inline-flex items-center justify-center px-6 py-3 sm:px-7 sm:py-3.5 lg:px-8 lg:py-4 bg-[#0a4a35] hover:bg-[#073828] text-white rounded-none font-semibold text-xs sm:text-base lg:text-lg transition-colors shadow-sm cursor-pointer whitespace-nowrap"
-                  >
-                    Go to dashboard <ArrowRight className="ml-2 size-4 lg:size-5" />
-                  </Link>
+                  <>
+                    <Link
+                      to="/dashboard"
+                      className="flex-1 sm:flex-none inline-flex items-center justify-center px-5 py-3 sm:px-7 sm:py-3.5 lg:px-8 lg:py-4 bg-[#0a4a35] hover:bg-[#073828] text-white rounded-none font-semibold text-xs sm:text-base lg:text-lg transition-colors shadow-sm cursor-pointer whitespace-nowrap"
+                    >
+                      Go to dashboard <ArrowRight className="ml-2 size-4 lg:size-5" />
+                    </Link>
+                    <a
+                      href="#features"
+                      className="flex-1 sm:flex-none inline-flex items-center justify-center px-4 py-3 sm:px-6 sm:py-3.5 bg-white hover:bg-[#f0faf7] text-[#0f3830] border border-[#00846B]/30 rounded-none font-semibold text-xs sm:text-base transition-colors shadow-xs cursor-pointer whitespace-nowrap text-center"
+                    >
+                      Explore features
+                    </a>
+                  </>
                 ) : (
                   <>
                     <Link
