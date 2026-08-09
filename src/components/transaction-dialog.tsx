@@ -137,8 +137,8 @@ export function TransactionDialog({
                     setCategoryId("none");
                   }}
                   className={`rounded-md px-2.5 py-1.5 sm:py-2 text-xs sm:text-sm font-extrabold capitalize transition-all duration-200 cursor-pointer ${type === t
-                    ? "bg-white/10 text-foreground shadow-md shadow-black/20 border border-white/20 backdrop-blur-sm"
-                    : "text-muted-foreground hover:text-foreground hover:bg-white/5 border border-transparent"
+                    ? "bg-foreground/10 text-foreground"
+                    : "text-muted-foreground hover:text-foreground"
                     }`}
                 >
                   {t}
@@ -178,8 +178,8 @@ export function TransactionDialog({
                         setDate(todayISO());
                         if (fieldErrors["occurred_on"]) setFieldErrors((prev) => ({ ...prev, occurred_on: "" }));
                       }}
-                      className={`px-1.5 py-0.5 rounded text-[9px] sm:text-[10px] font-extrabold transition-all ${date === todayISO()
-                        ? "text-white"
+                      className={`px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-extrabold transition-all ${date === todayISO()
+                        ? "bg-foreground/10 text-foreground"
                         : "text-muted-foreground hover:text-foreground"
                         }`}
                     >
@@ -197,9 +197,9 @@ export function TransactionDialog({
                         setDate(yest);
                         if (fieldErrors["occurred_on"]) setFieldErrors((prev) => ({ ...prev, occurred_on: "" }));
                       }}
-                      className={`px-1.5 py-0.5 rounded text-[9px] sm:text-[10px] font-extrabold transition-all ${(() => { const d = new Date(); d.setDate(d.getDate() - 1); const yest = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; return date === yest; })()
-                        ? "text-white"
-                        : "text-muted-foreground hover:text-white"
+                      className={`px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-extrabold transition-all ${(() => { const d = new Date(); d.setDate(d.getDate() - 1); const yest = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; return date === yest; })()
+                        ? "bg-foreground/10 text-foreground"
+                        : "text-muted-foreground hover:text-foreground"
                         }`}
                     >
                       Yesterday
