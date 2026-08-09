@@ -71,7 +71,7 @@ const IOS_PIE_COLORS = [
 const ChartTooltip = ({ active, payload, label, currency }: any) => {
   if (active && payload && payload.length) {
     return (
-      <div className="glass-card px-4 py-3 rounded-2xl text-xs font-semibold shadow-2xl border border-white/20 dark:border-[#00d09c]/30 backdrop-blur-xl relative overflow-hidden bg-card/95 text-foreground">
+      <div className="glass-card px-4 py-3 rounded-2xl text-xs font-semibold shadow-2xl border border-white/20 dark:border-primary/30 backdrop-blur-xl relative overflow-hidden bg-card/95 text-foreground">
         {label && <p className="text-muted-foreground/80 mb-2 font-extrabold tracking-wider uppercase text-[10px]">{label}</p>}
         <div className="space-y-1.5">
           {payload.map((pld: any) => (

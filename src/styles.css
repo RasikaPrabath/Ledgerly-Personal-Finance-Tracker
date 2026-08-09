@@ -144,20 +144,20 @@
   --popover: #0e1411;
   --popover-foreground: #f0f6f4;
 
-  --primary: #00a887;
-  --primary-hover: #00d09c;
+  --primary: #059669;
+  --primary-hover: #047857;
   --primary-foreground: #ffffff;
 
-  --secondary: #121c18;
-  --secondary-foreground: #8ef7da;
+  --secondary: #0d281e;
+  --secondary-foreground: #a7f3d0;
 
-  --muted: #101815;
-  --muted-foreground: #8aa098;
+  --muted: #0b1d16;
+  --muted-foreground: #799a8e;
 
-  --accent: #15221d;
-  --accent-foreground: #8ef7da;
+  --accent: #113226;
+  --accent-foreground: #a7f3d0;
 
-  --mint-pop: #00d09c;
+  --mint-pop: #10b981;
   --deep-purple: #9d8ec4;
 
   --destructive: #ef4444;
@@ -167,31 +167,31 @@
   --warning: #f59e0b;
   --warning-foreground: #ffffff;
 
-  --border: #1a2420;
-  --input: #1d2a25;
-  --ring: #00a887;
+  --border: #143328;
+  --input: #153b2e;
+  --ring: #059669;
 
-  --chart-1: #00d09c;
-  --chart-2: #00a887;
+  --chart-1: #059669;
+  --chart-2: #10b981;
   --chart-3: #a78bfa;
   --chart-4: #38bdf8;
   --chart-5: #34d399;
 
   --sidebar: #060a08;
   --sidebar-foreground: #f0f6f4;
-  --sidebar-primary: #00a887;
+  --sidebar-primary: #059669;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #121c18;
-  --sidebar-accent-foreground: #8ef7da;
-  --sidebar-border: #1a2420;
-  --sidebar-ring: #00a887;
+  --sidebar-accent: #0d281e;
+  --sidebar-accent-foreground: #a7f3d0;
+  --sidebar-border: #143328;
+  --sidebar-ring: #059669;
 
   /* Gradient & Glow Overlay Variables for Dark Mode */
   --bg-gradient-1: #0c120f;
   --bg-gradient-2: #080c0a;
   --bg-gradient-3: #040705;
-  --bg-glow-1: rgba(0, 208, 156, 0.06);
-  --bg-glow-2: rgba(0, 168, 135, 0.08);
+  --bg-glow-1: rgba(16, 185, 129, 0.08);
+  --bg-glow-2: rgba(5, 150, 105, 0.10);
   --bg-glow-3: rgba(157, 142, 196, 0.05);
 
   /* Glassmorphism Tokens for Dark Mode */
@@ -199,7 +199,7 @@
   --glass-border-color: rgba(255, 255, 255, 0.10);
   --glass-card-shadow: 0 14px 40px -10px rgba(0, 0, 0, 0.8), inset 0 1px 1px 0 rgba(255, 255, 255, 0.08);
 
-  --glass-hover-border-color: rgba(0, 208, 156, 0.45);
+  --glass-hover-border-color: rgba(16, 185, 129, 0.40);
   --glass-hover-shadow: 0 24px 50px -10px rgba(0, 0, 0, 0.9), inset 0 1px 2px 0 rgba(255, 255, 255, 0.15);
 
   --glass-nav-bg-start: rgba(8, 12, 10, 0.98);
@@ -310,6 +310,7 @@
 
 /* Form input prevention of iOS zoom */
 @media screen and (max-width: 768px) {
+
   input,
   select,
   textarea {

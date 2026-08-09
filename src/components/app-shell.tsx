@@ -208,7 +208,7 @@ export function AppShell({
         {/* Main Container */}
         <div className="flex flex-col flex-1 min-w-0">
           {/* Main Content Area */}
-          <main className="flex-1 px-3.5 pb-28 pt-4 sm:px-6 lg:px-10 lg:py-8 lg:ml-72 ios-slide-in">
+          <main className="flex-1 px-3.5 pb-24 pt-4 sm:px-6 lg:px-10 lg:pb-12 lg:pt-8 lg:ml-72 ios-slide-in">
             <header className="mb-6 flex flex-col xs:flex-row items-start xs:items-center justify-between gap-3 sm:gap-4">
               <div className="min-w-0">
                 <h1 className="text-2xl font-bold tracking-tight sm:text-3xl bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/80">
@@ -231,10 +231,7 @@ export function AppShell({
         </div>
       </div>
 
-      {/* Global Footer */}
-      <div className="lg:ml-72">
-        <Footer />
-      </div>
+      {/* Global Footer removed for Dashboard views */}
 
       {/* Mobile Bottom Tab Bar */}
       <nav className="fixed bottom-0 left-0 right-0 z-50 h-16 bg-card border-t border-border flex items-center justify-around px-1 pb-safe-bottom lg:hidden shadow-2xl">

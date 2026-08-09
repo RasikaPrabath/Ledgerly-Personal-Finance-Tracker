@@ -181,18 +181,18 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
               (user ? (
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
-                    <button className="flex items-center gap-2 rounded-full p-1 pr-3 transition-all duration-200 hover:scale-[1.03] cursor-pointer" style={{ background: 'rgba(0,208,156,0.08)', border: '1px solid rgba(0,208,156,0.25)', boxShadow: '0 0 12px rgba(0,208,156,0.1)' }}>
-                      <div className="flex size-8 items-center justify-center overflow-hidden rounded-full text-xs font-black text-[#010d09] ring-2 ring-[#00d09c]/60" style={{ background: 'linear-gradient(135deg, #00ffc4, #00d09c)' }}>
+                    <button className="flex items-center gap-2 rounded-full p-1 pr-3 transition-all duration-200 hover:scale-[1.03] cursor-pointer" style={{ background: 'rgba(5,150,105,0.12)', border: '1px solid rgba(16,185,129,0.3)', boxShadow: '0 0 12px rgba(16,185,129,0.15)' }}>
+                      <div className="flex size-8 items-center justify-center overflow-hidden rounded-full text-xs font-black text-white ring-2 ring-emerald-500/60" style={{ background: 'linear-gradient(135deg, #10b981, #047857)' }}>
                         {avatarUrl ? (
                           <img src={avatarUrl} alt="Avatar" className="size-full object-cover" />
                         ) : (
                           user.email?.charAt(0).toUpperCase()
                         )}
                       </div>
-                      <ChevronDown className="size-3.5 text-[#00d09c]" />
+                      <ChevronDown className="size-3.5 text-emerald-400" />
                     </button>
                   </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end" sideOffset={12} className="w-56 rounded-2xl p-1.5" style={{ background: 'linear-gradient(180deg, rgba(1,26,18,0.75) 0%, rgba(1,13,9,0.75) 100%)', border: '1px solid rgba(0,208,156,0.2)', boxShadow: '0 25px 60px rgba(0,0,0,0.6), 0 0 40px rgba(0,208,156,0.05)', backdropFilter: 'blur(16px)' }}>
+                  <DropdownMenuContent align="end" sideOffset={12} className="w-56 rounded-2xl p-1.5" style={{ background: 'linear-gradient(180deg, rgba(8,18,14,0.92) 0%, rgba(4,10,8,0.95) 100%)', border: '1px solid rgba(16,185,129,0.2)', boxShadow: '0 25px 60px rgba(0,0,0,0.7), 0 0 40px rgba(5,150,105,0.1)', backdropFilter: 'blur(16px)' }}>
                     <DropdownMenuLabel className="px-3 py-1.5 text-xs font-bold text-white normal-case tracking-normal border-b border-white/10 mb-1">
                       <span className="block max-w-full whitespace-normal break-all leading-relaxed font-bold" title={user.email ?? "Account"}>
                         {user.email ?? "Account"}

@@ -126,170 +126,171 @@ export function TransactionDialog({
           className="space-y-2.5 sm:space-y-4"
         >
           <div className="space-y-2.5 sm:space-y-4 my-0.5">
-          {/* Segmented Type Switcher */}
-          <div className="grid grid-cols-2 gap-1 rounded-lg bg-card/90 border border-border/80 p-0.5 sm:p-1 shadow-inner">
-            {(["expense", "income"] as const).map((t) => (
-              <button
-                key={t}
-                type="button"
-                onClick={() => {
-                  setType(t);
-                  setCategoryId("none");
-                }}
-                className={`rounded-md px-2.5 py-1.5 sm:py-2 text-xs sm:text-sm font-extrabold capitalize transition-all duration-200 cursor-pointer ${
-                  type === t
-                    ? "bg-primary text-primary-foreground shadow-md shadow-primary/20"
-                    : "text-muted-foreground hover:text-foreground hover:bg-white/5"
-                }`}
-              >
-                {t}
-              </button>
-            ))}
-          </div>
-
-          <div className="grid gap-2.5 sm:gap-3.5 sm:grid-cols-2">
-            <div className="space-y-1">
-              <Label htmlFor="amount" className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-                <Wallet className="size-3 sm:size-3.5 text-primary" /> Amount
-              </Label>
-              <Input
-                id="amount"
-                inputMode="decimal"
-                value={amount}
-                onChange={(e) => {
-                  setAmount(e.target.value);
-                  if (fieldErrors["amount"]) setFieldErrors((prev) => ({ ...prev, amount: "" }));
-                }}
-                placeholder="0.00"
-                className={`h-8 sm:h-10 text-xs sm:text-sm ${fieldErrors["amount"] ? "border-destructive focus-visible:ring-destructive" : ""}`}
-              />
-              {fieldErrors["amount"] && (
-                <p className="text-[10px] sm:text-xs font-semibold text-destructive">{fieldErrors["amount"]}</p>
-              )}
-            </div>
-            <div className="space-y-1">
-              <div className="flex items-center justify-between">
-                <Label htmlFor="date" className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-                  <Calendar className="size-3 sm:size-3.5 text-primary" /> Date
-                </Label>
-                <div className="flex items-center gap-1">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setDate(todayISO());
-                      if (fieldErrors["occurred_on"]) setFieldErrors((prev) => ({ ...prev, occurred_on: "" }));
-                    }}
-                    className={`px-1.5 py-0.5 rounded text-[9px] sm:text-[10px] font-extrabold transition-all border ${
-                      date === todayISO()
-                        ? "bg-primary text-primary-foreground border-primary"
-                        : "bg-secondary/60 text-muted-foreground border-border/40 hover:text-foreground"
+            {/* Segmented Type Switcher */}
+            <div className="grid grid-cols-2 gap-1 rounded-lg bg-card/90 border border-border/80 p-0.5 sm:p-1 shadow-inner">
+              {(["expense", "income"] as const).map((t) => (
+                <button
+                  key={t}
+                  type="button"
+                  onClick={() => {
+                    setType(t);
+                    setCategoryId("none");
+                  }}
+                  className={`rounded-md px-2.5 py-1.5 sm:py-2 text-xs sm:text-sm font-extrabold capitalize transition-all duration-200 cursor-pointer ${type === t
+                    ? "bg-white/10 text-foreground shadow-md shadow-black/20 border border-white/20 backdrop-blur-sm"
+                    : "text-muted-foreground hover:text-foreground hover:bg-white/5 border border-transparent"
                     }`}
-                  >
-                    Today
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      const d = new Date();
-                      d.setDate(d.getDate() - 1);
-                      const y = d.getFullYear();
-                      const m = String(d.getMonth() + 1).padStart(2, "0");
-                      const day = String(d.getDate()).padStart(2, "0");
-                      const yest = `${y}-${m}-${day}`;
-                      setDate(yest);
-                      if (fieldErrors["occurred_on"]) setFieldErrors((prev) => ({ ...prev, occurred_on: "" }));
-                    }}
-                    className="px-1.5 py-0.5 rounded text-[9px] sm:text-[10px] font-extrabold transition-all bg-secondary/60 text-muted-foreground border border-border/40 hover:text-foreground"
-                  >
-                    Yesterday
-                  </button>
-                </div>
+                >
+                  {t}
+                </button>
+              ))}
+            </div>
+
+            <div className="grid gap-2.5 sm:gap-3.5 sm:grid-cols-2">
+              <div className="space-y-1">
+                <Label htmlFor="amount" className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
+                  <Wallet className="size-3 sm:size-3.5 text-primary" /> Amount
+                </Label>
+                <Input
+                  id="amount"
+                  inputMode="decimal"
+                  value={amount}
+                  onChange={(e) => {
+                    setAmount(e.target.value);
+                    if (fieldErrors["amount"]) setFieldErrors((prev) => ({ ...prev, amount: "" }));
+                  }}
+                  placeholder="0.00"
+                  className={`h-8 sm:h-10 text-xs sm:text-sm ${fieldErrors["amount"] ? "border-destructive focus-visible:ring-destructive" : ""}`}
+                />
+                {fieldErrors["amount"] && (
+                  <p className="text-[10px] sm:text-xs font-semibold text-destructive">{fieldErrors["amount"]}</p>
+                )}
               </div>
-              <Input
-                id="date"
-                type="date"
-                value={date}
-                onChange={(e) => {
-                  setDate(e.target.value);
-                  if (fieldErrors["occurred_on"]) setFieldErrors((prev) => ({ ...prev, occurred_on: "" }));
+              <div className="space-y-1">
+                <div className="flex items-center justify-between">
+                  <Label htmlFor="date" className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
+                    <Calendar className="size-3 sm:size-3.5 text-primary" /> Date
+                  </Label>
+                  <div className="flex items-center gap-1">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setDate(todayISO());
+                        if (fieldErrors["occurred_on"]) setFieldErrors((prev) => ({ ...prev, occurred_on: "" }));
+                      }}
+                      className={`px-1.5 py-0.5 rounded text-[9px] sm:text-[10px] font-extrabold transition-all ${date === todayISO()
+                        ? "text-white"
+                        : "text-muted-foreground hover:text-foreground"
+                        }`}
+                    >
+                      Today
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const d = new Date();
+                        d.setDate(d.getDate() - 1);
+                        const y = d.getFullYear();
+                        const m = String(d.getMonth() + 1).padStart(2, "0");
+                        const day = String(d.getDate()).padStart(2, "0");
+                        const yest = `${y}-${m}-${day}`;
+                        setDate(yest);
+                        if (fieldErrors["occurred_on"]) setFieldErrors((prev) => ({ ...prev, occurred_on: "" }));
+                      }}
+                      className={`px-1.5 py-0.5 rounded text-[9px] sm:text-[10px] font-extrabold transition-all ${(() => { const d = new Date(); d.setDate(d.getDate() - 1); const yest = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; return date === yest; })()
+                        ? "text-white"
+                        : "text-muted-foreground hover:text-white"
+                        }`}
+                    >
+                      Yesterday
+                    </button>
+                  </div>
+                </div>
+                <Input
+                  id="date"
+                  type="date"
+                  value={date}
+                  onChange={(e) => {
+                    setDate(e.target.value);
+                    if (fieldErrors["occurred_on"]) setFieldErrors((prev) => ({ ...prev, occurred_on: "" }));
+                  }}
+                  className={`h-8 sm:h-10 text-xs sm:text-sm ${fieldErrors["occurred_on"] ? "border-destructive focus-visible:ring-destructive" : ""}`}
+                />
+                {fieldErrors["occurred_on"] && (
+                  <p className="text-[10px] sm:text-xs font-semibold text-destructive">{fieldErrors["occurred_on"]}</p>
+                )}
+              </div>
+            </div>
+
+            <div className="space-y-1">
+              <Label className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
+                <Tag className="size-3 sm:size-3.5 text-primary" /> Category
+              </Label>
+              <Select
+                value={categoryId}
+                onValueChange={(v) => {
+                  setCategoryId(v);
+                  if (fieldErrors["category_id"]) setFieldErrors((prev) => ({ ...prev, category_id: "" }));
                 }}
-                className={`h-8 sm:h-10 text-xs sm:text-sm ${fieldErrors["occurred_on"] ? "border-destructive focus-visible:ring-destructive" : ""}`}
+              >
+                <SelectTrigger className={`h-8 sm:h-10 text-xs sm:text-sm ${fieldErrors["category_id"] ? "border-destructive focus-visible:ring-destructive" : ""}`}>
+                  <SelectValue placeholder="Choose a category" />
+                </SelectTrigger>
+                <SelectContent>
+                  {visible.map((c) => (
+                    <SelectItem key={c.id} value={c.id}>
+                      {c.name}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              {fieldErrors["category_id"] && (
+                <p className="text-[10px] sm:text-xs font-semibold text-destructive">{fieldErrors["category_id"]}</p>
+              )}
+            </div>
+
+            <div className="space-y-1">
+              <div className="flex justify-between items-center">
+                <Label htmlFor="note" className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
+                  <FileText className="size-3 sm:size-3.5 text-primary" /> Note
+                </Label>
+                <span className="text-[9px] sm:text-[10px] text-muted-foreground">{note.length}/300</span>
+              </div>
+              <Textarea
+                id="note"
+                value={note}
+                onChange={(e) => {
+                  setNote(e.target.value);
+                  if (fieldErrors["note"]) setFieldErrors((prev) => ({ ...prev, note: "" }));
+                }}
+                placeholder="Lunch with the team"
+                maxLength={300}
+                rows={2}
+                className={`min-h-[48px] sm:min-h-[60px] text-xs sm:text-sm py-1.5 ${fieldErrors["note"] ? "border-destructive focus-visible:ring-destructive" : ""}`}
               />
-              {fieldErrors["occurred_on"] && (
-                <p className="text-[10px] sm:text-xs font-semibold text-destructive">{fieldErrors["occurred_on"]}</p>
+              {fieldErrors["note"] && (
+                <p className="text-[10px] sm:text-xs font-semibold text-destructive">{fieldErrors["note"]}</p>
               )}
             </div>
           </div>
 
-          <div className="space-y-1">
-            <Label className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-              <Tag className="size-3 sm:size-3.5 text-primary" /> Category
-            </Label>
-            <Select
-              value={categoryId}
-              onValueChange={(v) => {
-                setCategoryId(v);
-                if (fieldErrors["category_id"]) setFieldErrors((prev) => ({ ...prev, category_id: "" }));
-              }}
+          <DialogFooter className="grid grid-cols-2 gap-2.5 pt-2 sm:pt-3 sm:space-x-0">
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => onOpenChange(false)}
+              className="w-full h-8 sm:h-10 border border-border bg-card hover:bg-secondary text-foreground font-bold text-xs sm:text-sm rounded-lg transition-all cursor-pointer shadow-none"
             >
-              <SelectTrigger className={`h-8 sm:h-10 text-xs sm:text-sm ${fieldErrors["category_id"] ? "border-destructive focus-visible:ring-destructive" : ""}`}>
-                <SelectValue placeholder="Choose a category" />
-              </SelectTrigger>
-              <SelectContent>
-                {visible.map((c) => (
-                  <SelectItem key={c.id} value={c.id}>
-                    {c.name}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-            {fieldErrors["category_id"] && (
-              <p className="text-[10px] sm:text-xs font-semibold text-destructive">{fieldErrors["category_id"]}</p>
-            )}
-          </div>
-
-          <div className="space-y-1">
-            <div className="flex justify-between items-center">
-              <Label htmlFor="note" className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-                <FileText className="size-3 sm:size-3.5 text-primary" /> Note
-              </Label>
-              <span className="text-[9px] sm:text-[10px] text-muted-foreground">{note.length}/300</span>
-            </div>
-            <Textarea
-              id="note"
-              value={note}
-              onChange={(e) => {
-                setNote(e.target.value);
-                if (fieldErrors["note"]) setFieldErrors((prev) => ({ ...prev, note: "" }));
-              }}
-              placeholder="Lunch with the team"
-              maxLength={300}
-              rows={2}
-              className={`min-h-[48px] sm:min-h-[60px] text-xs sm:text-sm py-1.5 ${fieldErrors["note"] ? "border-destructive focus-visible:ring-destructive" : ""}`}
-            />
-            {fieldErrors["note"] && (
-              <p className="text-[10px] sm:text-xs font-semibold text-destructive">{fieldErrors["note"]}</p>
-            )}
-          </div>
-        </div>
-
-        <DialogFooter className="grid grid-cols-2 gap-2.5 pt-2 sm:pt-3 sm:space-x-0">
-          <Button
-            type="button"
-            variant="outline"
-            onClick={() => onOpenChange(false)}
-            className="w-full h-8 sm:h-10 border border-border bg-card hover:bg-secondary text-foreground font-bold text-xs sm:text-sm rounded-lg transition-all cursor-pointer shadow-none"
-          >
-            Cancel
-          </Button>
-          <Button
-            type="submit"
-            disabled={mutation.isPending}
-            className="w-full h-8 sm:h-10 bg-primary hover:bg-[var(--primary-hover)] text-primary-foreground font-extrabold text-xs sm:text-sm rounded-lg transition-all cursor-pointer shadow-none border-0"
-          >
-            {existing ? "Save changes" : "Add transaction"}
-          </Button>
-        </DialogFooter>
+              Cancel
+            </Button>
+            <Button
+              type="submit"
+              disabled={mutation.isPending}
+              className="w-full h-8 sm:h-10 bg-primary hover:bg-[var(--primary-hover)] text-primary-foreground font-extrabold text-xs sm:text-sm rounded-lg transition-all cursor-pointer shadow-none border-0"
+            >
+              {existing ? "Save changes" : "Add transaction"}
+            </Button>
+          </DialogFooter>
         </form>
       </DialogContent>
     </Dialog>
