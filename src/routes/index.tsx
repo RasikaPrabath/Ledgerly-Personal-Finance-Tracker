@@ -347,7 +347,7 @@ function Landing() {
             {/* Bottom Controls & Action Buttons Block */}
             <div className="space-y-3 sm:space-y-4 pt-2 sm:pt-4 lg:pt-0 mt-1 sm:mt-2 lg:mt-3">
               {/* Metrics Row - Modern Floating Glass Pill Badges */}
-              <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 sm:gap-3 max-w-[360px] sm:max-w-md lg:max-w-xl py-1">
+              <div className="grid grid-cols-2 gap-2 sm:gap-3 w-fit py-1">
                 <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full bg-white/90 lg:bg-[#e2f4ee]/70 border border-[#0a4a35]/30 hover:border-[#0a4a35] shadow-xs transition-all">
                   <BarChart3 className="size-3.5 sm:size-4 shrink-0 text-[#0a4a35]" />
                   <span className="text-xs sm:text-sm font-black text-[#0f3830] whitespace-nowrap">6 months</span>

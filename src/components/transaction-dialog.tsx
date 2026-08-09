@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
-import { Calendar, FileText, Tag, Wallet } from "lucide-react";
+import { Calendar, FileText, Tag, Wallet, TrendingDown, TrendingUp } from "lucide-react";
 import { createTransaction, updateTransaction } from "@/lib/finance.functions";
 import { categoriesQuery } from "@/lib/queries";
 import { transactionInput } from "@/lib/schemas";
@@ -126,24 +126,29 @@ export function TransactionDialog({
           className="space-y-2.5 sm:space-y-4"
         >
           <div className="space-y-2.5 sm:space-y-4 my-0.5">
-            {/* Segmented Type Switcher */}
-            <div className="grid grid-cols-2 gap-1 rounded-lg bg-card/90 border border-border/80 p-0.5 sm:p-1 shadow-inner">
-              {(["expense", "income"] as const).map((t) => (
-                <button
-                  key={t}
-                  type="button"
-                  onClick={() => {
-                    setType(t);
-                    setCategoryId("none");
-                  }}
-                  className={`rounded-md px-2.5 py-1.5 sm:py-2 text-xs sm:text-sm font-extrabold capitalize transition-all duration-200 cursor-pointer ${type === t
-                    ? "bg-foreground/10 text-foreground"
-                    : "text-muted-foreground hover:text-foreground"
+            {/* Apple-Style High Contrast Segmented Control */}
+            <div className="grid grid-cols-2 gap-1 rounded-xl bg-zinc-200/70 dark:bg-zinc-800/80 p-1 border border-black/5 dark:border-white/10 shadow-inner">
+              {(["expense", "income"] as const).map((t) => {
+                const isActive = type === t;
+
+                return (
+                  <button
+                    key={t}
+                    type="button"
+                    onClick={() => {
+                      setType(t);
+                      setCategoryId("none");
+                    }}
+                    className={`rounded-lg py-2 px-3 text-xs sm:text-sm capitalize transition-all duration-200 cursor-pointer ${
+                      isActive
+                        ? "bg-white text-zinc-950 dark:bg-zinc-100 dark:text-zinc-950 shadow-sm font-bold scale-[1.01]"
+                        : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white font-medium"
                     }`}
-                >
-                  {t}
-                </button>
-              ))}
+                  >
+                    {t}
+                  </button>
+                );
+              })}
             </div>
 
             <div className="grid gap-2.5 sm:gap-3.5 sm:grid-cols-2">
@@ -171,17 +176,18 @@ export function TransactionDialog({
                   <Label htmlFor="date" className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
                     <Calendar className="size-3 sm:size-3.5 text-primary" /> Date
                   </Label>
-                  <div className="flex items-center gap-1">
+                  <div className="flex items-center gap-0.5 bg-zinc-200/70 dark:bg-zinc-800/80 p-0.5 rounded-lg border border-black/5 dark:border-white/10">
                     <button
                       type="button"
                       onClick={() => {
                         setDate(todayISO());
                         if (fieldErrors["occurred_on"]) setFieldErrors((prev) => ({ ...prev, occurred_on: "" }));
                       }}
-                      className={`px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-extrabold transition-all ${date === todayISO()
-                        ? "bg-foreground/10 text-foreground"
-                        : "text-muted-foreground hover:text-foreground"
-                        }`}
+                      className={`px-2 py-0.5 rounded-md text-[9px] sm:text-[10px] transition-all cursor-pointer ${
+                        date === todayISO()
+                          ? "bg-white text-zinc-950 dark:bg-zinc-100 dark:text-zinc-950 shadow-xs font-bold"
+                          : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white font-medium"
+                      }`}
                     >
                       Today
                     </button>
@@ -197,10 +203,16 @@ export function TransactionDialog({
                         setDate(yest);
                         if (fieldErrors["occurred_on"]) setFieldErrors((prev) => ({ ...prev, occurred_on: "" }));
                       }}
-                      className={`px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-extrabold transition-all ${(() => { const d = new Date(); d.setDate(d.getDate() - 1); const yest = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; return date === yest; })()
-                        ? "bg-foreground/10 text-foreground"
-                        : "text-muted-foreground hover:text-foreground"
-                        }`}
+                      className={`px-2 py-0.5 rounded-md text-[9px] sm:text-[10px] transition-all cursor-pointer ${
+                        (() => {
+                          const d = new Date();
+                          d.setDate(d.getDate() - 1);
+                          const yest = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+                          return date === yest;
+                        })()
+                          ? "bg-white text-zinc-950 dark:bg-zinc-100 dark:text-zinc-950 shadow-xs font-bold"
+                          : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white font-medium"
+                      }`}
                     >
                       Yesterday
                     </button>
@@ -279,14 +291,14 @@ export function TransactionDialog({
               type="button"
               variant="outline"
               onClick={() => onOpenChange(false)}
-              className="w-full h-8 sm:h-10 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-white dark:bg-white/5 backdrop-blur-md border border-gray-200 dark:border-white/20 text-gray-700 dark:text-foreground hover:bg-gray-50 dark:hover:bg-white/10 hover:border-emerald-500 dark:hover:border-emerald-400/60 hover:text-emerald-700 dark:hover:text-emerald-300 shadow-none rounded-lg text-xs sm:text-sm cursor-pointer"
+              className="w-full h-8 sm:h-10 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-semibold gap-1.5 bg-transparent border border-border hover:bg-muted text-muted-foreground hover:text-foreground shadow-none rounded-xl text-xs sm:text-sm cursor-pointer"
             >
               Cancel
             </Button>
             <Button
               type="submit"
               disabled={mutation.isPending}
-              className="w-full h-8 sm:h-10 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-emerald-500/20 dark:bg-emerald-400/15 backdrop-blur-md border border-emerald-500/60 text-emerald-800 dark:text-emerald-300 hover:bg-emerald-500/35 dark:hover:bg-emerald-400/25 hover:border-emerald-600 dark:hover:border-emerald-400/70 shadow-none rounded-lg text-xs sm:text-sm cursor-pointer"
+              className="w-full h-8 sm:h-10 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-700 text-white shadow-sm border-0 rounded-xl text-xs sm:text-sm cursor-pointer"
             >
               {existing ? "Save changes" : "Add transaction"}
             </Button>

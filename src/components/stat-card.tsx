@@ -43,23 +43,23 @@ export function StatCard({
 
   return (
     <div
-      className="glass-card glass-card-hover p-4 sm:p-6 rounded-2xl relative overflow-hidden transition-all duration-300 border border-border/40"
+      className="glass-card glass-card-hover p-3 sm:p-6 rounded-2xl relative overflow-hidden transition-all duration-300 border border-border/40"
       style={{ backgroundImage: toneConfig.grad }}
     >
       <div className="flex items-center justify-between">
-        <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+        <p className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-muted-foreground leading-tight">
           {label}
         </p>
         {icon && (
-          <span className={cn("grid size-8 place-items-center rounded-xl shrink-0", toneConfig.iconBg)}>
+          <span className={cn("grid size-7 sm:size-8 place-items-center rounded-xl shrink-0", toneConfig.iconBg)}>
             {icon}
           </span>
         )}
       </div>
-      <p className={cn("mt-3 text-2xl sm:text-3xl font-extrabold tracking-tight tabular", toneConfig.text)}>
+      <p className={cn("mt-2 sm:mt-3 text-xl sm:text-3xl font-extrabold tracking-tight tabular", toneConfig.text)}>
         {value}
       </p>
-      {hint && <p className="mt-1.5 text-xs text-muted-foreground font-semibold">{hint}</p>}
+      {hint && <p className="mt-1 text-[10px] sm:text-xs text-muted-foreground font-semibold leading-tight">{hint}</p>}
     </div>
   );
 }

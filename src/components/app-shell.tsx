@@ -79,11 +79,13 @@ export function AppShell({
   description,
   actions,
   children,
+  onFabClick,
 }: {
   title: string;
   description?: string;
   actions?: ReactNode;
   children: ReactNode;
+  onFabClick?: () => void;
 }) {
   const [open, setOpen] = useState(false);
   const router = useRouter();
@@ -231,39 +233,28 @@ export function AppShell({
         </div>
       </div>
 
-      {/* Global Footer removed for Dashboard views */}
-
       {/* Mobile Bottom Tab Bar */}
-      <nav className="fixed bottom-0 left-0 right-0 z-50 h-16 bg-card border-t border-border flex items-center justify-around px-1 pb-safe-bottom lg:hidden shadow-2xl">
+      <nav className="fixed bottom-0 left-0 right-0 z-50 h-16 border-t border-border/60 flex items-center justify-around px-2 lg:hidden shadow-2xl" style={{ background: 'var(--card)', backdropFilter: 'blur(20px)' }}>
         {MOBILE_NAV.map((item) => (
           <Link
             key={item.to}
             to={item.to}
-            className="flex flex-col items-center justify-center flex-1 min-w-0 py-1 text-muted-foreground transition-all duration-200 hover:text-foreground relative group"
-            activeProps={{ className: "text-primary font-bold" }}
+            className="flex flex-col items-center justify-center flex-1 min-w-0 py-1 transition-all duration-200 relative group"
+            activeProps={{ className: "!text-primary" }}
           >
             {({ isActive }) => (
               <>
                 <item.icon
                   className={cn(
-                    "size-5 transition-all duration-200",
-                    isActive && "scale-110",
+                    "size-[18px] transition-all duration-300",
+                    isActive ? "text-primary scale-110" : "text-muted-foreground",
                   )}
                 />
-                {isActive && (
-                  <span className="w-1 h-1 rounded-full bg-primary mt-0.5" />
-                )}
                 <span className={cn(
-                  "text-[10px] mt-0.5 font-semibold tracking-tight truncate max-w-[58px] text-center leading-tight",
-                  isActive && "mt-0"
+                  "text-[9.5px] mt-0.5 font-semibold tracking-tight truncate max-w-[56px] text-center leading-tight transition-colors duration-200",
+                  isActive ? "text-primary" : "text-muted-foreground",
                 )}>
-                  {item.label === "AI insights"
-                    ? "Insights"
-                    : item.label === "Transactions"
-                      ? "Trans."
-                      : item.label === "Import CSV"
-                        ? "Import"
-                        : item.label}
+                  {item.label}
                 </span>
               </>
             )}

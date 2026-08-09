@@ -170,7 +170,7 @@ function BudgetsPage() {
           <Button
             onClick={() => saveMutation.mutate()}
             disabled={saveMutation.isPending}
-            className="sm:mt-8 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-emerald-500/20 dark:bg-emerald-400/15 backdrop-blur-md border border-emerald-500/60 text-emerald-800 dark:text-emerald-300 hover:bg-emerald-500/35 dark:hover:bg-emerald-400/25 hover:border-emerald-600 dark:hover:border-emerald-400/70 shadow-none"
+            className="sm:mt-8 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-700 text-white shadow-sm border-0 rounded-xl cursor-pointer"
           >
             Save budget
           </Button>
@@ -214,9 +214,8 @@ function BudgetsPage() {
                     <BudgetBar percent={pct} />
                   </div>
                   <p
-                    className={`mt-2 text-xs tabular ${
-                      left < 0 ? "text-destructive" : "text-muted-foreground"
-                    }`}
+                    className={`mt-2 text-xs tabular ${left < 0 ? "text-destructive" : "text-muted-foreground"
+                      }`}
                   >
                     {left < 0
                       ? `${formatMoney(Math.abs(left), currency)} over budget`

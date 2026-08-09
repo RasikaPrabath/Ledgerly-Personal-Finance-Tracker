@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { AlertTriangle, CalendarDays, Plus, RefreshCw, Sparkles, TrendingDown, TrendingUp, Wallet, Sun, Moon } from "lucide-react";
+import { AlertTriangle, CalendarDays, PiggyBank, Plus, RefreshCw, Sparkles, TrendingDown, TrendingUp, Wallet, Sun, Moon } from "lucide-react";
 import { useTheme } from "@/hooks/use-theme";
 import {
   Area,
@@ -129,6 +129,15 @@ function DashboardPage() {
 
   const expenseDelta = data ? data.expense - data.prevExpense : 0;
 
+  const savingsRate = data && data.income > 0
+    ? Math.round(((data.income - data.expense) / data.income) * 100)
+    : null;
+  const savingsRateTone =
+    savingsRate === null ? "neutral"
+    : savingsRate >= 20 ? "positive"
+    : savingsRate >= 0 ? "warning"
+    : "negative";
+
   if (isPending && !data) {
     return (
       <AppShell
@@ -145,8 +154,8 @@ function DashboardPage() {
       >
         <div className="space-y-6">
           <Skeleton className="h-24 w-full rounded-2xl" />
-          <div className="grid gap-3.5 sm:gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
-            {[...Array(5)].map((_, i) => (
+          <div className="grid gap-3.5 sm:gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+            {[...Array(6)].map((_, i) => (
               <Skeleton key={i} className="h-28 rounded-2xl" />
             ))}
           </div>
@@ -185,12 +194,13 @@ function DashboardPage() {
     <AppShell
       title="Dashboard"
       description={`Cash flow for ${monthLabel(month)}.`}
+      onFabClick={() => setDialogOpen(true)}
       actions={
         <>
           <MonthPicker value={month} onChange={setMonth} />
           <Button
             onClick={() => setDialogOpen(true)}
-            className="hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-emerald-500/20 dark:bg-emerald-400/15 backdrop-blur-md border border-emerald-500/60 text-emerald-800 dark:text-emerald-300 hover:bg-emerald-500/35 dark:hover:bg-emerald-400/25 hover:border-emerald-600 dark:hover:border-emerald-400/70 shadow-none"
+            className="relative overflow-hidden hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-700 text-white shadow-sm border-0 rounded-xl cursor-pointer"
           >
             <Plus className="size-4" /> Add
           </Button>
@@ -210,29 +220,28 @@ function DashboardPage() {
       }
     >
       {/* Welcome Banner */}
-      <div className="glass-card p-4 sm:p-6 rounded-2xl relative overflow-hidden mb-6 bg-gradient-to-r from-primary/10 via-transparent to-chart-2/10 border border-primary/30 shadow-md">
+      <div className="glass-card p-3.5 sm:p-6 rounded-2xl relative overflow-hidden mb-4 sm:mb-6 bg-gradient-to-r from-primary/10 via-transparent to-chart-2/10 border border-primary/30 shadow-md">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,oklch(0.78_0.15_162_/_0.04),transparent_40%)]" />
-        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4">
-          <div>
-            <h2 className="text-base sm:text-lg font-extrabold tracking-tight flex items-center gap-2 text-foreground">
-              <Sparkles className="size-5 text-primary animate-pulse shrink-0" /> Welcome to your Ledger
-              Console, {profile?.display_name ?? "User"}!
+        <div className="relative z-10 flex items-center justify-between gap-3">
+          <div className="min-w-0 flex-1">
+            <h2 className="text-sm sm:text-lg font-extrabold tracking-tight flex items-center gap-2 text-foreground">
+              <Sparkles className="size-4 sm:size-5 text-primary animate-pulse shrink-0" />
+              <span className="truncate">Hi, {profile?.display_name ?? "User"}! 👋</span>
             </h2>
-            <p className="text-xs sm:text-sm text-muted-foreground mt-1.5 max-w-2xl leading-relaxed font-medium">
-              Track budgets, analyze recurring bills, and view real-time insights of your cash-flow
-              habits. Need to add a new transaction? Click the <strong className="text-foreground font-bold">Add</strong> button on the
-              top right.
+            <p className="text-[11px] sm:text-sm text-muted-foreground mt-1 leading-relaxed font-medium hidden sm:block">
+              Track budgets, analyze recurring bills, and view real-time insights of your cash-flow habits.
+            </p>
+            <p className="text-[11px] text-muted-foreground mt-0.5 font-medium sm:hidden">
+              Your financial dashboard is ready.
             </p>
           </div>
-          <div className="flex items-center gap-2 shrink-0">
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-primary/20 text-primary border border-primary/30">
-              <span className="size-2 rounded-full bg-primary animate-ping" /> System Active
-            </span>
-          </div>
+          <span className="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-primary/20 text-primary border border-primary/30 shrink-0">
+            <span className="size-1.5 rounded-full bg-primary animate-ping" /> Live
+          </span>
         </div>
       </div>
 
-      <div className="grid gap-3.5 sm:gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+      <div className="grid gap-2.5 sm:gap-4 grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 xl:grid-cols-6">
         <StatCard
           label="Income"
           value={formatMoney(data?.income ?? 0, currency)}
@@ -268,10 +277,25 @@ function DashboardPage() {
           value={String(data?.recent ? data.recent.length : 0)}
           hint="most recent shown below"
         />
+        <StatCard
+          label="Savings Rate"
+          value={savingsRate !== null ? `${savingsRate}%` : "—"}
+          tone={savingsRateTone}
+          icon={<PiggyBank className="size-4" />}
+          hint={
+            savingsRate === null
+              ? "no income recorded"
+              : savingsRate >= 20
+              ? "great savings pace"
+              : savingsRate >= 0
+              ? "try to save more"
+              : "spending exceeds income"
+          }
+        />
       </div>
 
       {/* Daily Cash Flow Breakdown Chart */}
-      <section className="glass-card p-4 sm:p-6 rounded-2xl relative overflow-hidden border border-border/40 mt-6">
+      <section className="glass-card p-3.5 sm:p-6 rounded-2xl relative overflow-hidden border border-border/40 mt-4 sm:mt-6">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_-20%,oklch(0.78_0.15_162_/_0.03),transparent_50%)]" />
         <div className="mb-3 sm:mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
@@ -311,7 +335,7 @@ function DashboardPage() {
         </div>
       </section>
 
-      <div className="mt-6 grid gap-4 lg:grid-cols-3">
+      <div className="mt-4 sm:mt-6 grid gap-3.5 sm:gap-4 lg:grid-cols-3">
         <section className="glass-card p-4 sm:p-6 rounded-2xl relative overflow-hidden lg:col-span-2 border border-border/40">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_-20%,oklch(0.78_0.15_162_/_0.03),transparent_50%)]" />
           <div className="mb-3 sm:mb-4">
@@ -452,7 +476,7 @@ function DashboardPage() {
         </section>
       </div>
 
-      <div className="mt-6 grid gap-4 lg:grid-cols-2">
+      <div className="mt-4 sm:mt-6 grid gap-3.5 sm:gap-4 lg:grid-cols-2">
         <section className="glass-card p-4 sm:p-6 rounded-2xl relative overflow-hidden border border-border/40">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_-20%,oklch(0.78_0.15_162_/_0.03),transparent_50%)]" />
           <div className="mb-3 sm:mb-4">
@@ -568,7 +592,7 @@ function DashboardPage() {
         </section>
       </div>
 
-      <section className="mt-8">
+      <section className="mt-6 sm:mt-8">
         <div className="mb-4">
           <h2 className="text-base sm:text-lg font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/90">
             Recent activity

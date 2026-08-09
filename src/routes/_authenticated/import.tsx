@@ -235,7 +235,7 @@ function ImportPage() {
         <p className="mx-auto mt-1 max-w-md text-sm text-muted-foreground">
           Any bank export works as long as it has a date and an amount column.
         </p>
-        <label className="mt-5 inline-flex cursor-pointer items-center gap-2 rounded-lg px-4 py-2 text-sm font-extrabold transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] bg-emerald-500/20 dark:bg-emerald-400/15 backdrop-blur-md border border-emerald-500/60 text-emerald-800 dark:text-emerald-300 hover:bg-emerald-500/35 dark:hover:bg-emerald-400/25 hover:border-emerald-600 dark:hover:border-emerald-400/70 shadow-none">
+        <label className="mt-5 inline-flex cursor-pointer items-center gap-2 rounded-xl px-4 py-2 text-sm font-extrabold transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-700 text-white shadow-sm border-0">
           <Upload className="size-4" />
           Select file
           <input
