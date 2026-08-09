@@ -278,11 +278,11 @@ function TransactionsPage() {
         </div>
 
         {/* View Mode Toggle Switcher */}
-        <div className="flex items-center gap-1 bg-secondary/80 p-1 rounded-xl border border-border/50 w-full sm:w-auto">
+        <div className="flex items-center gap-1 bg-secondary/80 p-1 rounded-lg border border-border/50 w-full sm:w-auto">
           <button
             type="button"
             onClick={() => setViewMode("daily")}
-            className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all cursor-pointer ${viewMode === "daily"
+            className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-extrabold transition-all cursor-pointer ${viewMode === "daily"
               ? "bg-primary text-primary-foreground shadow-sm"
               : "text-muted-foreground hover:text-foreground"
               }`}
@@ -292,7 +292,7 @@ function TransactionsPage() {
           <button
             type="button"
             onClick={() => setViewMode("table")}
-            className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all cursor-pointer ${viewMode === "table"
+            className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-extrabold transition-all cursor-pointer ${viewMode === "table"
               ? "bg-primary text-primary-foreground shadow-sm"
               : "text-muted-foreground hover:text-foreground"
               }`}

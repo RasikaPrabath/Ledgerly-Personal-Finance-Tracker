@@ -469,7 +469,7 @@ function DashboardPage() {
                 <defs>
                   <linearGradient id="barIncome" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0%" stopColor="#00D09C" stopOpacity={1} />
-                    <stop offset="100%" stopColor="#00846B" stopOpacity={0.7} />
+                    <stop offset="100%" stopColor="#0a4a35" stopOpacity={0.8} />
                   </linearGradient>
                   <linearGradient id="barExpense" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0%" stopColor="#FF5B4A" stopOpacity={1} />

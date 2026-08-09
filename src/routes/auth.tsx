@@ -175,20 +175,73 @@ function AuthPage() {
         <div className="absolute top-[15%] left-[20%] size-96 bg-[#00846B]/10 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute bottom-[15%] right-[20%] size-96 bg-[#00D09C]/15 rounded-full blur-3xl pointer-events-none" />
 
-        <div className="w-full max-w-md mx-auto relative z-10">
-          <div className="bg-white rounded-3xl md:rounded-none p-6 sm:p-8 border border-[#d2e9e2] shadow-xl backdrop-blur-xs">
+        <div className="w-full max-w-md lg:max-w-5xl mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          {/* Desktop Visual Banner Column */}
+          <div className="hidden lg:flex lg:col-span-7 flex-col justify-between relative rounded-3xl overflow-hidden border border-[#d2e9e2] shadow-2xl p-8 bg-[#111c18] min-h-[580px] group">
+            {/* Background Image with Natural Vignette Overlay */}
+            <img
+              src="/images/login_desktop_banner.png"
+              alt="Ledgerly Desktop Banner"
+              className="absolute inset-0 w-full h-full object-cover object-center opacity-90 transition-transform duration-700 group-hover:scale-105"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#091511]/90 via-[#091511]/30 to-black/20 pointer-events-none" />
+
+            <div />
+
+            {/* Bottom Content / Highlights */}
+            <div className="relative z-10 space-y-6">
+              <div className="space-y-2">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/40 border border-white/20 text-[#00D09C] text-xs font-semibold backdrop-blur-md">
+                  <Sparkles className="size-3.5" />
+                  <span>Next-Gen Financial Intelligence</span>
+                </div>
+                <h1 className="text-2xl xl:text-3xl font-black text-white leading-tight drop-shadow-md">
+                  Take Full Command of Your Money & Spending.
+                </h1>
+                <p className="text-xs text-gray-200 leading-relaxed max-w-md drop-shadow-sm font-medium">
+                  Track budgets, analyze monthly cashflows, and get automated AI financial reviews tailored for your goals.
+                </p>
+              </div>
+
+              {/* Feature Points Grid */}
+              <div className="grid grid-cols-2 gap-3 pt-2">
+                <div className="p-3 rounded-2xl bg-black/40 border border-white/15 backdrop-blur-md flex items-center gap-2.5">
+                  <div className="size-8 rounded-xl bg-[#00D09C]/20 text-[#00D09C] flex items-center justify-center shrink-0">
+                    <BarChart3 className="size-4" />
+                  </div>
+                  <div>
+                    <p className="text-xs font-bold text-white">Smart Analytics</p>
+                    <p className="text-[10px] text-gray-300">Real-time spend insights</p>
+                  </div>
+                </div>
+                <div className="p-3 rounded-2xl bg-black/40 border border-white/15 backdrop-blur-md flex items-center gap-2.5">
+                  <div className="size-8 rounded-xl bg-[#00D09C]/20 text-[#00D09C] flex items-center justify-center shrink-0">
+                    <ShieldCheck className="size-4" />
+                  </div>
+                  <div>
+                    <p className="text-xs font-bold text-white">Bank-Grade</p>
+                    <p className="text-[10px] text-gray-300">Secure 256-bit encryption</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Form Container Column */}
+          <div className="w-full lg:col-span-5 flex flex-col justify-center">
+            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#d2e9e2] shadow-xl backdrop-blur-xs">
             {checkEmail ? (
               <div className="space-y-4 text-center py-2">
-                <div className="mx-auto size-12 rounded-2xl md:rounded-none bg-[#e6f7f2] text-[#00846B] flex items-center justify-center mb-1">
+                <div className="mx-auto size-12 rounded-2xl md:rounded-none bg-[#0a4a35] text-white flex items-center justify-center mb-1">
                   <Mail className="size-6" />
                 </div>
                 <h1 className="text-xl font-black text-[#0f3830]">Check your email</h1>
                 <p className="text-xs text-gray-600 leading-relaxed font-medium">
-                  We sent a confirmation link to <span className="text-[#00846B] font-bold">{email}</span>.
+                  We sent a confirmation link to <span className="text-[#0a4a35] font-bold">{email}</span>.
                   Click it to activate your account, then return to sign in.
                 </p>
                 <Button
-                  className="w-full mt-2 h-10 bg-[#00846B] hover:bg-[#00705a] text-white font-bold text-xs rounded-xl md:rounded-none transition-all shadow-md active:scale-[0.98] cursor-pointer"
+                  className="w-full mt-2 h-10 bg-[#0a4a35] hover:bg-[#073828] text-white font-bold text-xs rounded-xl md:rounded-none transition-all shadow-md active:scale-[0.98] cursor-pointer"
                   onClick={() => {
                     setCheckEmail(false);
                     setMode("signin");
@@ -217,7 +270,7 @@ function AuthPage() {
                     type="button"
                     onClick={() => setMode("signin")}
                     className={`py-2 text-xs font-bold rounded-xl md:rounded-none transition-all cursor-pointer ${mode === "signin"
-                        ? "bg-white text-[#00846B] shadow-sm border border-[#d2e9e2]"
+                        ? "bg-[#0a4a35] text-white shadow-sm"
                         : "text-gray-500 hover:text-gray-700"
                       }`}
                   >
@@ -227,7 +280,7 @@ function AuthPage() {
                     type="button"
                     onClick={() => setMode("signup")}
                     className={`py-2 text-xs font-bold rounded-xl md:rounded-none transition-all cursor-pointer ${mode === "signup"
-                        ? "bg-white text-[#00846B] shadow-sm border border-[#d2e9e2]"
+                        ? "bg-[#0a4a35] text-white shadow-sm"
                         : "text-gray-500 hover:text-gray-700"
                       }`}
                   >
@@ -314,7 +367,7 @@ function AuthPage() {
                         placeholder="••••••••"
                         maxLength={72}
                         required
-                        className={`pl-10 h-10.5 sm:h-11 bg-[#f8faf9] border border-[#d2e9e2] text-[#0f3830] font-semibold text-xs sm:text-sm placeholder:text-gray-400 focus-visible:ring-[#00846B]/30 focus-visible:border-[#00846B] rounded-xl md:rounded-none transition-all ${fieldErrors["password"] ? "border-red-500 focus-visible:ring-red-400" : ""
+                        className={`pl-10 h-10.5 sm:h-11 bg-[#f8faf9] border border-[#d2e9e2] text-[#0f3830] font-semibold text-xs sm:text-sm placeholder:text-gray-400 focus-visible:ring-[#0a4a35]/30 focus-visible:border-[#0a4a35] rounded-xl md:rounded-none transition-all ${fieldErrors["password"] ? "border-red-500 focus-visible:ring-red-400" : ""
                           }`}
                       />
                     </div>
@@ -325,7 +378,7 @@ function AuthPage() {
 
                   <Button
                     type="submit"
-                    className="w-full h-10.5 sm:h-11 mt-1 bg-[#00846B] hover:bg-[#00705a] text-white font-bold text-xs sm:text-sm tracking-wider uppercase rounded-xl md:rounded-none transition-all shadow-md active:scale-[0.98] cursor-pointer"
+                    className="w-full h-10.5 sm:h-11 mt-1 bg-[#0a4a35] hover:bg-[#073828] text-white font-bold text-xs sm:text-sm tracking-wider uppercase rounded-xl md:rounded-none transition-all shadow-md active:scale-[0.98] cursor-pointer"
                     disabled={busy}
                   >
                     {mode === "signup" ? "Create Account" : "Sign In"}
@@ -353,7 +406,8 @@ function AuthPage() {
             )}
           </div>
         </div>
-      </main>
+      </div>
+    </main>
 
       <Footer />
     </div>

@@ -127,7 +127,7 @@ export function TransactionDialog({
         >
           <div className="space-y-4 my-1">
           {/* Segmented Type Switcher */}
-          <div className="grid grid-cols-2 gap-1.5 rounded-xl bg-card/90 border border-border/80 p-1 shadow-inner">
+          <div className="grid grid-cols-2 gap-1.5 rounded-lg bg-card/90 border border-border/80 p-1 shadow-inner">
             {(["expense", "income"] as const).map((t) => (
               <button
                 key={t}
@@ -136,9 +136,9 @@ export function TransactionDialog({
                   setType(t);
                   setCategoryId("none");
                 }}
-                className={`rounded-lg px-3 py-2 text-xs sm:text-sm font-extrabold capitalize transition-all duration-200 cursor-pointer ${
+                className={`rounded-md px-3 py-2 text-xs sm:text-sm font-extrabold capitalize transition-all duration-200 cursor-pointer ${
                   type === t
-                    ? "bg-primary text-primary-foreground shadow-md shadow-primary/20 scale-[1.01]"
+                    ? "bg-primary text-primary-foreground shadow-md shadow-primary/20"
                     : "text-muted-foreground hover:text-foreground hover:bg-white/5"
                 }`}
               >
@@ -278,14 +278,14 @@ export function TransactionDialog({
             type="button"
             variant="outline"
             onClick={() => onOpenChange(false)}
-            className="w-full h-10 border border-border bg-card hover:bg-secondary text-foreground font-bold text-xs sm:text-sm rounded-xl transition-all cursor-pointer shadow-none"
+            className="w-full h-10 border border-border bg-card hover:bg-secondary text-foreground font-bold text-xs sm:text-sm rounded-lg transition-all cursor-pointer shadow-none"
           >
             Cancel
           </Button>
           <Button
             type="submit"
             disabled={mutation.isPending}
-            className="w-full h-10 bg-primary hover:bg-[var(--primary-hover)] text-primary-foreground font-extrabold text-xs sm:text-sm rounded-xl transition-all cursor-pointer shadow-none border-0"
+            className="w-full h-10 bg-primary hover:bg-[var(--primary-hover)] text-primary-foreground font-extrabold text-xs sm:text-sm rounded-lg transition-all cursor-pointer shadow-none border-0"
           >
             {existing ? "Save changes" : "Add transaction"}
           </Button>

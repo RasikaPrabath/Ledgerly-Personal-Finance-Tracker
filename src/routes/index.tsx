@@ -228,7 +228,7 @@ function FaqSection() {
     <section id="faq" className="py-16 sm:py-20 border-t border-[#d2e9e2] relative overflow-hidden bg-[#f4faf8]">
       <div className="max-w-3xl mx-auto px-4">
         <div className="text-center mb-12">
-          <div className="w-fit mx-auto inline-flex items-center gap-1.5 px-3 py-1 rounded-none border border-[#00846B]/30 bg-[#e6f7f2] text-[#00846B] text-xs font-semibold uppercase mb-4">
+          <div className="w-fit mx-auto inline-flex items-center gap-1.5 px-3 py-1 rounded-none bg-[#0a4a35] text-white text-xs font-semibold uppercase mb-4">
             <ShieldCheck className="size-3.5" /> FAQ
           </div>
           <h2 className="text-2xl sm:text-4xl font-bold text-[#0f3830] tracking-tight">
@@ -243,7 +243,7 @@ function FaqSection() {
           {FAQS.map((faq, i) => (
             <div
               key={i}
-              className="bg-white rounded-none border-2 border-[#d2e9e2] overflow-hidden transition-all duration-200 hover:border-[#00846B]"
+              className="bg-white rounded-none border-2 border-[#d2e9e2] overflow-hidden transition-all duration-200 hover:border-[#0a4a35]"
             >
               <button
                 onClick={() => setOpen(open === i ? null : i)}
@@ -251,7 +251,7 @@ function FaqSection() {
               >
                 <span className="text-sm sm:text-base leading-snug">{faq.q}</span>
                 <ChevronDown
-                  className={`size-5 shrink-0 text-gray-500 transition-transform duration-300 ${open === i ? "rotate-180 text-[#00846B]" : ""}`}
+                  className={`size-5 shrink-0 text-gray-500 transition-transform duration-300 ${open === i ? "rotate-180 text-[#0a4a35]" : ""}`}
                 />
               </button>
               {open === i && (
@@ -323,19 +323,19 @@ function Landing() {
             {/* Top Text Block - Anchored cleanly at top of hero section */}
             <div className="space-y-2 sm:space-y-3 lg:space-y-4 pt-1 sm:pt-2">
               {/* 2D Highlighted Gemini AI Label (NO SURROUNDING BOX) */}
-              <div className="w-fit inline-flex items-center gap-2 text-xs lg:text-sm font-black uppercase tracking-wider text-[#00846B]">
-                <GeminiLogo className="size-5 lg:size-6 shrink-0" color="#00846B" />
-                <span className="font-extrabold text-[#00846B]">POWERED BY</span>
-                <span className="text-[#00846B] font-black text-sm lg:text-lg tracking-widest">
+              <div className="w-fit inline-flex items-center gap-2 text-xs lg:text-sm font-black uppercase tracking-wider text-[#0a4a35]">
+                <GeminiLogo className="size-5 lg:size-6 shrink-0" color="#0a4a35" />
+                <span className="font-extrabold text-[#0a4a35]">POWERED BY</span>
+                <span className="text-[#0a4a35] font-black text-sm lg:text-lg tracking-widest">
                   GEMINI
                 </span>
-                <span className="text-[#00846B] font-black text-xs lg:text-sm">AI</span>
+                <span className="text-[#0a4a35] font-black text-xs lg:text-sm">AI</span>
               </div>
 
               {/* Main Simple Headline - Positioned at top */}
               <h1 className="text-3xl sm:text-5xl lg:text-[54px] xl:text-[60px] font-extrabold leading-[1.15] lg:leading-[1.12] tracking-tight text-[#0f3830] max-w-[210px] sm:max-w-none">
-                Know exactly <span className="text-[#00846B]">where</span><br />
-                <span className="text-[#005944]">your money went.</span>
+                Know exactly <span className="text-[#0a4a35]">where</span><br />
+                <span className="text-[#0a4a35]">your money went.</span>
               </h1>
 
               {/* Simple Subheadline - Positioned at top */}
@@ -348,22 +348,22 @@ function Landing() {
             <div className="space-y-3 sm:space-y-4 pt-2 sm:pt-4 lg:pt-0 mt-1 sm:mt-2 lg:mt-3">
               {/* Metrics Row - Modern Floating Glass Pill Badges */}
               <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 sm:gap-3 max-w-[360px] sm:max-w-md lg:max-w-xl py-1">
-                <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full bg-white/90 lg:bg-[#e2f4ee]/70 border border-[#00846B]/30 hover:border-[#00846B] shadow-xs transition-all">
-                  <BarChart3 className="size-3.5 sm:size-4 shrink-0 text-[#00846B]" />
+                <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full bg-white/90 lg:bg-[#e2f4ee]/70 border border-[#0a4a35]/30 hover:border-[#0a4a35] shadow-xs transition-all">
+                  <BarChart3 className="size-3.5 sm:size-4 shrink-0 text-[#0a4a35]" />
                   <span className="text-xs sm:text-sm font-black text-[#0f3830] whitespace-nowrap">6 months</span>
-                  <span className="text-[9px] sm:text-[10px] font-bold text-[#005944] uppercase tracking-wider whitespace-nowrap">TREND HISTORY</span>
+                  <span className="text-[9px] sm:text-[10px] font-bold text-[#0a4a35] uppercase tracking-wider whitespace-nowrap">TREND HISTORY</span>
                 </div>
 
-                <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full bg-white/90 lg:bg-[#e2f4ee]/70 border border-[#00846B]/30 hover:border-[#00846B] shadow-xs transition-all">
-                  <Sparkles className="size-3.5 sm:size-4 shrink-0 text-[#00846B]" />
+                <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full bg-white/90 lg:bg-[#e2f4ee]/70 border border-[#0a4a35]/30 hover:border-[#0a4a35] shadow-xs transition-all">
+                  <Sparkles className="size-3.5 sm:size-4 shrink-0 text-[#0a4a35]" />
                   <span className="text-xs sm:text-sm font-black text-[#0f3830] whitespace-nowrap">1 click</span>
-                  <span className="text-[9px] sm:text-[10px] font-bold text-[#005944] uppercase tracking-wider whitespace-nowrap">AI REVIEWS</span>
+                  <span className="text-[9px] sm:text-[10px] font-bold text-[#0a4a35] uppercase tracking-wider whitespace-nowrap">AI REVIEWS</span>
                 </div>
 
-                <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full bg-white/90 lg:bg-[#e2f4ee]/70 border border-[#00846B]/30 hover:border-[#00846B] shadow-xs transition-all">
-                  <FileSpreadsheet className="size-3.5 sm:size-4 shrink-0 text-[#00846B]" />
+                <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full bg-white/90 lg:bg-[#e2f4ee]/70 border border-[#0a4a35]/30 hover:border-[#0a4a35] shadow-xs transition-all">
+                  <FileSpreadsheet className="size-3.5 sm:size-4 shrink-0 text-[#0a4a35]" />
                   <span className="text-xs sm:text-sm font-black text-[#0f3830] whitespace-nowrap">0 dupes</span>
-                  <span className="text-[9px] sm:text-[10px] font-bold text-[#005944] uppercase tracking-wider whitespace-nowrap">CSV IMPORTS</span>
+                  <span className="text-[9px] sm:text-[10px] font-bold text-[#0a4a35] uppercase tracking-wider whitespace-nowrap">CSV IMPORTS</span>
                 </div>
               </div>
 
@@ -372,7 +372,7 @@ function Landing() {
                 {user ? (
                   <Link
                     to="/dashboard"
-                    className="inline-flex items-center justify-center px-6 py-3 sm:px-7 sm:py-3.5 lg:px-8 lg:py-4 bg-[#0a4a35] hover:bg-[#0d5c43] text-white rounded-none font-semibold text-xs sm:text-base lg:text-lg transition-colors shadow-sm cursor-pointer whitespace-nowrap"
+                    className="inline-flex items-center justify-center px-6 py-3 sm:px-7 sm:py-3.5 lg:px-8 lg:py-4 bg-[#0a4a35] hover:bg-[#073828] text-white rounded-none font-semibold text-xs sm:text-base lg:text-lg transition-colors shadow-sm cursor-pointer whitespace-nowrap"
                   >
                     Go to dashboard <ArrowRight className="ml-2 size-4 lg:size-5" />
                   </Link>
@@ -380,7 +380,7 @@ function Landing() {
                   <>
                     <Link
                       to="/auth"
-                      className="flex-1 inline-flex items-center justify-center px-3.5 py-3 sm:px-6 sm:py-3.5 lg:px-7 lg:py-4 bg-[#0a4a35] hover:bg-[#0d5c43] text-white rounded-none font-semibold text-xs sm:text-base lg:text-lg transition-colors shadow-sm cursor-pointer whitespace-nowrap text-center"
+                      className="flex-1 inline-flex items-center justify-center px-3.5 py-3 sm:px-6 sm:py-3.5 lg:px-7 lg:py-4 bg-[#0a4a35] hover:bg-[#073828] text-white rounded-none font-semibold text-xs sm:text-base lg:text-lg transition-colors shadow-sm cursor-pointer whitespace-nowrap text-center"
                     >
                       Start tracking free <ArrowRight className="ml-1.5 size-3.5 sm:size-4 lg:size-5" />
                     </Link>
@@ -401,8 +401,8 @@ function Landing() {
       {/* ─── SECTION: FEATURES ─────────────────────────────────────────────── */}
       <section id="features" className="pt-2 pb-12 sm:pt-3 sm:pb-16 px-4 sm:px-8 bg-white border-b border-[#e2f2ed]">
         <div className="mx-auto max-w-7xl">
-          <div className="text-center max-w-3xl mx-auto mb-14">
-            <div className="w-fit mx-auto inline-flex items-center gap-1.5 px-3 py-1 rounded-none border border-[#00846B]/30 bg-[#e6f7f2] text-[#00846B] text-xs font-semibold uppercase mb-4">
+          <div className="text-center max-w-3xl mx-auto mb-5 sm:mb-8 md:mb-14">
+            <div className="w-fit mx-auto inline-flex items-center gap-1.5 px-3 py-1 rounded-none bg-[#0a4a35] text-white text-xs font-semibold uppercase mb-4">
               <Zap className="size-3.5" /> Features
             </div>
             <h2 className="text-2xl sm:text-4xl font-bold text-[#0f3830] tracking-tight">
@@ -417,10 +417,10 @@ function Landing() {
             {FEATURES.map((feat, idx) => (
               <div
                 key={idx}
-                className="bg-[#f8faf9] rounded-none p-3.5 sm:p-5 lg:p-6 border border-[#d2e9e2] md:border-2 md:border-[#d2e9e2] hover:border-[#00846B] transition-colors duration-200 space-y-2 pt-5 first:pt-3.5 md:pt-5 pb-5 md:pb-6 border-b border-[#d2e9e2]"
+                className="bg-[#f8faf9] rounded-none p-3.5 sm:p-5 lg:p-6 border border-[#d2e9e2] md:border-2 md:border-[#d2e9e2] hover:border-[#0a4a35] transition-colors duration-200 space-y-2 pt-5 first:pt-3.5 md:pt-5 pb-5 md:pb-6 border-b border-[#d2e9e2]"
               >
                 <div className="flex items-center gap-2.5">
-                  <div className="size-8 sm:size-9 lg:size-10 rounded-none bg-[#e6f7f2] text-[#00846B] flex items-center justify-center shrink-0">
+                  <div className="size-8 sm:size-9 lg:size-10 rounded-none bg-[#0a4a35] text-white flex items-center justify-center shrink-0">
                     <feat.icon className="size-4 sm:size-5" />
                   </div>
                   <h3 className="text-sm sm:text-base lg:text-lg font-bold text-[#0f3830]">{feat.title}</h3>
@@ -435,8 +435,8 @@ function Landing() {
       {/* ─── SECTION: HOW IT WORKS ────────────────────────────────────────── */}
       <section id="how-it-works" className="py-16 sm:py-20 px-4 sm:px-8 bg-[#f4faf8] border-b border-[#e2f2ed]">
         <div className="mx-auto max-w-7xl">
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <div className="w-fit mx-auto inline-flex items-center gap-1.5 px-3 py-1 rounded-none border border-[#00846B]/30 bg-[#e6f7f2] text-[#00846B] text-xs font-semibold uppercase mb-3">
+          <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-8 md:mb-12">
+            <div className="w-fit mx-auto inline-flex items-center gap-1.5 px-3 py-1 rounded-none bg-[#0a4a35] text-white text-xs font-semibold uppercase mb-3">
               <Sparkles className="size-3.5" /> Simple 3-Step Process
             </div>
             <h2 className="text-2xl sm:text-4xl font-bold text-[#0f3830] tracking-tight">
@@ -449,8 +449,8 @@ function Landing() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
             {/* Step 1 */}
-            <div className="bg-white rounded-none p-6 border-2 border-[#d2e9e2] hover:border-[#00846B] transition-colors">
-              <div className="size-9 rounded-none bg-[#00846B] text-white flex items-center justify-center font-bold text-sm mb-4">
+            <div className="bg-white rounded-none p-6 border-2 border-[#d2e9e2] hover:border-[#0a4a35] transition-colors">
+              <div className="size-9 rounded-none bg-[#0a4a35] text-white flex items-center justify-center font-bold text-sm mb-4">
                 01
               </div>
               <h3 className="text-base font-bold text-[#0f3830] mb-2">1. Log or Import Transactions</h3>
@@ -460,8 +460,8 @@ function Landing() {
             </div>
 
             {/* Step 2 */}
-            <div className="bg-white rounded-none p-6 border-2 border-[#d2e9e2] hover:border-[#00846B] transition-colors">
-              <div className="size-9 rounded-none bg-[#00846B] text-white flex items-center justify-center font-bold text-sm mb-4">
+            <div className="bg-white rounded-none p-6 border-2 border-[#d2e9e2] hover:border-[#0a4a35] transition-colors">
+              <div className="size-9 rounded-none bg-[#0a4a35] text-white flex items-center justify-center font-bold text-sm mb-4">
                 02
               </div>
               <h3 className="text-base font-bold text-[#0f3830] mb-2">2. Set Category Budget Caps</h3>
@@ -471,8 +471,8 @@ function Landing() {
             </div>
 
             {/* Step 3 */}
-            <div className="bg-white rounded-none p-6 border-2 border-[#d2e9e2] hover:border-[#00846B] transition-colors">
-              <div className="size-9 rounded-none bg-[#00846B] text-white flex items-center justify-center font-bold text-sm mb-4">
+            <div className="bg-white rounded-none p-6 border-2 border-[#d2e9e2] hover:border-[#0a4a35] transition-colors">
+              <div className="size-9 rounded-none bg-[#0a4a35] text-white flex items-center justify-center font-bold text-sm mb-4">
                 03
               </div>
               <h3 className="text-base font-bold text-[#0f3830] mb-2">3. Receive AI Monthly Reviews</h3>
@@ -487,7 +487,7 @@ function Landing() {
       {/* ─── ATTRIBUTES TABS SHOWCASE SECTION ──────────────────────────────── */}
       <section className="py-16 sm:py-20 px-4 sm:px-8 bg-white border-b border-[#e2f2ed]">
         <div className="mx-auto max-w-7xl">
-          <div className="text-center max-w-3xl mx-auto mb-12">
+          <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-8 md:mb-12">
             <h2 className="text-2xl sm:text-4xl font-bold text-[#0f3830] tracking-tight">
               Everything you loved about Mint, reimagined for Ledgerly
             </h2>
@@ -507,8 +507,8 @@ function Landing() {
                     key={tab.id}
                     onClick={() => setActiveTabId(tab.id)}
                     className={`flex items-center gap-2 px-4 py-2.5 rounded-none text-xs sm:text-sm font-semibold transition-all duration-200 shrink-0 cursor-pointer ${isActive
-                      ? "bg-[#00846B] text-white shadow-xs"
-                      : "text-gray-600 hover:text-[#005944] hover:bg-white"
+                      ? "bg-[#0a4a35] text-white shadow-xs"
+                      : "text-gray-600 hover:text-[#0a4a35] hover:bg-white"
                       }`}
                   >
                     <IconComponent className="size-4" />
@@ -523,8 +523,8 @@ function Landing() {
           <div className="mt-6 bg-[#f8faf9] rounded-none p-6 sm:p-10 border-2 border-[#d2e9e2]">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-6 space-y-5">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-none bg-[#e6f7f2] border border-[#b2e5d8] text-[#00846B] text-xs font-bold uppercase">
-                  <Sparkles className="size-3.5 text-[#00846B]" />
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-none bg-[#0a4a35] text-white text-xs font-bold uppercase">
+                  <Sparkles className="size-3.5 text-white" />
                   <span>{activeTab.badge}</span>
                 </div>
 
@@ -539,7 +539,7 @@ function Landing() {
                 <div className="space-y-2.5 pt-1">
                   {activeTab.highlights.map((item, idx) => (
                     <div key={idx} className="flex items-center gap-3 text-sm font-medium text-gray-800">
-                      <Check className="size-4.5 text-[#00846B] shrink-0" />
+                      <Check className="size-4.5 text-[#0a4a35] shrink-0" />
                       <span>{item}</span>
                     </div>
                   ))}
@@ -551,20 +551,20 @@ function Landing() {
                   <div className="bg-[#f8faf9] rounded-none p-5 border border-gray-200 space-y-4">
                     <div className="flex items-center justify-between border-b border-gray-200 pb-3">
                       <div className="flex items-center gap-2">
-                        <div className="size-9 rounded-none bg-[#00846B] text-white flex items-center justify-center font-bold">
+                        <div className="size-9 rounded-none bg-[#0a4a35] text-white flex items-center justify-center font-bold">
                           <activeTab.icon className="size-5" />
                         </div>
                         <div>
                           <div className="text-xs font-semibold text-gray-500 uppercase">{activeTab.statLabel}</div>
-                          <div className="text-xl font-bold text-[#005944]">{activeTab.statValue}</div>
+                          <div className="text-xl font-bold text-[#0a4a35]">{activeTab.statValue}</div>
                         </div>
                       </div>
-                      <span className="text-xs font-semibold text-emerald-800 bg-emerald-100 px-2.5 py-1 rounded-none">
+                      <span className="text-xs font-semibold text-white bg-[#0a4a35] px-2.5 py-1 rounded-none">
                         {activeTab.statChange}
                       </span>
                     </div>
                     <div className="w-full h-3 bg-gray-200 rounded-none overflow-hidden">
-                      <div className="h-full bg-[#00846B] w-[85%] rounded-none" />
+                      <div className="h-full bg-[#0a4a35] w-[85%] rounded-none" />
                     </div>
                   </div>
                 </div>
@@ -577,7 +577,7 @@ function Landing() {
       {/* ─── SECTION: PRICING ──────────────────────────────────────────────── */}
       <section id="pricing" className="py-16 sm:py-20 px-4 sm:px-8 bg-[#f4faf8] border-b border-[#e2f2ed]">
         <div className="mx-auto max-w-7xl text-center">
-          <div className="w-fit mx-auto inline-flex items-center gap-1.5 px-3 py-1 rounded-none border border-[#00846B]/30 bg-[#e6f7f2] text-[#00846B] text-xs font-semibold uppercase mb-4">
+          <div className="w-fit mx-auto inline-flex items-center gap-1.5 px-3 py-1 rounded-none bg-[#0a4a35] text-white text-xs font-semibold uppercase mb-4">
             <Wallet className="size-3.5" /> Pricing
           </div>
           <h2 className="text-2xl sm:text-4xl font-bold text-[#0f3830] tracking-tight">
@@ -591,38 +591,38 @@ function Landing() {
             {/* Free Plan */}
             <div className="bg-white p-7 rounded-none border-2 border-[#d2e9e2] space-y-6 flex flex-col justify-between">
               <div>
-                <span className="text-xs font-bold text-[#00846B] uppercase tracking-wider">Free Forever</span>
+                <span className="text-xs font-bold text-[#0a4a35] uppercase tracking-wider">Free Forever</span>
                 <div className="text-3xl font-bold text-[#0f3830] mt-2">$0</div>
                 <p className="text-xs text-gray-500 font-normal mt-1">Unlimited tracking, 100% free</p>
                 <ul className="mt-6 space-y-3 text-sm font-medium text-gray-700">
-                  <li className="flex items-center gap-2"><Check className="size-4 text-[#00846B]" /> Unlimited transactions</li>
-                  <li className="flex items-center gap-2"><Check className="size-4 text-[#00846B]" /> 6 Category budget caps</li>
-                  <li className="flex items-center gap-2"><Check className="size-4 text-[#00846B]" /> Bank CSV file import</li>
-                  <li className="flex items-center gap-2"><Check className="size-4 text-[#00846B]" /> 6-Month cash flow charts</li>
+                  <li className="flex items-center gap-2"><Check className="size-4 text-[#0a4a35]" /> Unlimited transactions</li>
+                  <li className="flex items-center gap-2"><Check className="size-4 text-[#0a4a35]" /> 6 Category budget caps</li>
+                  <li className="flex items-center gap-2"><Check className="size-4 text-[#0a4a35]" /> Bank CSV file import</li>
+                  <li className="flex items-center gap-2"><Check className="size-4 text-[#0a4a35]" /> 6-Month cash flow charts</li>
                 </ul>
               </div>
-              <Link to="/auth" className="w-full py-3 rounded-none bg-[#00846B] hover:bg-[#00705a] text-white text-center font-semibold text-sm block">
+              <Link to="/auth" className="w-full py-3 rounded-none bg-[#0a4a35] hover:bg-[#073828] text-white text-center font-semibold text-sm block">
                 Get Started Free
               </Link>
             </div>
 
             {/* Pro Plan */}
-            <div className="bg-white p-7 rounded-none border-2 border-[#00846B] space-y-6 flex flex-col justify-between relative">
-              <div className="absolute -top-3 right-6 bg-[#00846B] text-white text-[10px] font-bold uppercase px-3 py-1 rounded-none">
+            <div className="bg-white p-7 rounded-none border-2 border-[#0a4a35] space-y-6 flex flex-col justify-between relative">
+              <div className="absolute -top-3 right-6 bg-[#0a4a35] text-white text-[10px] font-bold uppercase px-3 py-1 rounded-none">
                 Most Popular
               </div>
               <div>
-                <span className="text-xs font-bold text-[#00846B] uppercase tracking-wider">Pro Edition</span>
-                <div className="text-3xl font-bold text-[#005944] mt-2">$4.99 <span className="text-xs text-gray-500 font-normal">/ mo</span></div>
+                <span className="text-xs font-bold text-[#0a4a35] uppercase tracking-wider">Pro Edition</span>
+                <div className="text-3xl font-bold text-[#0a4a35] mt-2">$4.99 <span className="text-xs text-gray-500 font-normal">/ mo</span></div>
                 <p className="text-xs text-gray-500 font-normal mt-1">Everything in Free + AI Review</p>
                 <ul className="mt-6 space-y-3 text-sm font-medium text-gray-800">
-                  <li className="flex items-center gap-2"><Check className="size-4 text-[#00846B]" /> Everything in Free</li>
-                  <li className="flex items-center gap-2"><Check className="size-4 text-[#00846B]" /> Gemini 3.6 AI Monthly Reviews</li>
-                  <li className="flex items-center gap-2"><Check className="size-4 text-[#00846B]" /> Unlimited category budgets</li>
-                  <li className="flex items-center gap-2"><Check className="size-4 text-[#00846B]" /> Automated bill scheduling</li>
+                  <li className="flex items-center gap-2"><Check className="size-4 text-[#0a4a35]" /> Everything in Free</li>
+                  <li className="flex items-center gap-2"><Check className="size-4 text-[#0a4a35]" /> Gemini 3.6 AI Monthly Reviews</li>
+                  <li className="flex items-center gap-2"><Check className="size-4 text-[#0a4a35]" /> Unlimited category budgets</li>
+                  <li className="flex items-center gap-2"><Check className="size-4 text-[#0a4a35]" /> Automated bill scheduling</li>
                 </ul>
               </div>
-              <Link to="/auth" className="w-full py-3 rounded-none bg-[#00846B] hover:bg-[#00705a] text-white text-center font-semibold text-sm block">
+              <Link to="/auth" className="w-full py-3 rounded-none bg-[#0a4a35] hover:bg-[#073828] text-white text-center font-semibold text-sm block">
                 Start 14-Day Free Trial
               </Link>
             </div>
@@ -634,9 +634,9 @@ function Landing() {
                 <div className="text-3xl font-bold text-[#0f3830] mt-2">$9.99 <span className="text-xs text-gray-500 font-normal">/ mo</span></div>
                 <p className="text-xs text-gray-500 font-normal mt-1">Shared budgets for households</p>
                 <ul className="mt-6 space-y-3 text-sm font-medium text-gray-700">
-                  <li className="flex items-center gap-2"><Check className="size-4 text-[#00846B]" /> Everything in Pro</li>
-                  <li className="flex items-center gap-2"><Check className="size-4 text-[#00846B]" /> Up to 5 family seats</li>
-                  <li className="flex items-center gap-2"><Check className="size-4 text-[#00846B]" /> Shared household ledgers</li>
+                  <li className="flex items-center gap-2"><Check className="size-4 text-[#0a4a35]" /> Everything in Pro</li>
+                  <li className="flex items-center gap-2"><Check className="size-4 text-[#0a4a35]" /> Up to 5 family seats</li>
+                  <li className="flex items-center gap-2"><Check className="size-4 text-[#0a4a35]" /> Shared household ledgers</li>
                 </ul>
               </div>
               <Button disabled variant="secondary" className="w-full font-semibold opacity-50 cursor-not-allowed rounded-none">
@@ -651,7 +651,7 @@ function Landing() {
       <section id="about" className="py-16 sm:py-20 px-4 sm:px-8 bg-white border-b border-[#e2f2ed]">
         <div className="mx-auto max-w-5xl grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div className="space-y-6">
-            <div className="w-fit inline-flex items-center gap-1.5 px-3 py-1 rounded-none border border-[#00846B]/30 bg-[#e6f7f2] text-[#00846B] text-xs font-semibold uppercase">
+            <div className="w-fit inline-flex items-center gap-1.5 px-3 py-1 rounded-none bg-[#0a4a35] text-white text-xs font-semibold uppercase">
               <Users className="size-3.5" /> About Ledgerly
             </div>
             <h2 className="text-2xl sm:text-4xl font-bold text-[#0f3830] tracking-tight leading-tight">
@@ -667,7 +667,7 @@ function Landing() {
                 href="https://github.com/RasikaPrabath/fullcycle-engineer"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-none border border-[#d2e9e2] bg-[#f8faf9] text-xs font-semibold text-gray-700 hover:text-[#00846B] transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-none border border-[#d2e9e2] bg-[#f8faf9] text-xs font-semibold text-gray-700 hover:text-[#0a4a35] transition-colors"
               >
                 <Github className="size-4" /> View on GitHub
               </a>
@@ -675,7 +675,7 @@ function Landing() {
                 href="https://twitter.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-none border border-[#d2e9e2] bg-[#f8faf9] text-xs font-semibold text-gray-700 hover:text-[#00846B] transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-none border border-[#d2e9e2] bg-[#f8faf9] text-xs font-semibold text-gray-700 hover:text-[#0a4a35] transition-colors"
               >
                 <Twitter className="size-4" /> Follow updates
               </a>
@@ -690,7 +690,7 @@ function Landing() {
               { value: "MIT", label: "Licensed freely" },
             ].map((s) => (
               <div key={s.label} className="bg-[#f8faf9] rounded-none border-2 border-[#d2e9e2] p-6 text-center">
-                <span className="text-3xl font-bold text-[#00846B]">{s.value}</span>
+                <span className="text-3xl font-bold text-[#0a4a35]">{s.value}</span>
                 <span className="block mt-2 text-xs font-semibold uppercase tracking-wider text-gray-500">{s.label}</span>
               </div>
             ))}
@@ -702,7 +702,7 @@ function Landing() {
       <FaqSection />
 
       {/* ─── CTA BANNER SECTION ───────────────────────────────────────────── */}
-      <section className="py-16 sm:py-20 px-4 sm:px-8 bg-[#00846B] text-white text-center relative overflow-hidden">
+      <section className="py-16 sm:py-20 px-4 sm:px-8 bg-[#0a4a35] text-white text-center relative overflow-hidden">
         <div className="mx-auto max-w-4xl space-y-5 relative z-10">
           <div className="w-fit mx-auto inline-flex items-center gap-2 px-4 py-1 rounded-none border border-white/30 bg-white/10 text-white text-xs font-bold uppercase">
             <Sparkles className="size-3.5 text-emerald-200" />
@@ -717,14 +717,11 @@ function Landing() {
             Join thousands who have already stopped wondering where their money went.
           </p>
 
+          {/* Normal static text (No link / No button / No navigation) */}
           <div className="pt-2">
-            <Link
-              to="/auth"
-              className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-none bg-white hover:bg-emerald-50 text-[#00846B] font-bold text-base transition-colors shadow-sm cursor-pointer"
-            >
-              <span>Start tracking for free</span>
-              <ArrowRight className="size-4.5 text-[#00846B]" />
-            </Link>
+            <p className="text-base sm:text-lg font-semibold text-emerald-200/90">
+              Start tracking for free
+            </p>
           </div>
         </div>
       </section>

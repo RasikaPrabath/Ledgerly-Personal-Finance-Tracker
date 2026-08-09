@@ -5,12 +5,12 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-xs sm:text-sm font-bold cursor-pointer transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-xs sm:text-sm font-bold cursor-pointer transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
         default:
-          "bg-emerald-500/15 dark:bg-[#00d09c]/15 text-emerald-700 dark:text-[#00d09c] border border-emerald-500/30 dark:border-[#00d09c]/35 hover:bg-emerald-500/25 dark:hover:bg-[#00d09c]/25 shadow-xs font-extrabold active:scale-[0.98]",
+          "bg-[#0a4a35] text-white border border-[#0a4a35] hover:bg-[#073828] shadow-xs font-extrabold active:scale-[0.98]",
         destructive:
           "bg-red-500/15 text-red-600 dark:text-red-400 border border-red-500/30 hover:bg-red-500/25 shadow-xs font-bold active:scale-[0.98]",
         outline:
@@ -23,9 +23,9 @@ const buttonVariants = cva(
       },
       size: {
         default: "h-9 px-4 py-2",
-        sm: "h-8 rounded-md px-3 text-xs font-semibold",
-        lg: "h-10 rounded-xl px-6 text-sm font-bold",
-        icon: "h-9 w-9 rounded-lg",
+        sm: "h-8 rounded-sm px-3 text-xs font-semibold",
+        lg: "h-10 rounded-lg px-6 text-sm font-bold",
+        icon: "h-9 w-9 rounded-md",
       },
     },
     defaultVariants: {
