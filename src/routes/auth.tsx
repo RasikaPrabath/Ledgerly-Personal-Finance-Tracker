@@ -170,15 +170,24 @@ function AuthPage() {
     <div className="min-h-screen flex flex-col bg-[#f4faf8] text-[#0f3830]">
       <Navbar />
 
-      <main className="flex-1 flex items-center justify-center py-10 px-4 sm:px-6 relative overflow-hidden">
-        {/* Subtle Ambient Gradient Glow Backgrounds */}
-        <div className="absolute top-[15%] left-[20%] size-96 bg-[#00846B]/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-[15%] right-[20%] size-96 bg-[#00D09C]/15 rounded-full blur-3xl pointer-events-none" />
+      <main className="flex-1 flex items-center justify-center py-16 sm:py-20 lg:py-10 px-4 sm:px-6 relative overflow-hidden bg-[#061813] lg:bg-[#f4faf8]">
+        {/* Full Screen Background Image - ONLY ON MOBILE (lg:hidden) */}
+        <img
+          src="/images/login_desktop_banner.png"
+          alt="Mobile Login Background"
+          className="lg:hidden absolute inset-0 w-full h-full object-cover object-center opacity-85 pointer-events-none"
+        />
+        {/* Soft Overlay - ONLY ON MOBILE (lg:hidden) */}
+        <div className="lg:hidden absolute inset-0 bg-gradient-to-t from-[#04110d]/90 via-[#061813]/65 to-[#04110d]/50 pointer-events-none" />
+
+        {/* Subtle Ambient Gradient Glow Backgrounds for Desktop */}
+        <div className="hidden lg:block absolute top-[15%] left-[20%] size-96 bg-[#00846B]/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="hidden lg:block absolute bottom-[15%] right-[20%] size-96 bg-[#00D09C]/15 rounded-full blur-3xl pointer-events-none" />
 
         <div className="w-full max-w-md lg:max-w-5xl mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           {/* Desktop Visual Banner Column */}
           <div className="hidden lg:flex lg:col-span-7 flex-col justify-between relative rounded-3xl overflow-hidden border border-[#d2e9e2] shadow-2xl p-8 bg-[#111c18] min-h-[580px] group">
-            {/* Background Image with Natural Vignette Overlay */}
+            {/* Desktop Card Background Image */}
             <img
               src="/images/login_desktop_banner.png"
               alt="Ledgerly Desktop Banner"
@@ -229,185 +238,185 @@ function AuthPage() {
 
           {/* Form Container Column */}
           <div className="w-full lg:col-span-5 flex flex-col justify-center">
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#d2e9e2] shadow-xl backdrop-blur-xs">
-            {checkEmail ? (
-              <div className="space-y-4 text-center py-2">
-                <div className="mx-auto size-12 rounded-2xl md:rounded-none bg-[#0a4a35] text-white flex items-center justify-center mb-1">
-                  <Mail className="size-6" />
-                </div>
-                <h1 className="text-xl font-black text-[#0f3830]">Check your email</h1>
-                <p className="text-xs text-gray-600 leading-relaxed font-medium">
-                  We sent a confirmation link to <span className="text-[#0a4a35] font-bold">{email}</span>.
-                  Click it to activate your account, then return to sign in.
-                </p>
-                <Button
-                  className="w-full mt-2 h-10 bg-[#0a4a35] hover:bg-[#073828] text-white font-bold text-xs rounded-xl md:rounded-none transition-all shadow-md active:scale-[0.98] cursor-pointer"
-                  onClick={() => {
-                    setCheckEmail(false);
-                    setMode("signin");
-                  }}
-                >
-                  Back to sign in
-                </Button>
-              </div>
-            ) : (
-              <>
-                {/* Header */}
-                <div className="text-center mb-5">
-                  <h2 className="text-xl font-black text-[#0f3830]">
-                    {mode === "signup" ? "Create your account" : "Welcome back"}
-                  </h2>
-                  <p className="text-xs text-gray-500 font-medium mt-0.5">
-                    {mode === "signup"
-                      ? "Start tracking spending in under a minute."
-                      : "Sign in to access your personal finance dashboard."}
+            <div className="bg-white/95 lg:bg-white backdrop-blur-md rounded-3xl p-5 sm:p-8 border border-white/20 lg:border-[#d2e9e2] shadow-2xl min-h-[570px] lg:min-h-[580px] flex flex-col justify-between">
+              {checkEmail ? (
+                <div className="space-y-4 text-center py-2">
+                  <div className="mx-auto size-12 rounded-2xl md:rounded-none bg-[#0a4a35] text-white flex items-center justify-center mb-1">
+                    <Mail className="size-6" />
+                  </div>
+                  <h1 className="text-xl font-black text-[#0f3830]">Check your email</h1>
+                  <p className="text-xs text-gray-600 leading-relaxed font-medium">
+                    We sent a confirmation link to <span className="text-[#0a4a35] font-bold">{email}</span>.
+                    Click it to activate your account, then return to sign in.
                   </p>
+                  <Button
+                    className="w-full mt-2 h-10 bg-[#0a4a35] hover:bg-[#073828] text-white font-bold text-xs rounded-xl md:rounded-none transition-all shadow-md active:scale-[0.98] cursor-pointer"
+                    onClick={() => {
+                      setCheckEmail(false);
+                      setMode("signin");
+                    }}
+                  >
+                    Back to sign in
+                  </Button>
                 </div>
+              ) : (
+                <>
+                  {/* Header */}
+                  <div className="text-center mb-5">
+                    <h2 className="text-xl font-black text-[#0f3830]">
+                      {mode === "signup" ? "Create your account" : "Welcome back"}
+                    </h2>
+                    <p className="text-xs text-gray-500 font-medium mt-0.5">
+                      {mode === "signup"
+                        ? "Start tracking spending in under a minute."
+                        : "Sign in to access your personal finance dashboard."}
+                    </p>
+                  </div>
 
-                {/* Mode Selector Tabs */}
-                <div className="grid grid-cols-2 p-1 bg-[#f4faf8] rounded-2xl md:rounded-none border border-[#d2e9e2] mb-5">
-                  <button
-                    type="button"
-                    onClick={() => setMode("signin")}
-                    className={`py-2 text-xs font-bold rounded-xl md:rounded-none transition-all cursor-pointer ${mode === "signin"
+                  {/* Mode Selector Tabs */}
+                  <div className="grid grid-cols-2 p-1 bg-[#f4faf8] rounded-2xl md:rounded-none border border-[#d2e9e2] mb-5">
+                    <button
+                      type="button"
+                      onClick={() => setMode("signin")}
+                      className={`py-2 text-xs font-bold rounded-xl md:rounded-none transition-all cursor-pointer ${mode === "signin"
                         ? "bg-[#0a4a35] text-white shadow-sm"
                         : "text-gray-500 hover:text-gray-700"
-                      }`}
-                  >
-                    Sign In
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setMode("signup")}
-                    className={`py-2 text-xs font-bold rounded-xl md:rounded-none transition-all cursor-pointer ${mode === "signup"
+                        }`}
+                    >
+                      Sign In
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setMode("signup")}
+                      className={`py-2 text-xs font-bold rounded-xl md:rounded-none transition-all cursor-pointer ${mode === "signup"
                         ? "bg-[#0a4a35] text-white shadow-sm"
                         : "text-gray-500 hover:text-gray-700"
-                      }`}
-                  >
-                    Create Account
-                  </button>
-                </div>
+                        }`}
+                    >
+                      Create Account
+                    </button>
+                  </div>
 
-                <form onSubmit={submit} className="space-y-3.5">
-                  {mode === "signup" && (
+                  <form onSubmit={submit} className="space-y-3.5">
+                    {mode === "signup" && (
+                      <div className="space-y-1">
+                        <Label htmlFor="name" className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-gray-600">
+                          Name
+                        </Label>
+                        <div className="relative">
+                          <User className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-gray-400 pointer-events-none" />
+                          <Input
+                            id="name"
+                            value={name}
+                            onChange={(e) => {
+                              setName(e.target.value);
+                              if (fieldErrors["name"]) setFieldErrors((prev) => ({ ...prev, name: "" }));
+                            }}
+                            placeholder="Nimal Perera"
+                            maxLength={60}
+                            className={`pl-10 h-10.5 sm:h-11 bg-[#f8faf9] border-0 shadow-none focus-visible:ring-0 focus-visible:ring-offset-0 text-[#0f3830] font-semibold text-xs sm:text-sm placeholder:text-gray-400 rounded-xl md:rounded-none transition-all ${fieldErrors["name"] ? "ring-1 ring-red-500" : ""
+                              }`}
+                          />
+                        </div>
+                        {fieldErrors["name"] && (
+                          <p className="text-[10px] font-bold text-red-500 mt-0.5">{fieldErrors["name"]}</p>
+                        )}
+                      </div>
+                    )}
+
                     <div className="space-y-1">
-                      <Label htmlFor="name" className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-gray-600">
-                        Name
+                      <Label htmlFor="email" className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-gray-600">
+                        Email Address
                       </Label>
                       <div className="relative">
-                        <User className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-gray-400 pointer-events-none" />
+                        <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-gray-400 pointer-events-none" />
                         <Input
-                          id="name"
-                          value={name}
+                          id="email"
+                          type="email"
+                          autoComplete="email"
+                          value={email}
                           onChange={(e) => {
-                            setName(e.target.value);
-                            if (fieldErrors["name"]) setFieldErrors((prev) => ({ ...prev, name: "" }));
+                            setEmail(e.target.value);
+                            if (fieldErrors["email"]) setFieldErrors((prev) => ({ ...prev, email: "" }));
                           }}
-                          placeholder="Nimal Perera"
-                          maxLength={60}
-                          className={`pl-10 h-10.5 sm:h-11 bg-[#f8faf9] border border-[#d2e9e2] text-[#0f3830] font-semibold text-xs sm:text-sm placeholder:text-gray-400 focus-visible:ring-[#00846B]/30 focus-visible:border-[#00846B] rounded-xl md:rounded-none transition-all ${fieldErrors["name"] ? "border-red-500 focus-visible:ring-red-400" : ""
+                          placeholder="you@example.com"
+                          maxLength={255}
+                          required
+                          className={`pl-10 h-10.5 sm:h-11 bg-[#f8faf9] border-0 shadow-none focus-visible:ring-0 focus-visible:ring-offset-0 text-[#0f3830] font-semibold text-xs sm:text-sm placeholder:text-gray-400 rounded-xl md:rounded-none transition-all ${fieldErrors["email"] ? "ring-1 ring-red-500" : ""
                             }`}
                         />
                       </div>
-                      {fieldErrors["name"] && (
-                        <p className="text-[10px] font-bold text-red-500 mt-0.5">{fieldErrors["name"]}</p>
+                      {fieldErrors["email"] && (
+                        <p className="text-[10px] font-bold text-red-500 mt-0.5">{fieldErrors["email"]}</p>
                       )}
                     </div>
-                  )}
 
-                  <div className="space-y-1">
-                    <Label htmlFor="email" className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-gray-600">
-                      Email Address
-                    </Label>
-                    <div className="relative">
-                      <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-gray-400 pointer-events-none" />
-                      <Input
-                        id="email"
-                        type="email"
-                        autoComplete="email"
-                        value={email}
-                        onChange={(e) => {
-                          setEmail(e.target.value);
-                          if (fieldErrors["email"]) setFieldErrors((prev) => ({ ...prev, email: "" }));
-                        }}
-                        placeholder="you@example.com"
-                        maxLength={255}
-                        required
-                        className={`pl-10 h-10.5 sm:h-11 bg-[#f8faf9] border border-[#d2e9e2] text-[#0f3830] font-semibold text-xs sm:text-sm placeholder:text-gray-400 focus-visible:ring-[#00846B]/30 focus-visible:border-[#00846B] rounded-xl md:rounded-none transition-all ${fieldErrors["email"] ? "border-red-500 focus-visible:ring-red-400" : ""
-                          }`}
-                      />
-                    </div>
-                    {fieldErrors["email"] && (
-                      <p className="text-[10px] font-bold text-red-500 mt-0.5">{fieldErrors["email"]}</p>
-                    )}
-                  </div>
-
-                  <div className="space-y-1">
-                    <div className="flex justify-between items-center">
-                      <Label htmlFor="password" className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-gray-600">
-                        Password
-                      </Label>
-                      {mode === "signin" && (
-                        <a href="#" className="text-[10px] sm:text-xs font-bold text-[#00846B] hover:underline">
-                          Forgot password?
-                        </a>
+                    <div className="space-y-1">
+                      <div className="flex justify-between items-center">
+                        <Label htmlFor="password" className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-gray-600">
+                          Password
+                        </Label>
+                        {mode === "signin" && (
+                          <a href="#" className="text-[10px] sm:text-xs font-bold text-[#00846B] hover:underline">
+                            Forgot password?
+                          </a>
+                        )}
+                      </div>
+                      <div className="relative">
+                        <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-gray-400 pointer-events-none" />
+                        <Input
+                          id="password"
+                          type="password"
+                          autoComplete={mode === "signup" ? "new-password" : "current-password"}
+                          value={password}
+                          onChange={(e) => {
+                            setPassword(e.target.value);
+                            if (fieldErrors["password"]) setFieldErrors((prev) => ({ ...prev, password: "" }));
+                          }}
+                          placeholder="••••••••"
+                          maxLength={72}
+                          required
+                          className={`pl-10 h-10.5 sm:h-11 bg-[#f8faf9] border-0 shadow-none focus-visible:ring-0 focus-visible:ring-offset-0 text-[#0f3830] font-semibold text-xs sm:text-sm placeholder:text-gray-400 rounded-xl md:rounded-none transition-all ${fieldErrors["password"] ? "ring-1 ring-red-500" : ""
+                            }`}
+                        />
+                      </div>
+                      {fieldErrors["password"] && (
+                        <p className="text-[10px] font-bold text-red-500 mt-0.5">{fieldErrors["password"]}</p>
                       )}
                     </div>
-                    <div className="relative">
-                      <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-gray-400 pointer-events-none" />
-                      <Input
-                        id="password"
-                        type="password"
-                        autoComplete={mode === "signup" ? "new-password" : "current-password"}
-                        value={password}
-                        onChange={(e) => {
-                          setPassword(e.target.value);
-                          if (fieldErrors["password"]) setFieldErrors((prev) => ({ ...prev, password: "" }));
-                        }}
-                        placeholder="••••••••"
-                        maxLength={72}
-                        required
-                        className={`pl-10 h-10.5 sm:h-11 bg-[#f8faf9] border border-[#d2e9e2] text-[#0f3830] font-semibold text-xs sm:text-sm placeholder:text-gray-400 focus-visible:ring-[#0a4a35]/30 focus-visible:border-[#0a4a35] rounded-xl md:rounded-none transition-all ${fieldErrors["password"] ? "border-red-500 focus-visible:ring-red-400" : ""
-                          }`}
-                      />
-                    </div>
-                    {fieldErrors["password"] && (
-                      <p className="text-[10px] font-bold text-red-500 mt-0.5">{fieldErrors["password"]}</p>
-                    )}
+
+                    <Button
+                      type="submit"
+                      className="w-full h-10.5 sm:h-11 mt-1 bg-[#0a4a35] hover:bg-[#073828] text-white font-bold text-xs sm:text-sm tracking-wider uppercase rounded-xl md:rounded-none transition-all shadow-md active:scale-[0.98] cursor-pointer"
+                      disabled={busy}
+                    >
+                      {mode === "signup" ? "Create Account" : "Sign In"}
+                    </Button>
+                  </form>
+
+                  <div className="my-4 flex items-center gap-3 text-[10px] font-bold text-gray-400 uppercase tracking-wider">
+                    <span className="h-px flex-1 bg-gray-200" />
+                    or continue with
+                    <span className="h-px flex-1 bg-gray-200" />
                   </div>
 
-                  <Button
-                    type="submit"
-                    className="w-full h-10.5 sm:h-11 mt-1 bg-[#0a4a35] hover:bg-[#073828] text-white font-bold text-xs sm:text-sm tracking-wider uppercase rounded-xl md:rounded-none transition-all shadow-md active:scale-[0.98] cursor-pointer"
+                  <button
+                    type="button"
+                    className="w-full h-10 bg-white hover:bg-gray-50 border border-gray-300 text-[#0f3830] rounded-xl md:rounded-none transition-all active:scale-[0.98] flex items-center justify-center font-bold text-xs gap-2 shadow-xs cursor-pointer"
+                    onClick={google}
                     disabled={busy}
                   >
-                    {mode === "signup" ? "Create Account" : "Sign In"}
-                  </Button>
-                </form>
-
-                <div className="my-4 flex items-center gap-3 text-[10px] font-bold text-gray-400 uppercase tracking-wider">
-                  <span className="h-px flex-1 bg-gray-200" />
-                  or continue with
-                  <span className="h-px flex-1 bg-gray-200" />
-                </div>
-
-                <button
-                  type="button"
-                  className="w-full h-10 bg-white hover:bg-gray-50 border border-gray-300 text-[#0f3830] rounded-xl md:rounded-none transition-all active:scale-[0.98] flex items-center justify-center font-bold text-xs gap-2 shadow-xs cursor-pointer"
-                  onClick={google}
-                  disabled={busy}
-                >
-                  <svg className="size-3.5" aria-hidden="true" focusable="false" data-prefix="fab" data-icon="google" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 488 512">
-                    <path fill="currentColor" d="M488 261.8C488 403.3 391.1 504 248 504 110.8 504 0 393.2 0 256S110.8 8 248 8c66.8 0 123 24.5 166.3 64.9l-67.5 64.9C258.5 52.6 94.3 116.6 94.3 256c0 86.5 69.1 156.6 153.7 156.6 98.2 0 135-70.4 140.8-106.9H248v-85.3h236.1c2.3 12.7 3.9 24.9 3.9 41.4z"></path>
-                  </svg>
-                  Google Workspace
-                </button>
-              </>
-            )}
+                    <svg className="size-3.5" aria-hidden="true" focusable="false" data-prefix="fab" data-icon="google" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 488 512">
+                      <path fill="currentColor" d="M488 261.8C488 403.3 391.1 504 248 504 110.8 504 0 393.2 0 256S110.8 8 248 8c66.8 0 123 24.5 166.3 64.9l-67.5 64.9C258.5 52.6 94.3 116.6 94.3 256c0 86.5 69.1 156.6 153.7 156.6 98.2 0 135-70.4 140.8-106.9H248v-85.3h236.1c2.3 12.7 3.9 24.9 3.9 41.4z"></path>
+                    </svg>
+                    Google Workspace
+                  </button>
+                </>
+              )}
+            </div>
           </div>
         </div>
-      </div>
-    </main>
+      </main>
 
       <Footer />
     </div>
