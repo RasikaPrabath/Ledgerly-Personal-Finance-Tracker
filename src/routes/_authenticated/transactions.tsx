@@ -283,7 +283,7 @@ function TransactionsPage() {
             type="button"
             onClick={() => setViewMode("daily")}
             className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-extrabold transition-all cursor-pointer ${viewMode === "daily"
-              ? "bg-primary text-primary-foreground shadow-sm"
+              ? "bg-secondary text-foreground shadow-sm"
               : "text-muted-foreground hover:text-foreground"
               }`}
           >
@@ -293,7 +293,7 @@ function TransactionsPage() {
             type="button"
             onClick={() => setViewMode("table")}
             className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-extrabold transition-all cursor-pointer ${viewMode === "table"
-              ? "bg-primary text-primary-foreground shadow-sm"
+              ? "bg-secondary text-foreground shadow-sm"
               : "text-muted-foreground hover:text-foreground"
               }`}
           >
@@ -612,7 +612,7 @@ function TransactionsPage() {
                 }
               }}
               disabled={removeMutation.isPending}
-              className="w-full font-bold rounded-xl bg-primary text-primary-foreground hover:bg-primary/90 text-xs sm:text-sm h-10 gap-2 cursor-pointer shadow-none"
+              className="w-full font-bold rounded-xl bg-red-600 text-white hover:bg-red-700 text-xs sm:text-sm h-10 gap-2 cursor-pointer shadow-none"
             >
               {removeMutation.isPending ? "Deleting…" : "Delete"}
             </AlertDialogAction>
