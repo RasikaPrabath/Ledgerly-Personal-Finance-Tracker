@@ -126,10 +126,12 @@ export function TransactionDialog({
           className="space-y-2.5 sm:space-y-4"
         >
           <div className="space-y-2.5 sm:space-y-4 my-0.5">
-            {/* Apple-Style High Contrast Segmented Control */}
-            <div className="grid grid-cols-2 gap-1 rounded-xl bg-zinc-200/70 dark:bg-zinc-800/80 p-1 border border-black/5 dark:border-white/10 shadow-inner">
+            {/* Outline Button Style Toggle */}
+            <div className="grid grid-cols-2 gap-2">
               {(["expense", "income"] as const).map((t) => {
                 const isActive = type === t;
+                const isExpense = t === "expense";
+                const Icon = isExpense ? TrendingDown : TrendingUp;
 
                 return (
                   <button
@@ -139,12 +141,14 @@ export function TransactionDialog({
                       setType(t);
                       setCategoryId("none");
                     }}
-                    className={`rounded-lg py-2 px-3 text-xs sm:text-sm capitalize transition-all duration-200 cursor-pointer ${
-                      isActive
-                        ? "bg-white text-zinc-950 dark:bg-zinc-100 dark:text-zinc-950 shadow-sm font-bold scale-[1.01]"
-                        : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white font-medium"
-                    }`}
+                    className={`flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-sm font-bold capitalize transition-all duration-200 cursor-pointer border-2 ${isActive
+                      ? isExpense
+                        ? "border-red-500 text-red-500 bg-red-500/5"
+                        : "border-emerald-500 text-emerald-500 bg-emerald-500/5"
+                      : "border-border text-muted-foreground hover:border-border/80 hover:text-foreground bg-transparent"
+                      }`}
                   >
+                    <Icon className="size-4 shrink-0" />
                     {t}
                   </button>
                 );
@@ -176,18 +180,17 @@ export function TransactionDialog({
                   <Label htmlFor="date" className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
                     <Calendar className="size-3 sm:size-3.5 text-primary" /> Date
                   </Label>
-                  <div className="flex items-center gap-0.5 bg-zinc-200/70 dark:bg-zinc-800/80 p-0.5 rounded-lg border border-black/5 dark:border-white/10">
+                  <div className="flex items-center gap-0.5 bg-transparent p-0.5 rounded-lg border border-border">
                     <button
                       type="button"
                       onClick={() => {
                         setDate(todayISO());
                         if (fieldErrors["occurred_on"]) setFieldErrors((prev) => ({ ...prev, occurred_on: "" }));
                       }}
-                      className={`px-2 py-0.5 rounded-md text-[9px] sm:text-[10px] transition-all cursor-pointer ${
-                        date === todayISO()
-                          ? "bg-white text-zinc-950 dark:bg-zinc-100 dark:text-zinc-950 shadow-xs font-bold"
-                          : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white font-medium"
-                      }`}
+                      className={`px-2 py-0.5 rounded-md text-[9px] sm:text-[10px] transition-all cursor-pointer ${date === todayISO()
+                        ? "bg-primary text-primary-foreground shadow-xs font-bold"
+                        : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white font-medium"
+                        }`}
                     >
                       Today
                     </button>
@@ -199,20 +202,18 @@ export function TransactionDialog({
                         const y = d.getFullYear();
                         const m = String(d.getMonth() + 1).padStart(2, "0");
                         const day = String(d.getDate()).padStart(2, "0");
-                        const yest = `${y}-${m}-${day}`;
-                        setDate(yest);
+                        setDate(`${y}-${m}-${day}`);
                         if (fieldErrors["occurred_on"]) setFieldErrors((prev) => ({ ...prev, occurred_on: "" }));
                       }}
-                      className={`px-2 py-0.5 rounded-md text-[9px] sm:text-[10px] transition-all cursor-pointer ${
-                        (() => {
-                          const d = new Date();
-                          d.setDate(d.getDate() - 1);
-                          const yest = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-                          return date === yest;
-                        })()
-                          ? "bg-white text-zinc-950 dark:bg-zinc-100 dark:text-zinc-950 shadow-xs font-bold"
-                          : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white font-medium"
-                      }`}
+                      className={`px-2 py-0.5 rounded-md text-[9px] sm:text-[10px] transition-all cursor-pointer ${(() => {
+                        const d = new Date();
+                        d.setDate(d.getDate() - 1);
+                        const yest = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+                        return date === yest;
+                      })()
+                        ? "bg-primary text-primary-foreground shadow-xs font-bold"
+                        : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white font-medium"
+                        }`}
                     >
                       Yesterday
                     </button>
