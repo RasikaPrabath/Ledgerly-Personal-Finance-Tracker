@@ -212,9 +212,9 @@ function DashboardPage() {
             className="relative overflow-hidden hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-card border border-border dark:border-white/10 text-foreground hover:bg-secondary dark:hover:bg-white/5 hover:border-primary/50 shadow-sm rounded-xl cursor-pointer"
           >
             {theme === 'dark' ? (
-              <><Moon className="size-4 text-slate-300" /><span>Dark Mode</span></>
+              <><Moon className="size-4 text-slate-300" /><span className="hidden sm:inline">Dark Mode</span></>
             ) : (
-              <><Sun className="size-4 text-yellow-500" /><span>Light Mode</span></>
+              <><Sun className="size-4 text-yellow-500" /><span className="hidden sm:inline">Light Mode</span></>
             )}
           </Button>
         </>
