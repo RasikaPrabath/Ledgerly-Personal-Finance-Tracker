@@ -151,10 +151,10 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
               <Wallet className="size-4 sm:size-5" />
             </span>
             <div className="leading-tight">
-              <p className="text-base sm:text-xl font-black tracking-tight text-white flex items-center gap-1.5" style={{ textShadow: '0 0 20px rgba(0,208,156,0.3)' }}>
+              <p className="text-base sm:text-xl font-black tracking-tight text-white flex items-center gap-1.5">
                 Ledgerly
               </p>
-              <p className="text-[9px] sm:text-[10px] font-black uppercase tracking-[0.3em]" style={{ color: '#ffffff', textShadow: '0 0 10px rgba(255,255,255,0.3)' }}>
+              <p className="text-[9px] sm:text-[10px] font-black uppercase tracking-[0.3em]" style={{ color: '#ffffff' }}>
                 finance, refined
               </p>
             </div>

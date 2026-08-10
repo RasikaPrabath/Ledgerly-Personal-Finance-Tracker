@@ -170,7 +170,7 @@ function BudgetsPage() {
           <Button
             onClick={() => saveMutation.mutate()}
             disabled={saveMutation.isPending}
-            className="sm:mt-8 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-700 text-white shadow-sm border-0 rounded-xl cursor-pointer"
+            className="sm:mt-8 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-primary hover:bg-primary-hover text-white dark:text-primary-foreground shadow-md border-0 rounded-xl cursor-pointer"
           >
             Save budget
           </Button>

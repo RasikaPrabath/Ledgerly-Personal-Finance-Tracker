@@ -234,7 +234,7 @@ function SettingsPage() {
             <Button
               onClick={() => profileMutation.mutate()}
               disabled={profileMutation.isPending}
-              className="hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-700 text-white shadow-sm border-0 rounded-xl cursor-pointer"
+              className="hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-primary hover:bg-primary-hover text-white dark:text-primary-foreground shadow-md border-0 rounded-xl cursor-pointer"
             >
               Save profile
             </Button>
@@ -294,7 +294,7 @@ function SettingsPage() {
             <Button
               onClick={() => categoryMutation.mutate()}
               disabled={categoryMutation.isPending}
-              className="hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-700 text-white shadow-sm border-0 rounded-xl cursor-pointer"
+              className="hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-primary hover:bg-primary-hover text-white dark:text-primary-foreground shadow-md border-0 rounded-xl cursor-pointer"
             >
               <Plus className="size-4" /> Add category
             </Button>
@@ -447,7 +447,7 @@ function SettingsPage() {
           <DialogFooter className="grid grid-cols-2 gap-2.5 sm:gap-3 mt-2">
             <Button
               variant="outline"
-              className="hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-white dark:bg-white/5 backdrop-blur-md border border-gray-200 dark:border-white/20 text-gray-700 dark:text-foreground hover:bg-gray-50 dark:hover:bg-white/10 hover:border-emerald-500 dark:hover:border-emerald-400/60 hover:text-emerald-700 dark:hover:text-emerald-300 shadow-none rounded-xl h-10 cursor-pointer mt-0"
+              className="hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-card border border-border dark:border-white/10 text-foreground hover:bg-secondary dark:hover:bg-white/5 hover:border-primary/50 shadow-sm rounded-xl h-10 cursor-pointer mt-0"
               onClick={() => setEditingCategory(null)}
             >
               Cancel
@@ -455,7 +455,7 @@ function SettingsPage() {
             <Button
               onClick={() => editMutation.mutate()}
               disabled={editMutation.isPending}
-              className="hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-700 text-white shadow-sm border-0 rounded-xl h-10 cursor-pointer"
+              className="hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-primary hover:bg-primary-hover text-white dark:text-primary-foreground shadow-md border-0 rounded-xl h-10 cursor-pointer"
             >
               {editMutation.isPending ? "Saving…" : "Save Changes"}
             </Button>

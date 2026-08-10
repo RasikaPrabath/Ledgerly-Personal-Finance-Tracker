@@ -202,7 +202,7 @@ function TransactionsPage() {
               setPdfMonth(month);
               setPdfDialogOpen(true);
             }}
-            className="hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-white dark:bg-white/5 backdrop-blur-md border border-gray-200 dark:border-white/20 text-gray-700 dark:text-foreground hover:bg-gray-50 dark:hover:bg-white/10 hover:border-emerald-500 dark:hover:border-emerald-400/60 hover:text-emerald-700 dark:hover:text-emerald-300 shadow-none"
+            className="hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-card border border-border dark:border-white/10 text-foreground hover:bg-secondary dark:hover:bg-white/5 hover:border-primary/50 shadow-sm rounded-xl cursor-pointer"
           >
             <FileText className="size-4" /> PDF Report
           </Button>
@@ -211,7 +211,7 @@ function TransactionsPage() {
               setEditing(null);
               setDialogOpen(true);
             }}
-            className="hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-700 text-white shadow-sm border-0 rounded-xl cursor-pointer"
+            className="hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-primary hover:bg-primary-hover text-white dark:text-primary-foreground shadow-md border-0 rounded-xl cursor-pointer"
           >
             <Plus className="size-4" /> Add
           </Button>
@@ -284,7 +284,7 @@ function TransactionsPage() {
             type="button"
             onClick={() => setViewMode("daily")}
             className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-4 py-1.5 rounded-lg text-xs transition-all duration-200 cursor-pointer ${viewMode === "daily"
-              ? "bg-emerald-500 text-white font-extrabold shadow-md scale-[1.02]"
+              ? "bg-primary text-primary-foreground font-extrabold shadow-md scale-[1.02]"
               : "text-muted-foreground hover:text-foreground font-semibold hover:bg-black/5 dark:hover:bg-white/5"
               }`}
           >
@@ -294,7 +294,7 @@ function TransactionsPage() {
             type="button"
             onClick={() => setViewMode("table")}
             className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-4 py-1.5 rounded-lg text-xs transition-all duration-200 cursor-pointer ${viewMode === "table"
-              ? "bg-emerald-500 text-white font-extrabold shadow-md scale-[1.02]"
+              ? "bg-primary text-primary-foreground font-extrabold shadow-md scale-[1.02]"
               : "text-muted-foreground hover:text-foreground font-semibold hover:bg-black/5 dark:hover:bg-white/5"
               }`}
           >
@@ -589,7 +589,7 @@ function TransactionsPage() {
               type="button"
               variant="outline"
               onClick={() => setPdfDialogOpen(false)}
-              className="w-1/3 min-w-[75px] h-9 sm:h-10 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1 bg-white dark:bg-white/5 backdrop-blur-md border border-gray-200 dark:border-white/20 text-gray-700 dark:text-foreground hover:bg-gray-50 dark:hover:bg-white/10 hover:border-emerald-500 dark:hover:border-emerald-400/60 hover:text-emerald-700 dark:hover:text-emerald-300 shadow-none rounded-lg text-xs sm:text-sm cursor-pointer shrink-0"
+              className="w-1/3 min-w-[75px] h-9 sm:h-10 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1 bg-card border border-border dark:border-white/10 text-foreground hover:bg-secondary dark:hover:bg-white/5 hover:border-primary/50 shadow-sm rounded-xl cursor-pointer text-xs sm:text-sm shrink-0"
             >
               Cancel
             </Button>
@@ -597,7 +597,7 @@ function TransactionsPage() {
               type="button"
               onClick={() => handleGeneratePdfForMonth(pdfMonth)}
               disabled={isGeneratingPdf}
-              className="w-2/3 flex-1 h-9 sm:h-10 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-700 text-white shadow-sm border-0 rounded-xl text-[11px] sm:text-xs cursor-pointer px-2 sm:px-3"
+              className="w-2/3 flex-1 h-9 sm:h-10 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-primary hover:bg-primary-hover text-white dark:text-primary-foreground shadow-md border-0 rounded-xl text-[11px] sm:text-xs cursor-pointer px-2 sm:px-3"
             >
               <Download className="size-3.5 sm:size-4 shrink-0" /> Download PDF Statement
             </Button>

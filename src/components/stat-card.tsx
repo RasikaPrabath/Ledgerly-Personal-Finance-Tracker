@@ -19,31 +19,31 @@ export function StatCard({
       text: "text-foreground",
       glow: "",
       iconBg: "bg-muted/40 text-muted-foreground",
-      grad: "radial-gradient(circle at 80% 20%, oklch(0.72 0.13 232 / 0.08), transparent 45%)",
+      grad: "var(--tone-neutral-grad)",
     },
     positive: {
-      text: "text-primary",
+      text: "text-emerald-600 dark:text-emerald-400",
       glow: "",
-      iconBg: "bg-primary/10 text-primary border border-primary/20",
-      grad: "radial-gradient(circle at 80% 20%, oklch(0.78 0.15 162 / 0.1), transparent 45%)",
+      iconBg: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20",
+      grad: "var(--tone-positive-grad)",
     },
     negative: {
-      text: "text-destructive",
+      text: "text-rose-600 dark:text-rose-400",
       glow: "",
-      iconBg: "bg-destructive/10 text-destructive border border-destructive/20",
-      grad: "radial-gradient(circle at 80% 20%, oklch(0.65 0.2 20 / 0.1), transparent 45%)",
+      iconBg: "bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20",
+      grad: "var(--tone-negative-grad)",
     },
     warning: {
-      text: "text-warning",
+      text: "text-amber-600 dark:text-amber-400",
       glow: "",
-      iconBg: "bg-warning/10 text-warning border border-warning/20",
-      grad: "radial-gradient(circle at 80% 20%, oklch(0.82 0.15 82 / 0.1), transparent 45%)",
+      iconBg: "bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20",
+      grad: "var(--tone-warning-grad)",
     },
   }[tone];
 
   return (
     <div
-      className="glass-card glass-card-hover p-3 sm:p-6 rounded-2xl relative overflow-hidden transition-all duration-300 border border-border/40"
+      className="glass-card glass-card-hover p-3 sm:p-6 rounded-2xl relative overflow-hidden transition-all duration-300"
       style={{ backgroundImage: toneConfig.grad }}
     >
       <div className="flex items-center justify-between">

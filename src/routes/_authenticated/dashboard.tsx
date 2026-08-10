@@ -29,6 +29,7 @@ import { dashboardQuery, profileQuery } from "@/lib/queries";
 import { materializeDueRecurring } from "@/lib/finance.functions";
 import { currentMonth, monthLabel, shortMonthLabel } from "@/lib/dates";
 import { formatMoney, formatCompact } from "@/lib/money";
+import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   loader: async ({ context }) => {
@@ -200,7 +201,7 @@ function DashboardPage() {
           <MonthPicker value={month} onChange={setMonth} />
           <Button
             onClick={() => setDialogOpen(true)}
-            className="relative overflow-hidden hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-700 text-white shadow-sm border-0 rounded-xl cursor-pointer"
+            className="relative overflow-hidden hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-primary hover:bg-primary-hover text-white dark:text-primary-foreground shadow-md border-0 rounded-xl cursor-pointer"
           >
             <Plus className="size-4" /> Add
           </Button>
@@ -208,7 +209,7 @@ function DashboardPage() {
             variant="outline"
             onClick={toggleTheme}
             title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-            className="hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-white dark:bg-white/5 backdrop-blur-md border border-gray-200 dark:border-white/20 text-gray-700 dark:text-foreground hover:bg-gray-50 dark:hover:bg-white/10 hover:border-emerald-500 dark:hover:border-emerald-400/60 shadow-none"
+            className="relative overflow-hidden hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-card border border-border dark:border-white/10 text-foreground hover:bg-secondary dark:hover:bg-white/5 hover:border-primary/50 shadow-sm rounded-xl cursor-pointer"
           >
             {theme === 'dark' ? (
               <><Moon className="size-4 text-slate-300" /><span>Dark Mode</span></>
@@ -295,8 +296,8 @@ function DashboardPage() {
       </div>
 
       {/* Daily Cash Flow Breakdown Chart */}
-      <section className="glass-card p-3.5 sm:p-6 rounded-2xl relative overflow-hidden border border-border/40 mt-4 sm:mt-6">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_-20%,oklch(0.78_0.15_162_/_0.03),transparent_50%)]" />
+      <section className="glass-card p-3.5 sm:p-6 rounded-2xl relative overflow-hidden mt-4 sm:mt-6">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_-20%,var(--bg-glow-1),transparent_50%)]" />
         <div className="mb-3 sm:mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <h2 className="text-base font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/80 flex items-center gap-2">
@@ -336,8 +337,8 @@ function DashboardPage() {
       </section>
 
       <div className="mt-4 sm:mt-6 grid gap-3.5 sm:gap-4 lg:grid-cols-3">
-        <section className="glass-card p-4 sm:p-6 rounded-2xl relative overflow-hidden lg:col-span-2 border border-border/40">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_-20%,oklch(0.78_0.15_162_/_0.03),transparent_50%)]" />
+        <section className="glass-card p-4 sm:p-6 rounded-2xl relative overflow-hidden lg:col-span-2">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_-20%,var(--bg-glow-1),transparent_60%)]" />
           <div className="mb-3 sm:mb-4">
             <h2 className="text-base font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/80">
               Six-month cash flow
@@ -416,8 +417,8 @@ function DashboardPage() {
           </div>
         </section>
 
-        <section className="glass-card p-4 sm:p-6 rounded-2xl relative overflow-hidden border border-border/40">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_-20%,oklch(0.72_0.13_232_/_0.03),transparent_50%)]" />
+        <section className="glass-card p-4 sm:p-6 rounded-2xl relative overflow-hidden">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_-20%,var(--bg-glow-3),transparent_60%)]" />
           <div className="mb-3 sm:mb-4">
             <h2 className="text-base font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/80">
               Where it went
@@ -477,8 +478,8 @@ function DashboardPage() {
       </div>
 
       <div className="mt-4 sm:mt-6 grid gap-3.5 sm:gap-4 lg:grid-cols-2">
-        <section className="glass-card p-4 sm:p-6 rounded-2xl relative overflow-hidden border border-border/40">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_-20%,oklch(0.78_0.15_162_/_0.03),transparent_50%)]" />
+        <section className="glass-card p-4 sm:p-6 rounded-2xl relative overflow-hidden">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_-20%,var(--bg-glow-2),transparent_60%)]" />
           <div className="mb-3 sm:mb-4">
             <h2 className="text-base font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/80">
               Income vs expense
@@ -530,8 +531,8 @@ function DashboardPage() {
 
 
 
-        <section className="glass-card p-4 sm:p-6 rounded-2xl relative overflow-hidden border border-border/40">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_-20%,oklch(0.82_0.15_82_/_0.03),transparent_50%)]" />
+        <section className="glass-card p-4 sm:p-6 rounded-2xl relative overflow-hidden">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_-20%,var(--bg-glow-3),transparent_60%)]" />
           <div className="mb-3 sm:mb-4">
             <h2 className="text-base font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/80">
               Budget progress
@@ -545,7 +546,7 @@ function DashboardPage() {
               {data.budgetProgress.map((b) => {
                 const pct = Math.min(100, Math.round((b.spent / b.limit_amount) * 100));
                 return (
-                  <li key={b.id} className="p-3.5 rounded-xl bg-card/75 border border-border/30 shadow-sm">
+                  <li key={b.id} className="p-3.5 rounded-xl bg-card/45 dark:bg-black/35 border border-border/20 dark:border-white/5 shadow-sm backdrop-blur-sm">
                     <div className="flex items-center justify-between text-xs sm:text-sm font-bold mb-2">
                       <span className="flex items-center gap-1.5 truncate mr-2">
                         <span className="truncate">{b.name}</span>
@@ -605,11 +606,16 @@ function DashboardPage() {
         {isPending ? (
           <p className="text-sm text-muted-foreground font-medium">Loading…</p>
         ) : data?.recent.length ? (
-          <ul className="divide-y divide-border/20 overflow-hidden rounded-2xl border border-border/40 bg-card/75 backdrop-blur-md shadow-sm">
+          <ul className="divide-y divide-border/20 overflow-hidden rounded-2xl border border-border/20 dark:border-white/5 bg-card/75 dark:bg-black/40 backdrop-blur-md shadow-sm">
             {data.recent.map((t) => (
               <li
                 key={t.id}
-                className="flex items-center justify-between gap-3 px-4 py-3 hover:bg-white/5 transition-colors"
+                className={cn(
+                  "flex items-center justify-between gap-3 px-4 py-3 hover:bg-black/10 dark:hover:bg-white/5 transition-all border-l-4",
+                  t.type === "income"
+                    ? "border-l-emerald-500/70 bg-emerald-500/[0.01] dark:bg-emerald-500/[0.005]"
+                    : "border-l-rose-500/70 bg-rose-500/[0.01] dark:bg-rose-500/[0.005]"
+                )}
               >
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-bold text-foreground">
