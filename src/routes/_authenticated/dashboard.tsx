@@ -25,6 +25,14 @@ import { BudgetBar, EmptyState, StatCard } from "@/components/stat-card";
 import { TransactionDialog } from "@/components/transaction-dialog";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { dashboardQuery, profileQuery } from "@/lib/queries";
 import { materializeDueRecurring } from "@/lib/finance.functions";
 import { currentMonth, monthLabel, shortMonthLabel } from "@/lib/dates";
@@ -135,9 +143,9 @@ function DashboardPage() {
     : null;
   const savingsRateTone =
     savingsRate === null ? "neutral"
-    : savingsRate >= 20 ? "positive"
-    : savingsRate >= 0 ? "warning"
-    : "negative";
+      : savingsRate >= 20 ? "positive"
+        : savingsRate >= 0 ? "warning"
+          : "negative";
 
   if (isPending && !data) {
     return (
@@ -287,10 +295,10 @@ function DashboardPage() {
             savingsRate === null
               ? "no income recorded"
               : savingsRate >= 20
-              ? "great savings pace"
-              : savingsRate >= 0
-              ? "try to save more"
-              : "spending exceeds income"
+                ? "great savings pace"
+                : savingsRate >= 0
+                  ? "try to save more"
+                  : "spending exceeds income"
           }
         />
       </div>
@@ -606,36 +614,101 @@ function DashboardPage() {
         {isPending ? (
           <p className="text-sm text-muted-foreground font-medium">Loading…</p>
         ) : data?.recent.length ? (
-          <ul className="divide-y divide-border/20 overflow-hidden rounded-2xl border border-border/20 dark:border-white/5 bg-card/75 dark:bg-black/40 backdrop-blur-md shadow-sm">
-            {data.recent.map((t) => (
-              <li
-                key={t.id}
-                className={cn(
-                  "flex items-center justify-between gap-3 px-4 py-3 hover:bg-black/10 dark:hover:bg-white/5 transition-all border-l-4",
-                  t.type === "income"
-                    ? "border-l-emerald-500/70 bg-emerald-500/[0.01] dark:bg-emerald-500/[0.005]"
-                    : "border-l-rose-500/70 bg-rose-500/[0.01] dark:bg-rose-500/[0.005]"
-                )}
-              >
-                <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-bold text-foreground">
-                    {t.note || t.categoryName || "Transaction"}
-                  </p>
-                  <p className="text-xs text-muted-foreground mt-0.5 font-medium">
-                    {t.occurred_on}
-                    {t.categoryName ? ` · ${t.categoryName}` : ""}
-                  </p>
-                </div>
-                <span
-                  className={`tabular text-sm font-extrabold shrink-0 ${t.type === "income" ? "text-primary" : "text-destructive"
-                    }`}
+          <>
+            {/* Mobile View: Compact List */}
+            <ul className="md:hidden divide-y divide-border/20 overflow-hidden rounded-2xl border border-border/20 dark:border-white/5 bg-card/75 dark:bg-black/40 backdrop-blur-md shadow-sm">
+              {data.recent.map((t) => (
+                <li
+                  key={t.id}
+                  className={cn(
+                    "flex items-center justify-between gap-3 px-4 py-3 hover:bg-black/10 dark:hover:bg-white/5 transition-all border-l-4",
+                    t.type === "income"
+                      ? "border-l-emerald-500/70 bg-emerald-500/[0.01] dark:bg-emerald-500/[0.005]"
+                      : "border-l-rose-500/70 bg-rose-500/[0.01] dark:bg-rose-500/[0.005]"
+                  )}
                 >
-                  {t.type === "income" ? "+" : "-"}
-                  {formatMoney(t.amount, currency)}
-                </span>
-              </li>
-            ))}
-          </ul>
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-sm font-bold text-foreground">
+                      {t.note || t.categoryName || "Transaction"}
+                    </p>
+                    <p className="text-xs text-muted-foreground mt-0.5 font-medium">
+                      {t.occurred_on}
+                      {t.categoryName ? ` · ${t.categoryName}` : ""}
+                    </p>
+                  </div>
+                  <span
+                    className={`tabular text-sm font-extrabold shrink-0 ${t.type === "income" ? "text-primary" : "text-destructive"
+                      }`}
+                  >
+                    {t.type === "income" ? "+" : "-"}
+                    {formatMoney(t.amount, currency)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+
+            {/* Desktop View: Table */}
+            <div className="hidden md:block overflow-hidden rounded-2xl border border-border/20 dark:border-white/5 bg-card/75 dark:bg-black/40 backdrop-blur-md shadow-sm">
+              <Table>
+                <TableHeader className="bg-secondary/30">
+                  <TableRow className="border-b border-border/20 hover:bg-transparent">
+                    <TableHead className="w-[130px] font-extrabold text-xs uppercase tracking-wider text-muted-foreground py-3.5 pl-5">Date</TableHead>
+                    <TableHead className="font-extrabold text-xs uppercase tracking-wider text-muted-foreground py-3.5">Note / Description</TableHead>
+                    <TableHead className="font-extrabold text-xs uppercase tracking-wider text-muted-foreground py-3.5">Category</TableHead>
+                    <TableHead className="w-[120px] font-extrabold text-xs uppercase tracking-wider text-muted-foreground py-3.5">Type</TableHead>
+                    <TableHead className="text-right font-extrabold text-xs uppercase tracking-wider text-muted-foreground py-3.5 pr-5">Amount</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody className="divide-y divide-border/20">
+                  {data.recent.map((t) => (
+                    <TableRow
+                      key={t.id}
+                      className="hover:bg-black/10 dark:hover:bg-white/5 transition-colors border-b border-border/10"
+                    >
+                      <TableCell className="tabular whitespace-nowrap font-bold text-xs text-muted-foreground py-3.5 pl-5">
+                        {t.occurred_on}
+                      </TableCell>
+                      <TableCell className="font-bold text-sm text-foreground py-3.5">
+                        {t.note || t.categoryName || "Transaction"}
+                      </TableCell>
+                      <TableCell className="text-xs font-medium text-muted-foreground py-3.5">
+                        {t.categoryName ? (
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-secondary/50 border border-border/20 text-foreground">
+                            {t.categoryName}
+                          </span>
+                        ) : (
+                          <span className="text-muted-foreground/50">—</span>
+                        )}
+                      </TableCell>
+                      <TableCell className="py-3.5">
+                        <span
+                          className={cn(
+                            "inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider border",
+                            t.type === "income"
+                              ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
+                              : "border-rose-500/30 bg-rose-500/10 text-rose-600 dark:text-rose-400"
+                          )}
+                        >
+                          {t.type}
+                        </span>
+                      </TableCell>
+                      <TableCell
+                        className={cn(
+                          "tabular text-right text-sm font-extrabold py-3.5 pr-5",
+                          t.type === "income"
+                            ? "text-emerald-500 dark:text-emerald-400"
+                            : "text-rose-500 dark:text-rose-400"
+                        )}
+                      >
+                        {t.type === "income" ? "+" : "-"}
+                        {formatMoney(t.amount, currency)}
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </div>
+          </>
         ) : (
           <EmptyState
             title="Nothing here yet"
