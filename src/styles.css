@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap");
 @import "tailwindcss";
 @source "../src";
 @import "tw-animate-css";
@@ -12,7 +12,8 @@
  */
 
 @theme inline {
-  --font-sans: 'Lexend', 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-sans:
+    "Lexend", "Outfit", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-weight-extrabold: 700;
   --font-weight-bold: 600;
   --font-weight-semibold: 500;
@@ -225,7 +226,15 @@
 
   html,
   body {
-    font-family: 'Lexend', 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-family:
+      "Lexend",
+      "Outfit",
+      "Inter",
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      Roboto,
+      sans-serif;
     background-color: var(--color-background);
     color: var(--color-foreground);
     -webkit-font-smoothing: antialiased;
@@ -239,7 +248,12 @@
   h4,
   h5,
   h6 {
-    font-family: 'Lexend', 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family:
+      "Lexend",
+      "Outfit",
+      -apple-system,
+      BlinkMacSystemFont,
+      sans-serif;
     letter-spacing: -0.025em;
     font-weight: 700;
     color: #0f3830;
@@ -255,7 +269,7 @@
   }
 
   p {
-    font-family: 'Lexend', 'Inter', sans-serif;
+    font-family: "Lexend", "Inter", sans-serif;
     color: #2e4742;
     line-height: 1.65;
     letter-spacing: -0.01em;
@@ -276,7 +290,9 @@
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid rgba(210, 233, 226, 0.8);
-  box-shadow: 0 10px 30px -5px rgba(10, 74, 53, 0.07), inset 0 1px 2px 0 rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 10px 30px -5px rgba(10, 74, 53, 0.07),
+    inset 0 1px 2px 0 rgba(255, 255, 255, 0.95);
   position: relative;
 }
 
@@ -286,7 +302,9 @@
   &:hover {
     transform: translateY(-4px);
     border-color: rgba(10, 74, 53, 0.35);
-    box-shadow: 0 20px 44px -8px rgba(10, 74, 53, 0.14), inset 0 1px 2px 0 rgba(255, 255, 255, 1);
+    box-shadow:
+      0 20px 44px -8px rgba(10, 74, 53, 0.14),
+      inset 0 1px 2px 0 rgba(255, 255, 255, 1);
   }
 }
 
@@ -344,7 +362,6 @@
 
 /* Form input prevention of iOS zoom */
 @media screen and (max-width: 768px) {
-
   input,
   select,
   textarea {
