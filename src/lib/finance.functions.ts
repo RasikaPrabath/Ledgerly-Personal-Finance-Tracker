@@ -175,11 +175,9 @@ export const updateCategory = createServerFn({ method: "POST" })
           .min(1, "Category name is required")
           .max(40, "Category name cannot exceed 40 characters"),
         kind: z.enum(["income", "expense"]),
-        color: z
-          .string()
-          .regex(/^#[0-9a-fA-F]{6}$/, "Please select a valid hex color code"),
+        color: z.string().regex(/^#[0-9a-fA-F]{6}$/, "Please select a valid hex color code"),
       })
-      .parse(d)
+      .parse(d),
   )
   .handler(async ({ data, context }) => {
     const { error } = await context.supabase
@@ -206,7 +204,9 @@ export const listTransactions = createServerFn({ method: "GET" })
     try {
       let query = context.supabase
         .from("transactions")
-        .select("id, type, amount, occurred_on, note, source, category_id, created_at", { count: "exact" });
+        .select("id, type, amount, occurred_on, note, source, category_id, created_at", {
+          count: "exact",
+        });
 
       if (data.month && data.month.trim()) {
         const mStart = monthStart(data.month);

@@ -36,12 +36,7 @@ export const transactionInput = z.object({
     .string({ required_error: "Please select a category" })
     .min(1, "Please select a category")
     .uuid("Please select a valid category"),
-  note: z
-    .string()
-    .trim()
-    .max(300, "Note cannot exceed 300 characters")
-    .optional()
-    .nullable(),
+  note: z.string().trim().max(300, "Note cannot exceed 300 characters").optional().nullable(),
 });
 export type TransactionInput = z.infer<typeof transactionInput>;
 
@@ -82,11 +77,7 @@ export const budgetInput = z.object({
 
 export const recurringInput = z
   .object({
-    label: z
-      .string()
-      .trim()
-      .min(1, "Name is required")
-      .max(60, "Name cannot exceed 60 characters"),
+    label: z.string().trim().min(1, "Name is required").max(60, "Name cannot exceed 60 characters"),
     type: txnType,
     amount,
     frequency: recurFreq,
@@ -111,11 +102,7 @@ export const recurringInput = z
 export const recurringUpdate = z
   .object({
     id: z.string().uuid("Invalid recurring rule ID"),
-    label: z
-      .string()
-      .trim()
-      .min(1, "Name is required")
-      .max(60, "Name cannot exceed 60 characters"),
+    label: z.string().trim().min(1, "Name is required").max(60, "Name cannot exceed 60 characters"),
     type: txnType,
     amount,
     frequency: recurFreq,
@@ -166,4 +153,3 @@ export const profileInput = z.object({
     .min(2, "Currency code must be at least 2 characters")
     .max(5, "Currency code cannot exceed 5 characters"),
 });
-

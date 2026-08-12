@@ -2,7 +2,19 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { AlertTriangle, CalendarDays, PiggyBank, Plus, RefreshCw, Sparkles, TrendingDown, TrendingUp, Wallet, Sun, Moon } from "lucide-react";
+import {
+  AlertTriangle,
+  CalendarDays,
+  PiggyBank,
+  Plus,
+  RefreshCw,
+  Sparkles,
+  TrendingDown,
+  TrendingUp,
+  Wallet,
+  Sun,
+  Moon,
+} from "lucide-react";
 import { useTheme } from "@/hooks/use-theme";
 import {
   Area,
@@ -81,7 +93,11 @@ const ChartTooltip = ({ active, payload, label, currency }: any) => {
   if (active && payload && payload.length) {
     return (
       <div className="glass-card px-4 py-3 rounded-2xl text-xs font-semibold shadow-2xl border border-white/20 dark:border-primary/30 backdrop-blur-xl relative overflow-hidden bg-card/95 text-foreground">
-        {label && <p className="text-muted-foreground/80 mb-2 font-extrabold tracking-wider uppercase text-[10px]">{label}</p>}
+        {label && (
+          <p className="text-muted-foreground/80 mb-2 font-extrabold tracking-wider uppercase text-[10px]">
+            {label}
+          </p>
+        )}
         <div className="space-y-1.5">
           {payload.map((pld: any) => (
             <p key={pld.name || pld.dataKey} className="flex items-center justify-between gap-5">
@@ -138,13 +154,15 @@ function DashboardPage() {
 
   const expenseDelta = data ? data.expense - data.prevExpense : 0;
 
-  const savingsRate = data && data.income > 0
-    ? Math.round(((data.income - data.expense) / data.income) * 100)
-    : null;
+  const savingsRate =
+    data && data.income > 0 ? Math.round(((data.income - data.expense) / data.income) * 100) : null;
   const savingsRateTone =
-    savingsRate === null ? "neutral"
-      : savingsRate >= 20 ? "positive"
-        : savingsRate >= 0 ? "warning"
+    savingsRate === null
+      ? "neutral"
+      : savingsRate >= 20
+        ? "positive"
+        : savingsRate >= 0
+          ? "warning"
           : "negative";
 
   if (isPending && !data) {
@@ -216,13 +234,19 @@ function DashboardPage() {
           <Button
             variant="outline"
             onClick={toggleTheme}
-            title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+            title={theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
             className="relative overflow-hidden hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-card border border-border dark:border-white/10 text-foreground hover:bg-secondary dark:hover:bg-white/5 hover:border-primary/50 shadow-sm rounded-xl cursor-pointer"
           >
-            {theme === 'dark' ? (
-              <><Moon className="size-4 text-slate-300" /><span className="hidden sm:inline">Dark Mode</span></>
+            {theme === "dark" ? (
+              <>
+                <Moon className="size-4 text-slate-300" />
+                <span className="hidden sm:inline">Dark Mode</span>
+              </>
             ) : (
-              <><Sun className="size-4 text-yellow-500" /><span className="hidden sm:inline">Light Mode</span></>
+              <>
+                <Sun className="size-4 text-yellow-500" />
+                <span className="hidden sm:inline">Light Mode</span>
+              </>
             )}
           </Button>
         </>
@@ -238,7 +262,8 @@ function DashboardPage() {
               <span className="truncate">Hi, {profile?.display_name ?? "User"}! 👋</span>
             </h2>
             <p className="text-[11px] sm:text-sm text-muted-foreground mt-1 leading-relaxed font-medium hidden sm:block">
-              Track budgets, analyze recurring bills, and view real-time insights of your cash-flow habits.
+              Track budgets, analyze recurring bills, and view real-time insights of your cash-flow
+              habits.
             </p>
             <p className="text-[11px] text-muted-foreground mt-0.5 font-medium sm:hidden">
               Your financial dashboard is ready.
@@ -316,7 +341,12 @@ function DashboardPage() {
             </p>
           </div>
           <div className="flex items-center gap-2 text-xs font-semibold text-muted-foreground bg-secondary/50 px-3 py-1 rounded-lg border border-border/40 w-fit shrink-0">
-            <span>Avg: <strong className="text-primary">{formatMoney(data?.dailyAvgSpend ?? 0, currency)}/day</strong></span>
+            <span>
+              Avg:{" "}
+              <strong className="text-primary">
+                {formatMoney(data?.dailyAvgSpend ?? 0, currency)}/day
+              </strong>
+            </span>
           </div>
         </div>
         <div className="mt-3 sm:mt-4 h-64 sm:h-72 min-h-[250px]">
@@ -332,13 +362,46 @@ function DashboardPage() {
                   <stop offset="100%" stopColor="#D93829" stopOpacity={0.7} />
                 </linearGradient>
               </defs>
-              <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" opacity={0.25} vertical={false} />
-              <XAxis dataKey="shortDay" stroke="var(--muted-foreground)" fontSize={10} tickLine={false} />
-              <YAxis stroke="var(--muted-foreground)" fontSize={10} tickLine={false} axisLine={false} tickFormatter={(v: number) => formatCompact(v, "")} />
-              <Tooltip content={<ChartTooltip currency={currency} />} cursor={{ fill: "rgba(0, 208, 156, 0.08)", radius: 8 }} />
-              <Legend iconType="circle" iconSize={8} wrapperStyle={{ fontSize: "11px", fontWeight: 700 }} />
-              <Bar dataKey="income" name="Income" fill="url(#dailyIncomeGrad)" radius={[6, 6, 0, 0]} />
-              <Bar dataKey="expense" name="Expense" fill="url(#dailyExpenseGrad)" radius={[6, 6, 0, 0]} />
+              <CartesianGrid
+                stroke="var(--border)"
+                strokeDasharray="3 3"
+                opacity={0.25}
+                vertical={false}
+              />
+              <XAxis
+                dataKey="shortDay"
+                stroke="var(--muted-foreground)"
+                fontSize={10}
+                tickLine={false}
+              />
+              <YAxis
+                stroke="var(--muted-foreground)"
+                fontSize={10}
+                tickLine={false}
+                axisLine={false}
+                tickFormatter={(v: number) => formatCompact(v, "")}
+              />
+              <Tooltip
+                content={<ChartTooltip currency={currency} />}
+                cursor={{ fill: "rgba(0, 208, 156, 0.08)", radius: 8 }}
+              />
+              <Legend
+                iconType="circle"
+                iconSize={8}
+                wrapperStyle={{ fontSize: "11px", fontWeight: 700 }}
+              />
+              <Bar
+                dataKey="income"
+                name="Income"
+                fill="url(#dailyIncomeGrad)"
+                radius={[6, 6, 0, 0]}
+              />
+              <Bar
+                dataKey="expense"
+                name="Expense"
+                fill="url(#dailyExpenseGrad)"
+                radius={[6, 6, 0, 0]}
+              />
             </BarChart>
           </ResponsiveContainer>
         </div>
@@ -391,8 +454,19 @@ function DashboardPage() {
                   axisLine={false}
                   tickFormatter={(v: number) => formatCompact(v, "")}
                 />
-                <Tooltip content={<ChartTooltip currency={currency} />} cursor={{ stroke: "rgba(0, 208, 156, 0.35)", strokeWidth: 1.5, strokeDasharray: "4 4" }} />
-                <Legend iconType="circle" iconSize={8} wrapperStyle={{ fontSize: "11px", fontWeight: 700 }} />
+                <Tooltip
+                  content={<ChartTooltip currency={currency} />}
+                  cursor={{
+                    stroke: "rgba(0, 208, 156, 0.35)",
+                    strokeWidth: 1.5,
+                    strokeDasharray: "4 4",
+                  }}
+                />
+                <Legend
+                  iconType="circle"
+                  iconSize={8}
+                  wrapperStyle={{ fontSize: "11px", fontWeight: 700 }}
+                />
                 <Area
                   type="monotone"
                   dataKey="income"
@@ -471,7 +545,11 @@ function DashboardPage() {
                     ))}
                   </Pie>
                   <Tooltip content={<ChartTooltip currency={currency} />} />
-                  <Legend iconType="circle" iconSize={8} wrapperStyle={{ fontSize: "11px", fontWeight: 700 }} />
+                  <Legend
+                    iconType="circle"
+                    iconSize={8}
+                    wrapperStyle={{ fontSize: "11px", fontWeight: 700 }}
+                  />
                 </PieChart>
               </ResponsiveContainer>
             </div>
@@ -528,16 +606,26 @@ function DashboardPage() {
                   axisLine={false}
                   tickFormatter={(v: number) => formatCompact(v, "")}
                 />
-                <Tooltip content={<ChartTooltip currency={currency} />} cursor={{ fill: "rgba(0, 208, 156, 0.08)", radius: 8 }} />
-                <Legend iconType="circle" iconSize={8} wrapperStyle={{ fontSize: "11px", fontWeight: 700 }} />
+                <Tooltip
+                  content={<ChartTooltip currency={currency} />}
+                  cursor={{ fill: "rgba(0, 208, 156, 0.08)", radius: 8 }}
+                />
+                <Legend
+                  iconType="circle"
+                  iconSize={8}
+                  wrapperStyle={{ fontSize: "11px", fontWeight: 700 }}
+                />
                 <Bar dataKey="income" name="Income" fill="url(#barIncome)" radius={[8, 8, 0, 0]} />
-                <Bar dataKey="expense" name="Expense" fill="url(#barExpense)" radius={[8, 8, 0, 0]} />
+                <Bar
+                  dataKey="expense"
+                  name="Expense"
+                  fill="url(#barExpense)"
+                  radius={[8, 8, 0, 0]}
+                />
               </BarChart>
             </ResponsiveContainer>
           </div>
         </section>
-
-
 
         <section className="glass-card p-4 sm:p-6 rounded-2xl relative overflow-hidden">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_-20%,var(--bg-glow-3),transparent_60%)]" />
@@ -554,7 +642,10 @@ function DashboardPage() {
               {data.budgetProgress.map((b) => {
                 const pct = Math.min(100, Math.round((b.spent / b.limit_amount) * 100));
                 return (
-                  <li key={b.id} className="p-3.5 rounded-xl bg-card/45 dark:bg-black/35 border border-border/20 dark:border-white/5 shadow-sm backdrop-blur-sm">
+                  <li
+                    key={b.id}
+                    className="p-3.5 rounded-xl bg-card/45 dark:bg-black/35 border border-border/20 dark:border-white/5 shadow-sm backdrop-blur-sm"
+                  >
                     <div className="flex items-center justify-between text-xs sm:text-sm font-bold mb-2">
                       <span className="flex items-center gap-1.5 truncate mr-2">
                         <span className="truncate">{b.name}</span>
@@ -624,7 +715,7 @@ function DashboardPage() {
                     "flex items-center justify-between gap-3 px-4 py-3 hover:bg-black/10 dark:hover:bg-white/5 transition-all border-l-4",
                     t.type === "income"
                       ? "border-l-emerald-500/70 bg-emerald-500/[0.01] dark:bg-emerald-500/[0.005]"
-                      : "border-l-rose-500/70 bg-rose-500/[0.01] dark:bg-rose-500/[0.005]"
+                      : "border-l-rose-500/70 bg-rose-500/[0.01] dark:bg-rose-500/[0.005]",
                   )}
                 >
                   <div className="min-w-0 flex-1">
@@ -637,8 +728,9 @@ function DashboardPage() {
                     </p>
                   </div>
                   <span
-                    className={`tabular text-sm font-extrabold shrink-0 ${t.type === "income" ? "text-primary" : "text-destructive"
-                      }`}
+                    className={`tabular text-sm font-extrabold shrink-0 ${
+                      t.type === "income" ? "text-primary" : "text-destructive"
+                    }`}
                   >
                     {t.type === "income" ? "+" : "-"}
                     {formatMoney(t.amount, currency)}
@@ -652,11 +744,21 @@ function DashboardPage() {
               <Table>
                 <TableHeader className="bg-secondary/30">
                   <TableRow className="border-b border-border/20 hover:bg-transparent">
-                    <TableHead className="w-[130px] font-extrabold text-xs uppercase tracking-wider text-muted-foreground py-3.5 pl-5">Date</TableHead>
-                    <TableHead className="font-extrabold text-xs uppercase tracking-wider text-muted-foreground py-3.5">Note / Description</TableHead>
-                    <TableHead className="font-extrabold text-xs uppercase tracking-wider text-muted-foreground py-3.5">Category</TableHead>
-                    <TableHead className="w-[120px] font-extrabold text-xs uppercase tracking-wider text-muted-foreground py-3.5">Type</TableHead>
-                    <TableHead className="text-right font-extrabold text-xs uppercase tracking-wider text-muted-foreground py-3.5 pr-5">Amount</TableHead>
+                    <TableHead className="w-[130px] font-extrabold text-xs uppercase tracking-wider text-muted-foreground py-3.5 pl-5">
+                      Date
+                    </TableHead>
+                    <TableHead className="font-extrabold text-xs uppercase tracking-wider text-muted-foreground py-3.5">
+                      Note / Description
+                    </TableHead>
+                    <TableHead className="font-extrabold text-xs uppercase tracking-wider text-muted-foreground py-3.5">
+                      Category
+                    </TableHead>
+                    <TableHead className="w-[120px] font-extrabold text-xs uppercase tracking-wider text-muted-foreground py-3.5">
+                      Type
+                    </TableHead>
+                    <TableHead className="text-right font-extrabold text-xs uppercase tracking-wider text-muted-foreground py-3.5 pr-5">
+                      Amount
+                    </TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody className="divide-y divide-border/20">
@@ -686,7 +788,7 @@ function DashboardPage() {
                             "inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider border",
                             t.type === "income"
                               ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
-                              : "border-rose-500/30 bg-rose-500/10 text-rose-600 dark:text-rose-400"
+                              : "border-rose-500/30 bg-rose-500/10 text-rose-600 dark:text-rose-400",
                           )}
                         >
                           {t.type}
@@ -697,7 +799,7 @@ function DashboardPage() {
                           "tabular text-right text-sm font-extrabold py-3.5 pr-5",
                           t.type === "income"
                             ? "text-emerald-500 dark:text-emerald-400"
-                            : "text-rose-500 dark:text-rose-400"
+                            : "text-rose-500 dark:text-rose-400",
                         )}
                       >
                         {t.type === "income" ? "+" : "-"}

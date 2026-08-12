@@ -24,7 +24,8 @@ export function StatCard({
     positive: {
       text: "text-emerald-600 dark:text-emerald-400",
       glow: "",
-      iconBg: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20",
+      iconBg:
+        "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20",
       grad: "var(--tone-positive-grad)",
     },
     negative: {
@@ -51,15 +52,29 @@ export function StatCard({
           {label}
         </p>
         {icon && (
-          <span className={cn("grid size-7 sm:size-8 place-items-center rounded-xl shrink-0", toneConfig.iconBg)}>
+          <span
+            className={cn(
+              "grid size-7 sm:size-8 place-items-center rounded-xl shrink-0",
+              toneConfig.iconBg,
+            )}
+          >
             {icon}
           </span>
         )}
       </div>
-      <p className={cn("mt-2 sm:mt-3 text-xl sm:text-3xl font-extrabold tracking-tight tabular", toneConfig.text)}>
+      <p
+        className={cn(
+          "mt-2 sm:mt-3 text-xl sm:text-3xl font-extrabold tracking-tight tabular",
+          toneConfig.text,
+        )}
+      >
         {value}
       </p>
-      {hint && <p className="mt-1 text-[10px] sm:text-xs text-muted-foreground font-semibold leading-tight">{hint}</p>}
+      {hint && (
+        <p className="mt-1 text-[10px] sm:text-xs text-muted-foreground font-semibold leading-tight">
+          {hint}
+        </p>
+      )}
     </div>
   );
 }

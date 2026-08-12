@@ -81,7 +81,8 @@ const ATTRIBUTES_TABS = [
     label: "Net Worth & Spending",
     icon: BarChart3,
     title: "Real-time Net Worth & Cash Flow Monitor",
-    subtitle: "Track your full financial picture across bank accounts, investments, and expenses automatically.",
+    subtitle:
+      "Track your full financial picture across bank accounts, investments, and expenses automatically.",
     badge: "Attribute 01",
     statLabel: "Total Net Worth",
     statValue: "$105,334",
@@ -97,7 +98,8 @@ const ATTRIBUTES_TABS = [
     label: "Category Budgets",
     icon: Target,
     title: "Smart Category Caps & Overrun Alerts",
-    subtitle: "Set realistic monthly limits per category and get amber warnings before you exceed your budget.",
+    subtitle:
+      "Set realistic monthly limits per category and get amber warnings before you exceed your budget.",
     badge: "Attribute 02",
     statLabel: "Active Budgets",
     statValue: "6 Categories",
@@ -113,7 +115,8 @@ const ATTRIBUTES_TABS = [
     label: "Recurring Bills",
     icon: Repeat,
     title: "Automated Bill & Subscription Scheduler",
-    subtitle: "Never miss a payment. Rent, subscriptions, and salary auto-post seamlessly on due dates.",
+    subtitle:
+      "Never miss a payment. Rent, subscriptions, and salary auto-post seamlessly on due dates.",
     badge: "Attribute 03",
     statLabel: "Monthly Recurring",
     statValue: "$1,840 / mo",
@@ -129,7 +132,8 @@ const ATTRIBUTES_TABS = [
     label: "Bank CSV Import",
     icon: FileSpreadsheet,
     title: "Seamless Bank Statement Column Mapping",
-    subtitle: "Import transactions from any bank CSV in seconds with automatic column detection and deduplication.",
+    subtitle:
+      "Import transactions from any bank CSV in seconds with automatic column detection and deduplication.",
     badge: "Attribute 04",
     statLabel: "CSV Parsing",
     statValue: "100% Automated",
@@ -145,7 +149,8 @@ const ATTRIBUTES_TABS = [
     label: "AI Money Insights",
     icon: Sparkles,
     title: "Gemini 3.6 AI Monthly Financial Review",
-    subtitle: "A plain-language monthly report analyzing your spending habits with 3 personalized money tips.",
+    subtitle:
+      "A plain-language monthly report analyzing your spending habits with 3 personalized money tips.",
     badge: "Attribute 05",
     statLabel: "AI Advisor",
     statValue: "Gemini 3.6",
@@ -161,7 +166,8 @@ const ATTRIBUTES_TABS = [
     label: "Bank-Grade Security",
     icon: ShieldCheck,
     title: "Database-Level Row-Level Security (RLS)",
-    subtitle: "Your financial data is strictly private. RLS guarantees only your account can read your records.",
+    subtitle:
+      "Your financial data is strictly private. RLS guarantees only your account can read your records.",
     badge: "Attribute 06",
     statLabel: "Encryption",
     statValue: "256-Bit SSL",
@@ -199,12 +205,7 @@ const FAQS = [
 
 function GeminiLogo({ className = "size-4", color }: { className?: string; color?: string }) {
   return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
-    >
+    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
       <defs>
         <linearGradient id="gemini-sparkle-grad" x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stopColor="#4285F4" />
@@ -225,7 +226,10 @@ function FaqSection() {
   const [open, setOpen] = useState<number | null>(null);
 
   return (
-    <section id="faq" className="py-16 sm:py-20 border-t border-[#d2e9e2] relative overflow-hidden bg-[#f4faf8]">
+    <section
+      id="faq"
+      className="py-16 sm:py-20 border-t border-[#d2e9e2] relative overflow-hidden bg-[#f4faf8]"
+    >
       <div className="max-w-3xl mx-auto px-4">
         <div className="text-center mb-12">
           <div className="w-fit mx-auto inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-[#0a4a35] to-[#0d5c42] text-white text-xs font-bold uppercase tracking-wider shadow-[inset_0_1px_1px_rgba(255,255,255,0.3),0_4px_12px_rgba(10,74,53,0.2)] mb-4">
@@ -333,13 +337,15 @@ function Landing() {
 
               {/* Main Headline */}
               <h1 className="text-3xl sm:text-5xl lg:text-[54px] xl:text-[60px] font-extrabold leading-[1.15] lg:leading-[1.12] tracking-tight text-[#0f3830] max-w-[210px] sm:max-w-none">
-                Know exactly <span className="text-[#0a4a35]">where</span><br />
+                Know exactly <span className="text-[#0a4a35]">where</span>
+                <br />
                 <span className="text-[#0a4a35]">your money went.</span>
               </h1>
 
               {/* Subheadline */}
               <p className="text-xs sm:text-sm lg:text-base text-gray-800 leading-relaxed font-medium max-w-full sm:max-w-[290px] lg:max-w-[340px]">
-                Log spending in seconds, keep category budgets honest, let recurring bills post themselves, and finish each month with an AI-written review of your habits.
+                Log spending in seconds, keep category budgets honest, let recurring bills post
+                themselves, and finish each month with an AI-written review of your habits.
               </p>
             </div>
 
@@ -349,26 +355,42 @@ function Landing() {
               <div className="grid grid-cols-2 gap-2.5 sm:gap-3 w-fit py-1">
                 <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-2 rounded-2xl bg-white/85 backdrop-blur-md border border-[#0a4a35]/20 shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_8px_20px_-4px_rgba(10,74,53,0.08)] hover:border-[#0a4a35]/50 hover:shadow-[inset_0_1px_1px_rgba(255,255,255,1),0_12px_28px_-4px_rgba(10,74,53,0.15)] transition-all">
                   <BarChart3 className="size-3.5 sm:size-4 shrink-0 text-[#0a4a35]" />
-                  <span className="text-xs sm:text-sm font-bold text-[#0f3830] whitespace-nowrap">6 months</span>
-                  <span className="text-[9px] sm:text-[10px] font-bold text-[#0a4a35] uppercase tracking-wider whitespace-nowrap">TREND HISTORY</span>
+                  <span className="text-xs sm:text-sm font-bold text-[#0f3830] whitespace-nowrap">
+                    6 months
+                  </span>
+                  <span className="text-[9px] sm:text-[10px] font-bold text-[#0a4a35] uppercase tracking-wider whitespace-nowrap">
+                    TREND HISTORY
+                  </span>
                 </div>
 
                 <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-2 rounded-2xl bg-white/85 backdrop-blur-md border border-[#0a4a35]/20 shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_8px_20px_-4px_rgba(10,74,53,0.08)] hover:border-[#0a4a35]/50 hover:shadow-[inset_0_1px_1px_rgba(255,255,255,1),0_12px_28px_-4px_rgba(10,74,53,0.15)] transition-all">
                   <Sparkles className="size-3.5 sm:size-4 shrink-0 text-[#0a4a35]" />
-                  <span className="text-xs sm:text-sm font-bold text-[#0f3830] whitespace-nowrap">1 click</span>
-                  <span className="text-[9px] sm:text-[10px] font-bold text-[#0a4a35] uppercase tracking-wider whitespace-nowrap">AI REVIEWS</span>
+                  <span className="text-xs sm:text-sm font-bold text-[#0f3830] whitespace-nowrap">
+                    1 click
+                  </span>
+                  <span className="text-[9px] sm:text-[10px] font-bold text-[#0a4a35] uppercase tracking-wider whitespace-nowrap">
+                    AI REVIEWS
+                  </span>
                 </div>
 
                 <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-2 rounded-2xl bg-white/85 backdrop-blur-md border border-[#0a4a35]/20 shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_8px_20px_-4px_rgba(10,74,53,0.08)] hover:border-[#0a4a35]/50 hover:shadow-[inset_0_1px_1px_rgba(255,255,255,1),0_12px_28px_-4px_rgba(10,74,53,0.15)] transition-all">
                   <FileSpreadsheet className="size-3.5 sm:size-4 shrink-0 text-[#0a4a35]" />
-                  <span className="text-xs sm:text-sm font-bold text-[#0f3830] whitespace-nowrap">0 dupes</span>
-                  <span className="text-[9px] sm:text-[10px] font-bold text-[#0a4a35] uppercase tracking-wider whitespace-nowrap">CSV IMPORTS</span>
+                  <span className="text-xs sm:text-sm font-bold text-[#0f3830] whitespace-nowrap">
+                    0 dupes
+                  </span>
+                  <span className="text-[9px] sm:text-[10px] font-bold text-[#0a4a35] uppercase tracking-wider whitespace-nowrap">
+                    CSV IMPORTS
+                  </span>
                 </div>
 
                 <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-2 rounded-2xl bg-white/85 backdrop-blur-md border border-[#0a4a35]/20 shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_8px_20px_-4px_rgba(10,74,53,0.08)] hover:border-[#0a4a35]/50 hover:shadow-[inset_0_1px_1px_rgba(255,255,255,1),0_12px_28px_-4px_rgba(10,74,53,0.15)] transition-all">
                   <ShieldCheck className="size-3.5 sm:size-4 shrink-0 text-[#0a4a35]" />
-                  <span className="text-xs sm:text-sm font-bold text-[#0f3830] whitespace-nowrap">100% private</span>
-                  <span className="text-[9px] sm:text-[10px] font-bold text-[#0a4a35] uppercase tracking-wider whitespace-nowrap">RLS SECURE</span>
+                  <span className="text-xs sm:text-sm font-bold text-[#0f3830] whitespace-nowrap">
+                    100% private
+                  </span>
+                  <span className="text-[9px] sm:text-[10px] font-bold text-[#0a4a35] uppercase tracking-wider whitespace-nowrap">
+                    RLS SECURE
+                  </span>
                 </div>
               </div>
 
@@ -395,7 +417,8 @@ function Landing() {
                       to="/auth"
                       className="flex-1 inline-flex items-center justify-center px-3.5 py-3 sm:px-6 sm:py-3.5 lg:px-7 lg:py-4 bg-gradient-to-br from-[#0a4a35] via-[#0d5c42] to-[#073828] text-white rounded-2xl font-bold text-xs sm:text-base lg:text-lg border border-white/20 shadow-[inset_0_1px_1px_rgba(255,255,255,0.35),0_10px_25px_-5px_rgba(10,74,53,0.35)] hover:shadow-[inset_0_1px_1px_rgba(255,255,255,0.45),0_16px_35px_-5px_rgba(10,74,53,0.45)] hover:-translate-y-0.5 transition-all cursor-pointer whitespace-nowrap text-center"
                     >
-                      Start tracking free <ArrowRight className="ml-1.5 size-3.5 sm:size-4 lg:size-5" />
+                      Start tracking free{" "}
+                      <ArrowRight className="ml-1.5 size-3.5 sm:size-4 lg:size-5" />
                     </Link>
                     <Link
                       to="/auth"
@@ -412,7 +435,10 @@ function Landing() {
       </section>
 
       {/* ─── SECTION: FEATURES ─────────────────────────────────────────────── */}
-      <section id="features" className="pt-5 pb-10 sm:py-16 lg:py-20 px-4 sm:px-8 bg-white border-b border-[#e2f2ed]">
+      <section
+        id="features"
+        className="pt-5 pb-10 sm:py-16 lg:py-20 px-4 sm:px-8 bg-white border-b border-[#e2f2ed]"
+      >
         <div className="mx-auto max-w-7xl">
           <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-10 md:mb-14">
             <div className="w-fit mx-auto inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-[#0a4a35] to-[#0d5c42] text-white text-xs font-bold uppercase tracking-wider shadow-[inset_0_1px_1px_rgba(255,255,255,0.3),0_4px_12px_rgba(10,74,53,0.2)] mb-3 sm:mb-4">
@@ -446,7 +472,10 @@ function Landing() {
       </section>
 
       {/* ─── SECTION: HOW IT WORKS ────────────────────────────────────────── */}
-      <section id="how-it-works" className="py-16 sm:py-20 px-4 sm:px-8 bg-[#f4faf8] border-b border-[#e2f2ed]">
+      <section
+        id="how-it-works"
+        className="py-16 sm:py-20 px-4 sm:px-8 bg-[#f4faf8] border-b border-[#e2f2ed]"
+      >
         <div className="mx-auto max-w-7xl">
           <div className="text-center max-w-2xl mx-auto mb-10 md:mb-12">
             <div className="w-fit mx-auto inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-[#0a4a35] to-[#0d5c42] text-white text-xs font-bold uppercase tracking-wider shadow-[inset_0_1px_1px_rgba(255,255,255,0.3),0_4px_12px_rgba(10,74,53,0.2)] mb-3">
@@ -456,7 +485,8 @@ function Landing() {
               How Ledgerly works in 3 simple steps
             </h2>
             <p className="mt-2 text-base text-gray-600 font-medium">
-              Managing your money doesn't have to be complicated. Start organizing your finances in minutes.
+              Managing your money doesn't have to be complicated. Start organizing your finances in
+              minutes.
             </p>
           </div>
 
@@ -468,7 +498,8 @@ function Landing() {
               </div>
               <h3 className="text-lg font-bold text-[#0f3830]">1. Log or Import</h3>
               <p className="text-sm text-gray-600 leading-relaxed font-medium">
-                Quickly log daily spending manually or import your bank statement CSV file with smart deduplication.
+                Quickly log daily spending manually or import your bank statement CSV file with
+                smart deduplication.
               </p>
             </div>
 
@@ -479,7 +510,8 @@ function Landing() {
               </div>
               <h3 className="text-lg font-bold text-[#0f3830]">2. Set Budget Caps</h3>
               <p className="text-sm text-gray-600 leading-relaxed font-medium">
-                Define monthly spending ceilings for groceries, dining, and bills with clear warning indicators before you overspend.
+                Define monthly spending ceilings for groceries, dining, and bills with clear warning
+                indicators before you overspend.
               </p>
             </div>
 
@@ -490,7 +522,8 @@ function Landing() {
               </div>
               <h3 className="text-lg font-bold text-[#0f3830]">3. AI Monthly Reviews</h3>
               <p className="text-sm text-gray-600 leading-relaxed font-medium">
-                Get a clear, plain-language financial summary generated by Gemini AI with 3 actionable tips for next month.
+                Get a clear, plain-language financial summary generated by Gemini AI with 3
+                actionable tips for next month.
               </p>
             </div>
           </div>
@@ -519,10 +552,11 @@ function Landing() {
                   <button
                     key={tab.id}
                     onClick={() => setActiveTabId(tab.id)}
-                    className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 shrink-0 cursor-pointer ${isActive
-                      ? "bg-gradient-to-r from-[#0a4a35] to-[#0d5c42] text-white border border-white/20 shadow-[inset_0_1px_1px_rgba(255,255,255,0.35),0_6px_16px_rgba(10,74,53,0.25)]"
-                      : "bg-transparent text-gray-700 hover:text-[#0a4a35] hover:bg-white/60"
-                      }`}
+                    className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 shrink-0 cursor-pointer ${
+                      isActive
+                        ? "bg-gradient-to-r from-[#0a4a35] to-[#0d5c42] text-white border border-white/20 shadow-[inset_0_1px_1px_rgba(255,255,255,0.35),0_6px_16px_rgba(10,74,53,0.25)]"
+                        : "bg-transparent text-gray-700 hover:text-[#0a4a35] hover:bg-white/60"
+                    }`}
                   >
                     <IconComponent className="size-4" />
                     <span>{tab.label}</span>
@@ -541,9 +575,7 @@ function Landing() {
                   <span>{activeTab.badge}</span>
                 </div>
 
-                <h3 className="text-xl sm:text-2xl font-bold text-[#0f3830]">
-                  {activeTab.title}
-                </h3>
+                <h3 className="text-xl sm:text-2xl font-bold text-[#0f3830]">{activeTab.title}</h3>
 
                 <p className="text-base text-gray-600 leading-relaxed font-medium">
                   {activeTab.subtitle}
@@ -551,7 +583,10 @@ function Landing() {
 
                 <div className="space-y-3 pt-1">
                   {activeTab.highlights.map((item, idx) => (
-                    <div key={idx} className="flex items-center gap-3 text-sm font-semibold text-gray-800">
+                    <div
+                      key={idx}
+                      className="flex items-center gap-3 text-sm font-semibold text-gray-800"
+                    >
                       <div className="size-5 rounded-md bg-[#e6f7f2] border border-[#0a4a35]/25 flex items-center justify-center shrink-0 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
                         <Check className="size-3.5 text-[#0a4a35]" />
                       </div>
@@ -570,8 +605,12 @@ function Landing() {
                           <activeTab.icon className="size-5" />
                         </div>
                         <div>
-                          <div className="text-xs font-bold text-gray-500 uppercase tracking-wider">{activeTab.statLabel}</div>
-                          <div className="text-xl font-bold text-[#0a4a35]">{activeTab.statValue}</div>
+                          <div className="text-xs font-bold text-gray-500 uppercase tracking-wider">
+                            {activeTab.statLabel}
+                          </div>
+                          <div className="text-xl font-bold text-[#0a4a35]">
+                            {activeTab.statValue}
+                          </div>
                         </div>
                       </div>
                       <span className="text-xs font-bold text-white bg-gradient-to-r from-[#0a4a35] to-[#0d5c42] px-3 py-1.5 rounded-full shadow-[inset_0_1px_1px_rgba(255,255,255,0.3),0_4px_12px_rgba(10,74,53,0.2)]">
@@ -590,7 +629,10 @@ function Landing() {
       </section>
 
       {/* ─── SECTION: PRICING ──────────────────────────────────────────────── */}
-      <section id="pricing" className="py-16 sm:py-20 px-4 sm:px-8 bg-[#f4faf8] border-b border-[#e2f2ed]">
+      <section
+        id="pricing"
+        className="py-16 sm:py-20 px-4 sm:px-8 bg-[#f4faf8] border-b border-[#e2f2ed]"
+      >
         <div className="mx-auto max-w-7xl text-center">
           <div className="w-fit mx-auto inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-[#0a4a35] to-[#0d5c42] text-white text-xs font-bold uppercase tracking-wider shadow-[inset_0_1px_1px_rgba(255,255,255,0.3),0_4px_12px_rgba(10,74,53,0.2)] mb-4">
             <Wallet className="size-3.5" /> Pricing
@@ -606,17 +648,32 @@ function Landing() {
             {/* Free Plan */}
             <div className="bg-white/90 backdrop-blur-md p-8 rounded-3xl border border-[#d2e9e2] shadow-[inset_0_1px_2px_rgba(255,255,255,0.9),0_12px_36px_-8px_rgba(10,74,53,0.07)] hover:shadow-[inset_0_1px_2px_rgba(255,255,255,1),0_24px_48px_-10px_rgba(10,74,53,0.14)] hover:border-[#0a4a35]/30 hover:-translate-y-1 transition-all duration-300 space-y-6 flex flex-col justify-between">
               <div>
-                <span className="text-xs font-extrabold text-[#0a4a35] uppercase tracking-wider">Free Forever</span>
+                <span className="text-xs font-extrabold text-[#0a4a35] uppercase tracking-wider">
+                  Free Forever
+                </span>
                 <div className="text-4xl font-bold text-[#0f3830] mt-2">$0</div>
-                <p className="text-xs text-gray-500 font-medium mt-1">Unlimited tracking, 100% free</p>
+                <p className="text-xs text-gray-500 font-medium mt-1">
+                  Unlimited tracking, 100% free
+                </p>
                 <ul className="mt-6 space-y-3.5 text-sm font-semibold text-gray-700">
-                  <li className="flex items-center gap-2.5"><Check className="size-4 text-[#0a4a35]" /> Unlimited transactions</li>
-                  <li className="flex items-center gap-2.5"><Check className="size-4 text-[#0a4a35]" /> 6 Category budget caps</li>
-                  <li className="flex items-center gap-2.5"><Check className="size-4 text-[#0a4a35]" /> Bank CSV file import</li>
-                  <li className="flex items-center gap-2.5"><Check className="size-4 text-[#0a4a35]" /> 6-Month cash flow charts</li>
+                  <li className="flex items-center gap-2.5">
+                    <Check className="size-4 text-[#0a4a35]" /> Unlimited transactions
+                  </li>
+                  <li className="flex items-center gap-2.5">
+                    <Check className="size-4 text-[#0a4a35]" /> 6 Category budget caps
+                  </li>
+                  <li className="flex items-center gap-2.5">
+                    <Check className="size-4 text-[#0a4a35]" /> Bank CSV file import
+                  </li>
+                  <li className="flex items-center gap-2.5">
+                    <Check className="size-4 text-[#0a4a35]" /> 6-Month cash flow charts
+                  </li>
                 </ul>
               </div>
-              <Link to="/auth" className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#0a4a35] to-[#0d5c42] hover:from-[#073828] hover:to-[#0a4a35] text-white text-center font-bold text-sm border border-white/20 shadow-[inset_0_1px_1px_rgba(255,255,255,0.35),0_8px_20px_rgba(10,74,53,0.25)] hover:shadow-[inset_0_1px_1px_rgba(255,255,255,0.45),0_12px_28px_rgba(10,74,53,0.35)] hover:-translate-y-0.5 transition-all block">
+              <Link
+                to="/auth"
+                className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#0a4a35] to-[#0d5c42] hover:from-[#073828] hover:to-[#0a4a35] text-white text-center font-bold text-sm border border-white/20 shadow-[inset_0_1px_1px_rgba(255,255,255,0.35),0_8px_20px_rgba(10,74,53,0.25)] hover:shadow-[inset_0_1px_1px_rgba(255,255,255,0.45),0_12px_28px_rgba(10,74,53,0.35)] hover:-translate-y-0.5 transition-all block"
+              >
                 Get Started Free
               </Link>
             </div>
@@ -627,17 +684,34 @@ function Landing() {
                 Most Popular
               </div>
               <div>
-                <span className="text-xs font-extrabold text-[#0a4a35] uppercase tracking-wider">Pro Edition</span>
-                <div className="text-4xl font-bold text-[#0a4a35] mt-2">$4.99 <span className="text-xs text-gray-500 font-medium">/ mo</span></div>
-                <p className="text-xs text-gray-500 font-medium mt-1">Everything in Free + AI Review</p>
+                <span className="text-xs font-extrabold text-[#0a4a35] uppercase tracking-wider">
+                  Pro Edition
+                </span>
+                <div className="text-4xl font-bold text-[#0a4a35] mt-2">
+                  $4.99 <span className="text-xs text-gray-500 font-medium">/ mo</span>
+                </div>
+                <p className="text-xs text-gray-500 font-medium mt-1">
+                  Everything in Free + AI Review
+                </p>
                 <ul className="mt-6 space-y-3.5 text-sm font-semibold text-gray-800">
-                  <li className="flex items-center gap-2.5"><Check className="size-4 text-[#0a4a35]" /> Everything in Free</li>
-                  <li className="flex items-center gap-2.5"><Check className="size-4 text-[#0a4a35]" /> Gemini 3.6 AI Monthly Reviews</li>
-                  <li className="flex items-center gap-2.5"><Check className="size-4 text-[#0a4a35]" /> Unlimited category budgets</li>
-                  <li className="flex items-center gap-2.5"><Check className="size-4 text-[#0a4a35]" /> Automated bill scheduling</li>
+                  <li className="flex items-center gap-2.5">
+                    <Check className="size-4 text-[#0a4a35]" /> Everything in Free
+                  </li>
+                  <li className="flex items-center gap-2.5">
+                    <Check className="size-4 text-[#0a4a35]" /> Gemini 3.6 AI Monthly Reviews
+                  </li>
+                  <li className="flex items-center gap-2.5">
+                    <Check className="size-4 text-[#0a4a35]" /> Unlimited category budgets
+                  </li>
+                  <li className="flex items-center gap-2.5">
+                    <Check className="size-4 text-[#0a4a35]" /> Automated bill scheduling
+                  </li>
                 </ul>
               </div>
-              <Link to="/auth" className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#0a4a35] to-[#0d5c42] hover:from-[#073828] hover:to-[#0a4a35] text-white text-center font-bold text-sm border border-white/20 shadow-[inset_0_1px_1px_rgba(255,255,255,0.35),0_8px_20px_rgba(10,74,53,0.25)] hover:shadow-[inset_0_1px_1px_rgba(255,255,255,0.45),0_12px_28px_rgba(10,74,53,0.35)] hover:-translate-y-0.5 transition-all block">
+              <Link
+                to="/auth"
+                className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#0a4a35] to-[#0d5c42] hover:from-[#073828] hover:to-[#0a4a35] text-white text-center font-bold text-sm border border-white/20 shadow-[inset_0_1px_1px_rgba(255,255,255,0.35),0_8px_20px_rgba(10,74,53,0.25)] hover:shadow-[inset_0_1px_1px_rgba(255,255,255,0.45),0_12px_28px_rgba(10,74,53,0.35)] hover:-translate-y-0.5 transition-all block"
+              >
                 Start 14-Day Free Trial
               </Link>
             </div>
@@ -645,16 +719,32 @@ function Landing() {
             {/* Team Plan */}
             <div className="bg-white/90 backdrop-blur-md p-8 rounded-3xl border border-[#d2e9e2] shadow-[inset_0_1px_2px_rgba(255,255,255,0.9),0_12px_36px_-8px_rgba(10,74,53,0.07)] space-y-6 flex flex-col justify-between">
               <div>
-                <span className="text-xs font-extrabold text-gray-500 uppercase tracking-wider">Family / Team</span>
-                <div className="text-4xl font-bold text-[#0f3830] mt-2">$9.99 <span className="text-xs text-gray-500 font-medium">/ mo</span></div>
-                <p className="text-xs text-gray-500 font-medium mt-1">Shared budgets for households</p>
+                <span className="text-xs font-extrabold text-gray-500 uppercase tracking-wider">
+                  Family / Team
+                </span>
+                <div className="text-4xl font-bold text-[#0f3830] mt-2">
+                  $9.99 <span className="text-xs text-gray-500 font-medium">/ mo</span>
+                </div>
+                <p className="text-xs text-gray-500 font-medium mt-1">
+                  Shared budgets for households
+                </p>
                 <ul className="mt-6 space-y-3.5 text-sm font-semibold text-gray-700">
-                  <li className="flex items-center gap-2.5"><Check className="size-4 text-[#0a4a35]" /> Everything in Pro</li>
-                  <li className="flex items-center gap-2.5"><Check className="size-4 text-[#0a4a35]" /> Up to 5 family seats</li>
-                  <li className="flex items-center gap-2.5"><Check className="size-4 text-[#0a4a35]" /> Shared household ledgers</li>
+                  <li className="flex items-center gap-2.5">
+                    <Check className="size-4 text-[#0a4a35]" /> Everything in Pro
+                  </li>
+                  <li className="flex items-center gap-2.5">
+                    <Check className="size-4 text-[#0a4a35]" /> Up to 5 family seats
+                  </li>
+                  <li className="flex items-center gap-2.5">
+                    <Check className="size-4 text-[#0a4a35]" /> Shared household ledgers
+                  </li>
                 </ul>
               </div>
-              <Button disabled variant="secondary" className="w-full py-3.5 rounded-2xl font-bold opacity-50 cursor-not-allowed border border-gray-200 bg-gray-100/80">
+              <Button
+                disabled
+                variant="secondary"
+                className="w-full py-3.5 rounded-2xl font-bold opacity-50 cursor-not-allowed border border-gray-200 bg-gray-100/80"
+              >
                 Coming Soon
               </Button>
             </div>
@@ -663,7 +753,10 @@ function Landing() {
       </section>
 
       {/* ─── SECTION: ABOUT ────────────────────────────────────────────────── */}
-      <section id="about" className="py-16 sm:py-20 px-4 sm:px-8 bg-white border-b border-[#e2f2ed]">
+      <section
+        id="about"
+        className="py-16 sm:py-20 px-4 sm:px-8 bg-white border-b border-[#e2f2ed]"
+      >
         <div className="mx-auto max-w-5xl grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div className="space-y-6">
             <div className="w-fit inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-[#0a4a35] to-[#0d5c42] text-white text-xs font-bold uppercase tracking-wider shadow-[inset_0_1px_1px_rgba(255,255,255,0.3),0_4px_12px_rgba(10,74,53,0.2)]">
@@ -704,9 +797,14 @@ function Landing() {
               { value: "0", label: "Ads or tracking" },
               { value: "MIT", label: "Licensed freely" },
             ].map((s) => (
-              <div key={s.label} className="bg-white/80 backdrop-blur-md rounded-2xl border border-[#d2e9e2] shadow-[inset_0_1px_2px_rgba(255,255,255,0.9),0_8px_24px_-4px_rgba(10,74,53,0.06)] hover:shadow-[inset_0_1px_2px_rgba(255,255,255,1),0_16px_36px_-6px_rgba(10,74,53,0.12)] hover:border-[#0a4a35]/30 transition-all p-6 text-center">
+              <div
+                key={s.label}
+                className="bg-white/80 backdrop-blur-md rounded-2xl border border-[#d2e9e2] shadow-[inset_0_1px_2px_rgba(255,255,255,0.9),0_8px_24px_-4px_rgba(10,74,53,0.06)] hover:shadow-[inset_0_1px_2px_rgba(255,255,255,1),0_16px_36px_-6px_rgba(10,74,53,0.12)] hover:border-[#0a4a35]/30 transition-all p-6 text-center"
+              >
                 <span className="text-3xl font-extrabold text-[#0a4a35]">{s.value}</span>
-                <span className="block mt-2 text-xs font-bold uppercase tracking-wider text-gray-500">{s.label}</span>
+                <span className="block mt-2 text-xs font-bold uppercase tracking-wider text-gray-500">
+                  {s.label}
+                </span>
               </div>
             ))}
           </div>

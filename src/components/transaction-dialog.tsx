@@ -141,12 +141,13 @@ export function TransactionDialog({
                       setType(t);
                       setCategoryId("none");
                     }}
-                    className={`flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-sm font-bold capitalize transition-all duration-200 cursor-pointer border-2 ${isActive
-                      ? isExpense
-                        ? "border-red-500 text-red-500 bg-red-500/5"
-                        : "border-emerald-500 text-emerald-500 bg-emerald-500/5"
-                      : "border-border text-muted-foreground hover:border-border/80 hover:text-foreground bg-transparent"
-                      }`}
+                    className={`flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-sm font-bold capitalize transition-all duration-200 cursor-pointer border-2 ${
+                      isActive
+                        ? isExpense
+                          ? "border-red-500 text-red-500 bg-red-500/5"
+                          : "border-emerald-500 text-emerald-500 bg-emerald-500/5"
+                        : "border-border text-muted-foreground hover:border-border/80 hover:text-foreground bg-transparent"
+                    }`}
                   >
                     <Icon className="size-4 shrink-0" />
                     {t}
@@ -157,7 +158,10 @@ export function TransactionDialog({
 
             <div className="grid gap-2.5 sm:gap-3.5 sm:grid-cols-2">
               <div className="space-y-1">
-                <Label htmlFor="amount" className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
+                <Label
+                  htmlFor="amount"
+                  className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5"
+                >
                   <Wallet className="size-3 sm:size-3.5 text-primary" /> Amount
                 </Label>
                 <Input
@@ -172,12 +176,17 @@ export function TransactionDialog({
                   className={`h-8 sm:h-10 text-xs sm:text-sm ${fieldErrors["amount"] ? "border-destructive focus-visible:ring-destructive" : ""}`}
                 />
                 {fieldErrors["amount"] && (
-                  <p className="text-[10px] sm:text-xs font-semibold text-destructive">{fieldErrors["amount"]}</p>
+                  <p className="text-[10px] sm:text-xs font-semibold text-destructive">
+                    {fieldErrors["amount"]}
+                  </p>
                 )}
               </div>
               <div className="space-y-1">
                 <div className="flex items-center justify-between">
-                  <Label htmlFor="date" className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
+                  <Label
+                    htmlFor="date"
+                    className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5"
+                  >
                     <Calendar className="size-3 sm:size-3.5 text-primary" /> Date
                   </Label>
                   <div className="flex items-center gap-0.5 bg-transparent p-0.5 rounded-lg border border-border">
@@ -185,12 +194,14 @@ export function TransactionDialog({
                       type="button"
                       onClick={() => {
                         setDate(todayISO());
-                        if (fieldErrors["occurred_on"]) setFieldErrors((prev) => ({ ...prev, occurred_on: "" }));
+                        if (fieldErrors["occurred_on"])
+                          setFieldErrors((prev) => ({ ...prev, occurred_on: "" }));
                       }}
-                      className={`px-2 py-0.5 rounded-md text-[9px] sm:text-[10px] transition-all cursor-pointer ${date === todayISO()
-                        ? "bg-primary text-primary-foreground shadow-xs font-bold"
-                        : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white font-medium"
-                        }`}
+                      className={`px-2 py-0.5 rounded-md text-[9px] sm:text-[10px] transition-all cursor-pointer ${
+                        date === todayISO()
+                          ? "bg-primary text-primary-foreground shadow-xs font-bold"
+                          : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white font-medium"
+                      }`}
                     >
                       Today
                     </button>
@@ -203,17 +214,19 @@ export function TransactionDialog({
                         const m = String(d.getMonth() + 1).padStart(2, "0");
                         const day = String(d.getDate()).padStart(2, "0");
                         setDate(`${y}-${m}-${day}`);
-                        if (fieldErrors["occurred_on"]) setFieldErrors((prev) => ({ ...prev, occurred_on: "" }));
+                        if (fieldErrors["occurred_on"])
+                          setFieldErrors((prev) => ({ ...prev, occurred_on: "" }));
                       }}
-                      className={`px-2 py-0.5 rounded-md text-[9px] sm:text-[10px] transition-all cursor-pointer ${(() => {
-                        const d = new Date();
-                        d.setDate(d.getDate() - 1);
-                        const yest = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-                        return date === yest;
-                      })()
-                        ? "bg-primary text-primary-foreground shadow-xs font-bold"
-                        : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white font-medium"
-                        }`}
+                      className={`px-2 py-0.5 rounded-md text-[9px] sm:text-[10px] transition-all cursor-pointer ${
+                        (() => {
+                          const d = new Date();
+                          d.setDate(d.getDate() - 1);
+                          const yest = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+                          return date === yest;
+                        })()
+                          ? "bg-primary text-primary-foreground shadow-xs font-bold"
+                          : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white font-medium"
+                      }`}
                     >
                       Yesterday
                     </button>
@@ -225,12 +238,15 @@ export function TransactionDialog({
                   value={date}
                   onChange={(e) => {
                     setDate(e.target.value);
-                    if (fieldErrors["occurred_on"]) setFieldErrors((prev) => ({ ...prev, occurred_on: "" }));
+                    if (fieldErrors["occurred_on"])
+                      setFieldErrors((prev) => ({ ...prev, occurred_on: "" }));
                   }}
                   className={`h-8 sm:h-10 text-xs sm:text-sm ${fieldErrors["occurred_on"] ? "border-destructive focus-visible:ring-destructive" : ""}`}
                 />
                 {fieldErrors["occurred_on"] && (
-                  <p className="text-[10px] sm:text-xs font-semibold text-destructive">{fieldErrors["occurred_on"]}</p>
+                  <p className="text-[10px] sm:text-xs font-semibold text-destructive">
+                    {fieldErrors["occurred_on"]}
+                  </p>
                 )}
               </div>
             </div>
@@ -243,10 +259,13 @@ export function TransactionDialog({
                 value={categoryId}
                 onValueChange={(v) => {
                   setCategoryId(v);
-                  if (fieldErrors["category_id"]) setFieldErrors((prev) => ({ ...prev, category_id: "" }));
+                  if (fieldErrors["category_id"])
+                    setFieldErrors((prev) => ({ ...prev, category_id: "" }));
                 }}
               >
-                <SelectTrigger className={`h-8 sm:h-10 text-xs sm:text-sm ${fieldErrors["category_id"] ? "border-destructive focus-visible:ring-destructive" : ""}`}>
+                <SelectTrigger
+                  className={`h-8 sm:h-10 text-xs sm:text-sm ${fieldErrors["category_id"] ? "border-destructive focus-visible:ring-destructive" : ""}`}
+                >
                   <SelectValue placeholder="Choose a category" />
                 </SelectTrigger>
                 <SelectContent>
@@ -258,16 +277,23 @@ export function TransactionDialog({
                 </SelectContent>
               </Select>
               {fieldErrors["category_id"] && (
-                <p className="text-[10px] sm:text-xs font-semibold text-destructive">{fieldErrors["category_id"]}</p>
+                <p className="text-[10px] sm:text-xs font-semibold text-destructive">
+                  {fieldErrors["category_id"]}
+                </p>
               )}
             </div>
 
             <div className="space-y-1">
               <div className="flex justify-between items-center">
-                <Label htmlFor="note" className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
+                <Label
+                  htmlFor="note"
+                  className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5"
+                >
                   <FileText className="size-3 sm:size-3.5 text-primary" /> Note
                 </Label>
-                <span className="text-[9px] sm:text-[10px] text-muted-foreground">{note.length}/300</span>
+                <span className="text-[9px] sm:text-[10px] text-muted-foreground">
+                  {note.length}/300
+                </span>
               </div>
               <Textarea
                 id="note"
@@ -282,7 +308,9 @@ export function TransactionDialog({
                 className={`min-h-[48px] sm:min-h-[60px] text-xs sm:text-sm py-1.5 ${fieldErrors["note"] ? "border-destructive focus-visible:ring-destructive" : ""}`}
               />
               {fieldErrors["note"] && (
-                <p className="text-[10px] sm:text-xs font-semibold text-destructive">{fieldErrors["note"]}</p>
+                <p className="text-[10px] sm:text-xs font-semibold text-destructive">
+                  {fieldErrors["note"]}
+                </p>
               )}
             </div>
           </div>

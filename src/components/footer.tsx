@@ -20,10 +20,20 @@ export function Footer() {
               habits without sacrificing your data privacy.
             </p>
             <div className="flex gap-4 pt-1">
-              <a href="https://github.com/RasikaPrabath/fullcycle-engineer" target="_blank" rel="noopener noreferrer" className="text-[#0a4a35]/80 hover:text-[#0a4a35] transition-colors">
+              <a
+                href="https://github.com/RasikaPrabath/fullcycle-engineer"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#0a4a35]/80 hover:text-[#0a4a35] transition-colors"
+              >
                 <Github className="size-5" />
               </a>
-              <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="text-[#0a4a35]/80 hover:text-[#0a4a35] transition-colors">
+              <a
+                href="https://twitter.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#0a4a35]/80 hover:text-[#0a4a35] transition-colors"
+              >
                 <Twitter className="size-5" />
               </a>
               <a href="#" className="text-[#0a4a35]/80 hover:text-[#0a4a35] transition-colors">
@@ -36,7 +46,9 @@ export function Footer() {
           <div className="col-span-2 lg:col-span-3 grid grid-cols-3 gap-4 sm:gap-6">
             {/* Product Column */}
             <div>
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-[#0a4a35]">Product</h3>
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-[#0a4a35]">
+                Product
+              </h3>
               <ul className="mt-3.5 space-y-2">
                 <li>
                   <a
@@ -161,7 +173,10 @@ export function Footer() {
 
         {/* Bottom copyright */}
         <div className="mt-10 pt-6 border-t border-[#d2e9e2] flex flex-row items-center justify-between gap-4 text-xs font-normal text-[#0a4a35]/75 w-full">
-          <p>© {new Date().getFullYear()} Ledgerly. <span className="hidden sm:inline">Released under the MIT License.</span></p>
+          <p>
+            © {new Date().getFullYear()} Ledgerly.{" "}
+            <span className="hidden sm:inline">Released under the MIT License.</span>
+          </p>
           <div className="flex gap-4">
             <a href="#" className="hover:underline">
               Privacy

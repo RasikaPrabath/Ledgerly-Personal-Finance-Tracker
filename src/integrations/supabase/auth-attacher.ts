@@ -6,7 +6,7 @@ import { supabase } from "./client";
 // the browser never attaches the bearer token to serverFn RPCs.
 export const attachSupabaseAuth = createMiddleware({ type: "function" }).client(
   async ({ next }) => {
-    let { data } = await supabase.auth.getSession();
+    const { data } = await supabase.auth.getSession();
     let token = data.session?.access_token;
 
     // If token is missing on client side (e.g. fast redirect right after login), retry briefly
@@ -21,4 +21,3 @@ export const attachSupabaseAuth = createMiddleware({ type: "function" }).client(
     });
   },
 );
-

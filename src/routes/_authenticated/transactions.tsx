@@ -283,20 +283,22 @@ function TransactionsPage() {
           <button
             type="button"
             onClick={() => setViewMode("daily")}
-            className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-4 py-1.5 rounded-lg text-xs transition-all duration-200 cursor-pointer ${viewMode === "daily"
-              ? "bg-primary text-primary-foreground font-extrabold shadow-md scale-[1.02]"
-              : "text-muted-foreground hover:text-foreground font-semibold hover:bg-black/5 dark:hover:bg-white/5"
-              }`}
+            className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-4 py-1.5 rounded-lg text-xs transition-all duration-200 cursor-pointer ${
+              viewMode === "daily"
+                ? "bg-primary text-primary-foreground font-extrabold shadow-md scale-[1.02]"
+                : "text-muted-foreground hover:text-foreground font-semibold hover:bg-black/5 dark:hover:bg-white/5"
+            }`}
           >
             <CalendarDays className="size-3.5" /> Daily Grouped
           </button>
           <button
             type="button"
             onClick={() => setViewMode("table")}
-            className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-4 py-1.5 rounded-lg text-xs transition-all duration-200 cursor-pointer ${viewMode === "table"
-              ? "bg-primary text-primary-foreground font-extrabold shadow-md scale-[1.02]"
-              : "text-muted-foreground hover:text-foreground font-semibold hover:bg-black/5 dark:hover:bg-white/5"
-              }`}
+            className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-4 py-1.5 rounded-lg text-xs transition-all duration-200 cursor-pointer ${
+              viewMode === "table"
+                ? "bg-primary text-primary-foreground font-extrabold shadow-md scale-[1.02]"
+                : "text-muted-foreground hover:text-foreground font-semibold hover:bg-black/5 dark:hover:bg-white/5"
+            }`}
           >
             <LayoutList className="size-3.5" /> Table List
           </button>
@@ -344,18 +346,24 @@ function TransactionsPage() {
                         </div>
                         <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-xs font-bold tabular ml-auto">
                           {group.income > 0 && (
-                            <span className="text-primary">+{formatMoney(group.income, currency)}</span>
+                            <span className="text-primary">
+                              +{formatMoney(group.income, currency)}
+                            </span>
                           )}
                           {group.expense > 0 && (
-                            <span className="text-destructive">-{formatMoney(group.expense, currency)}</span>
+                            <span className="text-destructive">
+                              -{formatMoney(group.expense, currency)}
+                            </span>
                           )}
                           <span
-                            className={`px-2 py-0.5 rounded-md border text-[11px] whitespace-nowrap ${netDay >= 0
-                              ? "bg-primary/10 border-primary/20 text-primary"
-                              : "bg-destructive/10 border-destructive/20 text-destructive"
-                              }`}
+                            className={`px-2 py-0.5 rounded-md border text-[11px] whitespace-nowrap ${
+                              netDay >= 0
+                                ? "bg-primary/10 border-primary/20 text-primary"
+                                : "bg-destructive/10 border-destructive/20 text-destructive"
+                            }`}
                           >
-                            Net: {netDay >= 0 ? "+" : ""}{formatMoney(netDay, currency)}
+                            Net: {netDay >= 0 ? "+" : ""}
+                            {formatMoney(netDay, currency)}
                           </span>
                         </div>
                       </div>
@@ -369,10 +377,13 @@ function TransactionsPage() {
                           >
                             <div className="min-w-0 flex-1 md:w-2/5">
                               <p className="truncate text-sm font-bold text-foreground">
-                                {t.note || (t.category_id ? catName.get(t.category_id) : "Transaction")}
+                                {t.note ||
+                                  (t.category_id ? catName.get(t.category_id) : "Transaction")}
                               </p>
                               <p className="text-xs text-muted-foreground mt-0.5 font-medium flex items-center gap-1.5 flex-wrap md:hidden">
-                                <span>{t.category_id ? catName.get(t.category_id) : "Uncategorised"}</span>
+                                <span>
+                                  {t.category_id ? catName.get(t.category_id) : "Uncategorised"}
+                                </span>
                                 <span className="opacity-40">•</span>
                                 <span className="capitalize">{t.source}</span>
                               </p>
@@ -381,11 +392,17 @@ function TransactionsPage() {
                             {/* Middle section for desktop to fill empty space */}
                             <div className="hidden md:flex items-center justify-center gap-3.5 md:w-1/5 px-2">
                               <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-secondary/40 dark:bg-[#152e25]/30 border border-border/20 shadow-xs">
-                                <span 
-                                  className="size-2 rounded-full shrink-0" 
-                                  style={{ backgroundColor: (t.category_id ? catColor.get(t.category_id) : undefined) || '#94a3b8' }} 
+                                <span
+                                  className="size-2 rounded-full shrink-0"
+                                  style={{
+                                    backgroundColor:
+                                      (t.category_id ? catColor.get(t.category_id) : undefined) ||
+                                      "#94a3b8",
+                                  }}
                                 />
-                                <span className="text-foreground/90 font-bold">{t.category_id ? catName.get(t.category_id) : "Uncategorised"}</span>
+                                <span className="text-foreground/90 font-bold">
+                                  {t.category_id ? catName.get(t.category_id) : "Uncategorised"}
+                                </span>
                               </div>
                               <span className="inline-flex items-center px-2.5 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-widest bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 shadow-2xs">
                                 {t.source}
@@ -394,8 +411,9 @@ function TransactionsPage() {
 
                             <div className="flex items-center gap-2 sm:gap-3 md:w-2/5 justify-end shrink-0">
                               <span
-                                className={`tabular text-sm sm:text-base font-extrabold whitespace-nowrap ${t.type === "income" ? "text-primary" : "text-destructive"
-                                  }`}
+                                className={`tabular text-sm sm:text-base font-extrabold whitespace-nowrap ${
+                                  t.type === "income" ? "text-primary" : "text-destructive"
+                                }`}
                               >
                                 {t.type === "income" ? "+" : "-"}
                                 {formatMoney(t.amount, currency)}
@@ -428,7 +446,12 @@ function TransactionsPage() {
                                   onClick={() =>
                                     setDeleteTarget({
                                       id: t.id,
-                                      name: t.note || (t.category_id ? catName.get(t.category_id) : "Transaction") || "Transaction",
+                                      name:
+                                        t.note ||
+                                        (t.category_id
+                                          ? catName.get(t.category_id)
+                                          : "Transaction") ||
+                                        "Transaction",
                                       amount: t.amount,
                                       type: t.type,
                                     })
@@ -462,13 +485,20 @@ function TransactionsPage() {
                   <TableBody>
                     {data.rows.map((t) => (
                       <TableRow key={t.id}>
-                        <TableCell className="tabular whitespace-nowrap font-bold">{t.occurred_on}</TableCell>
-                        <TableCell className="max-w-[240px] truncate font-medium">{t.note || "—"}</TableCell>
+                        <TableCell className="tabular whitespace-nowrap font-bold">
+                          {t.occurred_on}
+                        </TableCell>
+                        <TableCell className="max-w-[240px] truncate font-medium">
+                          {t.note || "—"}
+                        </TableCell>
                         <TableCell>{t.category_id ? catName.get(t.category_id) : "—"}</TableCell>
-                        <TableCell className="capitalize text-muted-foreground">{t.source}</TableCell>
+                        <TableCell className="capitalize text-muted-foreground">
+                          {t.source}
+                        </TableCell>
                         <TableCell
-                          className={`tabular text-right font-extrabold ${t.type === "income" ? "text-primary" : "text-destructive"
-                            }`}
+                          className={`tabular text-right font-extrabold ${
+                            t.type === "income" ? "text-primary" : "text-destructive"
+                          }`}
                         >
                           {t.type === "income" ? "+" : "-"}
                           {formatMoney(t.amount, currency)}
@@ -501,7 +531,10 @@ function TransactionsPage() {
                               onClick={() =>
                                 setDeleteTarget({
                                   id: t.id,
-                                  name: t.note || (t.category_id ? catName.get(t.category_id) : "Transaction") || "Transaction",
+                                  name:
+                                    t.note ||
+                                    (t.category_id ? catName.get(t.category_id) : "Transaction") ||
+                                    "Transaction",
                                   amount: t.amount,
                                   type: t.type,
                                 })
@@ -571,7 +604,8 @@ function TransactionsPage() {
               <FileText className="size-5 text-primary" /> Generate PDF Statement
             </DialogTitle>
             <DialogDescription className="text-[11px] sm:text-sm text-muted-foreground font-medium">
-              Select any month below to generate and download a branded PDF financial statement with category breakdown.
+              Select any month below to generate and download a branded PDF financial statement with
+              category breakdown.
             </DialogDescription>
           </DialogHeader>
 
@@ -619,8 +653,11 @@ function TransactionsPage() {
               Are you sure you want to delete{" "}
               <span className="font-bold text-foreground">"{deleteTarget?.name}"</span>{" "}
               {deleteTarget && (
-                <span className={`font-extrabold ${deleteTarget.type === "income" ? "text-primary" : "text-destructive"}`}>
-                  ({deleteTarget.type === "income" ? "+" : "-"}{formatMoney(deleteTarget.amount, currency)})
+                <span
+                  className={`font-extrabold ${deleteTarget.type === "income" ? "text-primary" : "text-destructive"}`}
+                >
+                  ({deleteTarget.type === "income" ? "+" : "-"}
+                  {formatMoney(deleteTarget.amount, currency)})
                 </span>
               )}
               ? This record will be permanently removed from your ledger.

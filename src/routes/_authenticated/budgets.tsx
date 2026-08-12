@@ -132,10 +132,17 @@ function BudgetsPage() {
               value={categoryId}
               onValueChange={(val) => {
                 setCategoryId(val);
-                if (fieldErrors["category_id"]) setFieldErrors((prev) => ({ ...prev, category_id: "" }));
+                if (fieldErrors["category_id"])
+                  setFieldErrors((prev) => ({ ...prev, category_id: "" }));
               }}
             >
-              <SelectTrigger className={fieldErrors["category_id"] ? "border-destructive focus-visible:ring-destructive" : ""}>
+              <SelectTrigger
+                className={
+                  fieldErrors["category_id"]
+                    ? "border-destructive focus-visible:ring-destructive"
+                    : ""
+                }
+              >
                 <SelectValue placeholder="Choose a category" />
               </SelectTrigger>
               <SelectContent>
@@ -147,7 +154,9 @@ function BudgetsPage() {
               </SelectContent>
             </Select>
             {fieldErrors["category_id"] && (
-              <p className="text-xs font-semibold text-destructive mt-1">{fieldErrors["category_id"]}</p>
+              <p className="text-xs font-semibold text-destructive mt-1">
+                {fieldErrors["category_id"]}
+              </p>
             )}
           </div>
           <div className="space-y-2">
@@ -158,13 +167,20 @@ function BudgetsPage() {
               value={limit}
               onChange={(e) => {
                 setLimit(e.target.value);
-                if (fieldErrors["limit_amount"]) setFieldErrors((prev) => ({ ...prev, limit_amount: "" }));
+                if (fieldErrors["limit_amount"])
+                  setFieldErrors((prev) => ({ ...prev, limit_amount: "" }));
               }}
               placeholder="25000"
-              className={fieldErrors["limit_amount"] ? "border-destructive focus-visible:ring-destructive" : ""}
+              className={
+                fieldErrors["limit_amount"]
+                  ? "border-destructive focus-visible:ring-destructive"
+                  : ""
+              }
             />
             {fieldErrors["limit_amount"] && (
-              <p className="text-xs font-semibold text-destructive mt-1">{fieldErrors["limit_amount"]}</p>
+              <p className="text-xs font-semibold text-destructive mt-1">
+                {fieldErrors["limit_amount"]}
+              </p>
             )}
           </div>
           <Button
@@ -214,8 +230,9 @@ function BudgetsPage() {
                     <BudgetBar percent={pct} />
                   </div>
                   <p
-                    className={`mt-2 text-xs tabular ${left < 0 ? "text-destructive" : "text-muted-foreground"
-                      }`}
+                    className={`mt-2 text-xs tabular ${
+                      left < 0 ? "text-destructive" : "text-muted-foreground"
+                    }`}
                   >
                     {left < 0
                       ? `${formatMoney(Math.abs(left), currency)} over budget`

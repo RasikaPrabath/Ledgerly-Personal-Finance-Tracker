@@ -25,9 +25,21 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { categoriesQuery, profileQuery } from "@/lib/queries";
-import { createCategory, deleteCategory, updateCategory, updateProfile } from "@/lib/finance.functions";
+import {
+  createCategory,
+  deleteCategory,
+  updateCategory,
+  updateProfile,
+} from "@/lib/finance.functions";
 import { categoryInput, profileInput } from "@/lib/schemas";
 import { CURRENCIES } from "@/lib/money";
 
@@ -95,7 +107,11 @@ function SettingsPage() {
     mutationFn: async () => {
       if (!editingCategory) return;
       setEditCatErrors({});
-      const parsed = categoryInput.safeParse({ name: editCatName, kind: editCatKind, color: editCatColor });
+      const parsed = categoryInput.safeParse({
+        name: editCatName,
+        kind: editCatKind,
+        color: editCatColor,
+      });
       if (!parsed.success) {
         const errors: Record<string, string> = {};
         for (const issue of parsed.error.issues) {
@@ -197,14 +213,21 @@ function SettingsPage() {
                 value={name}
                 onChange={(e) => {
                   setName(e.target.value);
-                  if (profileErrors["display_name"]) setProfileErrors((prev) => ({ ...prev, display_name: "" }));
+                  if (profileErrors["display_name"])
+                    setProfileErrors((prev) => ({ ...prev, display_name: "" }));
                 }}
                 maxLength={60}
                 placeholder="Nimal Perera"
-                className={profileErrors["display_name"] ? "border-destructive focus-visible:ring-destructive" : ""}
+                className={
+                  profileErrors["display_name"]
+                    ? "border-destructive focus-visible:ring-destructive"
+                    : ""
+                }
               />
               {profileErrors["display_name"] && (
-                <p className="text-xs font-semibold text-destructive">{profileErrors["display_name"]}</p>
+                <p className="text-xs font-semibold text-destructive">
+                  {profileErrors["display_name"]}
+                </p>
               )}
             </div>
             <div className="space-y-2">
@@ -213,10 +236,17 @@ function SettingsPage() {
                 value={currency}
                 onValueChange={(v) => {
                   setCurrency(v);
-                  if (profileErrors["currency"]) setProfileErrors((prev) => ({ ...prev, currency: "" }));
+                  if (profileErrors["currency"])
+                    setProfileErrors((prev) => ({ ...prev, currency: "" }));
                 }}
               >
-                <SelectTrigger className={profileErrors["currency"] ? "border-destructive focus-visible:ring-destructive" : ""}>
+                <SelectTrigger
+                  className={
+                    profileErrors["currency"]
+                      ? "border-destructive focus-visible:ring-destructive"
+                      : ""
+                  }
+                >
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -228,7 +258,9 @@ function SettingsPage() {
                 </SelectContent>
               </Select>
               {profileErrors["currency"] && (
-                <p className="text-xs font-semibold text-destructive">{profileErrors["currency"]}</p>
+                <p className="text-xs font-semibold text-destructive">
+                  {profileErrors["currency"]}
+                </p>
               )}
             </div>
             <Button
@@ -255,7 +287,9 @@ function SettingsPage() {
                 }}
                 maxLength={40}
                 placeholder="Tuition"
-                className={catErrors["name"] ? "border-destructive focus-visible:ring-destructive" : ""}
+                className={
+                  catErrors["name"] ? "border-destructive focus-visible:ring-destructive" : ""
+                }
               />
               {catErrors["name"] && (
                 <p className="text-xs font-semibold text-destructive">{catErrors["name"]}</p>
@@ -360,7 +394,8 @@ function SettingsPage() {
             </AlertDialogTitle>
             <AlertDialogDescription className="text-xs sm:text-sm font-medium text-muted-foreground leading-relaxed pt-1">
               Are you sure you want to delete the category{" "}
-              <span className="font-bold text-foreground">"{deleteTarget?.name}"</span>? Linked transactions will become uncategorised, and associated budget limits will be removed.
+              <span className="font-bold text-foreground">"{deleteTarget?.name}"</span>? Linked
+              transactions will become uncategorised, and associated budget limits will be removed.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter className="grid grid-cols-2 gap-2.5 sm:gap-3 mt-5">
@@ -392,12 +427,15 @@ function SettingsPage() {
           <DialogHeader>
             <DialogTitle className="font-extrabold text-foreground">Edit Category</DialogTitle>
             <DialogDescription className="text-muted-foreground font-medium text-xs">
-              Modify the properties of category <strong className="text-foreground">"{editingCategory?.name}"</strong>.
+              Modify the properties of category{" "}
+              <strong className="text-foreground">"{editingCategory?.name}"</strong>.
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-4 py-4">
             <div className="space-y-2">
-              <Label htmlFor="edit-cname" className="font-bold text-foreground">Name</Label>
+              <Label htmlFor="edit-cname" className="font-bold text-foreground">
+                Name
+              </Label>
               <Input
                 id="edit-cname"
                 value={editCatName}
@@ -407,7 +445,11 @@ function SettingsPage() {
                 }}
                 maxLength={40}
                 placeholder="Category Name"
-                className={editCatErrors["name"] ? "border-destructive focus-visible:ring-destructive font-semibold" : "font-semibold"}
+                className={
+                  editCatErrors["name"]
+                    ? "border-destructive focus-visible:ring-destructive font-semibold"
+                    : "font-semibold"
+                }
               />
               {editCatErrors["name"] && (
                 <p className="text-xs font-semibold text-destructive">{editCatErrors["name"]}</p>
@@ -416,7 +458,10 @@ function SettingsPage() {
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label className="font-bold text-foreground">Kind</Label>
-                <Select value={editCatKind} onValueChange={(v) => setEditCatKind(v as typeof editCatKind)}>
+                <Select
+                  value={editCatKind}
+                  onValueChange={(v) => setEditCatKind(v as typeof editCatKind)}
+                >
                   <SelectTrigger className="font-semibold">
                     <SelectValue />
                   </SelectTrigger>
@@ -427,14 +472,17 @@ function SettingsPage() {
                 </Select>
               </div>
               <div className="space-y-2">
-                <Label htmlFor="edit-ccolor" className="font-bold text-foreground">Colour</Label>
+                <Label htmlFor="edit-ccolor" className="font-bold text-foreground">
+                  Colour
+                </Label>
                 <Input
                   id="edit-ccolor"
                   type="color"
                   value={editCatColor}
                   onChange={(e) => {
                     setEditCatColor(e.target.value);
-                    if (editCatErrors["color"]) setEditCatErrors((prev) => ({ ...prev, color: "" }));
+                    if (editCatErrors["color"])
+                      setEditCatErrors((prev) => ({ ...prev, color: "" }));
                   }}
                   className={`h-10 p-1 cursor-pointer ${editCatErrors["color"] ? "border-destructive" : ""}`}
                 />

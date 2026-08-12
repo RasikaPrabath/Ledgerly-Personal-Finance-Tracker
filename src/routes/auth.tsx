@@ -2,7 +2,17 @@ import { useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import { Wallet, Mail, Lock, User, Sparkles, BarChart3, ShieldCheck, CheckCircle2, ArrowRight } from "lucide-react";
+import {
+  Wallet,
+  Mail,
+  Lock,
+  User,
+  Sparkles,
+  BarChart3,
+  ShieldCheck,
+  CheckCircle2,
+  ArrowRight,
+} from "lucide-react";
 import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -13,9 +23,11 @@ import { Label } from "@/components/ui/label";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 
-const searchSchema = z.object({
-  mode: z.enum(["signin", "signup"]).optional(),
-}).passthrough();
+const searchSchema = z
+  .object({
+    mode: z.enum(["signin", "signup"]).optional(),
+  })
+  .passthrough();
 
 export const Route = createFileRoute("/auth")({
   validateSearch: (search: Record<string, unknown>) => searchSchema.parse(search),
@@ -55,7 +67,9 @@ function AuthPage() {
   const router = useRouter();
   const queryClient = useQueryClient();
   const search = Route.useSearch();
-  const [mode, setMode] = useState<"signin" | "signup">(search?.mode === "signin" ? "signin" : "signup");
+  const [mode, setMode] = useState<"signin" | "signup">(
+    search?.mode === "signin" ? "signin" : "signup",
+  );
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
@@ -64,17 +78,20 @@ function AuthPage() {
   const [checkEmail, setCheckEmail] = useState(false);
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data, error }) => {
-      if (error) {
+    supabase.auth
+      .getSession()
+      .then(({ data, error }) => {
+        if (error) {
+          supabase.auth.signOut();
+          return;
+        }
+        if (data.session?.user) {
+          window.location.href = "/dashboard";
+        }
+      })
+      .catch(() => {
         supabase.auth.signOut();
-        return;
-      }
-      if (data.session?.user) {
-        window.location.href = "/dashboard";
-      }
-    }).catch(() => {
-      supabase.auth.signOut();
-    });
+      });
   }, []);
 
   async function submit(e: React.FormEvent) {
@@ -126,7 +143,11 @@ function AuthPage() {
       }
     } catch (error) {
       const msg = error instanceof Error ? error.message : "Something went wrong";
-      if (msg.toLowerCase().includes("already registered") || msg.toLowerCase().includes("already in use") || msg.toLowerCase().includes("already exists")) {
+      if (
+        msg.toLowerCase().includes("already registered") ||
+        msg.toLowerCase().includes("already in use") ||
+        msg.toLowerCase().includes("already exists")
+      ) {
         toast.error("Account already exists for this email. Switched to Sign In mode.");
         setMode("signin");
       } else {
@@ -208,7 +229,8 @@ function AuthPage() {
                   Take Full Command of Your Money & Spending.
                 </h1>
                 <p className="text-xs text-gray-200 leading-relaxed max-w-md drop-shadow-sm font-medium">
-                  Track budgets, analyze monthly cashflows, and get automated AI financial reviews tailored for your goals.
+                  Track budgets, analyze monthly cashflows, and get automated AI financial reviews
+                  tailored for your goals.
                 </p>
               </div>
 
@@ -246,8 +268,9 @@ function AuthPage() {
                   </div>
                   <h1 className="text-2xl font-black text-[#0f3830]">Check your email</h1>
                   <p className="text-xs text-gray-600 leading-relaxed font-medium">
-                    We sent a confirmation link to <span className="text-[#0a4a35] font-bold">{email}</span>.
-                    Click it to activate your account, then return to sign in.
+                    We sent a confirmation link to{" "}
+                    <span className="text-[#0a4a35] font-bold">{email}</span>. Click it to activate
+                    your account, then return to sign in.
                   </p>
                   <Button
                     className="w-full mt-3 h-12 bg-[#0a4a35] hover:bg-[#073828] text-white font-bold text-xs sm:text-sm rounded-2xl transition-all shadow-md active:scale-[0.98] cursor-pointer"
@@ -316,7 +339,8 @@ function AuthPage() {
                             value={name}
                             onChange={(e) => {
                               setName(e.target.value);
-                              if (fieldErrors["name"]) setFieldErrors((prev) => ({ ...prev, name: "" }));
+                              if (fieldErrors["name"])
+                                setFieldErrors((prev) => ({ ...prev, name: "" }));
                             }}
                             placeholder="Nimal Perera"
                             maxLength={60}
@@ -326,7 +350,9 @@ function AuthPage() {
                           />
                         </div>
                         {fieldErrors["name"] && (
-                          <p className="text-[10px] font-semibold text-red-500 mt-0.5">{fieldErrors["name"]}</p>
+                          <p className="text-[10px] font-semibold text-red-500 mt-0.5">
+                            {fieldErrors["name"]}
+                          </p>
                         )}
                       </div>
                     )}
@@ -344,7 +370,8 @@ function AuthPage() {
                           value={email}
                           onChange={(e) => {
                             setEmail(e.target.value);
-                            if (fieldErrors["email"]) setFieldErrors((prev) => ({ ...prev, email: "" }));
+                            if (fieldErrors["email"])
+                              setFieldErrors((prev) => ({ ...prev, email: "" }));
                           }}
                           placeholder="you@example.com"
                           maxLength={255}
@@ -355,7 +382,9 @@ function AuthPage() {
                         />
                       </div>
                       {fieldErrors["email"] && (
-                        <p className="text-[10px] font-semibold text-red-500 mt-0.5">{fieldErrors["email"]}</p>
+                        <p className="text-[10px] font-semibold text-red-500 mt-0.5">
+                          {fieldErrors["email"]}
+                        </p>
                       )}
                     </div>
 
@@ -365,7 +394,10 @@ function AuthPage() {
                           Password
                         </Label>
                         {mode === "signin" && (
-                          <a href="#" className="text-[11px] font-medium text-[#00846B] hover:underline hover:text-[#006e59] transition-colors">
+                          <a
+                            href="#"
+                            className="text-[11px] font-medium text-[#00846B] hover:underline hover:text-[#006e59] transition-colors"
+                          >
                             Forgot password?
                           </a>
                         )}
@@ -379,7 +411,8 @@ function AuthPage() {
                           value={password}
                           onChange={(e) => {
                             setPassword(e.target.value);
-                            if (fieldErrors["password"]) setFieldErrors((prev) => ({ ...prev, password: "" }));
+                            if (fieldErrors["password"])
+                              setFieldErrors((prev) => ({ ...prev, password: "" }));
                           }}
                           placeholder="••••••••"
                           maxLength={72}
@@ -390,7 +423,9 @@ function AuthPage() {
                         />
                       </div>
                       {fieldErrors["password"] && (
-                        <p className="text-[10px] font-semibold text-red-500 mt-0.5">{fieldErrors["password"]}</p>
+                        <p className="text-[10px] font-semibold text-red-500 mt-0.5">
+                          {fieldErrors["password"]}
+                        </p>
                       )}
                     </div>
 
@@ -416,8 +451,20 @@ function AuthPage() {
                     onClick={google}
                     disabled={busy}
                   >
-                    <svg className="size-4" aria-hidden="true" focusable="false" data-prefix="fab" data-icon="google" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 488 512">
-                      <path fill="currentColor" d="M488 261.8C488 403.3 391.1 504 248 504 110.8 504 0 393.2 0 256S110.8 8 248 8c66.8 0 123 24.5 166.3 64.9l-67.5 64.9C258.5 52.6 94.3 116.6 94.3 256c0 86.5 69.1 156.6 153.7 156.6 98.2 0 135-70.4 140.8-106.9H248v-85.3h236.1c2.3 12.7 3.9 24.9 3.9 41.4z"></path>
+                    <svg
+                      className="size-4"
+                      aria-hidden="true"
+                      focusable="false"
+                      data-prefix="fab"
+                      data-icon="google"
+                      role="img"
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 488 512"
+                    >
+                      <path
+                        fill="currentColor"
+                        d="M488 261.8C488 403.3 391.1 504 248 504 110.8 504 0 393.2 0 256S110.8 8 248 8c66.8 0 123 24.5 166.3 64.9l-67.5 64.9C258.5 52.6 94.3 116.6 94.3 256c0 86.5 69.1 156.6 153.7 156.6 98.2 0 135-70.4 140.8-106.9H248v-85.3h236.1c2.3 12.7 3.9 24.9 3.9 41.4z"
+                      ></path>
                     </svg>
                     Google Workspace
                   </button>
@@ -432,4 +479,3 @@ function AuthPage() {
     </div>
   );
 }
-

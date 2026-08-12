@@ -234,7 +234,10 @@ export function AppShell({
       </div>
 
       {/* Mobile Bottom Tab Bar */}
-      <nav className="fixed bottom-0 left-0 right-0 z-50 h-16 border-t border-border/60 flex items-center justify-around px-2 lg:hidden shadow-2xl" style={{ background: 'var(--card)', backdropFilter: 'blur(20px)' }}>
+      <nav
+        className="fixed bottom-0 left-0 right-0 z-50 h-16 border-t border-border/60 flex items-center justify-around px-2 lg:hidden shadow-2xl"
+        style={{ background: "var(--card)", backdropFilter: "blur(20px)" }}
+      >
         {MOBILE_NAV.map((item) => (
           <Link
             key={item.to}
@@ -250,10 +253,12 @@ export function AppShell({
                     isActive ? "text-primary scale-110" : "text-muted-foreground",
                   )}
                 />
-                <span className={cn(
-                  "text-[9.5px] mt-0.5 font-semibold tracking-tight truncate max-w-[56px] text-center leading-tight transition-colors duration-200",
-                  isActive ? "text-primary" : "text-muted-foreground",
-                )}>
+                <span
+                  className={cn(
+                    "text-[9.5px] mt-0.5 font-semibold tracking-tight truncate max-w-[56px] text-center leading-tight transition-colors duration-200",
+                    isActive ? "text-primary" : "text-muted-foreground",
+                  )}
+                >
                   {item.label}
                 </span>
               </>

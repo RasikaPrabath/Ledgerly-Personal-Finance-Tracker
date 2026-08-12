@@ -65,4 +65,3 @@ export const summariesQuery = () =>
     queryFn: () => getSummaries(),
     ...defaultQueryConfig,
   });
-

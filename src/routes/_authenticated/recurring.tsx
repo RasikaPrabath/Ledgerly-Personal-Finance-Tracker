@@ -191,7 +191,9 @@ function RecurringPage() {
               }}
               placeholder="Rent"
               maxLength={60}
-              className={fieldErrors["label"] ? "border-destructive focus-visible:ring-destructive" : ""}
+              className={
+                fieldErrors["label"] ? "border-destructive focus-visible:ring-destructive" : ""
+              }
             />
             {fieldErrors["label"] && (
               <p className="text-xs font-semibold text-destructive">{fieldErrors["label"]}</p>
@@ -226,7 +228,9 @@ function RecurringPage() {
                 if (fieldErrors["amount"]) setFieldErrors((prev) => ({ ...prev, amount: "" }));
               }}
               placeholder="45000"
-              className={fieldErrors["amount"] ? "border-destructive focus-visible:ring-destructive" : ""}
+              className={
+                fieldErrors["amount"] ? "border-destructive focus-visible:ring-destructive" : ""
+              }
             />
             {fieldErrors["amount"] && (
               <p className="text-xs font-semibold text-destructive">{fieldErrors["amount"]}</p>
@@ -269,9 +273,12 @@ function RecurringPage() {
               value={startDate}
               onChange={(e) => {
                 setStartDate(e.target.value);
-                if (fieldErrors["start_date"]) setFieldErrors((prev) => ({ ...prev, start_date: "" }));
+                if (fieldErrors["start_date"])
+                  setFieldErrors((prev) => ({ ...prev, start_date: "" }));
               }}
-              className={fieldErrors["start_date"] ? "border-destructive focus-visible:ring-destructive" : ""}
+              className={
+                fieldErrors["start_date"] ? "border-destructive focus-visible:ring-destructive" : ""
+              }
             />
             {fieldErrors["start_date"] && (
               <p className="text-xs font-semibold text-destructive">{fieldErrors["start_date"]}</p>
@@ -350,7 +357,8 @@ function RecurringPage() {
             </AlertDialogTitle>
             <AlertDialogDescription className="text-xs sm:text-sm font-medium text-muted-foreground leading-relaxed pt-1">
               Are you sure you want to delete the recurring rule for{" "}
-              <span className="font-bold text-foreground">"{deleteTarget?.name}"</span>? No future transactions will be generated.
+              <span className="font-bold text-foreground">"{deleteTarget?.name}"</span>? No future
+              transactions will be generated.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter className="grid grid-cols-2 gap-2.5 sm:gap-3 mt-5">
