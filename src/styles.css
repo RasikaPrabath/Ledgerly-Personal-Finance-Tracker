@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap');
 @import "tailwindcss";
 @source "../src";
 @import "tw-animate-css";
@@ -6,12 +6,13 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Premium Design System — Tactile Simple 3D & Clean Typography
- * Font Stack: Plus Jakarta Sans & Inter
+ * Premium Design System — Lexend & Outfit Geometric Typography
+ * Display & Headings: Lexend (Modern Friendly Geometric Sans)
+ * Body Font: Lexend & Inter
  */
 
 @theme inline {
-  --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: 'Lexend', 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-weight-extrabold: 700;
   --font-weight-bold: 600;
   --font-weight-semibold: 500;
@@ -224,7 +225,7 @@
 
   html,
   body {
-    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-family: 'Lexend', 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     background-color: var(--color-background);
     color: var(--color-foreground);
     -webkit-font-smoothing: antialiased;
@@ -238,10 +239,10 @@
   h4,
   h5,
   h6 {
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    letter-spacing: -0.02em;
+    font-family: 'Lexend', 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+    letter-spacing: -0.025em;
     font-weight: 700;
-    color: #0a4a35;
+    color: #0f3830;
   }
 
   .dark h1,
@@ -254,8 +255,10 @@
   }
 
   p {
+    font-family: 'Lexend', 'Inter', sans-serif;
     color: #2e4742;
     line-height: 1.65;
+    letter-spacing: -0.01em;
   }
 
   .dark p {
