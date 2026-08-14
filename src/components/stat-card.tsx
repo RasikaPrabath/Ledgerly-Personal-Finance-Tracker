@@ -29,9 +29,9 @@ export function StatCard({
       grad: "var(--tone-positive-grad)",
     },
     negative: {
-      text: "text-rose-600 dark:text-rose-400",
+      text: "text-[#ff3b30] dark:text-[#ff453a]",
       glow: "",
-      iconBg: "bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20",
+      iconBg: "bg-[#ff3b30]/10 text-[#ff3b30] dark:text-[#ff453a] border border-[#ff3b30]/20",
       grad: "var(--tone-negative-grad)",
     },
     warning: {

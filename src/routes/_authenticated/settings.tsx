@@ -495,7 +495,7 @@ function SettingsPage() {
           <DialogFooter className="grid grid-cols-2 gap-2.5 sm:gap-3 mt-2">
             <Button
               variant="outline"
-              className="hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-card border border-border dark:border-white/10 text-foreground hover:bg-secondary dark:hover:bg-white/5 hover:border-primary/50 shadow-sm rounded-xl h-10 cursor-pointer mt-0"
+              className="hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-card border border-border text-foreground hover:bg-secondary hover:border-primary/50 shadow-sm rounded-xl h-10 cursor-pointer mt-0"
               onClick={() => setEditingCategory(null)}
             >
               Cancel

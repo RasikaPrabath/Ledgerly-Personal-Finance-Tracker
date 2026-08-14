@@ -232,7 +232,7 @@ function FaqSection() {
     >
       <div className="max-w-3xl mx-auto px-4">
         <div className="text-center mb-12">
-          <div className="w-fit mx-auto inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-[#0a4a35] to-[#0d5c42] text-white text-xs font-bold uppercase tracking-wider shadow-[inset_0_1px_1px_rgba(255,255,255,0.3),0_4px_12px_rgba(10,74,53,0.2)] mb-4">
+          <div className="w-fit mx-auto inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-[#0a4a35] to-[#0d5c42] text-white text-xs font-bold uppercase tracking-wider shadow-[0_4px_12px_rgba(10,74,53,0.2)] mb-4">
             <ShieldCheck className="size-3.5" /> FAQ
           </div>
           <h2 className="text-2xl sm:text-4xl font-bold text-[#0f3830] tracking-tight">
@@ -247,7 +247,7 @@ function FaqSection() {
           {FAQS.map((faq, i) => (
             <div
               key={i}
-              className="bg-white/80 backdrop-blur-md rounded-2xl border border-[#d2e9e2] shadow-[inset_0_1px_2px_rgba(255,255,255,0.9),0_8px_25px_-5px_rgba(10,74,53,0.06)] overflow-hidden transition-all duration-300 hover:border-[#0a4a35]/40 hover:shadow-[inset_0_1px_2px_rgba(255,255,255,1),0_16px_36px_-8px_rgba(10,74,53,0.12)]"
+              className="bg-white/80 backdrop-blur-md rounded-2xl border border-[#d2e9e2] shadow-[0_8px_25px_-5px_rgba(10,74,53,0.06)] overflow-hidden transition-all duration-300 hover:border-[#0a4a35]/40 hover:shadow-[0_16px_36px_-8px_rgba(10,74,53,0.12)]"
             >
               <button
                 onClick={() => setOpen(open === i ? null : i)}
@@ -326,7 +326,7 @@ function Landing() {
             {/* Top Text Block - Anchored cleanly at top of hero section */}
             <div className="space-y-2 sm:space-y-3 lg:space-y-4 pt-1 sm:pt-2">
               {/* Fresh Wetlook Gemini AI Label */}
-              <div className="w-fit inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/80 backdrop-blur-md border border-[#0a4a35]/20 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9),0_4px_12px_rgba(10,74,53,0.06)] text-xs lg:text-sm font-black uppercase tracking-wider text-[#0a4a35]">
+              <div className="w-fit inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/80 backdrop-blur-md border border-[#0a4a35]/20 shadow-[0_4px_12px_rgba(10,74,53,0.06)] text-xs lg:text-sm font-black uppercase tracking-wider text-[#0a4a35]">
                 <GeminiLogo className="size-5 lg:size-6 shrink-0" color="#0a4a35" />
                 <span className="font-extrabold text-[#0a4a35]">POWERED BY</span>
                 <span className="text-[#0a4a35] font-black text-sm lg:text-lg tracking-widest">
@@ -353,7 +353,7 @@ function Landing() {
             <div className="space-y-3 sm:space-y-4 pt-2 sm:pt-4 lg:pt-0 mt-1 sm:mt-2 lg:mt-3">
               {/* Metrics Row - Wetlook Translucent Glass Pills */}
               <div className="grid grid-cols-2 gap-2.5 sm:gap-3 w-fit py-1">
-                <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-2 rounded-2xl bg-white/85 backdrop-blur-md border border-[#0a4a35]/20 shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_8px_20px_-4px_rgba(10,74,53,0.08)] hover:border-[#0a4a35]/50 hover:shadow-[inset_0_1px_1px_rgba(255,255,255,1),0_12px_28px_-4px_rgba(10,74,53,0.15)] transition-all">
+                <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-2 rounded-2xl bg-white/85 backdrop-blur-md border border-[#0a4a35]/20 shadow-[0_8px_20px_-4px_rgba(10,74,53,0.08)] hover:border-[#0a4a35]/50 hover:shadow-[0_12px_28px_-4px_rgba(10,74,53,0.15)] transition-all">
                   <BarChart3 className="size-3.5 sm:size-4 shrink-0 text-[#0a4a35]" />
                   <span className="text-xs sm:text-sm font-bold text-[#0f3830] whitespace-nowrap">
                     6 months
@@ -363,7 +363,7 @@ function Landing() {
                   </span>
                 </div>
 
-                <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-2 rounded-2xl bg-white/85 backdrop-blur-md border border-[#0a4a35]/20 shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_8px_20px_-4px_rgba(10,74,53,0.08)] hover:border-[#0a4a35]/50 hover:shadow-[inset_0_1px_1px_rgba(255,255,255,1),0_12px_28px_-4px_rgba(10,74,53,0.15)] transition-all">
+                <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-2 rounded-2xl bg-white/85 backdrop-blur-md border border-[#0a4a35]/20 shadow-[0_8px_20px_-4px_rgba(10,74,53,0.08)] hover:border-[#0a4a35]/50 hover:shadow-[0_12px_28px_-4px_rgba(10,74,53,0.15)] transition-all">
                   <Sparkles className="size-3.5 sm:size-4 shrink-0 text-[#0a4a35]" />
                   <span className="text-xs sm:text-sm font-bold text-[#0f3830] whitespace-nowrap">
                     1 click
@@ -373,7 +373,7 @@ function Landing() {
                   </span>
                 </div>
 
-                <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-2 rounded-2xl bg-white/85 backdrop-blur-md border border-[#0a4a35]/20 shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_8px_20px_-4px_rgba(10,74,53,0.08)] hover:border-[#0a4a35]/50 hover:shadow-[inset_0_1px_1px_rgba(255,255,255,1),0_12px_28px_-4px_rgba(10,74,53,0.15)] transition-all">
+                <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-2 rounded-2xl bg-white/85 backdrop-blur-md border border-[#0a4a35]/20 shadow-[0_8px_20px_-4px_rgba(10,74,53,0.08)] hover:border-[#0a4a35]/50 hover:shadow-[0_12px_28px_-4px_rgba(10,74,53,0.15)] transition-all">
                   <FileSpreadsheet className="size-3.5 sm:size-4 shrink-0 text-[#0a4a35]" />
                   <span className="text-xs sm:text-sm font-bold text-[#0f3830] whitespace-nowrap">
                     0 dupes
@@ -383,7 +383,7 @@ function Landing() {
                   </span>
                 </div>
 
-                <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-2 rounded-2xl bg-white/85 backdrop-blur-md border border-[#0a4a35]/20 shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_8px_20px_-4px_rgba(10,74,53,0.08)] hover:border-[#0a4a35]/50 hover:shadow-[inset_0_1px_1px_rgba(255,255,255,1),0_12px_28px_-4px_rgba(10,74,53,0.15)] transition-all">
+                <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-2 rounded-2xl bg-white/85 backdrop-blur-md border border-[#0a4a35]/20 shadow-[0_8px_20px_-4px_rgba(10,74,53,0.08)] hover:border-[#0a4a35]/50 hover:shadow-[0_12px_28px_-4px_rgba(10,74,53,0.15)] transition-all">
                   <ShieldCheck className="size-3.5 sm:size-4 shrink-0 text-[#0a4a35]" />
                   <span className="text-xs sm:text-sm font-bold text-[#0f3830] whitespace-nowrap">
                     100% private
@@ -400,13 +400,13 @@ function Landing() {
                   <>
                     <Link
                       to="/dashboard"
-                      className="flex-1 sm:flex-none inline-flex items-center justify-center px-5 py-3 sm:px-7 sm:py-3.5 lg:px-8 lg:py-4 bg-gradient-to-br from-[#0a4a35] via-[#0d5c42] to-[#073828] text-white rounded-2xl font-bold text-xs sm:text-base lg:text-lg border border-white/20 shadow-[inset_0_1px_1px_rgba(255,255,255,0.35),0_10px_25px_-5px_rgba(10,74,53,0.35)] hover:shadow-[inset_0_1px_1px_rgba(255,255,255,0.45),0_16px_35px_-5px_rgba(10,74,53,0.45)] hover:-translate-y-0.5 transition-all cursor-pointer whitespace-nowrap"
+                      className="flex-1 sm:flex-none inline-flex items-center justify-center px-5 py-3 sm:px-7 sm:py-3.5 lg:px-8 lg:py-4 bg-gradient-to-br from-[#0a4a35] via-[#0d5c42] to-[#073828] text-white rounded-2xl font-bold text-xs sm:text-base lg:text-lg border-0 shadow-[0_10px_25px_-5px_rgba(10,74,53,0.35)] hover:shadow-[0_16px_35px_-5px_rgba(10,74,53,0.45)] hover:-translate-y-0.5 transition-all cursor-pointer whitespace-nowrap"
                     >
                       Go to dashboard <ArrowRight className="ml-2 size-4 lg:size-5" />
                     </Link>
                     <a
                       href="#features"
-                      className="flex-1 sm:flex-none inline-flex items-center justify-center px-4 py-3 sm:px-6 sm:py-3.5 bg-white/80 backdrop-blur-md text-[#0f3830] border border-[#0a4a35]/25 rounded-2xl font-bold text-xs sm:text-base shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_6px_20px_rgba(10,74,53,0.06)] hover:bg-[#f0faf7] hover:border-[#0a4a35]/50 hover:-translate-y-0.5 transition-all cursor-pointer whitespace-nowrap text-center"
+                      className="flex-1 sm:flex-none inline-flex items-center justify-center px-4 py-3 sm:px-6 sm:py-3.5 bg-white/80 backdrop-blur-md text-[#0f3830] border border-[#0a4a35]/25 rounded-2xl font-bold text-xs sm:text-base shadow-[0_6px_20px_rgba(10,74,53,0.06)] hover:bg-[#f0faf7] hover:border-[#0a4a35]/50 hover:-translate-y-0.5 transition-all cursor-pointer whitespace-nowrap text-center"
                     >
                       Explore features
                     </a>
@@ -415,14 +415,14 @@ function Landing() {
                   <>
                     <Link
                       to="/auth"
-                      className="flex-1 inline-flex items-center justify-center px-3.5 py-3 sm:px-6 sm:py-3.5 lg:px-7 lg:py-4 bg-gradient-to-br from-[#0a4a35] via-[#0d5c42] to-[#073828] text-white rounded-2xl font-bold text-xs sm:text-base lg:text-lg border border-white/20 shadow-[inset_0_1px_1px_rgba(255,255,255,0.35),0_10px_25px_-5px_rgba(10,74,53,0.35)] hover:shadow-[inset_0_1px_1px_rgba(255,255,255,0.45),0_16px_35px_-5px_rgba(10,74,53,0.45)] hover:-translate-y-0.5 transition-all cursor-pointer whitespace-nowrap text-center"
+                      className="flex-1 inline-flex items-center justify-center px-3.5 py-3 sm:px-6 sm:py-3.5 lg:px-7 lg:py-4 bg-gradient-to-br from-[#0a4a35] via-[#0d5c42] to-[#073828] text-white rounded-2xl font-bold text-xs sm:text-base lg:text-lg border-0 shadow-[0_10px_25px_-5px_rgba(10,74,53,0.35)] hover:shadow-[0_16px_35px_-5px_rgba(10,74,53,0.45)] hover:-translate-y-0.5 transition-all cursor-pointer whitespace-nowrap text-center"
                     >
                       Start tracking free{" "}
                       <ArrowRight className="ml-1.5 size-3.5 sm:size-4 lg:size-5" />
                     </Link>
                     <Link
                       to="/auth"
-                      className="flex-1 inline-flex items-center justify-center px-3.5 py-3 sm:px-6 sm:py-3.5 lg:px-7 lg:py-4 bg-white/80 backdrop-blur-md text-[#0f3830] border border-[#0a4a35]/25 rounded-2xl font-bold text-xs sm:text-base lg:text-lg shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_6px_20px_rgba(10,74,53,0.06)] hover:bg-[#f0faf7] hover:border-[#0a4a35]/50 hover:-translate-y-0.5 transition-all cursor-pointer whitespace-nowrap text-center"
+                      className="flex-1 inline-flex items-center justify-center px-3.5 py-3 sm:px-6 sm:py-3.5 lg:px-7 lg:py-4 bg-white/80 backdrop-blur-md text-[#0f3830] border border-[#0a4a35]/25 rounded-2xl font-bold text-xs sm:text-base lg:text-lg shadow-[0_6px_20px_rgba(10,74,53,0.06)] hover:bg-[#f0faf7] hover:border-[#0a4a35]/50 hover:-translate-y-0.5 transition-all cursor-pointer whitespace-nowrap text-center"
                     >
                       I have an account
                     </Link>
@@ -441,7 +441,7 @@ function Landing() {
       >
         <div className="mx-auto max-w-7xl">
           <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-10 md:mb-14">
-            <div className="w-fit mx-auto inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-[#0a4a35] to-[#0d5c42] text-white text-xs font-bold uppercase tracking-wider shadow-[inset_0_1px_1px_rgba(255,255,255,0.3),0_4px_12px_rgba(10,74,53,0.2)] mb-3 sm:mb-4">
+            <div className="w-fit mx-auto inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-[#0a4a35] to-[#0d5c42] text-white text-xs font-bold uppercase tracking-wider shadow-[0_4px_12px_rgba(10,74,53,0.2)] mb-3 sm:mb-4">
               <Zap className="size-3.5" /> Features
             </div>
             <h2 className="text-2xl sm:text-4xl font-bold text-[#0f3830] tracking-tight">
@@ -456,10 +456,10 @@ function Landing() {
             {FEATURES.map((feat, idx) => (
               <div
                 key={idx}
-                className="bg-gradient-to-br from-white/90 to-[#f4faf8]/80 backdrop-blur-md rounded-2xl p-6 border border-[#d2e9e2] shadow-[inset_0_1px_2px_rgba(255,255,255,0.9),0_10px_30px_-5px_rgba(10,74,53,0.06)] hover:shadow-[inset_0_1px_2px_rgba(255,255,255,1),0_20px_40px_-8px_rgba(10,74,53,0.12)] hover:border-[#0a4a35]/30 hover:-translate-y-1 transition-all duration-300 space-y-3"
+                className="bg-gradient-to-br from-white/90 to-[#f4faf8]/80 backdrop-blur-md rounded-2xl p-6 border border-[#d2e9e2] shadow-[0_10px_30px_-5px_rgba(10,74,53,0.06)] hover:shadow-[0_20px_40px_-8px_rgba(10,74,53,0.12)] hover:border-[#0a4a35]/30 hover:-translate-y-1 transition-all duration-300 space-y-3"
               >
                 <div className="flex items-center gap-3">
-                  <div className="size-10 rounded-xl bg-gradient-to-br from-[#0a4a35] to-[#073828] text-white flex items-center justify-center shrink-0 border border-white/20 shadow-[inset_0_1px_1px_rgba(255,255,255,0.35),0_4px_12px_rgba(10,74,53,0.2)]">
+                  <div className="size-10 rounded-xl bg-gradient-to-br from-[#0a4a35] to-[#073828] text-white flex items-center justify-center shrink-0 border-0 shadow-[0_4px_12px_rgba(10,74,53,0.2)]">
                     <feat.icon className="size-5" />
                   </div>
                   <h3 className="text-base sm:text-lg font-bold text-[#0f3830]">{feat.title}</h3>
@@ -478,7 +478,7 @@ function Landing() {
       >
         <div className="mx-auto max-w-7xl">
           <div className="text-center max-w-2xl mx-auto mb-10 md:mb-12">
-            <div className="w-fit mx-auto inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-[#0a4a35] to-[#0d5c42] text-white text-xs font-bold uppercase tracking-wider shadow-[inset_0_1px_1px_rgba(255,255,255,0.3),0_4px_12px_rgba(10,74,53,0.2)] mb-3">
+            <div className="w-fit mx-auto inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-[#0a4a35] to-[#0d5c42] text-white text-xs font-bold uppercase tracking-wider shadow-[0_4px_12px_rgba(10,74,53,0.2)] mb-3">
               <Sparkles className="size-3.5" /> Simple 3-Step Process
             </div>
             <h2 className="text-2xl sm:text-4xl font-bold text-[#0f3830] tracking-tight">
@@ -492,8 +492,8 @@ function Landing() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 max-w-5xl mx-auto">
             {/* Step 1 */}
-            <div className="bg-white/80 backdrop-blur-md rounded-2xl p-6 border border-[#d2e9e2] shadow-[inset_0_1px_2px_rgba(255,255,255,0.9),0_10px_30px_-5px_rgba(10,74,53,0.06)] hover:shadow-[inset_0_1px_2px_rgba(255,255,255,1),0_20px_40px_-8px_rgba(10,74,53,0.12)] hover:border-[#0a4a35]/30 hover:-translate-y-1 transition-all duration-300 space-y-3">
-              <div className="size-10 rounded-xl bg-gradient-to-br from-[#0a4a35] to-[#073828] text-white flex items-center justify-center font-extrabold text-sm border border-white/20 shadow-[inset_0_1px_1px_rgba(255,255,255,0.35),0_4px_12px_rgba(10,74,53,0.2)]">
+            <div className="bg-white/80 backdrop-blur-md rounded-2xl p-6 border border-[#d2e9e2] shadow-[0_10px_30px_-5px_rgba(10,74,53,0.06)] hover:shadow-[0_20px_40px_-8px_rgba(10,74,53,0.12)] hover:border-[#0a4a35]/30 hover:-translate-y-1 transition-all duration-300 space-y-3">
+              <div className="size-10 rounded-xl bg-gradient-to-br from-[#0a4a35] to-[#073828] text-white flex items-center justify-center font-extrabold text-sm border-0 shadow-[0_4px_12px_rgba(10,74,53,0.2)]">
                 01
               </div>
               <h3 className="text-lg font-bold text-[#0f3830]">1. Log or Import</h3>
@@ -504,8 +504,8 @@ function Landing() {
             </div>
 
             {/* Step 2 */}
-            <div className="bg-white/80 backdrop-blur-md rounded-2xl p-6 border border-[#d2e9e2] shadow-[inset_0_1px_2px_rgba(255,255,255,0.9),0_10px_30px_-5px_rgba(10,74,53,0.06)] hover:shadow-[inset_0_1px_2px_rgba(255,255,255,1),0_20px_40px_-8px_rgba(10,74,53,0.12)] hover:border-[#0a4a35]/30 hover:-translate-y-1 transition-all duration-300 space-y-3">
-              <div className="size-10 rounded-xl bg-gradient-to-br from-[#0a4a35] to-[#073828] text-white flex items-center justify-center font-extrabold text-sm border border-white/20 shadow-[inset_0_1px_1px_rgba(255,255,255,0.35),0_4px_12px_rgba(10,74,53,0.2)]">
+            <div className="bg-white/80 backdrop-blur-md rounded-2xl p-6 border border-[#d2e9e2] shadow-[0_10px_30px_-5px_rgba(10,74,53,0.06)] hover:shadow-[0_20px_40px_-8px_rgba(10,74,53,0.12)] hover:border-[#0a4a35]/30 hover:-translate-y-1 transition-all duration-300 space-y-3">
+              <div className="size-10 rounded-xl bg-gradient-to-br from-[#0a4a35] to-[#073828] text-white flex items-center justify-center font-extrabold text-sm border-0 shadow-[0_4px_12px_rgba(10,74,53,0.2)]">
                 02
               </div>
               <h3 className="text-lg font-bold text-[#0f3830]">2. Set Budget Caps</h3>
@@ -516,8 +516,8 @@ function Landing() {
             </div>
 
             {/* Step 3 */}
-            <div className="bg-white/80 backdrop-blur-md rounded-2xl p-6 border border-[#d2e9e2] shadow-[inset_0_1px_2px_rgba(255,255,255,0.9),0_10px_30px_-5px_rgba(10,74,53,0.06)] hover:shadow-[inset_0_1px_2px_rgba(255,255,255,1),0_20px_40px_-8px_rgba(10,74,53,0.12)] hover:border-[#0a4a35]/30 hover:-translate-y-1 transition-all duration-300 space-y-3">
-              <div className="size-10 rounded-xl bg-gradient-to-br from-[#0a4a35] to-[#073828] text-white flex items-center justify-center font-extrabold text-sm border border-white/20 shadow-[inset_0_1px_1px_rgba(255,255,255,0.35),0_4px_12px_rgba(10,74,53,0.2)]">
+            <div className="bg-white/80 backdrop-blur-md rounded-2xl p-6 border border-[#d2e9e2] shadow-[0_10px_30px_-5px_rgba(10,74,53,0.06)] hover:shadow-[0_20px_40px_-8px_rgba(10,74,53,0.12)] hover:border-[#0a4a35]/30 hover:-translate-y-1 transition-all duration-300 space-y-3">
+              <div className="size-10 rounded-xl bg-gradient-to-br from-[#0a4a35] to-[#073828] text-white flex items-center justify-center font-extrabold text-sm border-0 shadow-[0_4px_12px_rgba(10,74,53,0.2)]">
                 03
               </div>
               <h3 className="text-lg font-bold text-[#0f3830]">3. AI Monthly Reviews</h3>
@@ -544,7 +544,7 @@ function Landing() {
 
           {/* ATTRIBUTE TABS BAR */}
           <div className="flex items-center justify-center gap-2 overflow-x-auto pb-4 no-scrollbar">
-            <div className="flex items-center gap-2 p-2 bg-white/80 backdrop-blur-md border border-[#d2e9e2] rounded-2xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.9),0_6px_20px_rgba(10,74,53,0.05)]">
+            <div className="flex items-center gap-2 p-2 bg-white/80 backdrop-blur-md border border-[#d2e9e2] rounded-2xl shadow-[0_6px_20px_rgba(10,74,53,0.05)]">
               {ATTRIBUTES_TABS.map((tab) => {
                 const isActive = tab.id === activeTabId;
                 const IconComponent = tab.icon;
@@ -554,7 +554,7 @@ function Landing() {
                     onClick={() => setActiveTabId(tab.id)}
                     className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 shrink-0 cursor-pointer ${
                       isActive
-                        ? "bg-gradient-to-r from-[#0a4a35] to-[#0d5c42] text-white border border-white/20 shadow-[inset_0_1px_1px_rgba(255,255,255,0.35),0_6px_16px_rgba(10,74,53,0.25)]"
+                        ? "bg-gradient-to-r from-[#0a4a35] to-[#0d5c42] text-white border-0 shadow-[0_6px_16px_rgba(10,74,53,0.25)]"
                         : "bg-transparent text-gray-700 hover:text-[#0a4a35] hover:bg-white/60"
                     }`}
                   >
@@ -567,10 +567,10 @@ function Landing() {
           </div>
 
           {/* ACTIVE TAB DISPLAY CARD */}
-          <div className="mt-6 bg-[#f8faf9]/90 backdrop-blur-md rounded-3xl p-6 sm:p-10 border border-[#d2e9e2] shadow-[inset_0_1px_2px_rgba(255,255,255,0.95),0_16px_40px_-10px_rgba(10,74,53,0.08)]">
+          <div className="mt-6 bg-[#f8faf9]/90 backdrop-blur-md rounded-3xl p-6 sm:p-10 border border-[#d2e9e2] shadow-[0_16px_40px_-10px_rgba(10,74,53,0.08)]">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-6 space-y-5">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#0a4a35] to-[#0d5c42] text-white text-xs font-bold uppercase tracking-wider shadow-[inset_0_1px_1px_rgba(255,255,255,0.3),0_4px_12px_rgba(10,74,53,0.2)]">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#0a4a35] to-[#0d5c42] text-white text-xs font-bold uppercase tracking-wider shadow-[0_4px_12px_rgba(10,74,53,0.2)]">
                   <Sparkles className="size-3.5 text-white" />
                   <span>{activeTab.badge}</span>
                 </div>
@@ -587,7 +587,7 @@ function Landing() {
                       key={idx}
                       className="flex items-center gap-3 text-sm font-semibold text-gray-800"
                     >
-                      <div className="size-5 rounded-md bg-[#e6f7f2] border border-[#0a4a35]/25 flex items-center justify-center shrink-0 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
+                      <div className="size-5 rounded-md bg-[#e6f7f2] border border-[#0a4a35]/25 flex items-center justify-center shrink-0">
                         <Check className="size-3.5 text-[#0a4a35]" />
                       </div>
                       <span>{item}</span>
@@ -597,11 +597,11 @@ function Landing() {
               </div>
 
               <div className="lg:col-span-6">
-                <div className="rounded-2xl p-6 sm:p-8 border border-[#cceee5] bg-white/90 backdrop-blur-md shadow-[inset_0_1px_2px_rgba(255,255,255,0.95),0_12px_32px_rgba(10,74,53,0.06)] space-y-4">
-                  <div className="bg-[#f8faf9] rounded-xl p-5 border border-[#d2e9e2] space-y-4 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9),0_4px_16px_rgba(10,74,53,0.04)]">
+                <div className="rounded-2xl p-6 sm:p-8 border border-[#cceee5] bg-white/90 backdrop-blur-md shadow-[0_12px_32px_rgba(10,74,53,0.06)] space-y-4">
+                  <div className="bg-[#f8faf9] rounded-xl p-5 border border-[#d2e9e2] space-y-4 shadow-[0_4px_16px_rgba(10,74,53,0.04)]">
                     <div className="flex items-center justify-between border-b border-gray-200 pb-3">
                       <div className="flex items-center gap-3">
-                        <div className="size-10 rounded-xl bg-gradient-to-br from-[#0a4a35] to-[#073828] text-white flex items-center justify-center font-bold border border-white/20 shadow-[inset_0_1px_1px_rgba(255,255,255,0.35),0_4px_12px_rgba(10,74,53,0.2)]">
+                        <div className="size-10 rounded-xl bg-gradient-to-br from-[#0a4a35] to-[#073828] text-white flex items-center justify-center font-bold border-0 shadow-[0_4px_12px_rgba(10,74,53,0.2)]">
                           <activeTab.icon className="size-5" />
                         </div>
                         <div>
@@ -613,12 +613,12 @@ function Landing() {
                           </div>
                         </div>
                       </div>
-                      <span className="text-xs font-bold text-white bg-gradient-to-r from-[#0a4a35] to-[#0d5c42] px-3 py-1.5 rounded-full shadow-[inset_0_1px_1px_rgba(255,255,255,0.3),0_4px_12px_rgba(10,74,53,0.2)]">
+                      <span className="text-xs font-bold text-white bg-gradient-to-r from-[#0a4a35] to-[#0d5c42] px-3 py-1.5 rounded-full shadow-[0_4px_12px_rgba(10,74,53,0.2)]">
                         {activeTab.statChange}
                       </span>
                     </div>
                     <div className="w-full h-3 bg-gray-200/80 rounded-full overflow-hidden border border-gray-300/60 p-0.5">
-                      <div className="h-full bg-gradient-to-r from-[#0a4a35] to-[#00d09c] w-[85%] rounded-full shadow-[inset_0_1px_1px_rgba(255,255,255,0.4)]" />
+                      <div className="h-full bg-gradient-to-r from-[#0a4a35] to-[#00d09c] w-[85%] rounded-full" />
                     </div>
                   </div>
                 </div>
@@ -634,7 +634,7 @@ function Landing() {
         className="py-16 sm:py-20 px-4 sm:px-8 bg-[#f4faf8] border-b border-[#e2f2ed]"
       >
         <div className="mx-auto max-w-7xl text-center">
-          <div className="w-fit mx-auto inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-[#0a4a35] to-[#0d5c42] text-white text-xs font-bold uppercase tracking-wider shadow-[inset_0_1px_1px_rgba(255,255,255,0.3),0_4px_12px_rgba(10,74,53,0.2)] mb-4">
+          <div className="w-fit mx-auto inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-[#0a4a35] to-[#0d5c42] text-white text-xs font-bold uppercase tracking-wider shadow-[0_4px_12px_rgba(10,74,53,0.2)] mb-4">
             <Wallet className="size-3.5" /> Pricing
           </div>
           <h2 className="text-2xl sm:text-4xl font-bold text-[#0f3830] tracking-tight">
@@ -646,7 +646,7 @@ function Landing() {
 
           <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto text-left">
             {/* Free Plan */}
-            <div className="bg-white/90 backdrop-blur-md p-8 rounded-3xl border border-[#d2e9e2] shadow-[inset_0_1px_2px_rgba(255,255,255,0.9),0_12px_36px_-8px_rgba(10,74,53,0.07)] hover:shadow-[inset_0_1px_2px_rgba(255,255,255,1),0_24px_48px_-10px_rgba(10,74,53,0.14)] hover:border-[#0a4a35]/30 hover:-translate-y-1 transition-all duration-300 space-y-6 flex flex-col justify-between">
+            <div className="bg-white/90 backdrop-blur-md p-8 rounded-3xl border border-[#d2e9e2] shadow-[0_12px_36px_-8px_rgba(10,74,53,0.07)] hover:shadow-[0_24px_48px_-10px_rgba(10,74,53,0.14)] hover:border-[#0a4a35]/30 hover:-translate-y-1 transition-all duration-300 space-y-6 flex flex-col justify-between">
               <div>
                 <span className="text-xs font-extrabold text-[#0a4a35] uppercase tracking-wider">
                   Free Forever
@@ -672,15 +672,15 @@ function Landing() {
               </div>
               <Link
                 to="/auth"
-                className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#0a4a35] to-[#0d5c42] hover:from-[#073828] hover:to-[#0a4a35] text-white text-center font-bold text-sm border border-white/20 shadow-[inset_0_1px_1px_rgba(255,255,255,0.35),0_8px_20px_rgba(10,74,53,0.25)] hover:shadow-[inset_0_1px_1px_rgba(255,255,255,0.45),0_12px_28px_rgba(10,74,53,0.35)] hover:-translate-y-0.5 transition-all block"
+                className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#0a4a35] to-[#0d5c42] hover:from-[#073828] hover:to-[#0a4a35] text-white text-center font-bold text-sm border-0 shadow-[0_8px_20px_rgba(10,74,53,0.25)] hover:shadow-[0_12px_28px_rgba(10,74,53,0.35)] hover:-translate-y-0.5 transition-all block"
               >
                 Get Started Free
               </Link>
             </div>
 
             {/* Pro Plan */}
-            <div className="bg-white/95 backdrop-blur-md p-8 rounded-3xl border-2 border-[#0a4a35] shadow-[inset_0_1px_2px_rgba(255,255,255,0.95),0_16px_44px_-8px_rgba(10,74,53,0.15)] hover:shadow-[inset_0_1px_2px_rgba(255,255,255,1),0_28px_56px_-10px_rgba(10,74,53,0.22)] hover:-translate-y-1 transition-all duration-300 space-y-6 flex flex-col justify-between relative">
-              <div className="absolute -top-3.5 right-6 bg-gradient-to-r from-[#0a4a35] to-[#0d5c42] text-white text-[10px] font-extrabold uppercase px-3.5 py-1 rounded-full border border-white/30 shadow-[inset_0_1px_1px_rgba(255,255,255,0.3),0_4px_12px_rgba(10,74,53,0.25)]">
+            <div className="bg-white/95 backdrop-blur-md p-8 rounded-3xl border-2 border-[#0a4a35] shadow-[0_16px_44px_-8px_rgba(10,74,53,0.15)] hover:shadow-[0_28px_56px_-10px_rgba(10,74,53,0.22)] hover:-translate-y-1 transition-all duration-300 space-y-6 flex flex-col justify-between relative">
+              <div className="absolute -top-3.5 right-6 bg-gradient-to-r from-[#0a4a35] to-[#0d5c42] text-white text-[10px] font-extrabold uppercase px-3.5 py-1 rounded-full border-0 shadow-[0_4px_12px_rgba(10,74,53,0.25)]">
                 Most Popular
               </div>
               <div>
@@ -710,14 +710,14 @@ function Landing() {
               </div>
               <Link
                 to="/auth"
-                className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#0a4a35] to-[#0d5c42] hover:from-[#073828] hover:to-[#0a4a35] text-white text-center font-bold text-sm border border-white/20 shadow-[inset_0_1px_1px_rgba(255,255,255,0.35),0_8px_20px_rgba(10,74,53,0.25)] hover:shadow-[inset_0_1px_1px_rgba(255,255,255,0.45),0_12px_28px_rgba(10,74,53,0.35)] hover:-translate-y-0.5 transition-all block"
+                className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#0a4a35] to-[#0d5c42] hover:from-[#073828] hover:to-[#0a4a35] text-white text-center font-bold text-sm border-0 shadow-[0_8px_20px_rgba(10,74,53,0.25)] hover:shadow-[0_12px_28px_rgba(10,74,53,0.35)] hover:-translate-y-0.5 transition-all block"
               >
                 Start 14-Day Free Trial
               </Link>
             </div>
 
             {/* Team Plan */}
-            <div className="bg-white/90 backdrop-blur-md p-8 rounded-3xl border border-[#d2e9e2] shadow-[inset_0_1px_2px_rgba(255,255,255,0.9),0_12px_36px_-8px_rgba(10,74,53,0.07)] space-y-6 flex flex-col justify-between">
+            <div className="bg-white/90 backdrop-blur-md p-8 rounded-3xl border border-[#d2e9e2] shadow-[0_12px_36px_-8px_rgba(10,74,53,0.07)] space-y-6 flex flex-col justify-between">
               <div>
                 <span className="text-xs font-extrabold text-gray-500 uppercase tracking-wider">
                   Family / Team
@@ -759,7 +759,7 @@ function Landing() {
       >
         <div className="mx-auto max-w-5xl grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div className="space-y-6">
-            <div className="w-fit inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-[#0a4a35] to-[#0d5c42] text-white text-xs font-bold uppercase tracking-wider shadow-[inset_0_1px_1px_rgba(255,255,255,0.3),0_4px_12px_rgba(10,74,53,0.2)]">
+            <div className="w-fit inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-[#0a4a35] to-[#0d5c42] text-white text-xs font-bold uppercase tracking-wider shadow-[0_4px_12px_rgba(10,74,53,0.2)]">
               <Users className="size-3.5" /> About Ledgerly
             </div>
             <h2 className="text-2xl sm:text-4xl font-bold text-[#0f3830] tracking-tight leading-tight">
@@ -775,7 +775,7 @@ function Landing() {
                 href="https://github.com/RasikaPrabath/fullcycle-engineer"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl border border-[#d2e9e2] bg-white/80 backdrop-blur-md text-xs font-bold text-gray-700 hover:text-[#0a4a35] hover:border-[#0a4a35]/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9),0_6px_20px_rgba(10,74,53,0.06)] transition-all"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl border border-[#d2e9e2] bg-white/80 backdrop-blur-md text-xs font-bold text-gray-700 hover:text-[#0a4a35] hover:border-[#0a4a35]/40 shadow-[0_6px_20px_rgba(10,74,53,0.06)] transition-all"
               >
                 <Github className="size-4" /> View on GitHub
               </a>
@@ -783,7 +783,7 @@ function Landing() {
                 href="https://twitter.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl border border-[#d2e9e2] bg-white/80 backdrop-blur-md text-xs font-bold text-gray-700 hover:text-[#0a4a35] hover:border-[#0a4a35]/40 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9),0_6px_20px_rgba(10,74,53,0.06)] transition-all"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl border border-[#d2e9e2] bg-white/80 backdrop-blur-md text-xs font-bold text-gray-700 hover:text-[#0a4a35] hover:border-[#0a4a35]/40 shadow-[0_6px_20px_rgba(10,74,53,0.06)] transition-all"
               >
                 <Twitter className="size-4" /> Follow updates
               </a>
@@ -799,7 +799,7 @@ function Landing() {
             ].map((s) => (
               <div
                 key={s.label}
-                className="bg-white/80 backdrop-blur-md rounded-2xl border border-[#d2e9e2] shadow-[inset_0_1px_2px_rgba(255,255,255,0.9),0_8px_24px_-4px_rgba(10,74,53,0.06)] hover:shadow-[inset_0_1px_2px_rgba(255,255,255,1),0_16px_36px_-6px_rgba(10,74,53,0.12)] hover:border-[#0a4a35]/30 transition-all p-6 text-center"
+                className="bg-white/80 backdrop-blur-md rounded-2xl border border-[#d2e9e2] shadow-[0_8px_24px_-4px_rgba(10,74,53,0.06)] hover:shadow-[0_16px_36px_-6px_rgba(10,74,53,0.12)] hover:border-[#0a4a35]/30 transition-all p-6 text-center"
               >
                 <span className="text-3xl font-extrabold text-[#0a4a35]">{s.value}</span>
                 <span className="block mt-2 text-xs font-bold uppercase tracking-wider text-gray-500">
@@ -815,9 +815,9 @@ function Landing() {
       <FaqSection />
 
       {/* ─── CTA BANNER SECTION ───────────────────────────────────────────── */}
-      <section className="py-16 sm:py-20 px-4 sm:px-8 bg-gradient-to-br from-[#0a4a35] via-[#0d5c42] to-[#073828] text-white text-center relative overflow-hidden my-12 mx-4 sm:mx-8 max-w-6xl lg:mx-auto rounded-3xl border border-white/20 shadow-[inset_0_1px_2px_rgba(255,255,255,0.35),0_20px_50px_-10px_rgba(10,74,53,0.4)]">
+      <section className="py-16 sm:py-20 px-4 sm:px-8 bg-gradient-to-br from-[#0a4a35] via-[#0d5c42] to-[#073828] text-white text-center relative overflow-hidden my-12 mx-4 sm:mx-8 max-w-6xl lg:mx-auto rounded-3xl border-0 shadow-[0_20px_50px_-10px_rgba(10,74,53,0.4)]">
         <div className="mx-auto max-w-4xl space-y-5 relative z-10">
-          <div className="w-fit mx-auto inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/30 bg-white/10 backdrop-blur-md text-white text-xs font-extrabold uppercase shadow-[inset_0_1px_1px_rgba(255,255,255,0.3)]">
+          <div className="w-fit mx-auto inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-emerald-400/30 bg-white/10 backdrop-blur-md text-white text-xs font-extrabold uppercase">
             <Sparkles className="size-3.5 text-emerald-200" />
             <span>FINANCIAL FREEDOM STARTS HERE</span>
           </div>

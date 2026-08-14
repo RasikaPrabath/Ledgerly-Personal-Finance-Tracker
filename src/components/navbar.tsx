@@ -164,7 +164,7 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
                 isApp
                   ? {
                       background: "rgba(255,255,255,0.08)",
-                      border: "1px solid rgba(255,255,255,0.15)",
+                      border: "1px solid rgba(16,185,129,0.25)",
                     }
                   : { background: "#f1f5f9", border: "1px solid #cbd5e1" }
               }
@@ -272,7 +272,7 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
                     <DropdownMenuLabel
                       className={cn(
                         "px-3 py-1.5 text-xs font-bold normal-case tracking-normal border-b mb-1",
-                        isApp ? "text-white border-white/10" : "text-black border-slate-100",
+                        isApp ? "text-white border-emerald-900/30" : "text-black border-slate-100",
                       )}
                     >
                       <span

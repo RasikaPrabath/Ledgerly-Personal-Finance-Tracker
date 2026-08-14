@@ -202,7 +202,7 @@ function TransactionsPage() {
               setPdfMonth(month);
               setPdfDialogOpen(true);
             }}
-            className="hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-card border border-border dark:border-white/10 text-foreground hover:bg-secondary dark:hover:bg-white/5 hover:border-primary/50 shadow-sm rounded-xl cursor-pointer"
+            className="hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-card border border-border text-foreground hover:bg-secondary hover:border-primary/50 shadow-sm rounded-xl cursor-pointer"
           >
             <FileText className="size-4" /> PDF Report
           </Button>
@@ -623,7 +623,7 @@ function TransactionsPage() {
               type="button"
               variant="outline"
               onClick={() => setPdfDialogOpen(false)}
-              className="w-1/3 min-w-[75px] h-9 sm:h-10 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1 bg-card border border-border dark:border-white/10 text-foreground hover:bg-secondary dark:hover:bg-white/5 hover:border-primary/50 shadow-sm rounded-xl cursor-pointer text-xs sm:text-sm shrink-0"
+              className="w-1/3 min-w-[75px] h-9 sm:h-10 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1 bg-card border border-border text-foreground hover:bg-secondary hover:border-primary/50 shadow-sm rounded-xl cursor-pointer text-xs sm:text-sm shrink-0"
             >
               Cancel
             </Button>

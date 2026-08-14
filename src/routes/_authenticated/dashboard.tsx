@@ -92,7 +92,7 @@ const IOS_PIE_COLORS = [
 const ChartTooltip = ({ active, payload, label, currency }: any) => {
   if (active && payload && payload.length) {
     return (
-      <div className="glass-card px-4 py-3 rounded-2xl text-xs font-semibold shadow-2xl border border-white/20 dark:border-primary/30 backdrop-blur-xl relative overflow-hidden bg-card/95 text-foreground">
+      <div className="glass-card px-4 py-3 rounded-2xl text-xs font-semibold shadow-2xl border border-primary/20 backdrop-blur-xl relative overflow-hidden bg-card/95 text-foreground">
         {label && (
           <p className="text-muted-foreground/80 mb-2 font-extrabold tracking-wider uppercase text-[10px]">
             {label}
@@ -235,7 +235,7 @@ function DashboardPage() {
             variant="outline"
             onClick={toggleTheme}
             title={theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
-            className="relative overflow-hidden hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-card border border-border dark:border-white/10 text-foreground hover:bg-secondary dark:hover:bg-white/5 hover:border-primary/50 shadow-sm rounded-xl cursor-pointer"
+            className="relative overflow-hidden hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-card border border-border text-foreground hover:bg-secondary hover:border-primary/50 shadow-sm rounded-xl cursor-pointer"
           >
             {theme === "dark" ? (
               <>
@@ -644,7 +644,7 @@ function DashboardPage() {
                 return (
                   <li
                     key={b.id}
-                    className="p-3.5 rounded-xl bg-card/45 dark:bg-black/35 border border-border/20 dark:border-white/5 shadow-sm backdrop-blur-sm"
+                    className="p-3.5 rounded-xl bg-card/45 dark:bg-black/35 border border-border/20 shadow-sm backdrop-blur-sm"
                   >
                     <div className="flex items-center justify-between text-xs sm:text-sm font-bold mb-2">
                       <span className="flex items-center gap-1.5 truncate mr-2">
@@ -707,7 +707,7 @@ function DashboardPage() {
         ) : data?.recent.length ? (
           <>
             {/* Mobile View: Compact List */}
-            <ul className="md:hidden divide-y divide-border/20 overflow-hidden rounded-2xl border border-border/20 dark:border-white/5 bg-card/75 dark:bg-black/40 backdrop-blur-md shadow-sm">
+            <ul className="md:hidden divide-y divide-border/20 overflow-hidden rounded-2xl border border-border/20 bg-card/75 dark:bg-black/40 backdrop-blur-md shadow-sm">
               {data.recent.map((t) => (
                 <li
                   key={t.id}
@@ -715,7 +715,7 @@ function DashboardPage() {
                     "flex items-center justify-between gap-3 px-4 py-3 hover:bg-black/10 dark:hover:bg-white/5 transition-all border-l-4",
                     t.type === "income"
                       ? "border-l-emerald-500/70 bg-emerald-500/[0.01] dark:bg-emerald-500/[0.005]"
-                      : "border-l-rose-500/70 bg-rose-500/[0.01] dark:bg-rose-500/[0.005]",
+                      : "border-l-[#ff3b30]/70 bg-[#ff3b30]/[0.01] dark:bg-[#ff453a]/[0.005]",
                   )}
                 >
                   <div className="min-w-0 flex-1">
@@ -740,7 +740,7 @@ function DashboardPage() {
             </ul>
 
             {/* Desktop View: Table */}
-            <div className="hidden md:block overflow-hidden rounded-2xl border border-border/20 dark:border-white/5 bg-card/75 dark:bg-black/40 backdrop-blur-md shadow-sm">
+            <div className="hidden md:block overflow-hidden rounded-2xl border border-border/20 bg-card/75 dark:bg-black/40 backdrop-blur-md shadow-sm">
               <Table>
                 <TableHeader className="bg-secondary/30">
                   <TableRow className="border-b border-border/20 hover:bg-transparent">
@@ -788,7 +788,7 @@ function DashboardPage() {
                             "inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider border",
                             t.type === "income"
                               ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
-                              : "border-rose-500/30 bg-rose-500/10 text-rose-600 dark:text-rose-400",
+                              : "border-[#ff3b30]/30 bg-[#ff3b30]/10 text-[#ff3b30] dark:text-[#ff453a]",
                           )}
                         >
                           {t.type}
@@ -799,7 +799,7 @@ function DashboardPage() {
                           "tabular text-right text-sm font-extrabold py-3.5 pr-5",
                           t.type === "income"
                             ? "text-emerald-500 dark:text-emerald-400"
-                            : "text-rose-500 dark:text-rose-400",
+                            : "text-[#ff3b30] dark:text-[#ff453a]",
                         )}
                       >
                         {t.type === "income" ? "+" : "-"}

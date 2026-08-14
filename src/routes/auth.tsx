@@ -221,7 +221,7 @@ function AuthPage() {
             {/* Bottom Content / Highlights */}
             <div className="relative z-10 space-y-6">
               <div className="space-y-2">
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/40 border border-white/20 text-[#00D09C] text-xs font-semibold backdrop-blur-md">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/40 border border-emerald-500/20 text-[#00D09C] text-xs font-semibold backdrop-blur-md">
                   <Sparkles className="size-3.5" />
                   <span>Next-Gen Financial Intelligence</span>
                 </div>
@@ -236,7 +236,7 @@ function AuthPage() {
 
               {/* Feature Points Grid */}
               <div className="grid grid-cols-2 gap-3 pt-2">
-                <div className="p-3 rounded-2xl bg-black/40 border border-white/15 backdrop-blur-md flex items-center gap-2.5">
+                <div className="p-3 rounded-2xl bg-black/40 border border-emerald-500/20 backdrop-blur-md flex items-center gap-2.5">
                   <div className="size-8 rounded-xl bg-[#00D09C]/20 text-[#00D09C] flex items-center justify-center shrink-0">
                     <BarChart3 className="size-4" />
                   </div>
@@ -245,7 +245,7 @@ function AuthPage() {
                     <p className="text-[10px] text-gray-300">Real-time spend insights</p>
                   </div>
                 </div>
-                <div className="p-3 rounded-2xl bg-black/40 border border-white/15 backdrop-blur-md flex items-center gap-2.5">
+                <div className="p-3 rounded-2xl bg-black/40 border border-emerald-500/20 backdrop-blur-md flex items-center gap-2.5">
                   <div className="size-8 rounded-xl bg-[#00D09C]/20 text-[#00D09C] flex items-center justify-center shrink-0">
                     <ShieldCheck className="size-4" />
                   </div>
@@ -260,7 +260,7 @@ function AuthPage() {
 
           {/* Form Container Column */}
           <div className="w-full lg:col-span-5 flex flex-col justify-center">
-            <div className="bg-white/95 backdrop-blur-xl rounded-[2rem] p-6 sm:p-8 border border-white/40 lg:border-[#d2e9e2] shadow-2xl shadow-black/20 flex flex-col justify-between">
+            <div className="bg-white/95 backdrop-blur-xl rounded-[2rem] p-6 sm:p-8 border border-[#d2e9e2] shadow-2xl shadow-black/20 flex flex-col justify-between">
               {checkEmail ? (
                 <div className="space-y-4 text-center py-4">
                   <div className="mx-auto size-14 rounded-2xl bg-[#0a4a35] text-white flex items-center justify-center mb-2 shadow-md shadow-[#0a4a35]/20">
