@@ -138,7 +138,7 @@ export function AppShell({
         {/* Desktop Sidebar */}
         <aside
           className={cn(
-            "hidden lg:flex fixed top-[88px] bottom-4 left-4 z-40 w-64 flex-col rounded-3xl border border-border/40 bg-card p-4 shadow-xl transition-all",
+            "hidden lg:flex fixed top-[88px] bottom-4 left-4 z-40 w-64 flex-col rounded-3xl border border-border/40 dark:border-white/10 bg-card/80 dark:bg-card/75 backdrop-blur-xl p-4 shadow-xl transition-all",
           )}
           style={{ height: "calc(100vh - 110px)" }}
         >
@@ -168,7 +168,7 @@ export function AppShell({
             ))}
           </nav>
 
-          <div className="mt-4 rounded-2xl border border-border/50 bg-card/60 backdrop-blur-md p-3.5 shadow-md">
+          <div className="mt-4 rounded-2xl border border-border/50 dark:border-white/10 bg-card/60 backdrop-blur-md p-3.5 shadow-md">
             <div className="flex items-center gap-3">
               <div className="relative">
                 <Avatar className="size-10 ring-2 ring-primary/40 border border-background">
@@ -233,11 +233,8 @@ export function AppShell({
         </div>
       </div>
 
-      {/* Mobile Bottom Tab Bar */}
-      <nav
-        className="fixed bottom-0 left-0 right-0 z-50 h-16 border-t border-border/60 flex items-center justify-around px-2 lg:hidden shadow-2xl"
-        style={{ background: "var(--card)", backdropFilter: "blur(20px)" }}
-      >
+      {/* Mobile Bottom Tab Bar - Responsive Glassmorphism */}
+      <nav className="fixed bottom-0 left-0 right-0 z-50 h-16 border-t border-border/60 dark:border-white/15 flex items-center justify-around px-2 lg:hidden shadow-2xl glass-nav backdrop-blur-2xl bg-white/85 dark:bg-black/40">
         {MOBILE_NAV.map((item) => (
           <Link
             key={item.to}
@@ -247,6 +244,9 @@ export function AppShell({
           >
             {({ isActive }) => (
               <>
+                {isActive && (
+                  <span className="absolute -top-[1px] w-8 h-[2px] bg-primary rounded-full" />
+                )}
                 <item.icon
                   className={cn(
                     "size-[18px] transition-all duration-300",
@@ -256,7 +256,7 @@ export function AppShell({
                 <span
                   className={cn(
                     "text-[9.5px] mt-0.5 font-semibold tracking-tight truncate max-w-[56px] text-center leading-tight transition-colors duration-200",
-                    isActive ? "text-primary" : "text-muted-foreground",
+                    isActive ? "text-primary font-bold" : "text-muted-foreground",
                   )}
                 >
                   {item.label}
