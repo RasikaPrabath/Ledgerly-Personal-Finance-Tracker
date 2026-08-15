@@ -25,7 +25,7 @@ function NotFoundComponent() {
         <div className="mt-6">
           <Link
             to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="inline-flex items-center justify-center rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
             Go home
           </Link>
@@ -52,7 +52,7 @@ function ErrorComponent({ error }: { error: Error; reset: () => void }) {
             onClick={() => {
               window.location.reload();
             }}
-            className="inline-flex items-center justify-center rounded-xl bg-primary px-4 py-2.5 text-xs font-bold text-primary-foreground transition-all hover:scale-[1.02] active:scale-[0.98] shadow-md cursor-pointer"
+            className="inline-flex items-center justify-center rounded-full bg-primary px-4 py-2.5 text-xs font-bold text-primary-foreground transition-all hover:scale-[1.02] active:scale-[0.98] shadow-md cursor-pointer"
           >
             Refresh Page
           </button>
@@ -60,7 +60,7 @@ function ErrorComponent({ error }: { error: Error; reset: () => void }) {
             onClick={() => {
               window.location.href = window.location.origin + "/auth";
             }}
-            className="inline-flex items-center justify-center rounded-xl border border-input bg-background px-4 py-2.5 text-xs font-bold text-foreground transition-all hover:bg-accent cursor-pointer"
+            className="inline-flex items-center justify-center rounded-full border border-input bg-background px-4 py-2.5 text-xs font-bold text-foreground transition-all hover:bg-accent cursor-pointer"
           >
             Sign In
           </button>
@@ -68,7 +68,7 @@ function ErrorComponent({ error }: { error: Error; reset: () => void }) {
             onClick={() => {
               window.location.href = window.location.origin + "/";
             }}
-            className="inline-flex items-center justify-center rounded-xl border border-input bg-background px-4 py-2.5 text-xs font-bold text-foreground transition-all hover:bg-accent cursor-pointer"
+            className="inline-flex items-center justify-center rounded-full border border-input bg-background px-4 py-2.5 text-xs font-bold text-foreground transition-all hover:bg-accent cursor-pointer"
           >
             Go Home
           </button>

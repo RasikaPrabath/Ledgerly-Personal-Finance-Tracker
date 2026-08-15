@@ -202,7 +202,7 @@ function TransactionsPage() {
               setPdfMonth(month);
               setPdfDialogOpen(true);
             }}
-            className="hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-card border border-border text-foreground hover:bg-secondary hover:border-primary/50 shadow-sm rounded-xl cursor-pointer"
+            className="hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-card border border-border text-foreground hover:bg-secondary hover:border-primary/50 shadow-sm rounded-full cursor-pointer"
           >
             <FileText className="size-4" /> PDF Report
           </Button>
@@ -211,7 +211,7 @@ function TransactionsPage() {
               setEditing(null);
               setDialogOpen(true);
             }}
-            className="hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-primary hover:bg-primary-hover text-white dark:text-primary-foreground shadow-md border-0 rounded-xl cursor-pointer"
+            className="hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-primary hover:bg-primary-hover text-white dark:text-primary-foreground shadow-md border-0 rounded-full cursor-pointer"
           >
             <Plus className="size-4" /> Add
           </Button>
@@ -623,7 +623,7 @@ function TransactionsPage() {
               type="button"
               variant="outline"
               onClick={() => setPdfDialogOpen(false)}
-              className="w-1/3 min-w-[75px] h-9 sm:h-10 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1 bg-card border border-border text-foreground hover:bg-secondary hover:border-primary/50 shadow-sm rounded-xl cursor-pointer text-xs sm:text-sm shrink-0"
+              className="w-1/3 min-w-[75px] h-9 sm:h-10 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1 bg-card border border-border text-foreground hover:bg-secondary hover:border-primary/50 shadow-sm rounded-full cursor-pointer text-xs sm:text-sm shrink-0"
             >
               Cancel
             </Button>
@@ -631,7 +631,7 @@ function TransactionsPage() {
               type="button"
               onClick={() => handleGeneratePdfForMonth(pdfMonth)}
               disabled={isGeneratingPdf}
-              className="w-2/3 flex-1 h-9 sm:h-10 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-primary hover:bg-primary-hover text-white dark:text-primary-foreground shadow-md border-0 rounded-xl text-[11px] sm:text-xs cursor-pointer px-2 sm:px-3"
+              className="w-2/3 flex-1 h-9 sm:h-10 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-primary hover:bg-primary-hover text-white dark:text-primary-foreground shadow-md border-0 rounded-full text-[11px] sm:text-xs cursor-pointer px-2 sm:px-3"
             >
               <Download className="size-3.5 sm:size-4 shrink-0" /> Download PDF Statement
             </Button>
@@ -666,7 +666,7 @@ function TransactionsPage() {
           <AlertDialogFooter className="grid grid-cols-2 gap-2.5 sm:gap-3 mt-5">
             <AlertDialogCancel
               onClick={() => setDeleteTarget(null)}
-              className="w-full font-bold rounded-xl text-xs sm:text-sm h-10 border-border/60 hover:bg-secondary cursor-pointer mt-0"
+              className="w-full font-bold rounded-full text-xs sm:text-sm h-10 border-border/60 hover:bg-secondary cursor-pointer mt-0"
             >
               Cancel
             </AlertDialogCancel>
@@ -678,7 +678,7 @@ function TransactionsPage() {
                 }
               }}
               disabled={removeMutation.isPending}
-              className="w-full font-bold rounded-xl bg-red-700 text-white hover:bg-red-800 text-xs sm:text-sm h-10 gap-2 cursor-pointer shadow-none border-0 outline-none focus-visible:ring-0 focus-visible:ring-offset-0"
+              className="w-full font-bold rounded-full bg-red-700 text-white hover:bg-red-800 text-xs sm:text-sm h-10 gap-2 cursor-pointer shadow-none border-0 outline-none focus-visible:ring-0 focus-visible:ring-offset-0"
             >
               {removeMutation.isPending ? "Deleting…" : "Delete"}
             </AlertDialogAction>

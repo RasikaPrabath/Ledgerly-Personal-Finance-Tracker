@@ -106,7 +106,7 @@ function InsightsPage() {
           <Button
             onClick={() => mutation.mutate()}
             disabled={mutation.isPending}
-            className="hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-primary hover:bg-primary-hover text-white dark:text-primary-foreground shadow-sm border-0 rounded-xl cursor-pointer"
+            className="hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-primary hover:bg-primary-hover text-white dark:text-primary-foreground shadow-sm border-0 rounded-full cursor-pointer"
           >
             <Sparkles className="size-4" />
             {mutation.isPending ? "Writing…" : `Review ${monthLabel(month)}`}
@@ -138,7 +138,7 @@ function InsightsPage() {
             <Button
               onClick={() => mutation.mutate()}
               disabled={mutation.isPending}
-              className="hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-primary hover:bg-primary-hover text-white dark:text-primary-foreground shadow-sm border-0 rounded-xl cursor-pointer"
+              className="hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-primary hover:bg-primary-hover text-white dark:text-primary-foreground shadow-sm border-0 rounded-full cursor-pointer"
             >
               <Sparkles className="size-4" /> Generate review
             </Button>

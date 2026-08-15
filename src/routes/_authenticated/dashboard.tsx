@@ -227,7 +227,7 @@ function DashboardPage() {
           <MonthPicker value={month} onChange={setMonth} />
           <Button
             onClick={() => setDialogOpen(true)}
-            className="relative overflow-hidden hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-primary hover:bg-primary-hover text-white dark:text-primary-foreground shadow-md border-0 rounded-xl cursor-pointer"
+            className="relative overflow-hidden hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-primary hover:bg-primary-hover text-white dark:text-primary-foreground shadow-md border-0 rounded-full cursor-pointer"
           >
             <Plus className="size-4" /> Add
           </Button>
@@ -235,7 +235,7 @@ function DashboardPage() {
             variant="outline"
             onClick={toggleTheme}
             title={theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
-            className="relative overflow-hidden hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-card border border-border text-foreground hover:bg-secondary hover:border-primary/50 shadow-sm rounded-xl cursor-pointer"
+            className="relative overflow-hidden hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-card border border-border text-foreground hover:bg-secondary hover:border-primary/50 shadow-sm rounded-full cursor-pointer"
           >
             {theme === "dark" ? (
               <>

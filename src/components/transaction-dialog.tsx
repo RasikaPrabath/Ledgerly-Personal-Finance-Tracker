@@ -141,7 +141,7 @@ export function TransactionDialog({
                       setType(t);
                       setCategoryId("none");
                     }}
-                    className={`flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-sm font-bold capitalize transition-all duration-200 cursor-pointer border-2 ${
+                    className={`flex items-center justify-center gap-2 py-2.5 px-4 rounded-full text-sm font-bold capitalize transition-all duration-200 cursor-pointer border-2 ${
                       isActive
                         ? isExpense
                           ? "border-red-500 text-red-500 bg-red-500/5"
@@ -320,14 +320,14 @@ export function TransactionDialog({
               type="button"
               variant="outline"
               onClick={() => onOpenChange(false)}
-              className="w-full h-8 sm:h-10 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-semibold gap-1.5 bg-card border border-border text-foreground hover:bg-secondary hover:border-primary/50 shadow-sm rounded-xl text-xs sm:text-sm cursor-pointer"
+              className="w-full h-8 sm:h-10 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-semibold gap-1.5 bg-card border border-border text-foreground hover:bg-secondary hover:border-primary/50 shadow-sm rounded-full text-xs sm:text-sm cursor-pointer"
             >
               Cancel
             </Button>
             <Button
               type="submit"
               disabled={mutation.isPending}
-              className="w-full h-8 sm:h-10 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-primary hover:bg-primary-hover text-white dark:text-primary-foreground shadow-md border-0 rounded-xl text-xs sm:text-sm cursor-pointer"
+              className="w-full h-8 sm:h-10 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-primary hover:bg-primary-hover text-white dark:text-primary-foreground shadow-md border-0 rounded-full text-xs sm:text-sm cursor-pointer"
             >
               {existing ? "Save changes" : "Add transaction"}
             </Button>

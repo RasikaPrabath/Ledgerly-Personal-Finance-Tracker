@@ -198,7 +198,7 @@ export function Navbar({ isApp = false }: { isApp?: boolean }) {
                 <a
                   key={link.label}
                   href={link.href}
-                  className="group relative text-[11px] font-black uppercase tracking-[0.22em] text-black hover:text-black transition-all duration-200 px-4 py-2 rounded-lg overflow-hidden"
+                  className="group relative text-[15px] font-black uppercase tracking-[0.2em] text-black hover:text-black transition-all duration-200 px-4 py-2 rounded-lg overflow-hidden"
                 >
                   <span className="absolute inset-0 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 bg-slate-100 border border-slate-300" />
                   <span className="relative z-10 text-black">{link.label}</span>

@@ -400,13 +400,13 @@ function Landing() {
                   <>
                     <Link
                       to="/dashboard"
-                      className="flex-1 sm:flex-none inline-flex items-center justify-center px-5 py-3 sm:px-7 sm:py-3.5 lg:px-8 lg:py-4 bg-gradient-to-br from-[#0a4a35] via-[#0d5c42] to-[#073828] text-white rounded-2xl font-bold text-xs sm:text-base lg:text-lg border-0 shadow-[0_10px_25px_-5px_rgba(10,74,53,0.35)] hover:shadow-[0_16px_35px_-5px_rgba(10,74,53,0.45)] hover:-translate-y-0.5 transition-all cursor-pointer whitespace-nowrap"
+                      className="flex-1 sm:flex-none inline-flex items-center justify-center px-5 py-3 sm:px-7 sm:py-3.5 lg:px-8 lg:py-4 bg-gradient-to-br from-[#0a4a35] via-[#0d5c42] to-[#073828] text-white rounded-full font-bold text-xs sm:text-base lg:text-lg border-0 shadow-[0_10px_25px_-5px_rgba(10,74,53,0.35)] hover:shadow-[0_16px_35px_-5px_rgba(10,74,53,0.45)] hover:-translate-y-0.5 transition-all cursor-pointer whitespace-nowrap"
                     >
                       Go to dashboard <ArrowRight className="ml-2 size-4 lg:size-5" />
                     </Link>
                     <a
                       href="#features"
-                      className="flex-1 sm:flex-none inline-flex items-center justify-center px-4 py-3 sm:px-6 sm:py-3.5 bg-white/80 backdrop-blur-md text-[#0f3830] border border-[#0a4a35]/25 rounded-2xl font-bold text-xs sm:text-base shadow-[0_6px_20px_rgba(10,74,53,0.06)] hover:bg-[#f0faf7] hover:border-[#0a4a35]/50 hover:-translate-y-0.5 transition-all cursor-pointer whitespace-nowrap text-center"
+                      className="flex-1 sm:flex-none inline-flex items-center justify-center px-4 py-3 sm:px-6 sm:py-3.5 bg-white/80 backdrop-blur-md text-[#0f3830] border border-[#0a4a35]/25 rounded-full font-bold text-xs sm:text-base shadow-[0_6px_20px_rgba(10,74,53,0.06)] hover:bg-[#f0faf7] hover:border-[#0a4a35]/50 hover:-translate-y-0.5 transition-all cursor-pointer whitespace-nowrap text-center"
                     >
                       Explore features
                     </a>
@@ -415,14 +415,14 @@ function Landing() {
                   <>
                     <Link
                       to="/auth"
-                      className="flex-1 inline-flex items-center justify-center px-3.5 py-3 sm:px-6 sm:py-3.5 lg:px-7 lg:py-4 bg-gradient-to-br from-[#0a4a35] via-[#0d5c42] to-[#073828] text-white rounded-2xl font-bold text-xs sm:text-base lg:text-lg border-0 shadow-[0_10px_25px_-5px_rgba(10,74,53,0.35)] hover:shadow-[0_16px_35px_-5px_rgba(10,74,53,0.45)] hover:-translate-y-0.5 transition-all cursor-pointer whitespace-nowrap text-center"
+                      className="flex-1 inline-flex items-center justify-center px-3.5 py-3 sm:px-6 sm:py-3.5 lg:px-7 lg:py-4 bg-gradient-to-br from-[#0a4a35] via-[#0d5c42] to-[#073828] text-white rounded-full font-bold text-xs sm:text-base lg:text-lg border-0 shadow-[0_10px_25px_-5px_rgba(10,74,53,0.35)] hover:shadow-[0_16px_35px_-5px_rgba(10,74,53,0.45)] hover:-translate-y-0.5 transition-all cursor-pointer whitespace-nowrap text-center"
                     >
                       Start tracking free{" "}
                       <ArrowRight className="ml-1.5 size-3.5 sm:size-4 lg:size-5" />
                     </Link>
                     <Link
                       to="/auth"
-                      className="flex-1 inline-flex items-center justify-center px-3.5 py-3 sm:px-6 sm:py-3.5 lg:px-7 lg:py-4 bg-white/80 backdrop-blur-md text-[#0f3830] border border-[#0a4a35]/25 rounded-2xl font-bold text-xs sm:text-base lg:text-lg shadow-[0_6px_20px_rgba(10,74,53,0.06)] hover:bg-[#f0faf7] hover:border-[#0a4a35]/50 hover:-translate-y-0.5 transition-all cursor-pointer whitespace-nowrap text-center"
+                      className="flex-1 inline-flex items-center justify-center px-3.5 py-3 sm:px-6 sm:py-3.5 lg:px-7 lg:py-4 bg-white/80 backdrop-blur-md text-[#0f3830] border border-[#0a4a35]/25 rounded-full font-bold text-xs sm:text-base lg:text-lg shadow-[0_6px_20px_rgba(10,74,53,0.06)] hover:bg-[#f0faf7] hover:border-[#0a4a35]/50 hover:-translate-y-0.5 transition-all cursor-pointer whitespace-nowrap text-center"
                     >
                       I have an account
                     </Link>
@@ -672,7 +672,7 @@ function Landing() {
               </div>
               <Link
                 to="/auth"
-                className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#0a4a35] to-[#0d5c42] hover:from-[#073828] hover:to-[#0a4a35] text-white text-center font-bold text-sm border-0 shadow-[0_8px_20px_rgba(10,74,53,0.25)] hover:shadow-[0_12px_28px_rgba(10,74,53,0.35)] hover:-translate-y-0.5 transition-all block"
+                className="w-full py-3.5 rounded-full bg-gradient-to-r from-[#0a4a35] to-[#0d5c42] hover:from-[#073828] hover:to-[#0a4a35] text-white text-center font-bold text-sm border-0 shadow-[0_8px_20px_rgba(10,74,53,0.25)] hover:shadow-[0_12px_28px_rgba(10,74,53,0.35)] hover:-translate-y-0.5 transition-all block"
               >
                 Get Started Free
               </Link>
@@ -710,7 +710,7 @@ function Landing() {
               </div>
               <Link
                 to="/auth"
-                className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#0a4a35] to-[#0d5c42] hover:from-[#073828] hover:to-[#0a4a35] text-white text-center font-bold text-sm border-0 shadow-[0_8px_20px_rgba(10,74,53,0.25)] hover:shadow-[0_12px_28px_rgba(10,74,53,0.35)] hover:-translate-y-0.5 transition-all block"
+                className="w-full py-3.5 rounded-full bg-gradient-to-r from-[#0a4a35] to-[#0d5c42] hover:from-[#073828] hover:to-[#0a4a35] text-white text-center font-bold text-sm border-0 shadow-[0_8px_20px_rgba(10,74,53,0.25)] hover:shadow-[0_12px_28px_rgba(10,74,53,0.35)] hover:-translate-y-0.5 transition-all block"
               >
                 Start 14-Day Free Trial
               </Link>
@@ -743,7 +743,7 @@ function Landing() {
               <Button
                 disabled
                 variant="secondary"
-                className="w-full py-3.5 rounded-2xl font-bold opacity-50 cursor-not-allowed border border-gray-200 bg-gray-100/80"
+                className="w-full py-3.5 rounded-full font-bold opacity-50 cursor-not-allowed border border-gray-200 bg-gray-100/80"
               >
                 Coming Soon
               </Button>

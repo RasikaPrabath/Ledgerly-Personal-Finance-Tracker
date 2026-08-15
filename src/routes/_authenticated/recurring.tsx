@@ -286,7 +286,7 @@ function RecurringPage() {
           </div>
         </div>
         <Button
-          className="mt-5 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-primary hover:bg-primary-hover text-white dark:text-primary-foreground shadow-md border-0 rounded-xl cursor-pointer"
+          className="mt-5 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-primary hover:bg-primary-hover text-white dark:text-primary-foreground shadow-md border-0 rounded-full cursor-pointer"
           onClick={() => createMutation.mutate()}
           disabled={createMutation.isPending}
         >
@@ -364,7 +364,7 @@ function RecurringPage() {
           <AlertDialogFooter className="grid grid-cols-2 gap-2.5 sm:gap-3 mt-5">
             <AlertDialogCancel
               onClick={() => setDeleteTarget(null)}
-              className="w-full font-bold rounded-xl text-xs sm:text-sm h-10 border-border/60 hover:bg-secondary cursor-pointer mt-0"
+              className="w-full font-bold rounded-full text-xs sm:text-sm h-10 border-border/60 hover:bg-secondary cursor-pointer mt-0"
             >
               Cancel
             </AlertDialogCancel>
@@ -376,7 +376,7 @@ function RecurringPage() {
                 }
               }}
               disabled={removeMutation.isPending}
-              className="w-full font-bold rounded-xl bg-red-700 text-white hover:bg-red-800 text-xs sm:text-sm h-10 gap-2 cursor-pointer shadow-none border-0 outline-none focus-visible:ring-0 focus-visible:ring-offset-0"
+              className="w-full font-bold rounded-full bg-red-700 text-white hover:bg-red-800 text-xs sm:text-sm h-10 gap-2 cursor-pointer shadow-none border-0 outline-none focus-visible:ring-0 focus-visible:ring-offset-0"
             >
               {removeMutation.isPending ? "Deleting…" : "Delete"}
             </AlertDialogAction>

@@ -273,7 +273,7 @@ function AuthPage() {
                     your account, then return to sign in.
                   </p>
                   <Button
-                    className="w-full mt-3 h-12 bg-[#0a4a35] hover:bg-[#073828] text-white font-bold text-xs sm:text-sm rounded-2xl transition-all shadow-md active:scale-[0.98] cursor-pointer"
+                    className="w-full mt-3 h-12 bg-[#0a4a35] hover:bg-[#073828] text-white font-bold text-xs sm:text-sm rounded-full transition-all shadow-md active:scale-[0.98] cursor-pointer"
                     onClick={() => {
                       setCheckEmail(false);
                       setMode("signin");
@@ -431,7 +431,7 @@ function AuthPage() {
 
                     <Button
                       type="submit"
-                      className="w-full h-12 mt-3 bg-gradient-to-r from-[#0a4a35] via-[#0d5c42] to-[#0a4a35] hover:opacity-95 text-white font-semibold text-sm rounded-2xl transition-all shadow-md shadow-[#0a4a35]/20 active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2"
+                      className="w-full h-12 mt-3 bg-gradient-to-r from-[#0a4a35] via-[#0d5c42] to-[#0a4a35] hover:opacity-95 text-white font-semibold text-sm rounded-full transition-all shadow-md shadow-[#0a4a35]/20 active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2"
                       disabled={busy}
                     >
                       <span>{mode === "signup" ? "Create Account" : "Sign In"}</span>
@@ -447,7 +447,7 @@ function AuthPage() {
 
                   <button
                     type="button"
-                    className="w-full h-11 bg-white hover:bg-gray-50 border border-gray-200/90 text-[#0f3830] rounded-2xl transition-all active:scale-[0.98] flex items-center justify-center font-semibold text-xs gap-2.5 shadow-xs cursor-pointer"
+                    className="w-full h-11 bg-white hover:bg-gray-50 border border-gray-200/90 text-[#0f3830] rounded-full transition-all active:scale-[0.98] flex items-center justify-center font-semibold text-xs gap-2.5 shadow-xs cursor-pointer"
                     onClick={google}
                     disabled={busy}
                   >

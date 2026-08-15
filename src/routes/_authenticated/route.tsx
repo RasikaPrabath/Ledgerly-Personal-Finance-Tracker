@@ -90,13 +90,13 @@ function AuthErrorFallback({ error }: { error: Error }) {
               onClick={() => {
                 window.location.reload();
               }}
-              className="w-full sm:w-auto inline-flex items-center justify-center rounded-xl bg-primary px-5 py-2.5 text-sm font-bold text-primary-foreground transition-all hover:scale-[1.02] active:scale-[0.98] shadow-md cursor-pointer"
+              className="w-full sm:w-auto inline-flex items-center justify-center rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-primary-foreground transition-all hover:scale-[1.02] active:scale-[0.98] shadow-md cursor-pointer"
             >
               Refresh Page
             </button>
             <button
               onClick={handleSignOut}
-              className="w-full sm:w-auto inline-flex items-center justify-center rounded-xl border border-input bg-background px-5 py-2.5 text-sm font-bold text-foreground transition-all hover:bg-accent cursor-pointer"
+              className="w-full sm:w-auto inline-flex items-center justify-center rounded-full border border-input bg-background px-5 py-2.5 text-sm font-bold text-foreground transition-all hover:bg-accent cursor-pointer"
             >
               Sign Out & Reconnect
             </button>
@@ -119,7 +119,7 @@ function AuthErrorFallback({ error }: { error: Error }) {
             onClick={() => {
               window.location.href = "/auth";
             }}
-            className="w-full sm:w-auto inline-flex items-center justify-center rounded-xl bg-primary px-5 py-2.5 text-sm font-bold text-primary-foreground transition-all hover:scale-[1.02] active:scale-[0.98] shadow-md cursor-pointer"
+            className="w-full sm:w-auto inline-flex items-center justify-center rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-primary-foreground transition-all hover:scale-[1.02] active:scale-[0.98] shadow-md cursor-pointer"
           >
             Go to Sign In
           </button>
@@ -127,7 +127,7 @@ function AuthErrorFallback({ error }: { error: Error }) {
             onClick={() => {
               window.location.href = "/";
             }}
-            className="w-full sm:w-auto inline-flex items-center justify-center rounded-xl border border-input bg-background px-5 py-2.5 text-sm font-bold text-foreground transition-all hover:bg-accent cursor-pointer"
+            className="w-full sm:w-auto inline-flex items-center justify-center rounded-full border border-input bg-background px-5 py-2.5 text-sm font-bold text-foreground transition-all hover:bg-accent cursor-pointer"
           >
             Go Home
           </button>

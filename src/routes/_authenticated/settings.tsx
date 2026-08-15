@@ -266,7 +266,7 @@ function SettingsPage() {
             <Button
               onClick={() => profileMutation.mutate()}
               disabled={profileMutation.isPending}
-              className="hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-primary hover:bg-primary-hover text-white dark:text-primary-foreground shadow-md border-0 rounded-xl cursor-pointer"
+              className="hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-primary hover:bg-primary-hover text-white dark:text-primary-foreground shadow-md border-0 rounded-full cursor-pointer"
             >
               Save profile
             </Button>
@@ -328,7 +328,7 @@ function SettingsPage() {
             <Button
               onClick={() => categoryMutation.mutate()}
               disabled={categoryMutation.isPending}
-              className="hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-primary hover:bg-primary-hover text-white dark:text-primary-foreground shadow-md border-0 rounded-xl cursor-pointer"
+              className="hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-primary hover:bg-primary-hover text-white dark:text-primary-foreground shadow-md border-0 rounded-full cursor-pointer"
             >
               <Plus className="size-4" /> Add category
             </Button>
@@ -401,7 +401,7 @@ function SettingsPage() {
           <AlertDialogFooter className="grid grid-cols-2 gap-2.5 sm:gap-3 mt-5">
             <AlertDialogCancel
               onClick={() => setDeleteTarget(null)}
-              className="w-full font-bold rounded-xl text-xs sm:text-sm h-10 border-border/60 hover:bg-secondary cursor-pointer mt-0"
+              className="w-full font-bold rounded-full text-xs sm:text-sm h-10 border-border/60 hover:bg-secondary cursor-pointer mt-0"
             >
               Cancel
             </AlertDialogCancel>
@@ -413,7 +413,7 @@ function SettingsPage() {
                 }
               }}
               disabled={deleteMutation.isPending}
-              className="w-full font-bold rounded-xl bg-red-700 text-white hover:bg-red-800 text-xs sm:text-sm h-10 gap-2 cursor-pointer shadow-none border-0 outline-none focus-visible:ring-0 focus-visible:ring-offset-0"
+              className="w-full font-bold rounded-full bg-red-700 text-white hover:bg-red-800 text-xs sm:text-sm h-10 gap-2 cursor-pointer shadow-none border-0 outline-none focus-visible:ring-0 focus-visible:ring-offset-0"
             >
               {deleteMutation.isPending ? "Deleting…" : "Delete"}
             </AlertDialogAction>
@@ -495,7 +495,7 @@ function SettingsPage() {
           <DialogFooter className="grid grid-cols-2 gap-2.5 sm:gap-3 mt-2">
             <Button
               variant="outline"
-              className="hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-card border border-border text-foreground hover:bg-secondary hover:border-primary/50 shadow-sm rounded-xl h-10 cursor-pointer mt-0"
+              className="hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-card border border-border text-foreground hover:bg-secondary hover:border-primary/50 shadow-sm rounded-full h-10 cursor-pointer mt-0"
               onClick={() => setEditingCategory(null)}
             >
               Cancel
@@ -503,7 +503,7 @@ function SettingsPage() {
             <Button
               onClick={() => editMutation.mutate()}
               disabled={editMutation.isPending}
-              className="hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-primary hover:bg-primary-hover text-white dark:text-primary-foreground shadow-md border-0 rounded-xl h-10 cursor-pointer"
+              className="hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-primary hover:bg-primary-hover text-white dark:text-primary-foreground shadow-md border-0 rounded-full h-10 cursor-pointer"
             >
               {editMutation.isPending ? "Saving…" : "Save Changes"}
             </Button>
