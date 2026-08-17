@@ -250,10 +250,10 @@ export function Navbar({ isApp = false, isLanding = false }: { isApp?: boolean; 
 
   const filteredSearchItems = searchQuery.trim()
     ? quickSearchItems.filter(
-        (item) =>
-          item.label.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          item.category.toLowerCase().includes(searchQuery.toLowerCase()),
-      )
+      (item) =>
+        item.label.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        item.category.toLowerCase().includes(searchQuery.toLowerCase()),
+    )
     : quickSearchItems;
 
   return (
@@ -303,16 +303,16 @@ export function Navbar({ isApp = false, isLanding = false }: { isApp?: boolean; 
                 style={
                   isLanding || isApp
                     ? {
-                        background:
-                          "linear-gradient(135deg, rgba(139,92,246,0.3) 0%, rgba(99,102,241,0.2) 100%)",
-                        border: "1px solid rgba(139,92,246,0.4)",
-                        boxShadow: "0 0 15px rgba(139,92,246,0.2)",
-                      }
+                      background:
+                        "linear-gradient(135deg, rgba(139,92,246,0.3) 0%, rgba(99,102,241,0.2) 100%)",
+                      border: "1px solid rgba(139,92,246,0.4)",
+                      boxShadow: "0 0 15px rgba(139,92,246,0.2)",
+                    }
                     : {
-                        background: "linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%)",
-                        border: "1px solid #6d28d9",
-                        boxShadow: "0 4px 12px rgba(124,58,237,0.2)",
-                      }
+                      background: "linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%)",
+                      border: "1px solid #6d28d9",
+                      boxShadow: "0 4px 12px rgba(124,58,237,0.2)",
+                    }
                 }
               >
                 <Wallet
@@ -553,14 +553,14 @@ export function Navbar({ isApp = false, isLanding = false }: { isApp?: boolean; 
                         style={
                           isDark
                             ? {
-                                background: "rgba(139,92,246,0.15)",
-                                border: "1px solid rgba(139,92,246,0.35)",
-                                boxShadow: "0 0 15px rgba(139,92,246,0.2)",
-                              }
+                              background: "rgba(139,92,246,0.15)",
+                              border: "1px solid rgba(139,92,246,0.35)",
+                              boxShadow: "0 0 15px rgba(139,92,246,0.2)",
+                            }
                             : {
-                                background: "#f1f5f9",
-                                border: "1px solid #cbd5e1",
-                              }
+                              background: "#f1f5f9",
+                              border: "1px solid #cbd5e1",
+                            }
                         }
                       >
                         <div className="relative flex size-8 items-center justify-center overflow-hidden rounded-full text-xs font-black text-white bg-gradient-to-tr from-violet-600 to-indigo-600 ring-2 ring-violet-500/50">
