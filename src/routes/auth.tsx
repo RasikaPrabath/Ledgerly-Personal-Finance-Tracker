@@ -191,7 +191,7 @@ function AuthPage() {
     <div className="dark min-h-screen flex flex-col bg-background text-foreground">
       <Navbar hideThemeToggle />
 
-      <main className="flex-1 flex items-center justify-center pt-12 pb-56 sm:pt-16 sm:pb-24 lg:py-12 px-4 sm:px-6 relative overflow-hidden bg-slate-950 lg:bg-background">
+      <main className="flex-1 flex items-center justify-center pt-12 pb-56 sm:pt-16 sm:pb-24 lg:py-12 px-4 sm:px-6 relative overflow-hidden bg-slate-900 lg:bg-background">
         {/* Full Screen Background Image - ONLY ON MOBILE (lg:hidden) */}
         <img
           src="/images/login_desktop_banner.png"
@@ -344,7 +344,7 @@ function AuthPage() {
                             }}
                             placeholder="Nimal Perera"
                             maxLength={60}
-                            className={`pl-10 h-12 bg-background border border-border shadow-2xs hover:border-border/80 focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:border-primary focus:bg-background text-foreground font-medium text-base sm:text-sm placeholder:text-muted-foreground rounded-2xl transition-all ${
+                            className={`pl-10 h-12 dark:bg-secondary bg-background border border-border shadow-2xs hover:border-border/80 focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:border-primary focus:dark:bg-secondary/80 focus:bg-background text-foreground font-medium text-base sm:text-sm placeholder:text-muted-foreground rounded-2xl transition-all ${
                               fieldErrors["name"] ? "border-red-500 ring-2 ring-red-500/20" : ""
                             }`}
                           />
@@ -376,7 +376,7 @@ function AuthPage() {
                           placeholder="you@example.com"
                           maxLength={255}
                           required
-                          className={`pl-10 h-12 bg-background border border-border shadow-2xs hover:border-border/80 focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:border-primary focus:bg-background text-foreground font-medium text-base sm:text-sm placeholder:text-muted-foreground rounded-2xl transition-all ${
+                          className={`pl-10 h-12 dark:bg-secondary bg-background border border-border shadow-2xs hover:border-border/80 focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:border-primary focus:dark:bg-secondary/80 focus:bg-background text-foreground font-medium text-base sm:text-sm placeholder:text-muted-foreground rounded-2xl transition-all ${
                             fieldErrors["email"] ? "border-red-500 ring-2 ring-red-500/20" : ""
                           }`}
                         />
@@ -417,7 +417,7 @@ function AuthPage() {
                           placeholder="••••••••"
                           maxLength={72}
                           required
-                          className={`pl-10 h-12 bg-background border border-border shadow-2xs hover:border-border/80 focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:border-primary focus:bg-background text-foreground font-medium text-base sm:text-sm placeholder:text-muted-foreground rounded-2xl transition-all ${
+                          className={`pl-10 h-12 dark:bg-secondary bg-background border border-border shadow-2xs hover:border-border/80 focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:border-primary focus:dark:bg-secondary/80 focus:bg-background text-foreground font-medium text-base sm:text-sm placeholder:text-muted-foreground rounded-2xl transition-all ${
                             fieldErrors["password"] ? "border-red-500 ring-2 ring-red-500/20" : ""
                           }`}
                         />

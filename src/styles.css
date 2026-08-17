@@ -144,7 +144,7 @@
 }
 
 .dark {
-  --background: #03050d;
+  --background: #0a1124;
   --foreground: #f0f0f5;
   --surface: #050816;
   --card: #080b22;
@@ -673,7 +673,7 @@ html {
   }
 
   .dark {
-    --background: #020817;
+    --background: #0f172a;
     --primary: #2563eb;
     --primary-hover: #1d4ed8;
   }
