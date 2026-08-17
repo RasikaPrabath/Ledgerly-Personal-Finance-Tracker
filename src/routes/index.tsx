@@ -41,10 +41,6 @@ export const Route = createFileRoute("/")(
         },
       ],
     }),
-    loader: async () => {
-      const { data } = await supabase.auth.getSession();
-      return { user: data.session?.user ?? null };
-    },
     component: Landing,
   },
 );
@@ -384,8 +380,7 @@ function FaqSection() {
 
 function Landing() {
   const router = useRouter();
-  const { user: initialUser } = Route.useLoaderData();
-  const [user, setUser] = useState<User | null>(initialUser);
+  const [user, setUser] = useState<User | null>(null);
   const [activeTabId, setActiveTabId] = useState("net-worth");
 
   useEffect(() => {
@@ -410,17 +405,7 @@ function Landing() {
     <div className="dark min-h-screen creato-bg text-white font-sans antialiased overflow-x-clip">
       <Navbar isLanding />
 
-      {/* ─── FLOATING SPARKLE DECORATIONS ───────────────────────────── */}
-      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-        <SparkleDecoration className="absolute top-[15%] right-[10%] size-3 text-violet-400/40 creato-sparkle-float" />
-        <SparkleDecoration className="absolute top-[25%] left-[5%] size-4 text-indigo-400/30 creato-sparkle-slow" />
-        <SparkleDecoration className="absolute top-[55%] right-[15%] size-2.5 text-amber-400/30 creato-sparkle-pulse" />
-        <SparkleDecoration className="absolute top-[75%] left-[12%] size-3 text-violet-400/25 creato-sparkle-float" />
-        <SparkleDecoration className="absolute top-[40%] right-[25%] size-2 text-blue-400/30 creato-sparkle-slow" />
-        <SparkleDecoration className="absolute bottom-[20%] right-[8%] size-3.5 text-violet-300/20 creato-sparkle-pulse" />
-        <Star className="absolute top-[10%] left-[20%] size-3 text-amber-400/30 creato-sparkle-float" style={{ animationDelay: "1s" }} />
-        <Star className="absolute top-[65%] right-[30%] size-2.5 text-violet-300/25 creato-sparkle-slow" style={{ animationDelay: "2s" }} />
-      </div>
+
 
       {/* ─── HERO SECTION ──────────────────────────────────────────── */}
       <section className="relative w-full min-h-[calc(100vh-80px)] flex items-center py-16 sm:py-20 lg:py-0 overflow-hidden">
