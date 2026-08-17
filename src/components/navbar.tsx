@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState, useRef } from "react";
 import type { User } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
@@ -160,6 +160,8 @@ export function Navbar({
   const mobileMenuRef = useRef<HTMLDivElement | null>(null);
   const mobileToggleRef = useRef<HTMLButtonElement | null>(null);
   const { theme, toggleTheme } = useTheme(user?.id);
+  const { location } = useRouterState();
+  const isDashboard = location.pathname === '/dashboard';
 
   useEffect(() => {
     const savedCurr = localStorage.getItem("preferred_currency");
@@ -472,6 +474,22 @@ export function Navbar({
 
           {/* Controls & Quick Actions (Right) */}
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+            {/* Mobile Theme Toggle (Only on Dashboard) */}
+            {isDashboard && !hideThemeToggle && (
+              <button
+                onClick={toggleTheme}
+                className={cn(
+                  "flex md:hidden size-9 items-center justify-center rounded-full transition-all cursor-pointer border shadow-xs",
+                  isDark
+                    ? "border-blue-500/30 bg-blue-600/10 text-white hover:bg-blue-600/20"
+                    : "border-slate-300 bg-slate-100 text-slate-900 hover:bg-slate-200 dark:border-blue-500/30 dark:bg-blue-600/10 dark:text-white dark:hover:bg-blue-600/20",
+                )}
+                title="Toggle Theme"
+              >
+                {theme === "dark" ? <Sun className="size-4.5" /> : <Moon className="size-4.5" />}
+              </button>
+            )}
+
             {/* Quick Command / Search Trigger */}
             <button
               onClick={() => setSearchOpen(true)}

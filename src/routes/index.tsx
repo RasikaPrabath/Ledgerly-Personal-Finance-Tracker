@@ -98,7 +98,7 @@ function DonutChart() {
         </defs>
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="text-2xl sm:text-3xl font-extrabold text-white">756,098</span>
+        <span className="text-2xl sm:text-3xl font-semibold text-white">756,098</span>
         <span className="text-[10px] text-slate-400 font-medium">Total Tracked</span>
       </div>
     </div>
@@ -199,7 +199,7 @@ function StatCard({
         <span className="text-[10px] sm:text-xs text-slate-400 font-medium">{label}</span>
         <Sparkline color={color} />
       </div>
-      <div className="text-lg sm:text-xl font-extrabold text-white">{value}</div>
+      <div className="text-lg sm:text-xl font-semibold text-white">{value}</div>
       <div className="text-[10px] font-semibold" style={{ color }}>
         {change}
       </div>
@@ -372,16 +372,16 @@ function FaqSection() {
   const [open, setOpen] = useState<number | null>(null);
 
   return (
-    <section id="faq" className="py-16 sm:py-24 relative overflow-hidden">
+    <section id="faq" className="py-10 sm:py-14 relative overflow-hidden">
       {/* Subtle background glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-blue-600/5 rounded-full blur-[120px] pointer-events-none" />
 
       <div className="max-w-3xl mx-auto px-4 relative z-10">
-        <div className="text-center mb-12">
-          <div className="w-fit mx-auto inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-blue-600/20 to-blue-600/20 border border-blue-500/20 text-blue-300 text-xs font-bold uppercase tracking-wider mb-4">
+        <div className="text-center mb-8">
+          <div className="w-fit mx-auto inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-blue-600/20 to-blue-600/20 border border-blue-500/20 text-blue-300 text-xs font-medium uppercase tracking-wider mb-4">
             <ShieldCheck className="size-3.5" /> FAQ
           </div>
-          <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+          <h2 className="text-2xl sm:text-4xl font-semibold text-white tracking-tight">
             Questions & answers
           </h2>
           <p className="mt-3 text-slate-400 text-sm sm:text-base max-w-xl mx-auto font-medium">
@@ -397,7 +397,7 @@ function FaqSection() {
             >
               <button
                 onClick={() => setOpen(open === i ? null : i)}
-                className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left font-bold text-white cursor-pointer"
+                className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left font-medium text-white cursor-pointer"
               >
                 <span className="text-sm sm:text-base leading-snug">{faq.q}</span>
                 <ChevronDown
@@ -445,25 +445,25 @@ function Landing() {
       <Navbar isLanding />
 
       {/* ─── HERO SECTION ──────────────────────────────────────────── */}
-      <section className="relative w-full min-h-[calc(100vh-80px)] flex items-center py-16 sm:py-20 lg:py-0 overflow-hidden">
+      <section className="relative w-full min-h-[calc(80vh-80px)] flex items-center py-10 sm:py-12 lg:py-0 overflow-hidden">
         {/* Background radial glows */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[600px] bg-gradient-to-b from-blue-600/8 via-blue-600/5 to-transparent rounded-full blur-[100px] pointer-events-none" />
         <div className="absolute bottom-0 right-0 w-[500px] h-[400px] bg-gradient-to-t from-blue-600/5 to-transparent rounded-full blur-[80px] pointer-events-none" />
 
         <div className="mx-auto max-w-7xl px-5 lg:px-8 w-full relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-6 items-center">
             {/* Left: Text content */}
-            <div className="space-y-6 sm:space-y-8">
+            <div className="space-y-4 sm:space-y-3">
               {/* Badge */}
               <div className="w-fit inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-blue-600/15 to-blue-600/15 border border-blue-500/25 backdrop-blur-md">
                 <span className="size-2 rounded-full bg-blue-400 animate-pulse" />
-                <span className="text-xs font-bold text-blue-300 uppercase tracking-wider">
+                <span className="text-xs font-medium text-blue-300 uppercase tracking-wider">
                   Smart Financial Tracking
                 </span>
               </div>
 
               {/* Headline */}
-              <h1 className="text-4xl sm:text-5xl lg:text-[56px] xl:text-[64px] font-extrabold leading-[1.1] tracking-tight">
+              <h1 className="text-4xl sm:text-5xl lg:text-[56px] xl:text-[64px] font-semibold leading-[1.1] tracking-tight">
                 Master your <span className="creato-gradient-text">finances</span>
                 <br />
                 with AI insights
@@ -481,13 +481,13 @@ function Landing() {
                   <>
                     <Link
                       to="/dashboard"
-                      className="inline-flex shrink-0 w-auto justify-center items-center gap-2 px-5 py-3 sm:px-7 sm:py-3.5 bg-gradient-to-r from-blue-600 to-blue-600 hover:from-blue-500 hover:to-blue-500 text-white rounded-full font-bold text-xs sm:text-sm shadow-[0_8px_30px_rgba(37,99,235,0.3)] hover:shadow-[0_12px_40px_rgba(37,99,235,0.4)] hover:-translate-y-0.5 transition-all"
+                      className="inline-flex shrink-0 w-auto justify-center items-center gap-2 px-5 py-3 sm:px-7 sm:py-3.5 bg-gradient-to-r from-blue-600 to-blue-600 hover:from-blue-500 hover:to-blue-500 text-white rounded-full font-medium text-xs sm:text-sm shadow-[0_8px_30px_rgba(37,99,235,0.3)] hover:shadow-[0_12px_40px_rgba(37,99,235,0.4)] hover:-translate-y-0.5 transition-all"
                     >
                       Go to Dashboard <ArrowRight className="size-3.5 sm:size-4" />
                     </Link>
                     <a
                       href="#features"
-                      className="inline-flex shrink-0 w-auto justify-center items-center gap-2 px-5 py-3 sm:px-6 sm:py-3.5 bg-white/5 backdrop-blur-md border border-white/10 text-white rounded-full font-bold text-xs sm:text-sm hover:bg-white/10 hover:border-white/20 hover:-translate-y-0.5 transition-all"
+                      className="inline-flex shrink-0 w-auto justify-center items-center gap-2 px-5 py-3 sm:px-6 sm:py-3.5 bg-white/5 backdrop-blur-md border border-white/10 text-white rounded-full font-medium text-xs sm:text-sm hover:bg-white/10 hover:border-white/20 hover:-translate-y-0.5 transition-all"
                     >
                       Explore Features
                     </a>
@@ -496,13 +496,13 @@ function Landing() {
                   <>
                     <Link
                       to="/auth"
-                      className="inline-flex shrink-0 w-auto justify-center items-center gap-2 px-5 py-3 sm:px-7 sm:py-3.5 bg-gradient-to-r from-blue-600 to-blue-600 hover:from-blue-500 hover:to-blue-500 text-white rounded-full font-bold text-xs sm:text-sm shadow-[0_8px_30px_rgba(37,99,235,0.3)] hover:shadow-[0_12px_40px_rgba(37,99,235,0.4)] hover:-translate-y-0.5 transition-all"
+                      className="inline-flex shrink-0 w-auto justify-center items-center gap-2 px-5 py-3 sm:px-7 sm:py-3.5 bg-gradient-to-r from-blue-600 to-blue-600 hover:from-blue-500 hover:to-blue-500 text-white rounded-full font-medium text-xs sm:text-sm shadow-[0_8px_30px_rgba(37,99,235,0.3)] hover:shadow-[0_12px_40px_rgba(37,99,235,0.4)] hover:-translate-y-0.5 transition-all"
                     >
                       Get Started <ArrowRight className="size-3.5 sm:size-4" />
                     </Link>
                     <Link
                       to="/auth"
-                      className="inline-flex shrink-0 w-auto justify-center items-center gap-2 px-5 py-3 sm:px-6 sm:py-3.5 bg-white/5 backdrop-blur-md border border-white/10 text-white rounded-full font-bold text-xs sm:text-sm hover:bg-white/10 hover:border-white/20 hover:-translate-y-0.5 transition-all"
+                      className="inline-flex shrink-0 w-auto justify-center items-center gap-2 px-5 py-3 sm:px-6 sm:py-3.5 bg-white/5 backdrop-blur-md border border-white/10 text-white rounded-full font-medium text-xs sm:text-sm hover:bg-white/10 hover:border-white/20 hover:-translate-y-0.5 transition-all"
                     >
                       I have an account
                     </Link>
@@ -517,7 +517,7 @@ function Landing() {
                     {[1, 2, 3, 4].map((i) => (
                       <div
                         key={i}
-                        className="size-8 rounded-full border-2 border-[#0a0e27] bg-gradient-to-br from-blue-500 to-blue-500 flex items-center justify-center text-[10px] font-bold text-white"
+                        className="size-8 rounded-full border-2 border-[#0a0e27] bg-gradient-to-br from-blue-500 to-blue-500 flex items-center justify-center text-[10px] font-medium text-white"
                       >
                         {String.fromCharCode(64 + i)}
                       </div>
@@ -562,7 +562,7 @@ function Landing() {
                     </div>
                     <div>
                       <div className="text-[10px] text-slate-400">Growth</div>
-                      <div className="text-sm font-extrabold text-white">+24.5%</div>
+                      <div className="text-sm font-semibold text-white">+24.5%</div>
                     </div>
                   </div>
                 </div>
@@ -578,7 +578,7 @@ function Landing() {
                     </div>
                     <div>
                       <div className="text-[10px] text-slate-400">Saved</div>
-                      <div className="text-sm font-extrabold text-white">$12,430</div>
+                      <div className="text-sm font-semibold text-white">$12,430</div>
                     </div>
                   </div>
                 </div>
@@ -589,7 +589,7 @@ function Landing() {
       </section>
 
       {/* ─── DASHBOARD ANALYTICS CARDS SECTION ─────────────────────── */}
-      <section className="py-12 sm:py-16 px-4 sm:px-8 relative overflow-hidden">
+      <section className="py-8 sm:py-10 px-4 sm:px-8 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-blue-600/3 to-transparent pointer-events-none" />
         <div className="mx-auto max-w-7xl relative z-10">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
@@ -598,9 +598,9 @@ function Landing() {
               <div className="flex items-center justify-between mb-4">
                 <div>
                   <span className="text-xs text-slate-400 font-medium">December 2024</span>
-                  <h3 className="text-sm font-bold text-white mt-1">Spending Distribution</h3>
+                  <h3 className="text-sm font-medium text-white mt-1">Spending Distribution</h3>
                 </div>
-                <span className="text-[10px] font-bold text-blue-300 bg-blue-500/15 px-2.5 py-1 rounded-full border border-blue-500/20">
+                <span className="text-[10px] font-medium text-blue-300 bg-blue-500/15 px-2.5 py-1 rounded-full border border-blue-500/20">
                   5.89%
                 </span>
               </div>
@@ -616,7 +616,7 @@ function Landing() {
             <div className="creato-glass rounded-2xl p-5 sm:p-6 creato-glass-hover">
               <div className="flex items-center justify-between mb-3">
                 <span className="text-xs text-slate-400 font-medium">Revenue Trend</span>
-                <span className="text-[10px] font-bold text-emerald-400">+14.2%</span>
+                <span className="text-[10px] font-medium text-emerald-400">+14.2%</span>
               </div>
               <LineChart />
             </div>
@@ -625,16 +625,16 @@ function Landing() {
       </section>
 
       {/* ─── SECTION: FEATURES ─────────────────────────────────────── */}
-      <section id="features" className="pt-12 pb-16 sm:py-20 lg:py-24 px-4 sm:px-8 relative">
+      <section id="features" className="pt-8 pb-10 sm:py-12 lg:py-16 px-4 sm:px-8 relative">
         {/* Background glow */}
         <div className="absolute top-0 left-0 w-[400px] h-[400px] bg-blue-600/5 rounded-full blur-[100px] pointer-events-none" />
 
         <div className="mx-auto max-w-7xl relative z-10">
-          <div className="text-center max-w-3xl mx-auto mb-10 md:mb-16">
-            <div className="w-fit mx-auto inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-blue-600/20 to-blue-600/20 border border-blue-500/20 text-blue-300 text-xs font-bold uppercase tracking-wider mb-4">
+          <div className="text-center max-w-3xl mx-auto mb-6 md:mb-10">
+            <div className="w-fit mx-auto inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-blue-600/20 to-blue-600/20 border border-blue-500/20 text-blue-300 text-xs font-medium uppercase tracking-wider mb-4">
               <Zap className="size-3.5" /> Features
             </div>
-            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
+            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-semibold text-white tracking-tight">
               New ideas can come by way
               <br className="hidden sm:block" /> of{" "}
               <span className="creato-gradient-text">experimenting</span>
@@ -655,7 +655,7 @@ function Landing() {
                   <div className="size-11 rounded-xl bg-gradient-to-br from-blue-600 to-blue-600 text-white flex items-center justify-center shrink-0 shadow-[0_4px_15px_rgba(139,92,246,0.3)] group-hover:shadow-[0_8px_25px_rgba(139,92,246,0.4)] transition-all">
                     <feat.icon className="size-5" />
                   </div>
-                  <h3 className="text-base sm:text-lg font-bold text-white">{feat.title}</h3>
+                  <h3 className="text-base sm:text-lg font-medium text-white">{feat.title}</h3>
                 </div>
                 <p className="text-sm text-slate-400 font-medium leading-relaxed">{feat.body}</p>
               </div>
@@ -665,15 +665,15 @@ function Landing() {
       </section>
 
       {/* ─── SECTION: HOW IT WORKS ─────────────────────────────────── */}
-      <section id="how-it-works" className="py-16 sm:py-24 px-4 sm:px-8 relative">
+      <section id="how-it-works" className="py-10 sm:py-14 px-4 sm:px-8 relative">
         <div className="absolute top-1/2 right-0 w-[300px] h-[300px] bg-blue-600/5 rounded-full blur-[100px] pointer-events-none -translate-y-1/2" />
 
         <div className="mx-auto max-w-7xl relative z-10">
-          <div className="text-center max-w-2xl mx-auto mb-10 md:mb-14">
-            <div className="w-fit mx-auto inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-blue-600/20 to-blue-600/20 border border-blue-500/20 text-blue-300 text-xs font-bold uppercase tracking-wider mb-4">
+          <div className="text-center max-w-2xl mx-auto mb-6 md:mb-10">
+            <div className="w-fit mx-auto inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-blue-600/20 to-blue-600/20 border border-blue-500/20 text-blue-300 text-xs font-medium uppercase tracking-wider mb-4">
               <Sparkles className="size-3.5" /> Simple 3-Step Process
             </div>
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+            <h2 className="text-2xl sm:text-4xl font-semibold text-white tracking-tight">
               How Ledgerly works in <span className="creato-gradient-text">3 simple steps</span>
             </h2>
             <p className="mt-3 text-base text-slate-400 font-medium">
@@ -682,7 +682,7 @@ function Landing() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 max-w-5xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-6 max-w-5xl mx-auto">
             {[
               {
                 step: "01",
@@ -704,10 +704,10 @@ function Landing() {
                 key={item.step}
                 className="creato-glass rounded-2xl p-6 creato-glass-hover space-y-4"
               >
-                <div className="size-11 rounded-xl bg-gradient-to-br from-blue-600 to-blue-600 text-white flex items-center justify-center font-extrabold text-sm shadow-[0_4px_15px_rgba(139,92,246,0.3)]">
+                <div className="size-11 rounded-xl bg-gradient-to-br from-blue-600 to-blue-600 text-white flex items-center justify-center font-semibold text-sm shadow-[0_4px_15px_rgba(139,92,246,0.3)]">
                   {item.step}
                 </div>
-                <h3 className="text-lg font-bold text-white">{item.title}</h3>
+                <h3 className="text-lg font-medium text-white">{item.title}</h3>
                 <p className="text-sm text-slate-400 leading-relaxed font-medium">{item.desc}</p>
               </div>
             ))}
@@ -716,12 +716,12 @@ function Landing() {
       </section>
 
       {/* ─── ATTRIBUTES TABS SHOWCASE SECTION ──────────────────────── */}
-      <section className="py-16 sm:py-24 px-4 sm:px-8 relative">
+      <section className="py-10 sm:py-14 px-4 sm:px-8 relative">
         <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[400px] bg-blue-600/5 rounded-full blur-[100px] pointer-events-none" />
 
         <div className="mx-auto max-w-7xl relative z-10">
-          <div className="text-center max-w-3xl mx-auto mb-8 md:mb-12">
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+          <div className="text-center max-w-3xl mx-auto mb-8 md:mb-8">
+            <h2 className="text-2xl sm:text-4xl font-semibold text-white tracking-tight">
               Everything you loved about Mint,{" "}
               <span className="creato-gradient-text">reimagined</span>
             </h2>
@@ -740,7 +740,7 @@ function Landing() {
                   <button
                     key={tab.id}
                     onClick={() => setActiveTabId(tab.id)}
-                    className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 shrink-0 cursor-pointer ${
+                    className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all duration-200 shrink-0 cursor-pointer ${
                       isActive
                         ? "bg-gradient-to-r from-blue-600 to-blue-600 text-white shadow-[0_6px_20px_rgba(139,92,246,0.3)]"
                         : "bg-transparent text-slate-400 hover:text-white hover:bg-white/5"
@@ -757,13 +757,13 @@ function Landing() {
           {/* ACTIVE TAB DISPLAY CARD */}
           <div className="mt-6 creato-glass rounded-3xl p-6 sm:p-10">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-              <div className="lg:col-span-6 space-y-5">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-blue-600/20 to-blue-600/20 border border-blue-500/20 text-blue-300 text-xs font-bold uppercase tracking-wider">
+              <div className="lg:col-span-6 space-y-3">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-blue-600/20 to-blue-600/20 border border-blue-500/20 text-blue-300 text-xs font-medium uppercase tracking-wider">
                   <Sparkles className="size-3.5" />
                   <span>{activeTab.badge}</span>
                 </div>
 
-                <h3 className="text-xl sm:text-2xl font-bold text-white">{activeTab.title}</h3>
+                <h3 className="text-xl sm:text-2xl font-medium text-white">{activeTab.title}</h3>
 
                 <p className="text-base text-slate-400 leading-relaxed font-medium">
                   {activeTab.subtitle}
@@ -789,17 +789,17 @@ function Landing() {
                   <div className="creato-glass rounded-xl p-5 space-y-4">
                     <div className="flex items-center justify-between border-b border-white/8 pb-3">
                       <div className="flex items-center gap-3">
-                        <div className="size-10 rounded-xl bg-gradient-to-br from-blue-600 to-blue-600 text-white flex items-center justify-center font-bold shadow-[0_4px_15px_rgba(139,92,246,0.3)]">
+                        <div className="size-10 rounded-xl bg-gradient-to-br from-blue-600 to-blue-600 text-white flex items-center justify-center font-medium shadow-[0_4px_15px_rgba(139,92,246,0.3)]">
                           <activeTab.icon className="size-5" />
                         </div>
                         <div>
-                          <div className="text-xs font-bold text-slate-500 uppercase tracking-wider">
+                          <div className="text-xs font-medium text-slate-500 uppercase tracking-wider">
                             {activeTab.statLabel}
                           </div>
-                          <div className="text-xl font-bold text-white">{activeTab.statValue}</div>
+                          <div className="text-xl font-medium text-white">{activeTab.statValue}</div>
                         </div>
                       </div>
-                      <span className="text-xs font-bold text-white bg-gradient-to-r from-blue-600 to-blue-600 px-3 py-1.5 rounded-full shadow-[0_4px_12px_rgba(139,92,246,0.25)]">
+                      <span className="text-xs font-medium text-white bg-gradient-to-r from-blue-600 to-blue-600 px-3 py-1.5 rounded-full shadow-[0_4px_12px_rgba(139,92,246,0.25)]">
                         {activeTab.statChange}
                       </span>
                     </div>
@@ -815,28 +815,28 @@ function Landing() {
       </section>
 
       {/* ─── SECTION: PRICING ──────────────────────────────────────── */}
-      <section id="pricing" className="py-16 sm:py-24 px-4 sm:px-8 relative">
+      <section id="pricing" className="py-10 sm:py-14 px-4 sm:px-8 relative">
         <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-blue-600/5 rounded-full blur-[120px] pointer-events-none" />
 
         <div className="mx-auto max-w-7xl text-center relative z-10">
-          <div className="w-fit mx-auto inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-blue-600/20 to-blue-600/20 border border-blue-500/20 text-blue-300 text-xs font-bold uppercase tracking-wider mb-4">
+          <div className="w-fit mx-auto inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-blue-600/20 to-blue-600/20 border border-blue-500/20 text-blue-300 text-xs font-medium uppercase tracking-wider mb-4">
             <Wallet className="size-3.5" /> Pricing
           </div>
-          <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+          <h2 className="text-2xl sm:text-4xl font-semibold text-white tracking-tight">
             Fair & transparent plans
           </h2>
           <p className="mt-3 text-base text-slate-400 font-medium max-w-xl mx-auto">
             Start tracking for free today. Upgrade anytime as your financial goals grow.
           </p>
 
-          <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 max-w-5xl mx-auto text-left">
+          <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-6 max-w-5xl mx-auto text-left">
             {/* Free Plan */}
             <div className="creato-glass rounded-3xl p-8 creato-glass-hover space-y-6 flex flex-col justify-between">
               <div>
-                <span className="text-xs font-extrabold text-blue-400 uppercase tracking-wider">
+                <span className="text-xs font-semibold text-blue-400 uppercase tracking-wider">
                   Free Forever
                 </span>
-                <div className="text-4xl font-extrabold text-white mt-2">$0</div>
+                <div className="text-4xl font-semibold text-white mt-2">$0</div>
                 <p className="text-xs text-slate-500 font-medium mt-1">
                   Unlimited tracking, 100% free
                 </p>
@@ -857,7 +857,7 @@ function Landing() {
               </div>
               <Link
                 to="/auth"
-                className="w-full py-3.5 rounded-full bg-white/5 border border-white/10 hover:bg-white/10 hover:border-white/20 text-white text-center font-bold text-sm hover:-translate-y-0.5 transition-all block"
+                className="w-full py-3.5 rounded-full bg-white/5 border border-white/10 hover:bg-white/10 hover:border-white/20 text-white text-center font-medium text-sm hover:-translate-y-0.5 transition-all block"
               >
                 Get Started Free
               </Link>
@@ -874,14 +874,14 @@ function Landing() {
                   "0 16px 50px rgba(139,92,246,0.15), inset 0 1px 0 rgba(255,255,255,0.05)",
               }}
             >
-              <div className="absolute -top-3.5 right-6 bg-gradient-to-r from-blue-600 to-blue-600 text-white text-[10px] font-extrabold uppercase px-3.5 py-1 rounded-full shadow-[0_4px_15px_rgba(139,92,246,0.3)]">
+              <div className="absolute -top-3.5 right-6 bg-gradient-to-r from-blue-600 to-blue-600 text-white text-[10px] font-semibold uppercase px-3.5 py-1 rounded-full shadow-[0_4px_15px_rgba(139,92,246,0.3)]">
                 Most Popular
               </div>
               <div>
-                <span className="text-xs font-extrabold text-blue-400 uppercase tracking-wider">
+                <span className="text-xs font-semibold text-blue-400 uppercase tracking-wider">
                   Pro Edition
                 </span>
-                <div className="text-4xl font-extrabold text-white mt-2">
+                <div className="text-4xl font-semibold text-white mt-2">
                   $4.99 <span className="text-xs text-slate-500 font-medium">/ mo</span>
                 </div>
                 <p className="text-xs text-slate-500 font-medium mt-1">
@@ -904,7 +904,7 @@ function Landing() {
               </div>
               <Link
                 to="/auth"
-                className="w-full py-3.5 rounded-full bg-gradient-to-r from-blue-600 to-blue-600 hover:from-blue-500 hover:to-blue-500 text-white text-center font-bold text-sm shadow-[0_8px_25px_rgba(139,92,246,0.3)] hover:shadow-[0_12px_35px_rgba(139,92,246,0.4)] hover:-translate-y-0.5 transition-all block"
+                className="w-full py-3.5 rounded-full bg-gradient-to-r from-blue-600 to-blue-600 hover:from-blue-500 hover:to-blue-500 text-white text-center font-medium text-sm shadow-[0_8px_25px_rgba(139,92,246,0.3)] hover:shadow-[0_12px_35px_rgba(139,92,246,0.4)] hover:-translate-y-0.5 transition-all block"
               >
                 Start 14-Day Free Trial
               </Link>
@@ -913,10 +913,10 @@ function Landing() {
             {/* Team Plan */}
             <div className="creato-glass rounded-3xl p-8 space-y-6 flex flex-col justify-between">
               <div>
-                <span className="text-xs font-extrabold text-slate-500 uppercase tracking-wider">
+                <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
                   Family / Team
                 </span>
-                <div className="text-4xl font-extrabold text-white mt-2">
+                <div className="text-4xl font-semibold text-white mt-2">
                   $9.99 <span className="text-xs text-slate-500 font-medium">/ mo</span>
                 </div>
                 <p className="text-xs text-slate-500 font-medium mt-1">
@@ -937,7 +937,7 @@ function Landing() {
               <Button
                 disabled
                 variant="secondary"
-                className="w-full py-3.5 rounded-full font-bold opacity-40 cursor-not-allowed border border-white/10 bg-white/5 text-white"
+                className="w-full py-3.5 rounded-full font-medium opacity-40 cursor-not-allowed border border-white/10 bg-white/5 text-white"
               >
                 Coming Soon
               </Button>
@@ -947,13 +947,13 @@ function Landing() {
       </section>
 
       {/* ─── SECTION: ABOUT ────────────────────────────────────────── */}
-      <section id="about" className="py-16 sm:py-24 px-4 sm:px-8 relative">
+      <section id="about" className="py-10 sm:py-14 px-4 sm:px-8 relative">
         <div className="mx-auto max-w-5xl grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative z-10">
           <div className="space-y-6">
-            <div className="w-fit inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-blue-600/20 to-blue-600/20 border border-blue-500/20 text-blue-300 text-xs font-bold uppercase tracking-wider">
+            <div className="w-fit inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-blue-600/20 to-blue-600/20 border border-blue-500/20 text-blue-300 text-xs font-medium uppercase tracking-wider">
               <Users className="size-3.5" /> About Ledgerly
             </div>
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
+            <h2 className="text-2xl sm:text-4xl font-semibold text-white tracking-tight leading-tight">
               Built for people who want to understand money, not fight it.
             </h2>
             <p className="text-slate-400 leading-relaxed font-medium">
@@ -966,7 +966,7 @@ function Landing() {
                 href="https://github.com/RasikaPrabath/fullcycle-engineer"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md text-xs font-bold text-slate-300 hover:text-white hover:border-blue-500/30 hover:bg-white/10 transition-all"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md text-xs font-medium text-slate-300 hover:text-white hover:border-blue-500/30 hover:bg-white/10 transition-all"
               >
                 <Github className="size-4" /> View on GitHub
               </a>
@@ -974,7 +974,7 @@ function Landing() {
                 href="https://twitter.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md text-xs font-bold text-slate-300 hover:text-white hover:border-blue-500/30 hover:bg-white/10 transition-all"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md text-xs font-medium text-slate-300 hover:text-white hover:border-blue-500/30 hover:bg-white/10 transition-all"
               >
                 <Twitter className="size-4" /> Follow updates
               </a>
@@ -992,8 +992,8 @@ function Landing() {
                 key={s.label}
                 className="creato-glass rounded-2xl creato-glass-hover p-6 text-center"
               >
-                <span className="text-3xl font-extrabold creato-gradient-text">{s.value}</span>
-                <span className="block mt-2 text-xs font-bold uppercase tracking-wider text-slate-500">
+                <span className="text-3xl font-semibold creato-gradient-text">{s.value}</span>
+                <span className="block mt-2 text-xs font-medium uppercase tracking-wider text-slate-500">
                   {s.label}
                 </span>
               </div>
@@ -1007,7 +1007,7 @@ function Landing() {
 
       {/* ─── CTA BANNER SECTION ────────────────────────────────────── */}
       <section
-        className="py-16 sm:py-20 px-4 sm:px-8 text-center relative overflow-hidden my-12 mx-4 sm:mx-8 max-w-6xl lg:mx-auto rounded-3xl"
+        className="py-10 sm:py-12 px-4 sm:px-8 text-center relative overflow-hidden my-12 mx-4 sm:mx-8 max-w-6xl lg:mx-auto rounded-3xl"
         style={{
           background:
             "linear-gradient(135deg, rgba(139,92,246,0.15) 0%, rgba(99,102,241,0.1) 50%, rgba(59,130,246,0.08) 100%)",
@@ -1018,13 +1018,13 @@ function Landing() {
         {/* Glow effects */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[400px] h-[200px] bg-blue-600/10 rounded-full blur-[80px] pointer-events-none" />
 
-        <div className="mx-auto max-w-4xl space-y-5 relative z-10">
-          <div className="w-fit mx-auto inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-blue-500/20 bg-blue-600/10 text-blue-300 text-xs font-extrabold uppercase">
+        <div className="mx-auto max-w-4xl space-y-3 relative z-10">
+          <div className="w-fit mx-auto inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-blue-500/20 bg-blue-600/10 text-blue-300 text-xs font-semibold uppercase">
             <Sparkles className="size-3.5" />
             <span>FINANCIAL FREEDOM STARTS HERE</span>
           </div>
 
-          <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
+          <h2 className="text-2xl sm:text-4xl font-semibold text-white tracking-tight leading-tight">
             Ready to take control?
           </h2>
 
@@ -1035,7 +1035,7 @@ function Landing() {
           <div className="pt-4">
             <Link
               to="/auth"
-              className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-blue-600 to-blue-600 hover:from-blue-500 hover:to-blue-500 text-white rounded-full font-bold text-base shadow-[0_8px_30px_rgba(139,92,246,0.3)] hover:shadow-[0_12px_40px_rgba(139,92,246,0.4)] hover:-translate-y-0.5 transition-all creato-gradient-shift"
+              className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-blue-600 to-blue-600 hover:from-blue-500 hover:to-blue-500 text-white rounded-full font-medium text-base shadow-[0_8px_30px_rgba(139,92,246,0.3)] hover:shadow-[0_12px_40px_rgba(139,92,246,0.4)] hover:-translate-y-0.5 transition-all creato-gradient-shift"
             >
               Start tracking for free <ArrowRight className="size-5" />
             </Link>
