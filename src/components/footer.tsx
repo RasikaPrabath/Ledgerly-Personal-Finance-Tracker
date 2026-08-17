@@ -1,21 +1,48 @@
 import { Link } from "@tanstack/react-router";
 import { Wallet, Github, Twitter, Globe } from "lucide-react";
+import { cn } from "@/lib/utils";
 
-export function Footer() {
+export function Footer({ isLanding = false }: { isLanding?: boolean }) {
   return (
-    <footer className="relative z-10 mt-8 border-t border-[#d2e9e2] text-[#0a4a35]">
+    <footer
+      className={cn(
+        "relative z-10 mt-8 border-t",
+        isLanding
+          ? "border-white/8 text-white"
+          : "border-[#d2e9e2] text-[#0a4a35]",
+      )}
+    >
       <div className="mx-auto max-w-7xl px-5 lg:px-8 py-12">
         {/* Top: Logo + nav columns */}
         <div className="grid gap-10 grid-cols-2 lg:grid-cols-5">
           {/* Brand column */}
           <div className="col-span-2 lg:col-span-2 space-y-4">
             <Link to="/" className="flex items-center gap-2.5 group w-fit">
-              <span className="grid size-9 place-items-center rounded-xl bg-[#0a4a35] text-white shadow-xs">
+              <span
+                className={cn(
+                  "grid size-9 place-items-center rounded-xl shadow-xs",
+                  isLanding
+                    ? "bg-gradient-to-br from-violet-600 to-indigo-600 text-white"
+                    : "bg-[#0a4a35] text-white",
+                )}
+              >
                 <Wallet className="size-4" />
               </span>
-              <span className="font-bold text-xl tracking-tight text-[#0a4a35]">Ledgerly</span>
+              <span
+                className={cn(
+                  "font-bold text-xl tracking-tight",
+                  isLanding ? "text-white" : "text-[#0a4a35]",
+                )}
+              >
+                Ledgerly
+              </span>
             </Link>
-            <p className="text-sm text-[#0a4a35]/85 max-w-sm leading-relaxed font-normal">
+            <p
+              className={cn(
+                "text-sm max-w-sm leading-relaxed font-normal",
+                isLanding ? "text-slate-400" : "text-[#0a4a35]/85",
+              )}
+            >
               Open-source, self-hosted friendly personal finance engine designed to let you see your
               habits without sacrificing your data privacy.
             </p>
@@ -24,7 +51,12 @@ export function Footer() {
                 href="https://github.com/RasikaPrabath/fullcycle-engineer"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#0a4a35]/80 hover:text-[#0a4a35] transition-colors"
+                className={cn(
+                  "transition-colors",
+                  isLanding
+                    ? "text-slate-500 hover:text-violet-400"
+                    : "text-[#0a4a35]/80 hover:text-[#0a4a35]",
+                )}
               >
                 <Github className="size-5" />
               </a>
@@ -32,11 +64,24 @@ export function Footer() {
                 href="https://twitter.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#0a4a35]/80 hover:text-[#0a4a35] transition-colors"
+                className={cn(
+                  "transition-colors",
+                  isLanding
+                    ? "text-slate-500 hover:text-violet-400"
+                    : "text-[#0a4a35]/80 hover:text-[#0a4a35]",
+                )}
               >
                 <Twitter className="size-5" />
               </a>
-              <a href="#" className="text-[#0a4a35]/80 hover:text-[#0a4a35] transition-colors">
+              <a
+                href="#"
+                className={cn(
+                  "transition-colors",
+                  isLanding
+                    ? "text-slate-500 hover:text-violet-400"
+                    : "text-[#0a4a35]/80 hover:text-[#0a4a35]",
+                )}
+              >
                 <Globe className="size-5" />
               </a>
             </div>
@@ -46,133 +91,119 @@ export function Footer() {
           <div className="col-span-2 lg:col-span-3 grid grid-cols-3 gap-4 sm:gap-6">
             {/* Product Column */}
             <div>
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-[#0a4a35]">
+              <h3
+                className={cn(
+                  "text-xs font-semibold uppercase tracking-wider",
+                  isLanding ? "text-slate-300" : "text-[#0a4a35]",
+                )}
+              >
                 Product
               </h3>
               <ul className="mt-3.5 space-y-2">
-                <li>
-                  <a
-                    href="#features"
-                    className="text-xs sm:text-sm font-normal text-[#0a4a35]/80 hover:text-[#0a4a35] transition-colors"
-                  >
-                    Features
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#pricing"
-                    className="text-xs sm:text-sm font-normal text-[#0a4a35]/80 hover:text-[#0a4a35] transition-colors"
-                  >
-                    Pricing
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#"
-                    className="text-xs sm:text-sm font-normal text-[#0a4a35]/80 hover:text-[#0a4a35] transition-colors"
-                  >
-                    Changelog
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#"
-                    className="text-xs sm:text-sm font-normal text-[#0a4a35]/80 hover:text-[#0a4a35] transition-colors"
-                  >
-                    Roadmap
-                  </a>
-                </li>
+                {[
+                  { label: "Features", href: "#features" },
+                  { label: "Pricing", href: "#pricing" },
+                  { label: "Changelog", href: "#" },
+                  { label: "Roadmap", href: "#" },
+                ].map((item) => (
+                  <li key={item.label}>
+                    <a
+                      href={item.href}
+                      className={cn(
+                        "text-xs sm:text-sm font-normal transition-colors",
+                        isLanding
+                          ? "text-slate-500 hover:text-violet-400"
+                          : "text-[#0a4a35]/80 hover:text-[#0a4a35]",
+                      )}
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
               </ul>
             </div>
 
             {/* Resources Column */}
             <div>
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-[#0a4a35]">
+              <h3
+                className={cn(
+                  "text-xs font-semibold uppercase tracking-wider",
+                  isLanding ? "text-slate-300" : "text-[#0a4a35]",
+                )}
+              >
                 Resources
               </h3>
               <ul className="mt-3.5 space-y-2">
-                <li>
-                  <a
-                    href="#"
-                    className="text-xs sm:text-sm font-normal text-[#0a4a35]/80 hover:text-[#0a4a35] transition-colors"
-                  >
-                    Doc.
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#"
-                    className="text-xs sm:text-sm font-normal text-[#0a4a35]/80 hover:text-[#0a4a35] transition-colors"
-                  >
-                    Hosting
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#"
-                    className="text-xs sm:text-sm font-normal text-[#0a4a35]/80 hover:text-[#0a4a35] transition-colors"
-                  >
-                    Privacy
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#"
-                    className="text-xs sm:text-sm font-normal text-[#0a4a35]/80 hover:text-[#0a4a35] transition-colors"
-                  >
-                    Terms
-                  </a>
-                </li>
+                {[
+                  { label: "Doc.", href: "#" },
+                  { label: "Hosting", href: "#" },
+                  { label: "Privacy", href: "#" },
+                  { label: "Terms", href: "#" },
+                ].map((item) => (
+                  <li key={item.label}>
+                    <a
+                      href={item.href}
+                      className={cn(
+                        "text-xs sm:text-sm font-normal transition-colors",
+                        isLanding
+                          ? "text-slate-500 hover:text-violet-400"
+                          : "text-[#0a4a35]/80 hover:text-[#0a4a35]",
+                      )}
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
               </ul>
             </div>
 
             {/* Developers Column */}
             <div>
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-[#0a4a35]">
+              <h3
+                className={cn(
+                  "text-xs font-semibold uppercase tracking-wider",
+                  isLanding ? "text-slate-300" : "text-[#0a4a35]",
+                )}
+              >
                 Devs
               </h3>
               <ul className="mt-3.5 space-y-2">
-                <li>
-                  <a
-                    href="https://github.com/RasikaPrabath/fullcycle-engineer"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-xs sm:text-sm font-normal text-[#0a4a35]/80 hover:text-[#0a4a35] transition-colors"
-                  >
-                    GitHub
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#"
-                    className="text-xs sm:text-sm font-normal text-[#0a4a35]/80 hover:text-[#0a4a35] transition-colors"
-                  >
-                    API
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#"
-                    className="text-xs sm:text-sm font-normal text-[#0a4a35]/80 hover:text-[#0a4a35] transition-colors"
-                  >
-                    Issues
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#"
-                    className="text-xs sm:text-sm font-normal text-[#0a4a35]/80 hover:text-[#0a4a35] transition-colors"
-                  >
-                    Contrib.
-                  </a>
-                </li>
+                {[
+                  { label: "GitHub", href: "https://github.com/RasikaPrabath/fullcycle-engineer", external: true },
+                  { label: "API", href: "#" },
+                  { label: "Issues", href: "#" },
+                  { label: "Contrib.", href: "#" },
+                ].map((item) => (
+                  <li key={item.label}>
+                    <a
+                      href={item.href}
+                      target={item.external ? "_blank" : undefined}
+                      rel={item.external ? "noopener noreferrer" : undefined}
+                      className={cn(
+                        "text-xs sm:text-sm font-normal transition-colors",
+                        isLanding
+                          ? "text-slate-500 hover:text-violet-400"
+                          : "text-[#0a4a35]/80 hover:text-[#0a4a35]",
+                      )}
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
               </ul>
             </div>
           </div>
         </div>
 
         {/* Bottom copyright */}
-        <div className="mt-10 pt-6 border-t border-[#d2e9e2] flex flex-row items-center justify-between gap-4 text-xs font-normal text-[#0a4a35]/75 w-full">
+        <div
+          className={cn(
+            "mt-10 pt-6 border-t flex flex-row items-center justify-between gap-4 text-xs font-normal w-full",
+            isLanding
+              ? "border-white/8 text-slate-500"
+              : "border-[#d2e9e2] text-[#0a4a35]/75",
+          )}
+        >
           <p>
             © {new Date().getFullYear()} Ledgerly.{" "}
             <span className="hidden sm:inline">Released under the MIT License.</span>

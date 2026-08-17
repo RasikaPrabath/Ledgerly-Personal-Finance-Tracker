@@ -12,6 +12,7 @@ import {
   Repeat,
   ShieldCheck,
   Sparkles,
+  Star,
   Target,
   Twitter,
   Users,
@@ -22,25 +23,147 @@ import { Button } from "@/components/ui/button";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 
-export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Ledgerly — Track spending, budgets & AI money insights" },
-      {
-        name: "description",
-        content:
-          "Log spending in seconds, keep category budgets honest, let recurring bills post themselves, and finish each month with an AI-written review of your habits.",
-      },
-      { property: "og:title", content: "Ledgerly — Know exactly where your money went." },
-      {
-        property: "og:description",
-        content:
-          "Category budgets, recurring bills, charts, CSV import and an AI-written monthly money review.",
-      },
-    ],
-  }),
-  component: Landing,
-});
+export const Route = createFileRoute("/")(
+  {
+    head: () => ({
+      meta: [
+        { title: "Ledgerly — Track spending, budgets & AI money insights" },
+        {
+          name: "description",
+          content:
+            "Log spending in seconds, keep category budgets honest, let recurring bills post themselves, and finish each month with an AI-written review of your habits.",
+        },
+        { property: "og:title", content: "Ledgerly — Know exactly where your money went." },
+        {
+          property: "og:description",
+          content:
+            "Category budgets, recurring bills, charts, CSV import and an AI-written monthly money review.",
+        },
+      ],
+    }),
+    component: Landing,
+  },
+);
+
+/* ─── Sparkle decoration component ─────────────────────────────── */
+function SparkleDecoration({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      className={className}
+    >
+      <path
+        d="M12 0L14.59 8.41L23 11L14.59 13.59L12 22L9.41 13.59L1 11L9.41 8.41L12 0Z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}
+
+/* ─── Inline SVG Donut Chart ───────────────────────────────────── */
+function DonutChart() {
+  return (
+    <div className="relative w-full max-w-[180px] mx-auto">
+      <svg viewBox="0 0 160 160" className="w-full h-auto">
+        <circle cx="80" cy="80" r="60" fill="none" stroke="rgba(139,92,246,0.1)" strokeWidth="16" />
+        <circle
+          cx="80" cy="80" r="60" fill="none"
+          stroke="url(#donut-grad-yellow)" strokeWidth="16"
+          strokeDasharray="377" strokeDashoffset="100"
+          strokeLinecap="round"
+          transform="rotate(-90 80 80)"
+          className="creato-ring-draw"
+        />
+        <circle
+          cx="80" cy="80" r="60" fill="none"
+          stroke="url(#donut-grad-purple)" strokeWidth="16"
+          strokeDasharray="377" strokeDashoffset="280"
+          strokeLinecap="round"
+          transform="rotate(170 80 80)"
+        />
+        <defs>
+          <linearGradient id="donut-grad-yellow" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#fbbf24" />
+            <stop offset="100%" stopColor="#f59e0b" />
+          </linearGradient>
+          <linearGradient id="donut-grad-purple" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#8b5cf6" />
+            <stop offset="100%" stopColor="#6366f1" />
+          </linearGradient>
+        </defs>
+      </svg>
+      <div className="absolute inset-0 flex flex-col items-center justify-center">
+        <span className="text-2xl sm:text-3xl font-extrabold text-white">756,098</span>
+        <span className="text-[10px] text-slate-400 font-medium">Total Tracked</span>
+      </div>
+    </div>
+  );
+}
+
+/* ─── Inline SVG Line Chart ────────────────────────────────────── */
+function LineChart() {
+  return (
+    <svg viewBox="0 0 300 120" className="w-full h-auto">
+      <defs>
+        <linearGradient id="line-fill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="rgba(139,92,246,0.3)" />
+          <stop offset="100%" stopColor="rgba(139,92,246,0)" />
+        </linearGradient>
+        <linearGradient id="line-stroke" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor="#8b5cf6" />
+          <stop offset="100%" stopColor="#60a5fa" />
+        </linearGradient>
+      </defs>
+      {/* Grid lines */}
+      {[20, 40, 60, 80, 100].map((y) => (
+        <line key={y} x1="0" y1={y} x2="300" y2={y} stroke="rgba(255,255,255,0.04)" strokeWidth="1" />
+      ))}
+      {/* Area fill */}
+      <path
+        d="M0,100 L30,85 L60,90 L90,60 L120,70 L150,45 L180,55 L210,30 L240,35 L270,15 L300,20 L300,120 L0,120 Z"
+        fill="url(#line-fill)"
+      />
+      {/* Line */}
+      <path
+        d="M0,100 L30,85 L60,90 L90,60 L120,70 L150,45 L180,55 L210,30 L240,35 L270,15 L300,20"
+        fill="none" stroke="url(#line-stroke)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"
+      />
+      {/* Dots */}
+      {[
+        [0, 100], [30, 85], [60, 90], [90, 60], [120, 70], [150, 45], [180, 55], [210, 30], [240, 35], [270, 15], [300, 20],
+      ].map(([x, y], i) => (
+        <circle key={i} cx={x} cy={y} r="3" fill="#8b5cf6" stroke="#0a0e27" strokeWidth="1.5" />
+      ))}
+    </svg>
+  );
+}
+
+/* ─── Mini Sparkline ───────────────────────────────────────────── */
+function Sparkline({ color = "#8b5cf6" }: { color?: string }) {
+  return (
+    <svg viewBox="0 0 80 30" className="w-16 h-6">
+      <path
+        d="M0,25 L10,20 L20,22 L30,15 L40,18 L50,10 L60,13 L70,5 L80,8"
+        fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+/* ─── Stat Card for hero dashboard ────────────────────────────── */
+function StatCard({ label, value, change, color }: { label: string; value: string; change: string; color: string }) {
+  return (
+    <div className="creato-glass rounded-xl p-3 sm:p-4 space-y-1.5 creato-border-glow">
+      <div className="flex items-center justify-between">
+        <span className="text-[10px] sm:text-xs text-slate-400 font-medium">{label}</span>
+        <Sparkline color={color} />
+      </div>
+      <div className="text-lg sm:text-xl font-extrabold text-white">{value}</div>
+      <div className="text-[10px] font-semibold" style={{ color }}>{change}</div>
+    </div>
+  );
+}
 
 const FEATURES = [
   {
@@ -203,63 +326,47 @@ const FAQS = [
   },
 ];
 
-function GeminiLogo({ className = "size-4", color }: { className?: string; color?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
-      <defs>
-        <linearGradient id="gemini-sparkle-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#4285F4" />
-          <stop offset="35%" stopColor="#9B51E0" />
-          <stop offset="70%" stopColor="#EA4335" />
-          <stop offset="100%" stopColor="#FBBC05" />
-        </linearGradient>
-      </defs>
-      <path
-        d="M12 0C12 6.627 6.627 12 0 12C6.627 12 12 17.373 12 24C12 17.373 17.373 12 24 12C17.373 12 12 6.627 12 0Z"
-        fill={color || "url(#gemini-sparkle-grad)"}
-      />
-    </svg>
-  );
-}
-
 function FaqSection() {
   const [open, setOpen] = useState<number | null>(null);
 
   return (
     <section
       id="faq"
-      className="py-16 sm:py-20 border-t border-[#d2e9e2] relative overflow-hidden bg-[#f4faf8]"
+      className="py-16 sm:py-24 relative overflow-hidden"
     >
-      <div className="max-w-3xl mx-auto px-4">
+      {/* Subtle background glow */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-purple-600/5 rounded-full blur-[120px] pointer-events-none" />
+
+      <div className="max-w-3xl mx-auto px-4 relative z-10">
         <div className="text-center mb-12">
-          <div className="w-fit mx-auto inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-[#0a4a35] to-[#0d5c42] text-white text-xs font-bold uppercase tracking-wider shadow-[0_4px_12px_rgba(10,74,53,0.2)] mb-4">
+          <div className="w-fit mx-auto inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-violet-600/20 to-indigo-600/20 border border-violet-500/20 text-violet-300 text-xs font-bold uppercase tracking-wider mb-4">
             <ShieldCheck className="size-3.5" /> FAQ
           </div>
-          <h2 className="text-2xl sm:text-4xl font-bold text-[#0f3830] tracking-tight">
+          <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
             Questions & answers
           </h2>
-          <p className="mt-3 text-gray-600 text-sm sm:text-base max-w-xl mx-auto font-medium">
+          <p className="mt-3 text-slate-400 text-sm sm:text-base max-w-xl mx-auto font-medium">
             Everything you need to know before you start tracking.
           </p>
         </div>
 
-        <div className="space-y-4">
+        <div className="space-y-3">
           {FAQS.map((faq, i) => (
             <div
               key={i}
-              className="bg-white/80 backdrop-blur-md rounded-2xl border border-[#d2e9e2] shadow-[0_8px_25px_-5px_rgba(10,74,53,0.06)] overflow-hidden transition-all duration-300 hover:border-[#0a4a35]/40 hover:shadow-[0_16px_36px_-8px_rgba(10,74,53,0.12)]"
+              className="creato-glass rounded-2xl overflow-hidden transition-all duration-300 hover:border-violet-500/30"
             >
               <button
                 onClick={() => setOpen(open === i ? null : i)}
-                className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left font-bold text-[#0f3830]"
+                className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left font-bold text-white cursor-pointer"
               >
                 <span className="text-sm sm:text-base leading-snug">{faq.q}</span>
                 <ChevronDown
-                  className={`size-5 shrink-0 text-gray-500 transition-transform duration-300 ${open === i ? "rotate-180 text-[#0a4a35]" : ""}`}
+                  className={`size-5 shrink-0 text-violet-400 transition-transform duration-300 ${open === i ? "rotate-180" : ""}`}
                 />
               </button>
               {open === i && (
-                <div className="px-6 pb-5 text-sm text-gray-600 font-medium leading-relaxed border-t border-gray-100/80 pt-3">
+                <div className="px-6 pb-5 text-sm text-slate-400 font-medium leading-relaxed border-t border-white/5 pt-3">
                   {faq.a}
                 </div>
               )}
@@ -295,256 +402,289 @@ function Landing() {
   const activeTab = (ATTRIBUTES_TABS.find((t) => t.id === activeTabId) || ATTRIBUTES_TABS[0])!;
 
   return (
-    <div className="min-h-screen bg-[#f8faf9] text-[#0f3830] font-sans antialiased overflow-x-clip">
-      <Navbar />
+    <div className="min-h-screen creato-bg text-white font-sans antialiased overflow-x-clip">
+      <Navbar isLanding />
 
-      {/* ─── HERO SECTION WITH FRESH WETLOOK ────────────────────────────── */}
-      <section className="relative w-full min-h-0 py-3 sm:py-8 lg:py-0 sm:min-h-[calc(100vh-64px)] lg:h-[calc(100vh-64px)] lg:min-h-[700px] flex items-stretch pt-2 sm:pt-6 lg:pt-8 overflow-hidden border-b border-gray-100/80 bg-white">
-        {/* Background Image spanning the entire hero section */}
-        <div className="absolute inset-0 w-full h-full z-10 overflow-hidden bg-white flex items-start justify-center lg:block">
-          {/* Mobile View Image */}
-          <img
-            src="/images/Gemini_Generated_Image_dcdwidcdwidcdwid.png"
-            alt="Ledgerly Hero Mobile Banner"
-            className="w-full h-auto max-h-[360px] sm:max-h-[440px] object-contain -mt-4 sm:-mt-6 lg:hidden transition-transform"
-            loading="eager"
-            fetchPriority="high"
-          />
+      {/* ─── FLOATING SPARKLE DECORATIONS ───────────────────────────── */}
+      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <SparkleDecoration className="absolute top-[15%] right-[10%] size-3 text-violet-400/40 creato-sparkle-float" />
+        <SparkleDecoration className="absolute top-[25%] left-[5%] size-4 text-indigo-400/30 creato-sparkle-slow" />
+        <SparkleDecoration className="absolute top-[55%] right-[15%] size-2.5 text-amber-400/30 creato-sparkle-pulse" />
+        <SparkleDecoration className="absolute top-[75%] left-[12%] size-3 text-violet-400/25 creato-sparkle-float" />
+        <SparkleDecoration className="absolute top-[40%] right-[25%] size-2 text-blue-400/30 creato-sparkle-slow" />
+        <SparkleDecoration className="absolute bottom-[20%] right-[8%] size-3.5 text-violet-300/20 creato-sparkle-pulse" />
+        <Star className="absolute top-[10%] left-[20%] size-3 text-amber-400/30 creato-sparkle-float" style={{ animationDelay: "1s" }} />
+        <Star className="absolute top-[65%] right-[30%] size-2.5 text-violet-300/25 creato-sparkle-slow" style={{ animationDelay: "2s" }} />
+      </div>
 
-          {/* Desktop View Image */}
-          <img
-            src="/images/hero_desktop_banner.png"
-            alt="Ledgerly Hero Desktop Banner"
-            className="hidden lg:block lg:w-full lg:h-full lg:object-cover lg:object-right lg:-translate-y-6 lg:scale-105 transition-transform"
-            loading="eager"
-            fetchPriority="high"
-          />
-        </div>
+      {/* ─── HERO SECTION ──────────────────────────────────────────── */}
+      <section className="relative w-full min-h-[calc(100vh-80px)] flex items-center py-16 sm:py-20 lg:py-0 overflow-hidden">
+        {/* Background radial glows */}
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[600px] bg-gradient-to-b from-violet-600/8 via-indigo-600/5 to-transparent rounded-full blur-[100px] pointer-events-none" />
+        <div className="absolute bottom-0 right-0 w-[500px] h-[400px] bg-gradient-to-t from-blue-600/5 to-transparent rounded-full blur-[80px] pointer-events-none" />
 
-        <div className="mx-auto max-w-7xl px-5 lg:px-8 w-full relative z-20 h-full flex flex-col justify-between pt-0 pb-2 sm:pb-6 lg:pb-8">
-          <div className="max-w-2xl lg:max-w-3xl text-left flex flex-col justify-between lg:justify-start space-y-4 sm:space-y-6 lg:space-y-8 h-full">
-            {/* Top Text Block - Anchored cleanly at top of hero section */}
-            <div className="space-y-2 sm:space-y-3 lg:space-y-4 pt-1 sm:pt-2">
-              {/* Fresh Wetlook Gemini AI Label */}
-              <div className="w-fit inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/80 backdrop-blur-md border border-[#0a4a35]/20 shadow-[0_4px_12px_rgba(10,74,53,0.06)] text-xs lg:text-sm font-black uppercase tracking-wider text-[#0a4a35]">
-                <GeminiLogo className="size-5 lg:size-6 shrink-0" color="#0a4a35" />
-                <span className="font-extrabold text-[#0a4a35]">POWERED BY</span>
-                <span className="text-[#0a4a35] font-black text-sm lg:text-lg tracking-widest">
-                  GEMINI
+        <div className="mx-auto max-w-7xl px-5 lg:px-8 w-full relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+            {/* Left: Text content */}
+            <div className="space-y-6 sm:space-y-8 creato-slide-up">
+              {/* Badge */}
+              <div className="w-fit inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-violet-600/15 to-indigo-600/15 border border-violet-500/25 backdrop-blur-md">
+                <span className="size-2 rounded-full bg-violet-400 animate-pulse" />
+                <span className="text-xs font-bold text-violet-300 uppercase tracking-wider">
+                  Smart Financial Tracking
                 </span>
-                <span className="text-[#0a4a35] font-black text-xs lg:text-sm">AI</span>
               </div>
 
-              {/* Main Headline */}
-              <h1 className="text-3xl sm:text-5xl lg:text-[54px] xl:text-[60px] font-extrabold leading-[1.15] lg:leading-[1.12] tracking-tight text-[#0f3830] max-w-[210px] sm:max-w-none">
-                Know exactly <span className="text-[#0a4a35]">where</span>
+              {/* Headline */}
+              <h1 className="text-4xl sm:text-5xl lg:text-[56px] xl:text-[64px] font-extrabold leading-[1.1] tracking-tight">
+                Grow your{" "}
+                <span className="creato-gradient-text">business</span>
                 <br />
-                <span className="text-[#0a4a35]">your money went.</span>
+                to the next level
               </h1>
 
-              {/* Subheadline */}
-              <p className="text-xs sm:text-sm lg:text-base text-gray-800 leading-relaxed font-medium max-w-full sm:max-w-[290px] lg:max-w-[340px]">
-                Log spending in seconds, keep category budgets honest, let recurring bills post
-                themselves, and finish each month with an AI-written review of your habits.
+              {/* Subtitle */}
+              <p className="text-base sm:text-lg text-slate-400 leading-relaxed font-medium max-w-lg">
+                Our goal is to be at the heart of creative services industry as a digital enabler.
+                Log spending in seconds, keep category budgets honest, and let AI review your financial habits.
               </p>
-            </div>
 
-            {/* Bottom Controls & Action Buttons Block */}
-            <div className="space-y-3 sm:space-y-4 pt-2 sm:pt-4 lg:pt-0 mt-1 sm:mt-2 lg:mt-3">
-              {/* Metrics Row - Wetlook Translucent Glass Pills */}
-              <div className="grid grid-cols-2 gap-2.5 sm:gap-3 w-fit py-1">
-                <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-2 rounded-2xl bg-white/85 backdrop-blur-md border border-[#0a4a35]/20 shadow-[0_8px_20px_-4px_rgba(10,74,53,0.08)] hover:border-[#0a4a35]/50 hover:shadow-[0_12px_28px_-4px_rgba(10,74,53,0.15)] transition-all">
-                  <BarChart3 className="size-3.5 sm:size-4 shrink-0 text-[#0a4a35]" />
-                  <span className="text-xs sm:text-sm font-bold text-[#0f3830] whitespace-nowrap">
-                    6 months
-                  </span>
-                  <span className="text-[9px] sm:text-[10px] font-bold text-[#0a4a35] uppercase tracking-wider whitespace-nowrap">
-                    TREND HISTORY
-                  </span>
-                </div>
-
-                <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-2 rounded-2xl bg-white/85 backdrop-blur-md border border-[#0a4a35]/20 shadow-[0_8px_20px_-4px_rgba(10,74,53,0.08)] hover:border-[#0a4a35]/50 hover:shadow-[0_12px_28px_-4px_rgba(10,74,53,0.15)] transition-all">
-                  <Sparkles className="size-3.5 sm:size-4 shrink-0 text-[#0a4a35]" />
-                  <span className="text-xs sm:text-sm font-bold text-[#0f3830] whitespace-nowrap">
-                    1 click
-                  </span>
-                  <span className="text-[9px] sm:text-[10px] font-bold text-[#0a4a35] uppercase tracking-wider whitespace-nowrap">
-                    AI REVIEWS
-                  </span>
-                </div>
-
-                <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-2 rounded-2xl bg-white/85 backdrop-blur-md border border-[#0a4a35]/20 shadow-[0_8px_20px_-4px_rgba(10,74,53,0.08)] hover:border-[#0a4a35]/50 hover:shadow-[0_12px_28px_-4px_rgba(10,74,53,0.15)] transition-all">
-                  <FileSpreadsheet className="size-3.5 sm:size-4 shrink-0 text-[#0a4a35]" />
-                  <span className="text-xs sm:text-sm font-bold text-[#0f3830] whitespace-nowrap">
-                    0 dupes
-                  </span>
-                  <span className="text-[9px] sm:text-[10px] font-bold text-[#0a4a35] uppercase tracking-wider whitespace-nowrap">
-                    CSV IMPORTS
-                  </span>
-                </div>
-
-                <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-2 rounded-2xl bg-white/85 backdrop-blur-md border border-[#0a4a35]/20 shadow-[0_8px_20px_-4px_rgba(10,74,53,0.08)] hover:border-[#0a4a35]/50 hover:shadow-[0_12px_28px_-4px_rgba(10,74,53,0.15)] transition-all">
-                  <ShieldCheck className="size-3.5 sm:size-4 shrink-0 text-[#0a4a35]" />
-                  <span className="text-xs sm:text-sm font-bold text-[#0f3830] whitespace-nowrap">
-                    100% private
-                  </span>
-                  <span className="text-[9px] sm:text-[10px] font-bold text-[#0a4a35] uppercase tracking-wider whitespace-nowrap">
-                    RLS SECURE
-                  </span>
-                </div>
-              </div>
-
-              {/* Action Buttons - Wetlook Sheen Styling */}
-              <div className="flex flex-row flex-wrap sm:flex-nowrap items-center justify-start gap-3 sm:gap-4 pt-2 sm:pt-3 lg:pt-2 w-full max-w-full sm:max-w-md">
+              {/* CTA Buttons */}
+              <div className="flex flex-wrap items-center gap-4 pt-2">
                 {user ? (
                   <>
                     <Link
                       to="/dashboard"
-                      className="flex-1 sm:flex-none inline-flex items-center justify-center px-5 py-3 sm:px-7 sm:py-3.5 lg:px-8 lg:py-4 bg-gradient-to-br from-[#0a4a35] via-[#0d5c42] to-[#073828] text-white rounded-full font-bold text-xs sm:text-base lg:text-lg border-0 shadow-[0_10px_25px_-5px_rgba(10,74,53,0.35)] hover:shadow-[0_16px_35px_-5px_rgba(10,74,53,0.45)] hover:-translate-y-0.5 transition-all cursor-pointer whitespace-nowrap"
+                      className="inline-flex items-center gap-2 px-7 py-3.5 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white rounded-full font-bold text-sm shadow-[0_8px_30px_rgba(139,92,246,0.3)] hover:shadow-[0_12px_40px_rgba(139,92,246,0.4)] hover:-translate-y-0.5 transition-all creato-gradient-shift"
                     >
-                      Go to dashboard <ArrowRight className="ml-2 size-4 lg:size-5" />
+                      Go to Dashboard <ArrowRight className="size-4" />
                     </Link>
                     <a
                       href="#features"
-                      className="flex-1 sm:flex-none inline-flex items-center justify-center px-4 py-3 sm:px-6 sm:py-3.5 bg-white/80 backdrop-blur-md text-[#0f3830] border border-[#0a4a35]/25 rounded-full font-bold text-xs sm:text-base shadow-[0_6px_20px_rgba(10,74,53,0.06)] hover:bg-[#f0faf7] hover:border-[#0a4a35]/50 hover:-translate-y-0.5 transition-all cursor-pointer whitespace-nowrap text-center"
+                      className="inline-flex items-center gap-2 px-6 py-3.5 bg-white/5 backdrop-blur-md border border-white/10 text-white rounded-full font-bold text-sm hover:bg-white/10 hover:border-white/20 hover:-translate-y-0.5 transition-all"
                     >
-                      Explore features
+                      Explore Features
                     </a>
                   </>
                 ) : (
                   <>
                     <Link
                       to="/auth"
-                      className="flex-1 inline-flex items-center justify-center px-3.5 py-3 sm:px-6 sm:py-3.5 lg:px-7 lg:py-4 bg-gradient-to-br from-[#0a4a35] via-[#0d5c42] to-[#073828] text-white rounded-full font-bold text-xs sm:text-base lg:text-lg border-0 shadow-[0_10px_25px_-5px_rgba(10,74,53,0.35)] hover:shadow-[0_16px_35px_-5px_rgba(10,74,53,0.45)] hover:-translate-y-0.5 transition-all cursor-pointer whitespace-nowrap text-center"
+                      className="inline-flex items-center gap-2 px-7 py-3.5 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white rounded-full font-bold text-sm shadow-[0_8px_30px_rgba(139,92,246,0.3)] hover:shadow-[0_12px_40px_rgba(139,92,246,0.4)] hover:-translate-y-0.5 transition-all creato-gradient-shift"
                     >
-                      Start tracking free{" "}
-                      <ArrowRight className="ml-1.5 size-3.5 sm:size-4 lg:size-5" />
+                      Get Started <ArrowRight className="size-4" />
                     </Link>
                     <Link
                       to="/auth"
-                      className="flex-1 inline-flex items-center justify-center px-3.5 py-3 sm:px-6 sm:py-3.5 lg:px-7 lg:py-4 bg-white/80 backdrop-blur-md text-[#0f3830] border border-[#0a4a35]/25 rounded-full font-bold text-xs sm:text-base lg:text-lg shadow-[0_6px_20px_rgba(10,74,53,0.06)] hover:bg-[#f0faf7] hover:border-[#0a4a35]/50 hover:-translate-y-0.5 transition-all cursor-pointer whitespace-nowrap text-center"
+                      className="inline-flex items-center gap-2 px-6 py-3.5 bg-white/5 backdrop-blur-md border border-white/10 text-white rounded-full font-bold text-sm hover:bg-white/10 hover:border-white/20 hover:-translate-y-0.5 transition-all"
                     >
                       I have an account
                     </Link>
                   </>
                 )}
               </div>
+
+              {/* Trust bar */}
+              <div className="flex items-center gap-6 pt-2">
+                <div className="flex items-center gap-2">
+                  <div className="flex -space-x-2">
+                    {[1, 2, 3, 4].map((i) => (
+                      <div key={i} className="size-8 rounded-full border-2 border-[#0a0e27] bg-gradient-to-br from-violet-500 to-indigo-500 flex items-center justify-center text-[10px] font-bold text-white">
+                        {String.fromCharCode(64 + i)}
+                      </div>
+                    ))}
+                  </div>
+                  <span className="text-xs text-slate-400 font-medium">2,000+ users</span>
+                </div>
+                <div className="flex items-center gap-1">
+                  {[1, 2, 3, 4, 5].map((i) => (
+                    <Star key={i} className="size-3.5 text-amber-400 fill-amber-400" />
+                  ))}
+                  <span className="text-xs text-slate-400 font-medium ml-1">4.9/5</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Right: Girl Hero Person Image */}
+            <div className="relative lg:pl-8 creato-slide-up" style={{ animationDelay: "0.3s" }}>
+              {/* Glow behind image */}
+              <div className="absolute inset-0 bg-gradient-to-r from-violet-600/20 to-indigo-600/20 rounded-3xl blur-[60px] scale-105 pointer-events-none" />
+
+              <div className="relative creato-float-dashboard-mobile lg:creato-float-dashboard">
+                {/* Hero Girl Image container */}
+                <div className="rounded-3xl overflow-hidden border border-violet-500/30 shadow-[0_25px_60px_rgba(0,0,0,0.6)] box-border group">
+                  <img
+                    src="/images/hero_girl_finance.jpg"
+                    alt="Ledgerly Smart Personal Finance User"
+                    className="w-full h-auto object-cover rounded-3xl transition-transform duration-700 group-hover:scale-105"
+                    loading="eager"
+                    fetchPriority="high"
+                  />
+                </div>
+
+                {/* Floating stat card overlay - top right */}
+                <div className="absolute -top-4 -right-4 sm:-top-6 sm:-right-6 creato-glass rounded-xl p-3 border border-violet-500/20 shadow-[0_12px_40px_rgba(0,0,0,0.4)] creato-sparkle-float" style={{ animationDelay: "0.5s" }}>
+                  <div className="flex items-center gap-2">
+                    <div className="size-8 rounded-lg bg-gradient-to-br from-violet-500 to-indigo-500 flex items-center justify-center">
+                      <BarChart3 className="size-4 text-white" />
+                    </div>
+                    <div>
+                      <div className="text-[10px] text-slate-400">Growth</div>
+                      <div className="text-sm font-extrabold text-white">+24.5%</div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Floating stat card overlay - bottom left */}
+                <div className="absolute -bottom-4 -left-4 sm:-bottom-6 sm:-left-6 creato-glass rounded-xl p-3 border border-indigo-500/20 shadow-[0_12px_40px_rgba(0,0,0,0.4)] creato-sparkle-float" style={{ animationDelay: "1s" }}>
+                  <div className="flex items-center gap-2">
+                    <div className="size-8 rounded-lg bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center">
+                      <Wallet className="size-4 text-white" />
+                    </div>
+                    <div>
+                      <div className="text-[10px] text-slate-400">Saved</div>
+                      <div className="text-sm font-extrabold text-white">$12,430</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ─── SECTION: FEATURES ─────────────────────────────────────────────── */}
+      {/* ─── DASHBOARD ANALYTICS CARDS SECTION ─────────────────────── */}
+      <section className="py-12 sm:py-16 px-4 sm:px-8 relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-violet-600/3 to-transparent pointer-events-none" />
+        <div className="mx-auto max-w-7xl relative z-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+            {/* Donut chart card */}
+            <div className="creato-glass rounded-2xl p-5 sm:p-6 creato-glass-hover col-span-1 md:col-span-2 lg:col-span-2 row-span-2">
+              <div className="flex items-center justify-between mb-4">
+                <div>
+                  <span className="text-xs text-slate-400 font-medium">December 2024</span>
+                  <h3 className="text-sm font-bold text-white mt-1">Spending Distribution</h3>
+                </div>
+                <span className="text-[10px] font-bold text-violet-300 bg-violet-500/15 px-2.5 py-1 rounded-full border border-violet-500/20">5.89%</span>
+              </div>
+              <DonutChart />
+            </div>
+
+            {/* Stat cards */}
+            <StatCard label="Total Signups" value="1,303" change="+8.2%" color="#8b5cf6" />
+            <StatCard label="New Leads" value="471" change="+12.5%" color="#60a5fa" />
+            <StatCard label="Active Users" value="210,789" change="+5.1%" color="#a78bfa" />
+
+            {/* Line chart card */}
+            <div className="creato-glass rounded-2xl p-5 sm:p-6 creato-glass-hover">
+              <div className="flex items-center justify-between mb-3">
+                <span className="text-xs text-slate-400 font-medium">Revenue Trend</span>
+                <span className="text-[10px] font-bold text-emerald-400">+14.2%</span>
+              </div>
+              <LineChart />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ─── SECTION: FEATURES ─────────────────────────────────────── */}
       <section
         id="features"
-        className="pt-5 pb-10 sm:py-16 lg:py-20 px-4 sm:px-8 bg-white border-b border-[#e2f2ed]"
+        className="pt-12 pb-16 sm:py-20 lg:py-24 px-4 sm:px-8 relative"
       >
-        <div className="mx-auto max-w-7xl">
-          <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-10 md:mb-14">
-            <div className="w-fit mx-auto inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-[#0a4a35] to-[#0d5c42] text-white text-xs font-bold uppercase tracking-wider shadow-[0_4px_12px_rgba(10,74,53,0.2)] mb-3 sm:mb-4">
+        {/* Background glow */}
+        <div className="absolute top-0 left-0 w-[400px] h-[400px] bg-indigo-600/5 rounded-full blur-[100px] pointer-events-none" />
+
+        <div className="mx-auto max-w-7xl relative z-10">
+          <div className="text-center max-w-3xl mx-auto mb-10 md:mb-16">
+            <div className="w-fit mx-auto inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-violet-600/20 to-indigo-600/20 border border-violet-500/20 text-violet-300 text-xs font-bold uppercase tracking-wider mb-4">
               <Zap className="size-3.5" /> Features
             </div>
-            <h2 className="text-2xl sm:text-4xl font-bold text-[#0f3830] tracking-tight">
-              Everything you need for total money clarity
+            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
+              New ideas can come by way<br className="hidden sm:block" /> of{" "}
+              <span className="creato-gradient-text">experimenting</span>
             </h2>
-            <p className="mt-2 sm:mt-3 text-sm sm:text-base text-gray-600 font-medium">
-              Simple, powerful tools built for people who want to understand their financial habits.
+            <p className="mt-3 sm:mt-4 text-sm sm:text-base text-slate-400 font-medium max-w-2xl mx-auto">
+              This web app provides all the tools, collaboration features and insights you need to innovate, create and build products at scale.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
             {FEATURES.map((feat, idx) => (
               <div
                 key={idx}
-                className="bg-gradient-to-br from-white/90 to-[#f4faf8]/80 backdrop-blur-md rounded-2xl p-6 border border-[#d2e9e2] shadow-[0_10px_30px_-5px_rgba(10,74,53,0.06)] hover:shadow-[0_20px_40px_-8px_rgba(10,74,53,0.12)] hover:border-[#0a4a35]/30 hover:-translate-y-1 transition-all duration-300 space-y-3"
+                className="creato-glass rounded-2xl p-6 sm:p-7 creato-glass-hover space-y-4 group"
               >
                 <div className="flex items-center gap-3">
-                  <div className="size-10 rounded-xl bg-gradient-to-br from-[#0a4a35] to-[#073828] text-white flex items-center justify-center shrink-0 border-0 shadow-[0_4px_12px_rgba(10,74,53,0.2)]">
+                  <div className="size-11 rounded-xl bg-gradient-to-br from-violet-600 to-indigo-600 text-white flex items-center justify-center shrink-0 shadow-[0_4px_15px_rgba(139,92,246,0.3)] group-hover:shadow-[0_8px_25px_rgba(139,92,246,0.4)] transition-all">
                     <feat.icon className="size-5" />
                   </div>
-                  <h3 className="text-base sm:text-lg font-bold text-[#0f3830]">{feat.title}</h3>
+                  <h3 className="text-base sm:text-lg font-bold text-white">{feat.title}</h3>
                 </div>
-                <p className="text-sm text-gray-600 font-medium leading-relaxed">{feat.body}</p>
+                <p className="text-sm text-slate-400 font-medium leading-relaxed">{feat.body}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ─── SECTION: HOW IT WORKS ────────────────────────────────────────── */}
+      {/* ─── SECTION: HOW IT WORKS ─────────────────────────────────── */}
       <section
         id="how-it-works"
-        className="py-16 sm:py-20 px-4 sm:px-8 bg-[#f4faf8] border-b border-[#e2f2ed]"
+        className="py-16 sm:py-24 px-4 sm:px-8 relative"
       >
-        <div className="mx-auto max-w-7xl">
-          <div className="text-center max-w-2xl mx-auto mb-10 md:mb-12">
-            <div className="w-fit mx-auto inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-[#0a4a35] to-[#0d5c42] text-white text-xs font-bold uppercase tracking-wider shadow-[0_4px_12px_rgba(10,74,53,0.2)] mb-3">
+        <div className="absolute top-1/2 right-0 w-[300px] h-[300px] bg-violet-600/5 rounded-full blur-[100px] pointer-events-none -translate-y-1/2" />
+
+        <div className="mx-auto max-w-7xl relative z-10">
+          <div className="text-center max-w-2xl mx-auto mb-10 md:mb-14">
+            <div className="w-fit mx-auto inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-violet-600/20 to-indigo-600/20 border border-violet-500/20 text-violet-300 text-xs font-bold uppercase tracking-wider mb-4">
               <Sparkles className="size-3.5" /> Simple 3-Step Process
             </div>
-            <h2 className="text-2xl sm:text-4xl font-bold text-[#0f3830] tracking-tight">
-              How Ledgerly works in 3 simple steps
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+              How Ledgerly works in{" "}
+              <span className="creato-gradient-text">3 simple steps</span>
             </h2>
-            <p className="mt-2 text-base text-gray-600 font-medium">
-              Managing your money doesn't have to be complicated. Start organizing your finances in
-              minutes.
+            <p className="mt-3 text-base text-slate-400 font-medium">
+              Managing your money doesn't have to be complicated. Start organizing your finances in minutes.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 max-w-5xl mx-auto">
-            {/* Step 1 */}
-            <div className="bg-white/80 backdrop-blur-md rounded-2xl p-6 border border-[#d2e9e2] shadow-[0_10px_30px_-5px_rgba(10,74,53,0.06)] hover:shadow-[0_20px_40px_-8px_rgba(10,74,53,0.12)] hover:border-[#0a4a35]/30 hover:-translate-y-1 transition-all duration-300 space-y-3">
-              <div className="size-10 rounded-xl bg-gradient-to-br from-[#0a4a35] to-[#073828] text-white flex items-center justify-center font-extrabold text-sm border-0 shadow-[0_4px_12px_rgba(10,74,53,0.2)]">
-                01
+            {[
+              { step: "01", title: "1. Log or Import", desc: "Quickly log daily spending manually or import your bank statement CSV file with smart deduplication." },
+              { step: "02", title: "2. Set Budget Caps", desc: "Define monthly spending ceilings for groceries, dining, and bills with clear warning indicators before you overspend." },
+              { step: "03", title: "3. AI Monthly Reviews", desc: "Get a clear, plain-language financial summary generated by Gemini AI with 3 actionable tips for next month." },
+            ].map((item) => (
+              <div key={item.step} className="creato-glass rounded-2xl p-6 creato-glass-hover space-y-4">
+                <div className="size-11 rounded-xl bg-gradient-to-br from-violet-600 to-indigo-600 text-white flex items-center justify-center font-extrabold text-sm shadow-[0_4px_15px_rgba(139,92,246,0.3)]">
+                  {item.step}
+                </div>
+                <h3 className="text-lg font-bold text-white">{item.title}</h3>
+                <p className="text-sm text-slate-400 leading-relaxed font-medium">{item.desc}</p>
               </div>
-              <h3 className="text-lg font-bold text-[#0f3830]">1. Log or Import</h3>
-              <p className="text-sm text-gray-600 leading-relaxed font-medium">
-                Quickly log daily spending manually or import your bank statement CSV file with
-                smart deduplication.
-              </p>
-            </div>
-
-            {/* Step 2 */}
-            <div className="bg-white/80 backdrop-blur-md rounded-2xl p-6 border border-[#d2e9e2] shadow-[0_10px_30px_-5px_rgba(10,74,53,0.06)] hover:shadow-[0_20px_40px_-8px_rgba(10,74,53,0.12)] hover:border-[#0a4a35]/30 hover:-translate-y-1 transition-all duration-300 space-y-3">
-              <div className="size-10 rounded-xl bg-gradient-to-br from-[#0a4a35] to-[#073828] text-white flex items-center justify-center font-extrabold text-sm border-0 shadow-[0_4px_12px_rgba(10,74,53,0.2)]">
-                02
-              </div>
-              <h3 className="text-lg font-bold text-[#0f3830]">2. Set Budget Caps</h3>
-              <p className="text-sm text-gray-600 leading-relaxed font-medium">
-                Define monthly spending ceilings for groceries, dining, and bills with clear warning
-                indicators before you overspend.
-              </p>
-            </div>
-
-            {/* Step 3 */}
-            <div className="bg-white/80 backdrop-blur-md rounded-2xl p-6 border border-[#d2e9e2] shadow-[0_10px_30px_-5px_rgba(10,74,53,0.06)] hover:shadow-[0_20px_40px_-8px_rgba(10,74,53,0.12)] hover:border-[#0a4a35]/30 hover:-translate-y-1 transition-all duration-300 space-y-3">
-              <div className="size-10 rounded-xl bg-gradient-to-br from-[#0a4a35] to-[#073828] text-white flex items-center justify-center font-extrabold text-sm border-0 shadow-[0_4px_12px_rgba(10,74,53,0.2)]">
-                03
-              </div>
-              <h3 className="text-lg font-bold text-[#0f3830]">3. AI Monthly Reviews</h3>
-              <p className="text-sm text-gray-600 leading-relaxed font-medium">
-                Get a clear, plain-language financial summary generated by Gemini AI with 3
-                actionable tips for next month.
-              </p>
-            </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* ─── ATTRIBUTES TABS SHOWCASE SECTION ──────────────────────────────── */}
-      <section className="py-16 sm:py-20 px-4 sm:px-8 bg-white border-b border-[#e2f2ed]">
-        <div className="mx-auto max-w-7xl">
+      {/* ─── ATTRIBUTES TABS SHOWCASE SECTION ──────────────────────── */}
+      <section className="py-16 sm:py-24 px-4 sm:px-8 relative">
+        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[400px] bg-indigo-600/5 rounded-full blur-[100px] pointer-events-none" />
+
+        <div className="mx-auto max-w-7xl relative z-10">
           <div className="text-center max-w-3xl mx-auto mb-8 md:mb-12">
-            <h2 className="text-2xl sm:text-4xl font-bold text-[#0f3830] tracking-tight">
-              Everything you loved about Mint, reimagined for Ledgerly
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+              Everything you loved about Mint,{" "}
+              <span className="creato-gradient-text">reimagined</span>
             </h2>
-            <p className="mt-2 text-base text-gray-600 font-medium">
+            <p className="mt-3 text-base text-slate-400 font-medium">
               Explore interactive feature tabs below to inspect live capabilities.
             </p>
           </div>
 
           {/* ATTRIBUTE TABS BAR */}
           <div className="flex items-center justify-center gap-2 overflow-x-auto pb-4 no-scrollbar">
-            <div className="flex items-center gap-2 p-2 bg-white/80 backdrop-blur-md border border-[#d2e9e2] rounded-2xl shadow-[0_6px_20px_rgba(10,74,53,0.05)]">
+            <div className="flex items-center gap-2 p-2 creato-glass rounded-2xl">
               {ATTRIBUTES_TABS.map((tab) => {
                 const isActive = tab.id === activeTabId;
                 const IconComponent = tab.icon;
@@ -554,8 +694,8 @@ function Landing() {
                     onClick={() => setActiveTabId(tab.id)}
                     className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 shrink-0 cursor-pointer ${
                       isActive
-                        ? "bg-gradient-to-r from-[#0a4a35] to-[#0d5c42] text-white border-0 shadow-[0_6px_16px_rgba(10,74,53,0.25)]"
-                        : "bg-transparent text-gray-700 hover:text-[#0a4a35] hover:bg-white/60"
+                        ? "bg-gradient-to-r from-violet-600 to-indigo-600 text-white shadow-[0_6px_20px_rgba(139,92,246,0.3)]"
+                        : "bg-transparent text-slate-400 hover:text-white hover:bg-white/5"
                     }`}
                   >
                     <IconComponent className="size-4" />
@@ -567,17 +707,17 @@ function Landing() {
           </div>
 
           {/* ACTIVE TAB DISPLAY CARD */}
-          <div className="mt-6 bg-[#f8faf9]/90 backdrop-blur-md rounded-3xl p-6 sm:p-10 border border-[#d2e9e2] shadow-[0_16px_40px_-10px_rgba(10,74,53,0.08)]">
+          <div className="mt-6 creato-glass rounded-3xl p-6 sm:p-10">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-6 space-y-5">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#0a4a35] to-[#0d5c42] text-white text-xs font-bold uppercase tracking-wider shadow-[0_4px_12px_rgba(10,74,53,0.2)]">
-                  <Sparkles className="size-3.5 text-white" />
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-violet-600/20 to-indigo-600/20 border border-violet-500/20 text-violet-300 text-xs font-bold uppercase tracking-wider">
+                  <Sparkles className="size-3.5" />
                   <span>{activeTab.badge}</span>
                 </div>
 
-                <h3 className="text-xl sm:text-2xl font-bold text-[#0f3830]">{activeTab.title}</h3>
+                <h3 className="text-xl sm:text-2xl font-bold text-white">{activeTab.title}</h3>
 
-                <p className="text-base text-gray-600 leading-relaxed font-medium">
+                <p className="text-base text-slate-400 leading-relaxed font-medium">
                   {activeTab.subtitle}
                 </p>
 
@@ -585,10 +725,10 @@ function Landing() {
                   {activeTab.highlights.map((item, idx) => (
                     <div
                       key={idx}
-                      className="flex items-center gap-3 text-sm font-semibold text-gray-800"
+                      className="flex items-center gap-3 text-sm font-semibold text-slate-300"
                     >
-                      <div className="size-5 rounded-md bg-[#e6f7f2] border border-[#0a4a35]/25 flex items-center justify-center shrink-0">
-                        <Check className="size-3.5 text-[#0a4a35]" />
+                      <div className="size-5 rounded-md bg-violet-600/20 border border-violet-500/25 flex items-center justify-center shrink-0">
+                        <Check className="size-3.5 text-violet-400" />
                       </div>
                       <span>{item}</span>
                     </div>
@@ -597,28 +737,28 @@ function Landing() {
               </div>
 
               <div className="lg:col-span-6">
-                <div className="rounded-2xl p-6 sm:p-8 border border-[#cceee5] bg-white/90 backdrop-blur-md shadow-[0_12px_32px_rgba(10,74,53,0.06)] space-y-4">
-                  <div className="bg-[#f8faf9] rounded-xl p-5 border border-[#d2e9e2] space-y-4 shadow-[0_4px_16px_rgba(10,74,53,0.04)]">
-                    <div className="flex items-center justify-between border-b border-gray-200 pb-3">
+                <div className="rounded-2xl p-6 sm:p-8 border border-white/8 bg-white/3 backdrop-blur-md shadow-[0_12px_40px_rgba(0,0,0,0.3)] space-y-4">
+                  <div className="creato-glass rounded-xl p-5 space-y-4">
+                    <div className="flex items-center justify-between border-b border-white/8 pb-3">
                       <div className="flex items-center gap-3">
-                        <div className="size-10 rounded-xl bg-gradient-to-br from-[#0a4a35] to-[#073828] text-white flex items-center justify-center font-bold border-0 shadow-[0_4px_12px_rgba(10,74,53,0.2)]">
+                        <div className="size-10 rounded-xl bg-gradient-to-br from-violet-600 to-indigo-600 text-white flex items-center justify-center font-bold shadow-[0_4px_15px_rgba(139,92,246,0.3)]">
                           <activeTab.icon className="size-5" />
                         </div>
                         <div>
-                          <div className="text-xs font-bold text-gray-500 uppercase tracking-wider">
+                          <div className="text-xs font-bold text-slate-500 uppercase tracking-wider">
                             {activeTab.statLabel}
                           </div>
-                          <div className="text-xl font-bold text-[#0a4a35]">
+                          <div className="text-xl font-bold text-white">
                             {activeTab.statValue}
                           </div>
                         </div>
                       </div>
-                      <span className="text-xs font-bold text-white bg-gradient-to-r from-[#0a4a35] to-[#0d5c42] px-3 py-1.5 rounded-full shadow-[0_4px_12px_rgba(10,74,53,0.2)]">
+                      <span className="text-xs font-bold text-white bg-gradient-to-r from-violet-600 to-indigo-600 px-3 py-1.5 rounded-full shadow-[0_4px_12px_rgba(139,92,246,0.25)]">
                         {activeTab.statChange}
                       </span>
                     </div>
-                    <div className="w-full h-3 bg-gray-200/80 rounded-full overflow-hidden border border-gray-300/60 p-0.5">
-                      <div className="h-full bg-gradient-to-r from-[#0a4a35] to-[#00d09c] w-[85%] rounded-full" />
+                    <div className="w-full h-3 bg-white/5 rounded-full overflow-hidden border border-white/8 p-0.5">
+                      <div className="h-full bg-gradient-to-r from-violet-600 to-indigo-500 w-[85%] rounded-full" />
                     </div>
                   </div>
                 </div>
@@ -628,122 +768,128 @@ function Landing() {
         </div>
       </section>
 
-      {/* ─── SECTION: PRICING ──────────────────────────────────────────────── */}
+      {/* ─── SECTION: PRICING ──────────────────────────────────────── */}
       <section
         id="pricing"
-        className="py-16 sm:py-20 px-4 sm:px-8 bg-[#f4faf8] border-b border-[#e2f2ed]"
+        className="py-16 sm:py-24 px-4 sm:px-8 relative"
       >
-        <div className="mx-auto max-w-7xl text-center">
-          <div className="w-fit mx-auto inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-[#0a4a35] to-[#0d5c42] text-white text-xs font-bold uppercase tracking-wider shadow-[0_4px_12px_rgba(10,74,53,0.2)] mb-4">
+        <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-violet-600/5 rounded-full blur-[120px] pointer-events-none" />
+
+        <div className="mx-auto max-w-7xl text-center relative z-10">
+          <div className="w-fit mx-auto inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-violet-600/20 to-indigo-600/20 border border-violet-500/20 text-violet-300 text-xs font-bold uppercase tracking-wider mb-4">
             <Wallet className="size-3.5" /> Pricing
           </div>
-          <h2 className="text-2xl sm:text-4xl font-bold text-[#0f3830] tracking-tight">
+          <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
             Fair & transparent plans
           </h2>
-          <p className="mt-3 text-base text-gray-600 font-medium max-w-xl mx-auto">
+          <p className="mt-3 text-base text-slate-400 font-medium max-w-xl mx-auto">
             Start tracking for free today. Upgrade anytime as your financial goals grow.
           </p>
 
-          <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto text-left">
+          <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 max-w-5xl mx-auto text-left">
             {/* Free Plan */}
-            <div className="bg-white/90 backdrop-blur-md p-8 rounded-3xl border border-[#d2e9e2] shadow-[0_12px_36px_-8px_rgba(10,74,53,0.07)] hover:shadow-[0_24px_48px_-10px_rgba(10,74,53,0.14)] hover:border-[#0a4a35]/30 hover:-translate-y-1 transition-all duration-300 space-y-6 flex flex-col justify-between">
+            <div className="creato-glass rounded-3xl p-8 creato-glass-hover space-y-6 flex flex-col justify-between">
               <div>
-                <span className="text-xs font-extrabold text-[#0a4a35] uppercase tracking-wider">
+                <span className="text-xs font-extrabold text-violet-400 uppercase tracking-wider">
                   Free Forever
                 </span>
-                <div className="text-4xl font-bold text-[#0f3830] mt-2">$0</div>
-                <p className="text-xs text-gray-500 font-medium mt-1">
+                <div className="text-4xl font-extrabold text-white mt-2">$0</div>
+                <p className="text-xs text-slate-500 font-medium mt-1">
                   Unlimited tracking, 100% free
                 </p>
-                <ul className="mt-6 space-y-3.5 text-sm font-semibold text-gray-700">
+                <ul className="mt-6 space-y-3.5 text-sm font-semibold text-slate-300">
                   <li className="flex items-center gap-2.5">
-                    <Check className="size-4 text-[#0a4a35]" /> Unlimited transactions
+                    <Check className="size-4 text-violet-400" /> Unlimited transactions
                   </li>
                   <li className="flex items-center gap-2.5">
-                    <Check className="size-4 text-[#0a4a35]" /> 6 Category budget caps
+                    <Check className="size-4 text-violet-400" /> 6 Category budget caps
                   </li>
                   <li className="flex items-center gap-2.5">
-                    <Check className="size-4 text-[#0a4a35]" /> Bank CSV file import
+                    <Check className="size-4 text-violet-400" /> Bank CSV file import
                   </li>
                   <li className="flex items-center gap-2.5">
-                    <Check className="size-4 text-[#0a4a35]" /> 6-Month cash flow charts
+                    <Check className="size-4 text-violet-400" /> 6-Month cash flow charts
                   </li>
                 </ul>
               </div>
               <Link
                 to="/auth"
-                className="w-full py-3.5 rounded-full bg-gradient-to-r from-[#0a4a35] to-[#0d5c42] hover:from-[#073828] hover:to-[#0a4a35] text-white text-center font-bold text-sm border-0 shadow-[0_8px_20px_rgba(10,74,53,0.25)] hover:shadow-[0_12px_28px_rgba(10,74,53,0.35)] hover:-translate-y-0.5 transition-all block"
+                className="w-full py-3.5 rounded-full bg-white/5 border border-white/10 hover:bg-white/10 hover:border-white/20 text-white text-center font-bold text-sm hover:-translate-y-0.5 transition-all block"
               >
                 Get Started Free
               </Link>
             </div>
 
             {/* Pro Plan */}
-            <div className="bg-white/95 backdrop-blur-md p-8 rounded-3xl border-2 border-[#0a4a35] shadow-[0_16px_44px_-8px_rgba(10,74,53,0.15)] hover:shadow-[0_28px_56px_-10px_rgba(10,74,53,0.22)] hover:-translate-y-1 transition-all duration-300 space-y-6 flex flex-col justify-between relative">
-              <div className="absolute -top-3.5 right-6 bg-gradient-to-r from-[#0a4a35] to-[#0d5c42] text-white text-[10px] font-extrabold uppercase px-3.5 py-1 rounded-full border-0 shadow-[0_4px_12px_rgba(10,74,53,0.25)]">
+            <div className="rounded-3xl p-8 space-y-6 flex flex-col justify-between relative creato-glass-hover" style={{
+              background: "linear-gradient(135deg, rgba(139,92,246,0.12) 0%, rgba(99,102,241,0.08) 100%)",
+              border: "1.5px solid rgba(139,92,246,0.35)",
+              boxShadow: "0 16px 50px rgba(139,92,246,0.15), inset 0 1px 0 rgba(255,255,255,0.05)",
+            }}>
+              <div className="absolute -top-3.5 right-6 bg-gradient-to-r from-violet-600 to-indigo-600 text-white text-[10px] font-extrabold uppercase px-3.5 py-1 rounded-full shadow-[0_4px_15px_rgba(139,92,246,0.3)]">
                 Most Popular
               </div>
               <div>
-                <span className="text-xs font-extrabold text-[#0a4a35] uppercase tracking-wider">
+                <span className="text-xs font-extrabold text-violet-400 uppercase tracking-wider">
                   Pro Edition
                 </span>
-                <div className="text-4xl font-bold text-[#0a4a35] mt-2">
-                  $4.99 <span className="text-xs text-gray-500 font-medium">/ mo</span>
+                <div className="text-4xl font-extrabold text-white mt-2">
+                  $4.99 <span className="text-xs text-slate-500 font-medium">/ mo</span>
                 </div>
-                <p className="text-xs text-gray-500 font-medium mt-1">
+                <p className="text-xs text-slate-500 font-medium mt-1">
                   Everything in Free + AI Review
                 </p>
-                <ul className="mt-6 space-y-3.5 text-sm font-semibold text-gray-800">
+                <ul className="mt-6 space-y-3.5 text-sm font-semibold text-slate-300">
                   <li className="flex items-center gap-2.5">
-                    <Check className="size-4 text-[#0a4a35]" /> Everything in Free
+                    <Check className="size-4 text-violet-400" /> Everything in Free
                   </li>
                   <li className="flex items-center gap-2.5">
-                    <Check className="size-4 text-[#0a4a35]" /> Gemini 3.6 AI Monthly Reviews
+                    <Check className="size-4 text-violet-400" /> Gemini 3.6 AI Monthly Reviews
                   </li>
                   <li className="flex items-center gap-2.5">
-                    <Check className="size-4 text-[#0a4a35]" /> Unlimited category budgets
+                    <Check className="size-4 text-violet-400" /> Unlimited category budgets
                   </li>
                   <li className="flex items-center gap-2.5">
-                    <Check className="size-4 text-[#0a4a35]" /> Automated bill scheduling
+                    <Check className="size-4 text-violet-400" /> Automated bill scheduling
                   </li>
                 </ul>
               </div>
               <Link
                 to="/auth"
-                className="w-full py-3.5 rounded-full bg-gradient-to-r from-[#0a4a35] to-[#0d5c42] hover:from-[#073828] hover:to-[#0a4a35] text-white text-center font-bold text-sm border-0 shadow-[0_8px_20px_rgba(10,74,53,0.25)] hover:shadow-[0_12px_28px_rgba(10,74,53,0.35)] hover:-translate-y-0.5 transition-all block"
+                className="w-full py-3.5 rounded-full bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white text-center font-bold text-sm shadow-[0_8px_25px_rgba(139,92,246,0.3)] hover:shadow-[0_12px_35px_rgba(139,92,246,0.4)] hover:-translate-y-0.5 transition-all block"
               >
                 Start 14-Day Free Trial
               </Link>
             </div>
 
             {/* Team Plan */}
-            <div className="bg-white/90 backdrop-blur-md p-8 rounded-3xl border border-[#d2e9e2] shadow-[0_12px_36px_-8px_rgba(10,74,53,0.07)] space-y-6 flex flex-col justify-between">
+            <div className="creato-glass rounded-3xl p-8 space-y-6 flex flex-col justify-between">
               <div>
-                <span className="text-xs font-extrabold text-gray-500 uppercase tracking-wider">
+                <span className="text-xs font-extrabold text-slate-500 uppercase tracking-wider">
                   Family / Team
                 </span>
-                <div className="text-4xl font-bold text-[#0f3830] mt-2">
-                  $9.99 <span className="text-xs text-gray-500 font-medium">/ mo</span>
+                <div className="text-4xl font-extrabold text-white mt-2">
+                  $9.99 <span className="text-xs text-slate-500 font-medium">/ mo</span>
                 </div>
-                <p className="text-xs text-gray-500 font-medium mt-1">
+                <p className="text-xs text-slate-500 font-medium mt-1">
                   Shared budgets for households
                 </p>
-                <ul className="mt-6 space-y-3.5 text-sm font-semibold text-gray-700">
+                <ul className="mt-6 space-y-3.5 text-sm font-semibold text-slate-300">
                   <li className="flex items-center gap-2.5">
-                    <Check className="size-4 text-[#0a4a35]" /> Everything in Pro
+                    <Check className="size-4 text-violet-400" /> Everything in Pro
                   </li>
                   <li className="flex items-center gap-2.5">
-                    <Check className="size-4 text-[#0a4a35]" /> Up to 5 family seats
+                    <Check className="size-4 text-violet-400" /> Up to 5 family seats
                   </li>
                   <li className="flex items-center gap-2.5">
-                    <Check className="size-4 text-[#0a4a35]" /> Shared household ledgers
+                    <Check className="size-4 text-violet-400" /> Shared household ledgers
                   </li>
                 </ul>
               </div>
               <Button
                 disabled
                 variant="secondary"
-                className="w-full py-3.5 rounded-full font-bold opacity-50 cursor-not-allowed border border-gray-200 bg-gray-100/80"
+                className="w-full py-3.5 rounded-full font-bold opacity-40 cursor-not-allowed border border-white/10 bg-white/5 text-white"
               >
                 Coming Soon
               </Button>
@@ -752,20 +898,20 @@ function Landing() {
         </div>
       </section>
 
-      {/* ─── SECTION: ABOUT ────────────────────────────────────────────────── */}
+      {/* ─── SECTION: ABOUT ────────────────────────────────────────── */}
       <section
         id="about"
-        className="py-16 sm:py-20 px-4 sm:px-8 bg-white border-b border-[#e2f2ed]"
+        className="py-16 sm:py-24 px-4 sm:px-8 relative"
       >
-        <div className="mx-auto max-w-5xl grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div className="mx-auto max-w-5xl grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative z-10">
           <div className="space-y-6">
-            <div className="w-fit inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-[#0a4a35] to-[#0d5c42] text-white text-xs font-bold uppercase tracking-wider shadow-[0_4px_12px_rgba(10,74,53,0.2)]">
+            <div className="w-fit inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-violet-600/20 to-indigo-600/20 border border-violet-500/20 text-violet-300 text-xs font-bold uppercase tracking-wider">
               <Users className="size-3.5" /> About Ledgerly
             </div>
-            <h2 className="text-2xl sm:text-4xl font-bold text-[#0f3830] tracking-tight leading-tight">
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
               Built for people who want to understand money, not fight it.
             </h2>
-            <p className="text-gray-600 leading-relaxed font-medium">
+            <p className="text-slate-400 leading-relaxed font-medium">
               Ledgerly started as a side project by a small team of engineers tired of spreadsheet
               juggling and opaque banking apps. We believed personal finance should give you a
               clear, honest picture — not anxiety.
@@ -775,7 +921,7 @@ function Landing() {
                 href="https://github.com/RasikaPrabath/fullcycle-engineer"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl border border-[#d2e9e2] bg-white/80 backdrop-blur-md text-xs font-bold text-gray-700 hover:text-[#0a4a35] hover:border-[#0a4a35]/40 shadow-[0_6px_20px_rgba(10,74,53,0.06)] transition-all"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md text-xs font-bold text-slate-300 hover:text-white hover:border-violet-500/30 hover:bg-white/10 transition-all"
               >
                 <Github className="size-4" /> View on GitHub
               </a>
@@ -783,7 +929,7 @@ function Landing() {
                 href="https://twitter.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl border border-[#d2e9e2] bg-white/80 backdrop-blur-md text-xs font-bold text-gray-700 hover:text-[#0a4a35] hover:border-[#0a4a35]/40 shadow-[0_6px_20px_rgba(10,74,53,0.06)] transition-all"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md text-xs font-bold text-slate-300 hover:text-white hover:border-violet-500/30 hover:bg-white/10 transition-all"
               >
                 <Twitter className="size-4" /> Follow updates
               </a>
@@ -799,10 +945,10 @@ function Landing() {
             ].map((s) => (
               <div
                 key={s.label}
-                className="bg-white/80 backdrop-blur-md rounded-2xl border border-[#d2e9e2] shadow-[0_8px_24px_-4px_rgba(10,74,53,0.06)] hover:shadow-[0_16px_36px_-6px_rgba(10,74,53,0.12)] hover:border-[#0a4a35]/30 transition-all p-6 text-center"
+                className="creato-glass rounded-2xl creato-glass-hover p-6 text-center"
               >
-                <span className="text-3xl font-extrabold text-[#0a4a35]">{s.value}</span>
-                <span className="block mt-2 text-xs font-bold uppercase tracking-wider text-gray-500">
+                <span className="text-3xl font-extrabold creato-gradient-text">{s.value}</span>
+                <span className="block mt-2 text-xs font-bold uppercase tracking-wider text-slate-500">
                   {s.label}
                 </span>
               </div>
@@ -811,14 +957,21 @@ function Landing() {
         </div>
       </section>
 
-      {/* ─── SECTION: FAQ ──────────────────────────────────────────────────── */}
+      {/* ─── SECTION: FAQ ──────────────────────────────────────────── */}
       <FaqSection />
 
-      {/* ─── CTA BANNER SECTION ───────────────────────────────────────────── */}
-      <section className="py-16 sm:py-20 px-4 sm:px-8 bg-gradient-to-br from-[#0a4a35] via-[#0d5c42] to-[#073828] text-white text-center relative overflow-hidden my-12 mx-4 sm:mx-8 max-w-6xl lg:mx-auto rounded-3xl border-0 shadow-[0_20px_50px_-10px_rgba(10,74,53,0.4)]">
+      {/* ─── CTA BANNER SECTION ────────────────────────────────────── */}
+      <section className="py-16 sm:py-20 px-4 sm:px-8 text-center relative overflow-hidden my-12 mx-4 sm:mx-8 max-w-6xl lg:mx-auto rounded-3xl" style={{
+        background: "linear-gradient(135deg, rgba(139,92,246,0.15) 0%, rgba(99,102,241,0.1) 50%, rgba(59,130,246,0.08) 100%)",
+        border: "1px solid rgba(139,92,246,0.2)",
+        boxShadow: "0 20px 60px rgba(139,92,246,0.1)",
+      }}>
+        {/* Glow effects */}
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[400px] h-[200px] bg-violet-600/10 rounded-full blur-[80px] pointer-events-none" />
+
         <div className="mx-auto max-w-4xl space-y-5 relative z-10">
-          <div className="w-fit mx-auto inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-emerald-400/30 bg-white/10 backdrop-blur-md text-white text-xs font-extrabold uppercase">
-            <Sparkles className="size-3.5 text-emerald-200" />
+          <div className="w-fit mx-auto inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-violet-500/20 bg-violet-600/10 text-violet-300 text-xs font-extrabold uppercase">
+            <Sparkles className="size-3.5" />
             <span>FINANCIAL FREEDOM STARTS HERE</span>
           </div>
 
@@ -826,19 +979,22 @@ function Landing() {
             Ready to take control?
           </h2>
 
-          <p className="text-emerald-100 text-base sm:text-lg max-w-xl mx-auto leading-relaxed font-medium">
+          <p className="text-slate-400 text-base sm:text-lg max-w-xl mx-auto leading-relaxed font-medium">
             Join thousands who have already stopped wondering where their money went.
           </p>
 
-          <div className="pt-2">
-            <p className="text-base sm:text-lg font-bold text-emerald-200">
-              Start tracking for free
-            </p>
+          <div className="pt-4">
+            <Link
+              to="/auth"
+              className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white rounded-full font-bold text-base shadow-[0_8px_30px_rgba(139,92,246,0.3)] hover:shadow-[0_12px_40px_rgba(139,92,246,0.4)] hover:-translate-y-0.5 transition-all creato-gradient-shift"
+            >
+              Start tracking for free <ArrowRight className="size-5" />
+            </Link>
           </div>
         </div>
       </section>
 
-      <Footer />
+      <Footer isLanding />
     </div>
   );
 }

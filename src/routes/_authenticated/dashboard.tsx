@@ -15,7 +15,6 @@ import {
   Sun,
   Moon,
 } from "lucide-react";
-import { useTheme } from "@/hooks/use-theme";
 import {
   Area,
   AreaChart,
@@ -78,15 +77,15 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
 });
 
 const IOS_PIE_COLORS = [
-  "#FF5B4a", // iOS Coral
-  "#00E5FF", // Electric Cyan
-  "#9D4EDD", // iOS Purple
-  "#FFB703", // Golden Amber
-  "#00D09C", // Emerald Mint
-  "#FF7A00", // Sunset Orange
-  "#FF4081", // Neon Pink
-  "#38BDF8", // Sky Blue
-  "#7000FF", // Deep Violet
+  "#8b5cf6", // Violet
+  "#60a5fa", // Blue
+  "#c084fc", // Purple
+  "#fbbf24", // Golden Amber
+  "#34d399", // Emerald
+  "#f97316", // Orange
+  "#ec4899", // Pink
+  "#818cf8", // Indigo
+  "#a78bfa", // Light Violet
 ];
 
 const ChartTooltip = ({ active, payload, label, currency }: any) => {
@@ -129,7 +128,6 @@ function DashboardPage() {
   const { data: profile } = useQuery(profileQuery());
   const { data, isPending, isError, refetch } = useQuery(dashboardQuery(month));
   const currency = profile?.currency ?? "LKR";
-  const { theme, toggleTheme } = useTheme(profile?.id);
 
   useEffect(() => {
     materialize({})
@@ -231,34 +229,16 @@ function DashboardPage() {
           >
             <Plus className="size-4" /> Add
           </Button>
-          <Button
-            variant="outline"
-            onClick={toggleTheme}
-            title={theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
-            className="relative overflow-hidden hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-card border border-border text-foreground hover:bg-secondary hover:border-primary/50 shadow-sm rounded-full cursor-pointer"
-          >
-            {theme === "dark" ? (
-              <>
-                <Moon className="size-4 text-slate-300" />
-                <span className="hidden sm:inline">Dark Mode</span>
-              </>
-            ) : (
-              <>
-                <Sun className="size-4 text-yellow-500" />
-                <span className="hidden sm:inline">Light Mode</span>
-              </>
-            )}
-          </Button>
         </>
       }
     >
       {/* Welcome Banner */}
-      <div className="glass-card p-3.5 sm:p-6 rounded-2xl relative overflow-hidden mb-4 sm:mb-6 bg-gradient-to-r from-primary/10 via-transparent to-chart-2/10 border border-primary/30 shadow-md">
+      <div className="glass-card p-3.5 sm:p-6 rounded-2xl relative overflow-hidden mb-4 sm:mb-6 bg-gradient-to-r from-violet-600/10 via-transparent to-indigo-600/10 border border-violet-500/20 shadow-md">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,oklch(0.78_0.15_162_/_0.04),transparent_40%)]" />
         <div className="relative z-10 flex items-center justify-between gap-3">
           <div className="min-w-0 flex-1">
             <h2 className="text-sm sm:text-lg font-extrabold tracking-tight flex items-center gap-2 text-foreground">
-              <Sparkles className="size-4 sm:size-5 text-primary animate-pulse shrink-0" />
+              <Sparkles className="size-4 sm:size-5 text-violet-400 animate-pulse shrink-0" />
               <span className="truncate">Hi, {profile?.display_name ?? "User"}! 👋</span>
             </h2>
             <p className="text-[11px] sm:text-sm text-muted-foreground mt-1 leading-relaxed font-medium hidden sm:block">
@@ -269,8 +249,8 @@ function DashboardPage() {
               Your financial dashboard is ready.
             </p>
           </div>
-          <span className="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-primary/20 text-primary border border-primary/30 shrink-0">
-            <span className="size-1.5 rounded-full bg-primary animate-ping" /> Live
+          <span className="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-violet-600/20 text-violet-400 border border-violet-500/25 shrink-0">
+            <span className="size-1.5 rounded-full bg-violet-500 animate-ping" /> Live
           </span>
         </div>
       </div>
@@ -383,7 +363,7 @@ function DashboardPage() {
               />
               <Tooltip
                 content={<ChartTooltip currency={currency} />}
-                cursor={{ fill: "rgba(0, 208, 156, 0.08)", radius: 8 }}
+                cursor={{ fill: "rgba(139, 92, 246, 0.08)", radius: 8 }}
               />
               <Legend
                 iconType="circle"
@@ -431,8 +411,8 @@ function DashboardPage() {
                     <stop offset="95%" stopColor="#FF5B4A" stopOpacity={0} />
                   </linearGradient>
                   <linearGradient id="colorNet" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#9D4EDD" stopOpacity={0.3} />
-                    <stop offset="95%" stopColor="#9D4EDD" stopOpacity={0} />
+                    <stop offset="5%" stopColor="#8b5cf6" stopOpacity={0.3} />
+                    <stop offset="95%" stopColor="#8b5cf6" stopOpacity={0} />
                   </linearGradient>
                 </defs>
                 <CartesianGrid
@@ -457,7 +437,7 @@ function DashboardPage() {
                 <Tooltip
                   content={<ChartTooltip currency={currency} />}
                   cursor={{
-                    stroke: "rgba(0, 208, 156, 0.35)",
+                    stroke: "rgba(139, 92, 246, 0.35)",
                     strokeWidth: 1.5,
                     strokeDasharray: "4 4",
                   }}
@@ -488,7 +468,7 @@ function DashboardPage() {
                 <Area
                   type="monotone"
                   dataKey="net"
-                  stroke="#9D4EDD"
+                  stroke="#8b5cf6"
                   strokeWidth={3}
                   fillOpacity={1}
                   fill="url(#colorNet)"
@@ -580,7 +560,7 @@ function DashboardPage() {
                 <defs>
                   <linearGradient id="barIncome" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0%" stopColor="#00D09C" stopOpacity={1} />
-                    <stop offset="100%" stopColor="#0a4a35" stopOpacity={0.8} />
+                    <stop offset="100%" stopColor="#059669" stopOpacity={0.8} />
                   </linearGradient>
                   <linearGradient id="barExpense" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0%" stopColor="#FF5B4A" stopOpacity={1} />

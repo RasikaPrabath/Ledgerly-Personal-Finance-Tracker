@@ -92,6 +92,7 @@ export function AppShell({
   const { data: profile } = useQuery(profileQuery());
   const stored = getStoredUser();
   const [avatarUrl, setAvatarUrl] = useState<string | null>(stored.avatarUrl);
+  const [showScrollTop, setShowScrollTop] = useState(false);
 
   useEffect(() => {
     const updateAvatar = (userVal: any) => {
@@ -125,6 +126,19 @@ export function AppShell({
     };
   }, []);
 
+  // Scroll-to-top visibility
+  useEffect(() => {
+    const handleScroll = () => {
+      setShowScrollTop(window.scrollY > 400);
+    };
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   async function signOut() {
     await supabase.auth.signOut();
     router.navigate({ to: "/auth" });
@@ -135,10 +149,11 @@ export function AppShell({
       <Navbar isApp />
 
       <div className="flex-1 flex relative">
-        {/* Desktop Sidebar */}
+        {/* Desktop Sidebar — uses CSS variables for light/dark */}
         <aside
           className={cn(
-            "hidden lg:flex fixed top-[88px] bottom-4 left-4 z-40 w-64 flex-col rounded-3xl border border-border/40 dark:border-white/10 bg-card/80 dark:bg-card/75 backdrop-blur-xl p-4 shadow-xl transition-all",
+            "hidden lg:flex fixed top-[88px] bottom-4 left-4 z-40 w-64 flex-col rounded-3xl p-4 shadow-xl transition-all",
+            "bg-card/80 dark:bg-card/75 backdrop-blur-xl border border-border/40 dark:border-primary/15",
           )}
           style={{ height: "calc(100vh - 110px)" }}
         >
@@ -147,7 +162,7 @@ export function AppShell({
               <span className="grid size-9 place-items-center rounded-xl bg-primary/15 text-primary">
                 <Wallet className="size-5" />
               </span>
-              <span className="text-sm font-semibold tracking-tight">Ledgerly</span>
+              <span className="text-sm font-semibold tracking-tight text-foreground">Ledgerly</span>
             </Link>
           </div>
 
@@ -156,10 +171,10 @@ export function AppShell({
               <Link
                 key={item.to}
                 to={item.to}
-                className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-muted-foreground transition-all duration-200 hover:bg-sidebar-accent/50 hover:text-foreground"
+                className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-muted-foreground transition-all duration-200 hover:bg-primary/10 hover:text-foreground"
                 activeProps={{
                   className:
-                    "bg-sidebar-accent/70 border-l-2 border-primary text-foreground font-medium",
+                    "bg-primary/15 border-l-2 border-primary text-foreground font-medium",
                 }}
               >
                 <item.icon className="size-4" />
@@ -168,7 +183,7 @@ export function AppShell({
             ))}
           </nav>
 
-          <div className="mt-4 rounded-2xl border border-border/50 dark:border-white/10 bg-card/60 backdrop-blur-md p-3.5 shadow-md">
+          <div className="mt-4 rounded-2xl border border-border/50 dark:border-primary/15 bg-card/60 backdrop-blur-md p-3.5 shadow-md">
             <div className="flex items-center gap-3">
               <div className="relative">
                 <Avatar className="size-10 ring-2 ring-primary/40 border border-background">
@@ -183,7 +198,7 @@ export function AppShell({
                     {(profile?.display_name ?? "U").substring(0, 2).toUpperCase()}
                   </AvatarFallback>
                 </Avatar>
-                <span className="absolute bottom-0 right-0 size-2.5 rounded-full bg-emerald-500 ring-2 ring-background animate-pulse" />
+                <span className="absolute bottom-0 right-0 size-2.5 rounded-full bg-primary ring-2 ring-background animate-pulse" />
               </div>
               <div className="min-w-0 flex-1">
                 <p className="truncate text-xs font-extrabold text-foreground">
@@ -233,8 +248,8 @@ export function AppShell({
         </div>
       </div>
 
-      {/* Mobile Bottom Tab Bar - Responsive Glassmorphism */}
-      <nav className="fixed bottom-0 left-0 right-0 z-50 h-16 border-t border-border/60 dark:border-white/15 flex items-center justify-around px-2 lg:hidden shadow-2xl glass-nav backdrop-blur-2xl bg-white/85 dark:bg-black/40">
+      {/* Mobile Bottom Tab Bar — uses CSS variables */}
+      <nav className="fixed bottom-0 left-0 right-0 z-50 h-16 border-t border-border/60 dark:border-primary/15 flex items-center justify-around px-2 lg:hidden shadow-2xl glass-nav backdrop-blur-2xl bg-white/85 dark:bg-[#060918]/85">
         {MOBILE_NAV.map((item) => (
           <Link
             key={item.to}
@@ -266,6 +281,25 @@ export function AppShell({
           </Link>
         ))}
       </nav>
+
+      {/* ─── Scroll-to-Top Button ──────────────────────────────────── */}
+      <button
+        onClick={scrollToTop}
+        className={cn(
+          "fixed z-50 right-5 bottom-20 lg:bottom-8 size-11 rounded-full flex items-center justify-center shadow-lg transition-all duration-300 cursor-pointer",
+          "bg-primary text-primary-foreground hover:bg-primary-hover hover:scale-110 active:scale-95",
+          "shadow-[0_4px_20px_rgba(124,58,237,0.25)] hover:shadow-[0_8px_30px_rgba(124,58,237,0.35)]",
+          showScrollTop
+            ? "opacity-100 translate-y-0"
+            : "opacity-0 translate-y-4 pointer-events-none",
+        )}
+        title="Scroll to top"
+        aria-label="Scroll to top"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="size-5">
+          <path d="M18 15l-6-6-6 6" />
+        </svg>
+      </button>
     </div>
   );
 }
