@@ -402,7 +402,7 @@ function Landing() {
   const activeTab = (ATTRIBUTES_TABS.find((t) => t.id === activeTabId) || ATTRIBUTES_TABS[0])!;
 
   return (
-    <div className="min-h-screen creato-bg text-white font-sans antialiased overflow-x-clip">
+    <div className="dark min-h-screen creato-bg text-white font-sans antialiased overflow-x-clip">
       <Navbar isLanding />
 
       {/* ─── FLOATING SPARKLE DECORATIONS ───────────────────────────── */}
@@ -683,8 +683,8 @@ function Landing() {
           </div>
 
           {/* ATTRIBUTE TABS BAR */}
-          <div className="flex items-center justify-center gap-2 overflow-x-auto pb-4 no-scrollbar">
-            <div className="flex items-center gap-2 p-2 creato-glass rounded-2xl">
+          <div className="flex items-center justify-start md:justify-center gap-2 overflow-x-auto pb-4 no-scrollbar">
+            <div className="flex items-center gap-2 p-2 creato-glass rounded-2xl min-w-max">
               {ATTRIBUTES_TABS.map((tab) => {
                 const isActive = tab.id === activeTabId;
                 const IconComponent = tab.icon;

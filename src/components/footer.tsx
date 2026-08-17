@@ -88,7 +88,7 @@ export function Footer({ isLanding = false }: { isLanding?: boolean }) {
           </div>
 
           {/* Nav columns container - grouped to be horizontal on mobile */}
-          <div className="col-span-2 lg:col-span-3 grid grid-cols-3 gap-4 sm:gap-6">
+          <div className="col-span-2 lg:col-span-3 grid grid-cols-2 sm:grid-cols-3 gap-6">
             {/* Product Column */}
             <div>
               <h3
@@ -198,7 +198,7 @@ export function Footer({ isLanding = false }: { isLanding?: boolean }) {
         {/* Bottom copyright */}
         <div
           className={cn(
-            "mt-10 pt-6 border-t flex flex-row items-center justify-between gap-4 text-xs font-normal w-full",
+            "mt-10 pt-6 border-t flex flex-col sm:flex-row items-center sm:justify-between gap-4 text-xs font-normal w-full text-center sm:text-left",
             isLanding
               ? "border-white/8 text-slate-500"
               : "border-border text-muted-foreground",

@@ -188,7 +188,7 @@ function AuthPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-background text-foreground">
+    <div className="dark min-h-screen flex flex-col bg-background text-foreground">
       <Navbar hideThemeToggle />
 
       <main className="flex-1 flex items-center justify-center pt-12 pb-56 sm:pt-16 sm:pb-24 lg:py-12 px-4 sm:px-6 relative overflow-hidden bg-slate-950 lg:bg-background">

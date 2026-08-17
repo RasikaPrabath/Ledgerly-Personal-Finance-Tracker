@@ -146,7 +146,7 @@ function RootShell({ children }: { children: ReactNode }) {
         />
         <HeadContent />
       </head>
-      <body>
+      <body className="overflow-x-hidden text-foreground bg-background">
         {children}
         <Scripts />
       </body>

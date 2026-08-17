@@ -293,7 +293,7 @@ function ImportPage() {
               </Button>
             </div>
 
-            <div className="overflow-hidden rounded-2xl border border-border bg-card">
+            <div className="overflow-x-auto rounded-2xl border border-border bg-card">
               <Table>
                 <TableHeader>
                   <TableRow>
