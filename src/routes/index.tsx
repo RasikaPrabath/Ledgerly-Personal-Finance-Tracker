@@ -41,6 +41,10 @@ export const Route = createFileRoute("/")(
         },
       ],
     }),
+    loader: async () => {
+      const { data } = await supabase.auth.getSession();
+      return { user: data.session?.user ?? null };
+    },
     component: Landing,
   },
 );
@@ -380,7 +384,8 @@ function FaqSection() {
 
 function Landing() {
   const router = useRouter();
-  const [user, setUser] = useState<User | null>(null);
+  const { user: initialUser } = Route.useLoaderData();
+  const [user, setUser] = useState<User | null>(initialUser);
   const [activeTabId, setActiveTabId] = useState("net-worth");
 
   useEffect(() => {
@@ -426,7 +431,7 @@ function Landing() {
         <div className="mx-auto max-w-7xl px-5 lg:px-8 w-full relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
             {/* Left: Text content */}
-            <div className="space-y-6 sm:space-y-8 creato-slide-up">
+            <div className="space-y-6 sm:space-y-8">
               {/* Badge */}
               <div className="w-fit inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-violet-600/15 to-indigo-600/15 border border-violet-500/25 backdrop-blur-md">
                 <span className="size-2 rounded-full bg-violet-400 animate-pulse" />
@@ -450,18 +455,18 @@ function Landing() {
               </p>
 
               {/* CTA Buttons */}
-              <div className="flex flex-wrap items-center gap-4 pt-2">
+              <div className="flex flex-row items-center justify-start gap-3 sm:gap-4 pt-2 flex-nowrap w-full overflow-x-auto no-scrollbar">
                 {user ? (
                   <>
                     <Link
                       to="/dashboard"
-                      className="inline-flex items-center gap-2 px-7 py-3.5 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white rounded-full font-bold text-sm shadow-[0_8px_30px_rgba(139,92,246,0.3)] hover:shadow-[0_12px_40px_rgba(139,92,246,0.4)] hover:-translate-y-0.5 transition-all creato-gradient-shift"
+                      className="inline-flex shrink-0 w-auto justify-center items-center gap-2 px-5 py-3 sm:px-7 sm:py-3.5 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white rounded-full font-bold text-xs sm:text-sm shadow-[0_8px_30px_rgba(139,92,246,0.3)] hover:shadow-[0_12px_40px_rgba(139,92,246,0.4)] hover:-translate-y-0.5 transition-all"
                     >
-                      Go to Dashboard <ArrowRight className="size-4" />
+                      Go to Dashboard <ArrowRight className="size-3.5 sm:size-4" />
                     </Link>
                     <a
                       href="#features"
-                      className="inline-flex items-center gap-2 px-6 py-3.5 bg-white/5 backdrop-blur-md border border-white/10 text-white rounded-full font-bold text-sm hover:bg-white/10 hover:border-white/20 hover:-translate-y-0.5 transition-all"
+                      className="inline-flex shrink-0 w-auto justify-center items-center gap-2 px-5 py-3 sm:px-6 sm:py-3.5 bg-white/5 backdrop-blur-md border border-white/10 text-white rounded-full font-bold text-xs sm:text-sm hover:bg-white/10 hover:border-white/20 hover:-translate-y-0.5 transition-all"
                     >
                       Explore Features
                     </a>
@@ -470,13 +475,13 @@ function Landing() {
                   <>
                     <Link
                       to="/auth"
-                      className="inline-flex items-center gap-2 px-7 py-3.5 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white rounded-full font-bold text-sm shadow-[0_8px_30px_rgba(139,92,246,0.3)] hover:shadow-[0_12px_40px_rgba(139,92,246,0.4)] hover:-translate-y-0.5 transition-all creato-gradient-shift"
+                      className="inline-flex shrink-0 w-auto justify-center items-center gap-2 px-5 py-3 sm:px-7 sm:py-3.5 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white rounded-full font-bold text-xs sm:text-sm shadow-[0_8px_30px_rgba(139,92,246,0.3)] hover:shadow-[0_12px_40px_rgba(139,92,246,0.4)] hover:-translate-y-0.5 transition-all"
                     >
-                      Get Started <ArrowRight className="size-4" />
+                      Get Started <ArrowRight className="size-3.5 sm:size-4" />
                     </Link>
                     <Link
                       to="/auth"
-                      className="inline-flex items-center gap-2 px-6 py-3.5 bg-white/5 backdrop-blur-md border border-white/10 text-white rounded-full font-bold text-sm hover:bg-white/10 hover:border-white/20 hover:-translate-y-0.5 transition-all"
+                      className="inline-flex shrink-0 w-auto justify-center items-center gap-2 px-5 py-3 sm:px-6 sm:py-3.5 bg-white/5 backdrop-blur-md border border-white/10 text-white rounded-full font-bold text-xs sm:text-sm hover:bg-white/10 hover:border-white/20 hover:-translate-y-0.5 transition-all"
                     >
                       I have an account
                     </Link>
@@ -506,7 +511,7 @@ function Landing() {
             </div>
 
             {/* Right: Hero Person & Finance Dashboard Image */}
-            <div className="relative lg:pl-8 creato-slide-up" style={{ animationDelay: "0.3s" }}>
+            <div className="relative lg:pl-8">
               {/* Glow behind image */}
               <div className="absolute inset-0 bg-gradient-to-r from-violet-600/20 to-indigo-600/20 rounded-3xl blur-[60px] scale-105 pointer-events-none" />
 
