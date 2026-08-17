@@ -169,6 +169,7 @@ export function Navbar({
   const handleCurrencyChange = (c: string) => {
     setCurrency(c);
     localStorage.setItem("preferred_currency", c);
+    window.location.reload();
   };
 
   useEffect(() => {
