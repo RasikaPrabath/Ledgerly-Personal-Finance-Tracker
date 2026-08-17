@@ -233,12 +233,12 @@ function DashboardPage() {
       }
     >
       {/* Welcome Banner */}
-      <div className="glass-card p-3.5 sm:p-6 rounded-2xl relative overflow-hidden mb-4 sm:mb-6 bg-gradient-to-r from-violet-600/10 via-transparent to-indigo-600/10 border border-violet-500/20 shadow-md">
+      <div className="glass-card p-3.5 sm:p-6 rounded-2xl relative overflow-hidden mb-4 sm:mb-6 bg-gradient-to-r from-blue-600/10 via-transparent to-blue-600/10 border border-blue-500/20 shadow-md">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,oklch(0.78_0.15_162_/_0.04),transparent_40%)]" />
         <div className="relative z-10 flex items-center justify-between gap-3">
           <div className="min-w-0 flex-1">
             <h2 className="text-sm sm:text-lg font-extrabold tracking-tight flex items-center gap-2 text-foreground">
-              <Sparkles className="size-4 sm:size-5 text-violet-400 animate-pulse shrink-0" />
+              <Sparkles className="size-4 sm:size-5 text-blue-400 animate-pulse shrink-0" />
               <span className="truncate">Hi, {profile?.display_name ?? "User"}! 👋</span>
             </h2>
             <p className="text-[11px] sm:text-sm text-muted-foreground mt-1 leading-relaxed font-medium hidden sm:block">
@@ -249,8 +249,8 @@ function DashboardPage() {
               Your financial dashboard is ready.
             </p>
           </div>
-          <span className="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-violet-600/20 text-violet-400 border border-violet-500/25 shrink-0">
-            <span className="size-1.5 rounded-full bg-violet-500 animate-ping" /> Live
+          <span className="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-blue-600/20 text-blue-400 border border-blue-500/25 shrink-0">
+            <span className="size-1.5 rounded-full bg-blue-500 animate-ping" /> Live
           </span>
         </div>
       </div>

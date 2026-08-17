@@ -268,11 +268,11 @@ export function Navbar({
     <header className="relative z-50 w-full transition-all duration-300">
       {/* ─── Top Announcement Banner (Landing Page) ─── */}
       {isLanding && (
-        <div className="relative bg-gradient-to-r from-violet-950 via-indigo-900 to-purple-950 text-white border-b border-violet-500/20 px-4 py-1.5 text-xs">
+        <div className="relative bg-gradient-to-r from-blue-950 via-blue-900 to-blue-950 text-white border-b border-blue-500/20 px-4 py-1.5 text-xs">
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-3">
             <div className="flex items-center gap-2 overflow-hidden text-ellipsis whitespace-nowrap">
-              <span className="inline-flex items-center gap-1 rounded-full bg-violet-500/20 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-violet-300 border border-violet-400/30 shrink-0">
-                <Sparkles className="size-3 text-violet-300 animate-pulse" />
+              <span className="inline-flex items-center gap-1 rounded-full bg-blue-500/20 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-blue-300 border border-blue-400/30 shrink-0">
+                <Sparkles className="size-3 text-blue-300 animate-pulse" />
                 v2.5 Release
               </span>
               <span className="text-slate-200 text-[11px] sm:text-xs font-medium">
@@ -282,7 +282,7 @@ export function Navbar({
             <div className="flex items-center gap-3 shrink-0">
               <a
                 href="#features"
-                className="hidden sm:inline-flex items-center gap-1 text-[11px] font-bold text-violet-300 hover:text-white transition-colors"
+                className="hidden sm:inline-flex items-center gap-1 text-[11px] font-bold text-blue-300 hover:text-white transition-colors"
               >
                 Explore Features <ChevronRight className="size-3" />
               </a>
@@ -296,7 +296,7 @@ export function Navbar({
         className={cn(
           "relative transition-all duration-300 px-4 py-3 sm:px-8",
           isLanding
-            ? "bg-[#060918]/85 backdrop-blur-xl border-b border-violet-500/15 shadow-[0_4px_30px_rgba(0,0,0,0.5)]"
+            ? "bg-[#060918]/85 backdrop-blur-xl border-b border-blue-500/15 shadow-[0_4px_30px_rgba(0,0,0,0.5)]"
             : isApp
               ? "bg-[#060918]/90 backdrop-blur-md border-b border-slate-800/60 shadow-lg text-white"
               : "bg-white/95 dark:bg-[#060918]/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-xs text-slate-900 dark:text-white",
@@ -311,22 +311,21 @@ export function Navbar({
                 style={
                   isLanding || isApp
                     ? {
-                        background:
-                          "linear-gradient(135deg, rgba(139,92,246,0.3) 0%, rgba(99,102,241,0.2) 100%)",
-                        border: "1px solid rgba(139,92,246,0.4)",
-                        boxShadow: "0 0 15px rgba(139,92,246,0.2)",
+                        background: "rgba(255,255,255,0.1)",
+                        border: "1px solid rgba(255,255,255,0.2)",
+                        boxShadow: "0 0 15px rgba(255,255,255,0.1)",
                       }
                     : {
-                        background: "linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%)",
-                        border: "1px solid #6d28d9",
-                        boxShadow: "0 4px 12px rgba(124,58,237,0.2)",
+                        background: "linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%)",
+                        border: "1px solid #1e40af",
+                        boxShadow: "0 4px 12px rgba(37,99,235,0.2)",
                       }
                 }
               >
                 <Wallet
                   className={cn(
                     "size-4 sm:size-5 transition-transform duration-300 group-hover:rotate-[-6deg]",
-                    isLanding || isApp ? "text-violet-300" : "text-white",
+                    "text-white",
                   )}
                 />
               </span>
@@ -340,7 +339,7 @@ export function Navbar({
                   >
                     Ledgerly
                   </p>
-                  <span className="hidden sm:inline-flex items-center rounded-full bg-violet-500/15 px-1.5 py-0.5 text-[9px] font-extrabold text-violet-400 border border-violet-500/30">
+                  <span className="hidden sm:inline-flex items-center rounded-full bg-blue-500/15 px-1.5 py-0.5 text-[9px] font-extrabold text-blue-400 border border-blue-500/30">
                     PRO v2.5
                   </span>
                 </div>
@@ -371,9 +370,9 @@ export function Navbar({
                 <DropdownMenuContent
                   align="start"
                   sideOffset={12}
-                  className="w-96 rounded-2xl p-3 bg-[#0a0e27]/95 backdrop-blur-2xl border border-violet-500/30 shadow-[0_25px_60px_rgba(0,0,0,0.7)] text-white grid grid-cols-1 gap-1"
+                  className="w-96 rounded-2xl p-3 bg-[#0a0e27]/95 backdrop-blur-2xl border border-blue-500/30 shadow-[0_25px_60px_rgba(0,0,0,0.7)] text-white grid grid-cols-1 gap-1"
                 >
-                  <div className="px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-widest text-violet-400 flex items-center justify-between border-b border-violet-900/40 mb-1">
+                  <div className="px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-widest text-blue-400 flex items-center justify-between border-b border-blue-900/40 mb-1">
                     <span>Platform Features</span>
                     <span className="text-slate-400 font-mono">6 Modules</span>
                   </div>
@@ -381,19 +380,19 @@ export function Navbar({
                     <DropdownMenuItem
                       key={item.title}
                       asChild
-                      className="cursor-pointer rounded-xl p-2.5 hover:bg-violet-600/15 focus:bg-violet-600/15 transition-all group"
+                      className="cursor-pointer rounded-xl p-2.5 hover:bg-blue-600/15 focus:bg-blue-600/15 transition-all group"
                     >
                       <a href={item.href} className="flex items-start gap-3">
-                        <div className="p-2 rounded-lg bg-violet-500/10 border border-violet-500/20 text-violet-300 group-hover:bg-violet-600 group-hover:text-white transition-all shrink-0">
+                        <div className="p-2 rounded-lg bg-blue-500/10 border border-blue-500/20 text-blue-300 group-hover:bg-blue-600 group-hover:text-white transition-all shrink-0">
                           <item.icon className="size-4" />
                         </div>
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center justify-between gap-1">
-                            <span className="text-xs font-bold text-white group-hover:text-violet-300 transition-colors">
+                            <span className="text-xs font-bold text-white group-hover:text-blue-300 transition-colors">
                               {item.title}
                             </span>
                             {item.badge && (
-                              <span className="text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-violet-500/20 text-violet-300 border border-violet-500/30">
+                              <span className="text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-500/30">
                                 {item.badge}
                               </span>
                             )}
@@ -419,23 +418,23 @@ export function Navbar({
                 <DropdownMenuContent
                   align="start"
                   sideOffset={12}
-                  className="w-80 rounded-2xl p-2.5 bg-[#0a0e27]/95 backdrop-blur-2xl border border-indigo-500/30 shadow-[0_25px_60px_rgba(0,0,0,0.7)] text-white"
+                  className="w-80 rounded-2xl p-2.5 bg-[#0a0e27]/95 backdrop-blur-2xl border border-blue-500/30 shadow-[0_25px_60px_rgba(0,0,0,0.7)] text-white"
                 >
-                  <div className="px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-widest text-indigo-400 border-b border-indigo-900/40 mb-1">
+                  <div className="px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-widest text-blue-400 border-b border-blue-900/40 mb-1">
                     Financial Calculators
                   </div>
                   {TOOLS_HIGHLIGHTS.map((item) => (
                     <DropdownMenuItem
                       key={item.title}
                       asChild
-                      className="cursor-pointer rounded-xl p-2.5 hover:bg-indigo-600/15 focus:bg-indigo-600/15 transition-all group"
+                      className="cursor-pointer rounded-xl p-2.5 hover:bg-blue-600/15 focus:bg-blue-600/15 transition-all group"
                     >
                       <a href={item.href} className="flex items-start gap-3">
-                        <div className="p-2 rounded-lg bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 group-hover:bg-indigo-600 group-hover:text-white transition-all shrink-0">
+                        <div className="p-2 rounded-lg bg-blue-500/10 border border-blue-500/20 text-blue-300 group-hover:bg-blue-600 group-hover:text-white transition-all shrink-0">
                           <item.icon className="size-4" />
                         </div>
                         <div>
-                          <span className="text-xs font-bold text-white group-hover:text-indigo-300 transition-colors">
+                          <span className="text-xs font-bold text-white group-hover:text-blue-300 transition-colors">
                             {item.title}
                           </span>
                           <p className="text-[11px] text-slate-400 leading-snug">{item.desc}</p>
@@ -478,12 +477,12 @@ export function Navbar({
               className={cn(
                 "hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-200 cursor-pointer border",
                 isDark
-                  ? "bg-white/5 hover:bg-white/10 text-slate-300 border-white/10 hover:border-violet-500/40"
+                  ? "bg-white/5 hover:bg-white/10 text-slate-300 border-white/10 hover:border-blue-500/40"
                   : "bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-200 dark:bg-white/5 dark:text-slate-300",
               )}
               title="Quick Search (Ctrl+K)"
             >
-              <Search className="size-3.5 text-violet-400" />
+              <Search className="size-3.5 text-blue-400" />
               <span className="text-[11px] text-slate-400">Search...</span>
               <kbd className="inline-flex items-center gap-0.5 rounded bg-slate-800/80 px-1.5 py-0.5 text-[9px] font-mono text-slate-400 border border-slate-700">
                 <Command className="size-2.5" />K
@@ -497,19 +496,19 @@ export function Navbar({
                   className={cn(
                     "hidden md:flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer border",
                     isDark
-                      ? "bg-violet-950/40 hover:bg-violet-900/50 text-violet-300 border-violet-500/30"
-                      : "bg-slate-100 hover:bg-slate-200 text-slate-800 border-slate-300 dark:bg-violet-950/40 dark:text-violet-300",
+                      ? "bg-blue-950/40 hover:bg-blue-900/50 text-blue-300 border-blue-500/30"
+                      : "bg-slate-100 hover:bg-slate-200 text-slate-800 border-slate-300 dark:bg-blue-950/40 dark:text-blue-300",
                   )}
                   title="Currency Display Format"
                 >
-                  <Globe className="size-3.5 text-violet-400" />
+                  <Globe className="size-3.5 text-blue-400" />
                   <span>{currency}</span>
                   <ChevronDown className="size-3 opacity-60" />
                 </button>
               </DropdownMenuTrigger>
               <DropdownMenuContent
                 align="end"
-                className="w-36 rounded-xl p-1.5 bg-[#0a0e27]/95 backdrop-blur-xl border border-violet-500/30 text-white"
+                className="w-36 rounded-xl p-1.5 bg-[#0a0e27]/95 backdrop-blur-xl border border-blue-500/30 text-white"
               >
                 <DropdownMenuLabel className="px-2 py-1 text-[9px] font-bold uppercase tracking-wider text-slate-400">
                   Select Currency
@@ -520,12 +519,12 @@ export function Navbar({
                     onClick={() => handleCurrencyChange(c.code)}
                     className={cn(
                       "cursor-pointer rounded-lg px-2 py-1.5 text-xs font-semibold flex items-center justify-between",
-                      currency === c.code ? "bg-violet-600/30 text-violet-300" : "hover:bg-white/5",
+                      currency === c.code ? "bg-blue-600/30 text-blue-300" : "hover:bg-white/5",
                     )}
                   >
                     <span>{c.label}</span>
                     {currency === c.code && (
-                      <span className="size-1.5 rounded-full bg-violet-400" />
+                      <span className="size-1.5 rounded-full bg-blue-400" />
                     )}
                   </DropdownMenuItem>
                 ))}
@@ -553,7 +552,7 @@ export function Navbar({
                               }
                         }
                       >
-                        <div className="relative flex size-8 items-center justify-center overflow-hidden rounded-full text-xs font-black text-white bg-gradient-to-tr from-violet-600 to-indigo-600 ring-2 ring-violet-500/50">
+                        <div className="relative flex size-8 items-center justify-center overflow-hidden rounded-full text-xs font-black text-white bg-gradient-to-tr from-blue-600 to-blue-600 ring-2 ring-blue-500/50">
                           {avatarUrl ? (
                             <img src={avatarUrl} alt="Avatar" className="size-full object-cover" />
                           ) : (
@@ -561,16 +560,16 @@ export function Navbar({
                           )}
                         </div>
                         <span className="absolute bottom-1 left-7 size-2.5 rounded-full bg-emerald-500 ring-2 ring-[#060918]" />
-                        <ChevronDown className="size-3.5 text-violet-400 ml-1" />
+                        <ChevronDown className="size-3.5 text-blue-400 ml-1" />
                       </button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent
                       align="end"
                       sideOffset={12}
-                      className="w-60 rounded-2xl p-2 bg-[#0a0e27]/95 backdrop-blur-2xl border border-violet-500/35 shadow-[0_25px_60px_rgba(0,0,0,0.7)] text-white"
+                      className="w-60 rounded-2xl p-2 bg-[#0a0e27]/95 backdrop-blur-2xl border border-blue-500/35 shadow-[0_25px_60px_rgba(0,0,0,0.7)] text-white"
                     >
-                      <DropdownMenuLabel className="px-3 py-2 border-b border-violet-900/40 mb-1">
-                        <span className="block text-[10px] uppercase font-bold text-violet-400">
+                      <DropdownMenuLabel className="px-3 py-2 border-b border-blue-900/40 mb-1">
+                        <span className="block text-[10px] uppercase font-bold text-blue-400">
                           Signed In Account
                         </span>
                         <span
@@ -583,25 +582,25 @@ export function Navbar({
 
                       <DropdownMenuItem
                         asChild
-                        className="cursor-pointer rounded-xl px-3 py-2 text-xs font-bold hover:bg-violet-500/20"
+                        className="cursor-pointer rounded-xl px-3 py-2 text-xs font-bold hover:bg-blue-500/20"
                       >
                         <Link to="/dashboard" className="flex items-center">
-                          <LayoutDashboard className="mr-2.5 size-4 text-violet-400" />
+                          <LayoutDashboard className="mr-2.5 size-4 text-blue-400" />
                           Dashboard
                         </Link>
                       </DropdownMenuItem>
                       <DropdownMenuItem
                         asChild
-                        className="cursor-pointer rounded-xl px-3 py-2 text-xs font-bold hover:bg-violet-500/20"
+                        className="cursor-pointer rounded-xl px-3 py-2 text-xs font-bold hover:bg-blue-500/20"
                       >
                         <Link to="/transactions" className="flex items-center">
-                          <ArrowLeftRight className="mr-2.5 size-4 text-indigo-400" />
+                          <ArrowLeftRight className="mr-2.5 size-4 text-blue-400" />
                           Transactions
                         </Link>
                       </DropdownMenuItem>
                       <DropdownMenuItem
                         asChild
-                        className="cursor-pointer rounded-xl px-3 py-2 text-xs font-bold hover:bg-violet-500/20"
+                        className="cursor-pointer rounded-xl px-3 py-2 text-xs font-bold hover:bg-blue-500/20"
                       >
                         <Link to="/budgets" className="flex items-center">
                           <Target className="mr-2.5 size-4 text-emerald-400" />
@@ -610,16 +609,16 @@ export function Navbar({
                       </DropdownMenuItem>
                       <DropdownMenuItem
                         asChild
-                        className="cursor-pointer rounded-xl px-3 py-2 text-xs font-bold hover:bg-violet-500/20"
+                        className="cursor-pointer rounded-xl px-3 py-2 text-xs font-bold hover:bg-blue-500/20"
                       >
                         <Link to="/insights" className="flex items-center">
-                          <Sparkles className="mr-2.5 size-4 text-purple-400" />
+                          <Sparkles className="mr-2.5 size-4 text-blue-400" />
                           AI Insights
                         </Link>
                       </DropdownMenuItem>
                       <DropdownMenuItem
                         asChild
-                        className="cursor-pointer rounded-xl px-3 py-2 text-xs font-bold hover:bg-violet-500/20"
+                        className="cursor-pointer rounded-xl px-3 py-2 text-xs font-bold hover:bg-blue-500/20"
                       >
                         <Link to="/settings" className="flex items-center">
                           <Settings className="mr-2.5 size-4 text-slate-400" />
@@ -627,7 +626,7 @@ export function Navbar({
                         </Link>
                       </DropdownMenuItem>
 
-                      <DropdownMenuSeparator className="bg-violet-900/40 my-1" />
+                      <DropdownMenuSeparator className="bg-blue-900/40 my-1" />
 
                       <DropdownMenuItem
                         onClick={() => supabase.auth.signOut()}
@@ -657,7 +656,7 @@ export function Navbar({
                   <Link
                     to="/auth"
                     search={{ mode: "signup" }}
-                    className="relative group overflow-hidden inline-flex items-center justify-center gap-1.5 px-4 sm:px-5 py-2 text-xs font-extrabold text-white rounded-full bg-gradient-to-r from-violet-600 via-indigo-600 to-purple-600 shadow-[0_0_20px_rgba(139,92,246,0.4)] hover:shadow-[0_0_30px_rgba(139,92,246,0.6)] transition-all duration-300 hover:scale-[1.03] active:scale-95 cursor-pointer border border-violet-400/30"
+                    className="relative group overflow-hidden inline-flex items-center justify-center gap-1.5 px-4 sm:px-5 py-2 text-xs font-extrabold text-white rounded-full bg-gradient-to-r from-blue-600 via-blue-600 to-blue-600 shadow-[0_0_20px_rgba(139,92,246,0.4)] hover:shadow-[0_0_30px_rgba(139,92,246,0.6)] transition-all duration-300 hover:scale-[1.03] active:scale-95 cursor-pointer border border-blue-400/30"
                   >
                     <span className="relative z-10 flex items-center gap-1.5">
                       Get Started Free
@@ -676,7 +675,7 @@ export function Navbar({
                 className={cn(
                   "flex size-9 items-center justify-center rounded-full transition-all lg:hidden cursor-pointer border shadow-xs",
                   isDark
-                    ? "border-violet-500/30 bg-violet-600/10 text-white hover:bg-violet-600/20"
+                    ? "border-blue-500/30 bg-blue-600/10 text-white hover:bg-blue-600/20"
                     : "border-slate-300 bg-slate-100 text-slate-900 hover:bg-slate-200",
                 )}
                 title="Mobile Menu Navigation"
@@ -696,11 +695,11 @@ export function Navbar({
             />
             <div
               ref={mobileMenuRef}
-              className="absolute right-3 left-3 top-[calc(100%+8px)] z-70 rounded-3xl p-4 lg:hidden bg-[#0a0e27]/95 backdrop-blur-2xl border border-violet-500/30 shadow-[0_25px_60px_rgba(0,0,0,0.8)] text-white space-y-3"
+              className="absolute right-3 left-3 top-[calc(100%+8px)] z-70 rounded-3xl p-4 lg:hidden bg-[#0a0e27]/95 backdrop-blur-2xl border border-blue-500/30 shadow-[0_25px_60px_rgba(0,0,0,0.8)] text-white space-y-3"
             >
               {/* Quick Search inside Mobile Drawer */}
               <div className="relative">
-                <Search className="absolute left-3 top-2.5 size-4 text-violet-400" />
+                <Search className="absolute left-3 top-2.5 size-4 text-blue-400" />
                 <input
                   type="text"
                   placeholder="Search features or pages..."
@@ -709,12 +708,12 @@ export function Navbar({
                     setSearchOpen(true);
                   }}
                   readOnly
-                  className="w-full pl-9 pr-4 py-2 rounded-xl bg-white/5 border border-violet-500/20 text-xs text-white placeholder-slate-400 cursor-pointer"
+                  className="w-full pl-9 pr-4 py-2 rounded-xl bg-white/5 border border-blue-500/20 text-xs text-white placeholder-slate-400 cursor-pointer"
                 />
               </div>
 
               {/* Category Nav Header */}
-              <div className="px-2 text-[10px] font-extrabold uppercase tracking-widest text-violet-400 flex items-center justify-between">
+              <div className="px-2 text-[10px] font-extrabold uppercase tracking-widest text-blue-400 flex items-center justify-between">
                 <span>Navigation & Features</span>
                 <span className="text-slate-400 font-mono">Ledgerly v2.5</span>
               </div>
@@ -725,26 +724,26 @@ export function Navbar({
                     key={item.title}
                     href={item.href}
                     onClick={() => setMobileMenuOpen(false)}
-                    className="flex flex-col p-2.5 rounded-xl bg-white/5 border border-white/5 hover:bg-violet-600/20 transition-all"
+                    className="flex flex-col p-2.5 rounded-xl bg-white/5 border border-white/5 hover:bg-blue-600/20 transition-all"
                   >
-                    <item.icon className="size-4 text-violet-400 mb-1" />
+                    <item.icon className="size-4 text-blue-400 mb-1" />
                     <span className="text-xs font-bold text-white">{item.title}</span>
                     <span className="text-[10px] text-slate-400 truncate">{item.desc}</span>
                   </a>
                 ))}
               </div>
 
-              <div className="border-t border-violet-900/40 my-2" />
+              <div className="border-t border-blue-900/40 my-2" />
 
               {/* Currency & Actions row */}
               <div className="flex items-center justify-between gap-2 px-1">
                 <div className="flex items-center gap-1.5 text-xs text-slate-300">
-                  <Globe className="size-3.5 text-violet-400" />
+                  <Globe className="size-3.5 text-blue-400" />
                   <span>Currency:</span>
                   <select
                     value={currency}
                     onChange={(e) => handleCurrencyChange(e.target.value)}
-                    className="bg-violet-950/60 border border-violet-500/30 text-violet-300 text-xs rounded-lg px-2 py-1 font-bold outline-none"
+                    className="bg-blue-950/60 border border-blue-500/30 text-blue-300 text-xs rounded-lg px-2 py-1 font-bold outline-none"
                   >
                     {CURRENCIES.map((c) => (
                       <option key={c.code} value={c.code} className="bg-[#0a0e27] text-white">
@@ -755,14 +754,14 @@ export function Navbar({
                 </div>
               </div>
 
-              <div className="border-t border-violet-900/40 my-2" />
+              <div className="border-t border-blue-900/40 my-2" />
 
               {/* Auth Action Buttons */}
               {user ? (
                 <Link
                   to="/dashboard"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl py-2.5 text-xs font-bold text-white bg-gradient-to-r from-violet-600 to-indigo-600"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl py-2.5 text-xs font-bold text-white bg-gradient-to-r from-blue-600 to-blue-600"
                 >
                   <LayoutDashboard className="size-4" />
                   Go to Dashboard
@@ -781,7 +780,7 @@ export function Navbar({
                     to="/auth"
                     search={{ mode: "signup" }}
                     onClick={() => setMobileMenuOpen(false)}
-                    className="flex items-center justify-center gap-1 py-2.5 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-violet-600 to-indigo-600"
+                    className="flex items-center justify-center gap-1 py-2.5 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-blue-600 to-blue-600"
                   >
                     Get started
                     <ArrowRight className="size-3.5" />
@@ -797,9 +796,9 @@ export function Navbar({
       {searchOpen && (
         <div className="fixed inset-0 z-100 flex items-start justify-center pt-16 sm:pt-24 px-4 bg-black/70 backdrop-blur-md animate-in fade-in duration-200">
           <div className="fixed inset-0" onClick={() => setSearchOpen(false)} />
-          <div className="relative w-full max-w-lg rounded-2xl p-4 bg-[#0a0e27] border border-violet-500/40 shadow-[0_25px_70px_rgba(0,0,0,0.9)] text-white z-110 space-y-3">
-            <div className="flex items-center gap-2 pb-2 border-b border-violet-900/40">
-              <Search className="size-4 text-violet-400 shrink-0" />
+          <div className="relative w-full max-w-lg rounded-2xl p-4 bg-[#0a0e27] border border-blue-500/40 shadow-[0_25px_70px_rgba(0,0,0,0.9)] text-white z-110 space-y-3">
+            <div className="flex items-center gap-2 pb-2 border-b border-blue-900/40">
+              <Search className="size-4 text-blue-400 shrink-0" />
               <input
                 type="text"
                 autoFocus
@@ -823,10 +822,10 @@ export function Navbar({
                     key={item.label}
                     href={item.href}
                     onClick={() => setSearchOpen(false)}
-                    className="flex items-center justify-between p-2.5 rounded-xl hover:bg-violet-600/20 focus:bg-violet-600/20 transition-all group cursor-pointer"
+                    className="flex items-center justify-between p-2.5 rounded-xl hover:bg-blue-600/20 focus:bg-blue-600/20 transition-all group cursor-pointer"
                   >
                     <div className="flex items-center gap-3">
-                      <div className="p-1.5 rounded-lg bg-violet-500/10 border border-violet-500/20 text-violet-300 group-hover:bg-violet-600 group-hover:text-white transition-colors">
+                      <div className="p-1.5 rounded-lg bg-blue-500/10 border border-blue-500/20 text-blue-300 group-hover:bg-blue-600 group-hover:text-white transition-colors">
                         <item.icon className="size-4" />
                       </div>
                       <span className="text-xs font-bold text-slate-200 group-hover:text-white">

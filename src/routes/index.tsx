@@ -374,11 +374,11 @@ function FaqSection() {
   return (
     <section id="faq" className="py-16 sm:py-24 relative overflow-hidden">
       {/* Subtle background glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-purple-600/5 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-blue-600/5 rounded-full blur-[120px] pointer-events-none" />
 
       <div className="max-w-3xl mx-auto px-4 relative z-10">
         <div className="text-center mb-12">
-          <div className="w-fit mx-auto inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-violet-600/20 to-indigo-600/20 border border-violet-500/20 text-violet-300 text-xs font-bold uppercase tracking-wider mb-4">
+          <div className="w-fit mx-auto inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-blue-600/20 to-blue-600/20 border border-blue-500/20 text-blue-300 text-xs font-bold uppercase tracking-wider mb-4">
             <ShieldCheck className="size-3.5" /> FAQ
           </div>
           <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
@@ -393,7 +393,7 @@ function FaqSection() {
           {FAQS.map((faq, i) => (
             <div
               key={i}
-              className="creato-glass rounded-2xl overflow-hidden transition-all duration-300 hover:border-violet-500/30"
+              className="creato-glass rounded-2xl overflow-hidden transition-all duration-300 hover:border-blue-500/30"
             >
               <button
                 onClick={() => setOpen(open === i ? null : i)}
@@ -401,7 +401,7 @@ function FaqSection() {
               >
                 <span className="text-sm sm:text-base leading-snug">{faq.q}</span>
                 <ChevronDown
-                  className={`size-5 shrink-0 text-violet-400 transition-transform duration-300 ${open === i ? "rotate-180" : ""}`}
+                  className={`size-5 shrink-0 text-blue-400 transition-transform duration-300 ${open === i ? "rotate-180" : ""}`}
                 />
               </button>
               {open === i && (
@@ -447,7 +447,7 @@ function Landing() {
       {/* ─── HERO SECTION ──────────────────────────────────────────── */}
       <section className="relative w-full min-h-[calc(100vh-80px)] flex items-center py-16 sm:py-20 lg:py-0 overflow-hidden">
         {/* Background radial glows */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[600px] bg-gradient-to-b from-violet-600/8 via-indigo-600/5 to-transparent rounded-full blur-[100px] pointer-events-none" />
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[600px] bg-gradient-to-b from-blue-600/8 via-blue-600/5 to-transparent rounded-full blur-[100px] pointer-events-none" />
         <div className="absolute bottom-0 right-0 w-[500px] h-[400px] bg-gradient-to-t from-blue-600/5 to-transparent rounded-full blur-[80px] pointer-events-none" />
 
         <div className="mx-auto max-w-7xl px-5 lg:px-8 w-full relative z-10">
@@ -455,25 +455,24 @@ function Landing() {
             {/* Left: Text content */}
             <div className="space-y-6 sm:space-y-8">
               {/* Badge */}
-              <div className="w-fit inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-violet-600/15 to-indigo-600/15 border border-violet-500/25 backdrop-blur-md">
-                <span className="size-2 rounded-full bg-violet-400 animate-pulse" />
-                <span className="text-xs font-bold text-violet-300 uppercase tracking-wider">
+              <div className="w-fit inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-blue-600/15 to-blue-600/15 border border-blue-500/25 backdrop-blur-md">
+                <span className="size-2 rounded-full bg-blue-400 animate-pulse" />
+                <span className="text-xs font-bold text-blue-300 uppercase tracking-wider">
                   Smart Financial Tracking
                 </span>
               </div>
 
               {/* Headline */}
               <h1 className="text-4xl sm:text-5xl lg:text-[56px] xl:text-[64px] font-extrabold leading-[1.1] tracking-tight">
-                Grow your <span className="creato-gradient-text">business</span>
+                Master your <span className="creato-gradient-text">finances</span>
                 <br />
-                to the next level
+                with AI insights
               </h1>
 
               {/* Subtitle */}
               <p className="text-base sm:text-lg text-slate-400 leading-relaxed font-medium max-w-lg">
-                Our goal is to be at the heart of creative services industry as a digital enabler.
-                Log spending in seconds, keep category budgets honest, and let AI review your
-                financial habits.
+                Take complete control of your money with Ledgerly. 
+                Log your spending in seconds, keep category budgets honest, and let AI analyze your financial habits to help you save more.
               </p>
 
               {/* CTA Buttons */}
@@ -482,7 +481,7 @@ function Landing() {
                   <>
                     <Link
                       to="/dashboard"
-                      className="inline-flex shrink-0 w-auto justify-center items-center gap-2 px-5 py-3 sm:px-7 sm:py-3.5 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white rounded-full font-bold text-xs sm:text-sm shadow-[0_8px_30px_rgba(139,92,246,0.3)] hover:shadow-[0_12px_40px_rgba(139,92,246,0.4)] hover:-translate-y-0.5 transition-all"
+                      className="inline-flex shrink-0 w-auto justify-center items-center gap-2 px-5 py-3 sm:px-7 sm:py-3.5 bg-gradient-to-r from-blue-600 to-blue-600 hover:from-blue-500 hover:to-blue-500 text-white rounded-full font-bold text-xs sm:text-sm shadow-[0_8px_30px_rgba(37,99,235,0.3)] hover:shadow-[0_12px_40px_rgba(37,99,235,0.4)] hover:-translate-y-0.5 transition-all"
                     >
                       Go to Dashboard <ArrowRight className="size-3.5 sm:size-4" />
                     </Link>
@@ -497,7 +496,7 @@ function Landing() {
                   <>
                     <Link
                       to="/auth"
-                      className="inline-flex shrink-0 w-auto justify-center items-center gap-2 px-5 py-3 sm:px-7 sm:py-3.5 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white rounded-full font-bold text-xs sm:text-sm shadow-[0_8px_30px_rgba(139,92,246,0.3)] hover:shadow-[0_12px_40px_rgba(139,92,246,0.4)] hover:-translate-y-0.5 transition-all"
+                      className="inline-flex shrink-0 w-auto justify-center items-center gap-2 px-5 py-3 sm:px-7 sm:py-3.5 bg-gradient-to-r from-blue-600 to-blue-600 hover:from-blue-500 hover:to-blue-500 text-white rounded-full font-bold text-xs sm:text-sm shadow-[0_8px_30px_rgba(37,99,235,0.3)] hover:shadow-[0_12px_40px_rgba(37,99,235,0.4)] hover:-translate-y-0.5 transition-all"
                     >
                       Get Started <ArrowRight className="size-3.5 sm:size-4" />
                     </Link>
@@ -518,7 +517,7 @@ function Landing() {
                     {[1, 2, 3, 4].map((i) => (
                       <div
                         key={i}
-                        className="size-8 rounded-full border-2 border-[#0a0e27] bg-gradient-to-br from-violet-500 to-indigo-500 flex items-center justify-center text-[10px] font-bold text-white"
+                        className="size-8 rounded-full border-2 border-[#0a0e27] bg-gradient-to-br from-blue-500 to-blue-500 flex items-center justify-center text-[10px] font-bold text-white"
                       >
                         {String.fromCharCode(64 + i)}
                       </div>
@@ -538,11 +537,11 @@ function Landing() {
             {/* Right: Hero Person & Finance Dashboard Image */}
             <div className="relative lg:pl-8">
               {/* Glow behind image */}
-              <div className="absolute inset-0 bg-gradient-to-r from-violet-600/20 to-indigo-600/20 rounded-3xl blur-[60px] scale-105 pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-r from-blue-600/20 to-blue-600/20 rounded-3xl blur-[60px] scale-105 pointer-events-none" />
 
               <div className="relative creato-float-dashboard-mobile lg:creato-float-dashboard">
                 {/* Hero Image container */}
-                <div className="rounded-3xl overflow-hidden border border-violet-500/30 shadow-[0_25px_60px_rgba(0,0,0,0.6)] box-border group">
+                <div className="rounded-3xl overflow-hidden border border-blue-500/30 shadow-[0_25px_60px_rgba(0,0,0,0.6)] box-border group">
                   <img
                     src="/images/hero_dashboard.png"
                     alt="Ledgerly Smart Personal Finance Analytics"
@@ -554,11 +553,11 @@ function Landing() {
 
                 {/* Floating stat card overlay - top right */}
                 <div
-                  className="absolute -top-4 -right-4 sm:-top-6 sm:-right-6 creato-glass rounded-xl p-3 border border-violet-500/20 shadow-[0_12px_40px_rgba(0,0,0,0.4)] creato-sparkle-float"
+                  className="absolute -top-4 -right-4 sm:-top-6 sm:-right-6 creato-glass rounded-xl p-3 border border-blue-500/20 shadow-[0_12px_40px_rgba(0,0,0,0.4)] creato-sparkle-float"
                   style={{ animationDelay: "0.5s" }}
                 >
                   <div className="flex items-center gap-2">
-                    <div className="size-8 rounded-lg bg-gradient-to-br from-violet-500 to-indigo-500 flex items-center justify-center">
+                    <div className="size-8 rounded-lg bg-gradient-to-br from-blue-500 to-blue-500 flex items-center justify-center">
                       <BarChart3 className="size-4 text-white" />
                     </div>
                     <div>
@@ -570,7 +569,7 @@ function Landing() {
 
                 {/* Floating stat card overlay - bottom left */}
                 <div
-                  className="absolute -bottom-4 -left-4 sm:-bottom-6 sm:-left-6 creato-glass rounded-xl p-3 border border-indigo-500/20 shadow-[0_12px_40px_rgba(0,0,0,0.4)] creato-sparkle-float"
+                  className="absolute -bottom-4 -left-4 sm:-bottom-6 sm:-left-6 creato-glass rounded-xl p-3 border border-blue-500/20 shadow-[0_12px_40px_rgba(0,0,0,0.4)] creato-sparkle-float"
                   style={{ animationDelay: "1s" }}
                 >
                   <div className="flex items-center gap-2">
@@ -591,7 +590,7 @@ function Landing() {
 
       {/* ─── DASHBOARD ANALYTICS CARDS SECTION ─────────────────────── */}
       <section className="py-12 sm:py-16 px-4 sm:px-8 relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-violet-600/3 to-transparent pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-blue-600/3 to-transparent pointer-events-none" />
         <div className="mx-auto max-w-7xl relative z-10">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             {/* Donut chart card */}
@@ -601,7 +600,7 @@ function Landing() {
                   <span className="text-xs text-slate-400 font-medium">December 2024</span>
                   <h3 className="text-sm font-bold text-white mt-1">Spending Distribution</h3>
                 </div>
-                <span className="text-[10px] font-bold text-violet-300 bg-violet-500/15 px-2.5 py-1 rounded-full border border-violet-500/20">
+                <span className="text-[10px] font-bold text-blue-300 bg-blue-500/15 px-2.5 py-1 rounded-full border border-blue-500/20">
                   5.89%
                 </span>
               </div>
@@ -628,11 +627,11 @@ function Landing() {
       {/* ─── SECTION: FEATURES ─────────────────────────────────────── */}
       <section id="features" className="pt-12 pb-16 sm:py-20 lg:py-24 px-4 sm:px-8 relative">
         {/* Background glow */}
-        <div className="absolute top-0 left-0 w-[400px] h-[400px] bg-indigo-600/5 rounded-full blur-[100px] pointer-events-none" />
+        <div className="absolute top-0 left-0 w-[400px] h-[400px] bg-blue-600/5 rounded-full blur-[100px] pointer-events-none" />
 
         <div className="mx-auto max-w-7xl relative z-10">
           <div className="text-center max-w-3xl mx-auto mb-10 md:mb-16">
-            <div className="w-fit mx-auto inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-violet-600/20 to-indigo-600/20 border border-violet-500/20 text-violet-300 text-xs font-bold uppercase tracking-wider mb-4">
+            <div className="w-fit mx-auto inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-blue-600/20 to-blue-600/20 border border-blue-500/20 text-blue-300 text-xs font-bold uppercase tracking-wider mb-4">
               <Zap className="size-3.5" /> Features
             </div>
             <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
@@ -653,7 +652,7 @@ function Landing() {
                 className="creato-glass rounded-2xl p-6 sm:p-7 creato-glass-hover space-y-4 group"
               >
                 <div className="flex items-center gap-3">
-                  <div className="size-11 rounded-xl bg-gradient-to-br from-violet-600 to-indigo-600 text-white flex items-center justify-center shrink-0 shadow-[0_4px_15px_rgba(139,92,246,0.3)] group-hover:shadow-[0_8px_25px_rgba(139,92,246,0.4)] transition-all">
+                  <div className="size-11 rounded-xl bg-gradient-to-br from-blue-600 to-blue-600 text-white flex items-center justify-center shrink-0 shadow-[0_4px_15px_rgba(139,92,246,0.3)] group-hover:shadow-[0_8px_25px_rgba(139,92,246,0.4)] transition-all">
                     <feat.icon className="size-5" />
                   </div>
                   <h3 className="text-base sm:text-lg font-bold text-white">{feat.title}</h3>
@@ -667,11 +666,11 @@ function Landing() {
 
       {/* ─── SECTION: HOW IT WORKS ─────────────────────────────────── */}
       <section id="how-it-works" className="py-16 sm:py-24 px-4 sm:px-8 relative">
-        <div className="absolute top-1/2 right-0 w-[300px] h-[300px] bg-violet-600/5 rounded-full blur-[100px] pointer-events-none -translate-y-1/2" />
+        <div className="absolute top-1/2 right-0 w-[300px] h-[300px] bg-blue-600/5 rounded-full blur-[100px] pointer-events-none -translate-y-1/2" />
 
         <div className="mx-auto max-w-7xl relative z-10">
           <div className="text-center max-w-2xl mx-auto mb-10 md:mb-14">
-            <div className="w-fit mx-auto inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-violet-600/20 to-indigo-600/20 border border-violet-500/20 text-violet-300 text-xs font-bold uppercase tracking-wider mb-4">
+            <div className="w-fit mx-auto inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-blue-600/20 to-blue-600/20 border border-blue-500/20 text-blue-300 text-xs font-bold uppercase tracking-wider mb-4">
               <Sparkles className="size-3.5" /> Simple 3-Step Process
             </div>
             <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
@@ -705,7 +704,7 @@ function Landing() {
                 key={item.step}
                 className="creato-glass rounded-2xl p-6 creato-glass-hover space-y-4"
               >
-                <div className="size-11 rounded-xl bg-gradient-to-br from-violet-600 to-indigo-600 text-white flex items-center justify-center font-extrabold text-sm shadow-[0_4px_15px_rgba(139,92,246,0.3)]">
+                <div className="size-11 rounded-xl bg-gradient-to-br from-blue-600 to-blue-600 text-white flex items-center justify-center font-extrabold text-sm shadow-[0_4px_15px_rgba(139,92,246,0.3)]">
                   {item.step}
                 </div>
                 <h3 className="text-lg font-bold text-white">{item.title}</h3>
@@ -718,7 +717,7 @@ function Landing() {
 
       {/* ─── ATTRIBUTES TABS SHOWCASE SECTION ──────────────────────── */}
       <section className="py-16 sm:py-24 px-4 sm:px-8 relative">
-        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[400px] bg-indigo-600/5 rounded-full blur-[100px] pointer-events-none" />
+        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[400px] bg-blue-600/5 rounded-full blur-[100px] pointer-events-none" />
 
         <div className="mx-auto max-w-7xl relative z-10">
           <div className="text-center max-w-3xl mx-auto mb-8 md:mb-12">
@@ -743,7 +742,7 @@ function Landing() {
                     onClick={() => setActiveTabId(tab.id)}
                     className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 shrink-0 cursor-pointer ${
                       isActive
-                        ? "bg-gradient-to-r from-violet-600 to-indigo-600 text-white shadow-[0_6px_20px_rgba(139,92,246,0.3)]"
+                        ? "bg-gradient-to-r from-blue-600 to-blue-600 text-white shadow-[0_6px_20px_rgba(139,92,246,0.3)]"
                         : "bg-transparent text-slate-400 hover:text-white hover:bg-white/5"
                     }`}
                   >
@@ -759,7 +758,7 @@ function Landing() {
           <div className="mt-6 creato-glass rounded-3xl p-6 sm:p-10">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-6 space-y-5">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-violet-600/20 to-indigo-600/20 border border-violet-500/20 text-violet-300 text-xs font-bold uppercase tracking-wider">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-blue-600/20 to-blue-600/20 border border-blue-500/20 text-blue-300 text-xs font-bold uppercase tracking-wider">
                   <Sparkles className="size-3.5" />
                   <span>{activeTab.badge}</span>
                 </div>
@@ -776,8 +775,8 @@ function Landing() {
                       key={idx}
                       className="flex items-center gap-3 text-sm font-semibold text-slate-300"
                     >
-                      <div className="size-5 rounded-md bg-violet-600/20 border border-violet-500/25 flex items-center justify-center shrink-0">
-                        <Check className="size-3.5 text-violet-400" />
+                      <div className="size-5 rounded-md bg-blue-600/20 border border-blue-500/25 flex items-center justify-center shrink-0">
+                        <Check className="size-3.5 text-blue-400" />
                       </div>
                       <span>{item}</span>
                     </div>
@@ -790,7 +789,7 @@ function Landing() {
                   <div className="creato-glass rounded-xl p-5 space-y-4">
                     <div className="flex items-center justify-between border-b border-white/8 pb-3">
                       <div className="flex items-center gap-3">
-                        <div className="size-10 rounded-xl bg-gradient-to-br from-violet-600 to-indigo-600 text-white flex items-center justify-center font-bold shadow-[0_4px_15px_rgba(139,92,246,0.3)]">
+                        <div className="size-10 rounded-xl bg-gradient-to-br from-blue-600 to-blue-600 text-white flex items-center justify-center font-bold shadow-[0_4px_15px_rgba(139,92,246,0.3)]">
                           <activeTab.icon className="size-5" />
                         </div>
                         <div>
@@ -800,12 +799,12 @@ function Landing() {
                           <div className="text-xl font-bold text-white">{activeTab.statValue}</div>
                         </div>
                       </div>
-                      <span className="text-xs font-bold text-white bg-gradient-to-r from-violet-600 to-indigo-600 px-3 py-1.5 rounded-full shadow-[0_4px_12px_rgba(139,92,246,0.25)]">
+                      <span className="text-xs font-bold text-white bg-gradient-to-r from-blue-600 to-blue-600 px-3 py-1.5 rounded-full shadow-[0_4px_12px_rgba(139,92,246,0.25)]">
                         {activeTab.statChange}
                       </span>
                     </div>
                     <div className="w-full h-3 bg-white/5 rounded-full overflow-hidden border border-white/8 p-0.5">
-                      <div className="h-full bg-gradient-to-r from-violet-600 to-indigo-500 w-[85%] rounded-full" />
+                      <div className="h-full bg-gradient-to-r from-blue-600 to-blue-500 w-[85%] rounded-full" />
                     </div>
                   </div>
                 </div>
@@ -817,10 +816,10 @@ function Landing() {
 
       {/* ─── SECTION: PRICING ──────────────────────────────────────── */}
       <section id="pricing" className="py-16 sm:py-24 px-4 sm:px-8 relative">
-        <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-violet-600/5 rounded-full blur-[120px] pointer-events-none" />
+        <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-blue-600/5 rounded-full blur-[120px] pointer-events-none" />
 
         <div className="mx-auto max-w-7xl text-center relative z-10">
-          <div className="w-fit mx-auto inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-violet-600/20 to-indigo-600/20 border border-violet-500/20 text-violet-300 text-xs font-bold uppercase tracking-wider mb-4">
+          <div className="w-fit mx-auto inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-blue-600/20 to-blue-600/20 border border-blue-500/20 text-blue-300 text-xs font-bold uppercase tracking-wider mb-4">
             <Wallet className="size-3.5" /> Pricing
           </div>
           <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
@@ -834,7 +833,7 @@ function Landing() {
             {/* Free Plan */}
             <div className="creato-glass rounded-3xl p-8 creato-glass-hover space-y-6 flex flex-col justify-between">
               <div>
-                <span className="text-xs font-extrabold text-violet-400 uppercase tracking-wider">
+                <span className="text-xs font-extrabold text-blue-400 uppercase tracking-wider">
                   Free Forever
                 </span>
                 <div className="text-4xl font-extrabold text-white mt-2">$0</div>
@@ -843,16 +842,16 @@ function Landing() {
                 </p>
                 <ul className="mt-6 space-y-3.5 text-sm font-semibold text-slate-300">
                   <li className="flex items-center gap-2.5">
-                    <Check className="size-4 text-violet-400" /> Unlimited transactions
+                    <Check className="size-4 text-blue-400" /> Unlimited transactions
                   </li>
                   <li className="flex items-center gap-2.5">
-                    <Check className="size-4 text-violet-400" /> 6 Category budget caps
+                    <Check className="size-4 text-blue-400" /> 6 Category budget caps
                   </li>
                   <li className="flex items-center gap-2.5">
-                    <Check className="size-4 text-violet-400" /> Bank CSV file import
+                    <Check className="size-4 text-blue-400" /> Bank CSV file import
                   </li>
                   <li className="flex items-center gap-2.5">
-                    <Check className="size-4 text-violet-400" /> 6-Month cash flow charts
+                    <Check className="size-4 text-blue-400" /> 6-Month cash flow charts
                   </li>
                 </ul>
               </div>
@@ -875,11 +874,11 @@ function Landing() {
                   "0 16px 50px rgba(139,92,246,0.15), inset 0 1px 0 rgba(255,255,255,0.05)",
               }}
             >
-              <div className="absolute -top-3.5 right-6 bg-gradient-to-r from-violet-600 to-indigo-600 text-white text-[10px] font-extrabold uppercase px-3.5 py-1 rounded-full shadow-[0_4px_15px_rgba(139,92,246,0.3)]">
+              <div className="absolute -top-3.5 right-6 bg-gradient-to-r from-blue-600 to-blue-600 text-white text-[10px] font-extrabold uppercase px-3.5 py-1 rounded-full shadow-[0_4px_15px_rgba(139,92,246,0.3)]">
                 Most Popular
               </div>
               <div>
-                <span className="text-xs font-extrabold text-violet-400 uppercase tracking-wider">
+                <span className="text-xs font-extrabold text-blue-400 uppercase tracking-wider">
                   Pro Edition
                 </span>
                 <div className="text-4xl font-extrabold text-white mt-2">
@@ -890,22 +889,22 @@ function Landing() {
                 </p>
                 <ul className="mt-6 space-y-3.5 text-sm font-semibold text-slate-300">
                   <li className="flex items-center gap-2.5">
-                    <Check className="size-4 text-violet-400" /> Everything in Free
+                    <Check className="size-4 text-blue-400" /> Everything in Free
                   </li>
                   <li className="flex items-center gap-2.5">
-                    <Check className="size-4 text-violet-400" /> Gemini 3.6 AI Monthly Reviews
+                    <Check className="size-4 text-blue-400" /> Gemini 3.6 AI Monthly Reviews
                   </li>
                   <li className="flex items-center gap-2.5">
-                    <Check className="size-4 text-violet-400" /> Unlimited category budgets
+                    <Check className="size-4 text-blue-400" /> Unlimited category budgets
                   </li>
                   <li className="flex items-center gap-2.5">
-                    <Check className="size-4 text-violet-400" /> Automated bill scheduling
+                    <Check className="size-4 text-blue-400" /> Automated bill scheduling
                   </li>
                 </ul>
               </div>
               <Link
                 to="/auth"
-                className="w-full py-3.5 rounded-full bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white text-center font-bold text-sm shadow-[0_8px_25px_rgba(139,92,246,0.3)] hover:shadow-[0_12px_35px_rgba(139,92,246,0.4)] hover:-translate-y-0.5 transition-all block"
+                className="w-full py-3.5 rounded-full bg-gradient-to-r from-blue-600 to-blue-600 hover:from-blue-500 hover:to-blue-500 text-white text-center font-bold text-sm shadow-[0_8px_25px_rgba(139,92,246,0.3)] hover:shadow-[0_12px_35px_rgba(139,92,246,0.4)] hover:-translate-y-0.5 transition-all block"
               >
                 Start 14-Day Free Trial
               </Link>
@@ -925,13 +924,13 @@ function Landing() {
                 </p>
                 <ul className="mt-6 space-y-3.5 text-sm font-semibold text-slate-300">
                   <li className="flex items-center gap-2.5">
-                    <Check className="size-4 text-violet-400" /> Everything in Pro
+                    <Check className="size-4 text-blue-400" /> Everything in Pro
                   </li>
                   <li className="flex items-center gap-2.5">
-                    <Check className="size-4 text-violet-400" /> Up to 5 family seats
+                    <Check className="size-4 text-blue-400" /> Up to 5 family seats
                   </li>
                   <li className="flex items-center gap-2.5">
-                    <Check className="size-4 text-violet-400" /> Shared household ledgers
+                    <Check className="size-4 text-blue-400" /> Shared household ledgers
                   </li>
                 </ul>
               </div>
@@ -951,7 +950,7 @@ function Landing() {
       <section id="about" className="py-16 sm:py-24 px-4 sm:px-8 relative">
         <div className="mx-auto max-w-5xl grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative z-10">
           <div className="space-y-6">
-            <div className="w-fit inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-violet-600/20 to-indigo-600/20 border border-violet-500/20 text-violet-300 text-xs font-bold uppercase tracking-wider">
+            <div className="w-fit inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-blue-600/20 to-blue-600/20 border border-blue-500/20 text-blue-300 text-xs font-bold uppercase tracking-wider">
               <Users className="size-3.5" /> About Ledgerly
             </div>
             <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
@@ -967,7 +966,7 @@ function Landing() {
                 href="https://github.com/RasikaPrabath/fullcycle-engineer"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md text-xs font-bold text-slate-300 hover:text-white hover:border-violet-500/30 hover:bg-white/10 transition-all"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md text-xs font-bold text-slate-300 hover:text-white hover:border-blue-500/30 hover:bg-white/10 transition-all"
               >
                 <Github className="size-4" /> View on GitHub
               </a>
@@ -975,7 +974,7 @@ function Landing() {
                 href="https://twitter.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md text-xs font-bold text-slate-300 hover:text-white hover:border-violet-500/30 hover:bg-white/10 transition-all"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md text-xs font-bold text-slate-300 hover:text-white hover:border-blue-500/30 hover:bg-white/10 transition-all"
               >
                 <Twitter className="size-4" /> Follow updates
               </a>
@@ -1017,10 +1016,10 @@ function Landing() {
         }}
       >
         {/* Glow effects */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[400px] h-[200px] bg-violet-600/10 rounded-full blur-[80px] pointer-events-none" />
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[400px] h-[200px] bg-blue-600/10 rounded-full blur-[80px] pointer-events-none" />
 
         <div className="mx-auto max-w-4xl space-y-5 relative z-10">
-          <div className="w-fit mx-auto inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-violet-500/20 bg-violet-600/10 text-violet-300 text-xs font-extrabold uppercase">
+          <div className="w-fit mx-auto inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-blue-500/20 bg-blue-600/10 text-blue-300 text-xs font-extrabold uppercase">
             <Sparkles className="size-3.5" />
             <span>FINANCIAL FREEDOM STARTS HERE</span>
           </div>
@@ -1036,7 +1035,7 @@ function Landing() {
           <div className="pt-4">
             <Link
               to="/auth"
-              className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white rounded-full font-bold text-base shadow-[0_8px_30px_rgba(139,92,246,0.3)] hover:shadow-[0_12px_40px_rgba(139,92,246,0.4)] hover:-translate-y-0.5 transition-all creato-gradient-shift"
+              className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-blue-600 to-blue-600 hover:from-blue-500 hover:to-blue-500 text-white rounded-full font-bold text-base shadow-[0_8px_30px_rgba(139,92,246,0.3)] hover:shadow-[0_12px_40px_rgba(139,92,246,0.4)] hover:-translate-y-0.5 transition-all creato-gradient-shift"
             >
               Start tracking for free <ArrowRight className="size-5" />
             </Link>

@@ -20,7 +20,7 @@ export function Footer({ isLanding = false }: { isLanding?: boolean }) {
                 className={cn(
                   "grid size-9 place-items-center rounded-xl shadow-xs",
                   isLanding
-                    ? "bg-gradient-to-br from-violet-600 to-indigo-600 text-white"
+                    ? "bg-gradient-to-br from-blue-600 to-blue-600 text-white"
                     : "bg-primary text-white",
                 )}
               >
@@ -52,7 +52,7 @@ export function Footer({ isLanding = false }: { isLanding?: boolean }) {
                 className={cn(
                   "transition-colors",
                   isLanding
-                    ? "text-slate-500 hover:text-violet-400"
+                    ? "text-slate-500 hover:text-blue-400"
                     : "text-muted-foreground hover:text-foreground",
                 )}
               >
@@ -65,7 +65,7 @@ export function Footer({ isLanding = false }: { isLanding?: boolean }) {
                 className={cn(
                   "transition-colors",
                   isLanding
-                    ? "text-slate-500 hover:text-violet-400"
+                    ? "text-slate-500 hover:text-blue-400"
                     : "text-muted-foreground hover:text-foreground",
                 )}
               >
@@ -76,7 +76,7 @@ export function Footer({ isLanding = false }: { isLanding?: boolean }) {
                 className={cn(
                   "transition-colors",
                   isLanding
-                    ? "text-slate-500 hover:text-violet-400"
+                    ? "text-slate-500 hover:text-blue-400"
                     : "text-muted-foreground hover:text-foreground",
                 )}
               >
@@ -110,7 +110,7 @@ export function Footer({ isLanding = false }: { isLanding?: boolean }) {
                       className={cn(
                         "text-xs sm:text-sm font-normal transition-colors",
                         isLanding
-                          ? "text-slate-500 hover:text-violet-400"
+                          ? "text-slate-500 hover:text-blue-400"
                           : "text-muted-foreground hover:text-foreground",
                       )}
                     >
@@ -144,7 +144,7 @@ export function Footer({ isLanding = false }: { isLanding?: boolean }) {
                       className={cn(
                         "text-xs sm:text-sm font-normal transition-colors",
                         isLanding
-                          ? "text-slate-500 hover:text-violet-400"
+                          ? "text-slate-500 hover:text-blue-400"
                           : "text-muted-foreground hover:text-foreground",
                       )}
                     >
@@ -184,7 +184,7 @@ export function Footer({ isLanding = false }: { isLanding?: boolean }) {
                       className={cn(
                         "text-xs sm:text-sm font-normal transition-colors",
                         isLanding
-                          ? "text-slate-500 hover:text-violet-400"
+                          ? "text-slate-500 hover:text-blue-400"
                           : "text-muted-foreground hover:text-foreground",
                       )}
                     >

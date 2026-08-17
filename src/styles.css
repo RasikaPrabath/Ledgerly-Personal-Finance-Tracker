@@ -76,11 +76,11 @@
   --popover-foreground: #1e1b4b;
 
   /* Violet Primary Accent */
-  --primary: #7c3aed;
-  --primary-hover: #6d28d9;
+  --primary: #1d4ed8;
+  --primary-hover: #1e40af;
   --primary-foreground: #ffffff;
 
-  --secondary: #ede9fe;
+  --secondary: #dbeafe;
   --secondary-foreground: #5b21b6;
 
   --muted: #f3f0ff;
@@ -90,7 +90,7 @@
   --accent-foreground: #5b21b6;
 
   /* Accent Pops */
-  --mint-pop: #8b5cf6;
+  --mint-pop: #2563eb;
   --deep-purple: #4c1d95;
 
   --destructive: #ff3b30;
@@ -101,23 +101,23 @@
   --warning-foreground: #ffffff;
 
   --border: #e2e0f0;
-  --input: #ede9fe;
-  --ring: #7c3aed;
+  --input: #dbeafe;
+  --ring: #1d4ed8;
 
-  --chart-1: #7c3aed;
-  --chart-2: #8b5cf6;
-  --chart-3: #6366f1;
+  --chart-1: #1d4ed8;
+  --chart-2: #2563eb;
+  --chart-3: #3b82f6;
   --chart-4: #0284c7;
-  --chart-5: #a78bfa;
+  --chart-5: #60a5fa;
 
   --sidebar: #ffffff;
   --sidebar-foreground: #1e1b4b;
-  --sidebar-primary: #7c3aed;
+  --sidebar-primary: #1d4ed8;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #ede9fe;
+  --sidebar-accent: #dbeafe;
   --sidebar-accent-foreground: #5b21b6;
   --sidebar-border: #e2e0f0;
-  --sidebar-ring: #7c3aed;
+  --sidebar-ring: #1d4ed8;
 
   /* Clean Solid Backgrounds - NO GLOW */
   --bg-gradient-1: #faf8ff;
@@ -130,9 +130,9 @@
   /* Card Shadow for Light Mode */
   --glass-bg-gradient: #ffffff;
   --glass-border-color: #e2e0f0;
-  --glass-card-shadow: 0 4px 16px -2px rgba(124, 58, 237, 0.06);
-  --glass-hover-border-color: #7c3aed;
-  --glass-hover-shadow: 0 10px 24px -4px rgba(124, 58, 237, 0.14);
+  --glass-card-shadow: 0 4px 16px -2px rgba(37, 99, 235, 0.06);
+  --glass-hover-border-color: #1d4ed8;
+  --glass-hover-shadow: 0 10px 24px -4px rgba(37, 99, 235, 0.14);
 
   --glass-nav-bg-start: rgba(255, 255, 255, 0.9);
   --glass-nav-bg-end: rgba(255, 255, 255, 0.9);
@@ -152,21 +152,21 @@
   --popover: #0d1133;
   --popover-foreground: #f0f0f5;
 
-  --primary: #8b5cf6;
-  --primary-hover: #7c3aed;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
   --primary-foreground: #ffffff;
 
-  --secondary: rgba(139, 92, 246, 0.08);
-  --secondary-foreground: #c4b5fd;
+  --secondary: rgba(59, 130, 246, 0.08);
+  --secondary-foreground: #93c5fd;
 
   --muted: #0d1133;
   --muted-foreground: #94a3b8;
 
-  --accent: rgba(139, 92, 246, 0.1);
-  --accent-foreground: #c4b5fd;
+  --accent: rgba(59, 130, 246, 0.1);
+  --accent-foreground: #93c5fd;
 
-  --mint-pop: #8b5cf6;
-  --deep-purple: #a78bfa;
+  --mint-pop: #2563eb;
+  --deep-purple: #60a5fa;
 
   --destructive: #ff453a;
   --destructive-foreground: #ffffff;
@@ -175,24 +175,24 @@
   --warning: #f59e0b;
   --warning-foreground: #ffffff;
 
-  --border: rgba(139, 92, 246, 0.12);
-  --input: rgba(139, 92, 246, 0.08);
-  --ring: #8b5cf6;
+  --border: rgba(59, 130, 246, 0.12);
+  --input: rgba(59, 130, 246, 0.08);
+  --ring: #2563eb;
 
-  --chart-1: #8b5cf6;
-  --chart-2: #a78bfa;
+  --chart-1: #2563eb;
+  --chart-2: #60a5fa;
   --chart-3: #818cf8;
   --chart-4: #60a5fa;
   --chart-5: #c084fc;
 
   --sidebar: #060918;
   --sidebar-foreground: #f0f0f5;
-  --sidebar-primary: #8b5cf6;
+  --sidebar-primary: #2563eb;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: rgba(139, 92, 246, 0.1);
-  --sidebar-accent-foreground: #c4b5fd;
-  --sidebar-border: rgba(139, 92, 246, 0.12);
-  --sidebar-ring: #8b5cf6;
+  --sidebar-accent: rgba(59, 130, 246, 0.1);
+  --sidebar-accent-foreground: #93c5fd;
+  --sidebar-border: rgba(59, 130, 246, 0.12);
+  --sidebar-ring: #2563eb;
 
   /* Dark Mode Deep Cards & Glass Nav Tokens — Creato Navy */
   --bg-gradient-1: #060918;
@@ -201,15 +201,15 @@
 
   /* Deep Navy Cards & Translucent Navigation Bar */
   --glass-bg-gradient: linear-gradient(135deg, rgba(13, 17, 51, 0.85) 0%, rgba(6, 9, 24, 0.95) 100%);
-  --glass-border-color: rgba(139, 92, 246, 0.12);
+  --glass-border-color: rgba(59, 130, 246, 0.12);
   --glass-card-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
 
-  --glass-hover-border-color: rgba(139, 92, 246, 0.4);
-  --glass-hover-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 30px rgba(139, 92, 246, 0.08);
+  --glass-hover-border-color: rgba(59, 130, 246, 0.4);
+  --glass-hover-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 30px rgba(59, 130, 246, 0.08);
 
   --glass-nav-bg-start: rgba(6, 9, 24, 0.75);
   --glass-nav-bg-end: rgba(6, 9, 24, 0.75);
-  --glass-nav-border: rgba(139, 92, 246, 0.15);
+  --glass-nav-border: rgba(59, 130, 246, 0.15);
   --tone-neutral-grad: none;
   --tone-positive-grad: none;
   --tone-negative-grad: none;
@@ -395,32 +395,32 @@ html {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(124, 58, 237, 0.4) !important;
+  background: rgba(37, 99, 235, 0.4) !important;
   border-radius: 999px !important;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(124, 58, 237, 0.8) !important;
+  background: rgba(37, 99, 235, 0.8) !important;
 }
 
 .dark ::-webkit-scrollbar-thumb {
-  background: rgba(139, 92, 246, 0.45) !important;
+  background: rgba(59, 130, 246, 0.45) !important;
   border-radius: 999px !important;
 }
 
 .dark ::-webkit-scrollbar-thumb:hover {
-  background: rgba(139, 92, 246, 0.85) !important;
+  background: rgba(59, 130, 246, 0.85) !important;
 }
 
 /* Firefox standard scrollbar fallback */
 @supports (scrollbar-width: thin) and (not (selector(::-webkit-scrollbar))) {
   * {
     scrollbar-width: thin;
-    scrollbar-color: rgba(124, 58, 237, 0.4) transparent;
+    scrollbar-color: rgba(37, 99, 235, 0.4) transparent;
   }
 
   .dark * {
-    scrollbar-color: rgba(139, 92, 246, 0.45) transparent;
+    scrollbar-color: rgba(59, 130, 246, 0.45) transparent;
   }
 }
 
@@ -533,11 +533,11 @@ html {
 
   0%,
   100% {
-    box-shadow: 0 0 20px rgba(139, 92, 246, 0.15), 0 0 60px rgba(139, 92, 246, 0.05);
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.15), 0 0 60px rgba(59, 130, 246, 0.05);
   }
 
   50% {
-    box-shadow: 0 0 30px rgba(139, 92, 246, 0.25), 0 0 80px rgba(139, 92, 246, 0.1);
+    box-shadow: 0 0 30px rgba(59, 130, 246, 0.25), 0 0 80px rgba(59, 130, 246, 0.1);
   }
 }
 
@@ -555,15 +555,15 @@ html {
 
 @keyframes count-up-glow {
   0% {
-    text-shadow: 0 0 10px rgba(139, 92, 246, 0);
+    text-shadow: 0 0 10px rgba(59, 130, 246, 0);
   }
 
   50% {
-    text-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+    text-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
   }
 
   100% {
-    text-shadow: 0 0 10px rgba(139, 92, 246, 0);
+    text-shadow: 0 0 10px rgba(59, 130, 246, 0);
   }
 }
 
@@ -581,11 +581,11 @@ html {
 
   0%,
   100% {
-    border-color: rgba(139, 92, 246, 0.15);
+    border-color: rgba(59, 130, 246, 0.15);
   }
 
   50% {
-    border-color: rgba(139, 92, 246, 0.35);
+    border-color: rgba(59, 130, 246, 0.35);
   }
 }
 
@@ -635,7 +635,7 @@ html {
   background: linear-gradient(135deg, rgba(15, 18, 40, 0.7) 0%, rgba(10, 14, 39, 0.85) 100%);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(139, 92, 246, 0.12);
+  border: 1px solid rgba(59, 130, 246, 0.12);
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.03);
 }
 
@@ -644,8 +644,8 @@ html {
 
   &:hover {
     transform: translateY(-6px);
-    border-color: rgba(139, 92, 246, 0.35);
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), 0 0 30px rgba(139, 92, 246, 0.08);
+    border-color: rgba(59, 130, 246, 0.35);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), 0 0 30px rgba(59, 130, 246, 0.08);
   }
 }
 
@@ -666,10 +666,12 @@ html {
   .creato-bg {
     background: linear-gradient(180deg, #020817 0%, #06112c 50%, #020817 100%) !important;
   }
+
   :root {
     --primary: #1d4ed8;
     --primary-hover: #1e40af;
   }
+
   .dark {
     --background: #020817;
     --primary: #2563eb;
@@ -682,5 +684,5 @@ html {
   background: rgba(6, 9, 24, 0.75);
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border-bottom: 1px solid rgba(139, 92, 246, 0.1);
+  border-bottom: 1px solid rgba(59, 130, 246, 0.1);
 }
