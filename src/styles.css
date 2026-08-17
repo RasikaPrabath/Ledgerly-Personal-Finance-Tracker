@@ -662,6 +662,21 @@ html {
   background: linear-gradient(180deg, #060918 0%, #0a0e27 30%, #0d1133 60%, #0a0e27 100%);
 }
 
+@media (max-width: 768px) {
+  .creato-bg {
+    background: linear-gradient(180deg, #020817 0%, #06112c 50%, #020817 100%) !important;
+  }
+  :root {
+    --primary: #1d4ed8;
+    --primary-hover: #1e40af;
+  }
+  .dark {
+    --background: #020817;
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+  }
+}
+
 /* Navbar glass for dark landing */
 @utility creato-nav-glass {
   background: rgba(6, 9, 24, 0.75);
