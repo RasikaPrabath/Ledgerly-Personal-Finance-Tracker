@@ -505,17 +505,17 @@ function Landing() {
               </div>
             </div>
 
-            {/* Right: Girl Hero Person Image */}
+            {/* Right: Hero Person & Finance Dashboard Image */}
             <div className="relative lg:pl-8 creato-slide-up" style={{ animationDelay: "0.3s" }}>
               {/* Glow behind image */}
               <div className="absolute inset-0 bg-gradient-to-r from-violet-600/20 to-indigo-600/20 rounded-3xl blur-[60px] scale-105 pointer-events-none" />
 
               <div className="relative creato-float-dashboard-mobile lg:creato-float-dashboard">
-                {/* Hero Girl Image container */}
+                {/* Hero Image container */}
                 <div className="rounded-3xl overflow-hidden border border-violet-500/30 shadow-[0_25px_60px_rgba(0,0,0,0.6)] box-border group">
                   <img
-                    src="/images/hero_girl_finance.jpg"
-                    alt="Ledgerly Smart Personal Finance User"
+                    src="/images/hero_dashboard.png"
+                    alt="Ledgerly Smart Personal Finance Analytics"
                     className="w-full h-auto object-cover rounded-3xl transition-transform duration-700 group-hover:scale-105"
                     loading="eager"
                     fetchPriority="high"
@@ -692,11 +692,10 @@ function Landing() {
                   <button
                     key={tab.id}
                     onClick={() => setActiveTabId(tab.id)}
-                    className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 shrink-0 cursor-pointer ${
-                      isActive
+                    className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 shrink-0 cursor-pointer ${isActive
                         ? "bg-gradient-to-r from-violet-600 to-indigo-600 text-white shadow-[0_6px_20px_rgba(139,92,246,0.3)]"
                         : "bg-transparent text-slate-400 hover:text-white hover:bg-white/5"
-                    }`}
+                      }`}
                   >
                     <IconComponent className="size-4" />
                     <span>{tab.label}</span>

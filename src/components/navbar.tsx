@@ -139,7 +139,7 @@ const getStoredUser = (): { user: User | null; avatarUrl: string | null } => {
   }
 };
 
-export function Navbar({ isApp = false, isLanding = false }: { isApp?: boolean; isLanding?: boolean }) {
+export function Navbar({ isApp = false, isLanding = false, hideThemeToggle = false }: { isApp?: boolean; isLanding?: boolean; hideThemeToggle?: boolean }) {
   const stored = getStoredUser();
   const [user, setUser] = useState<User | null>(stored.user);
   const [avatarUrl, setAvatarUrl] = useState<string | null>(stored.avatarUrl);
@@ -257,7 +257,7 @@ export function Navbar({ isApp = false, isLanding = false }: { isApp?: boolean; 
     : quickSearchItems;
 
   return (
-    <header className="sticky top-0 z-50 w-full transition-all duration-300">
+    <header className="relative z-50 w-full transition-all duration-300">
       {/* ─── Top Announcement Banner (Landing Page) ─── */}
       {isLanding && (
         <div className="relative bg-gradient-to-r from-violet-950 via-indigo-900 to-purple-950 text-white border-b border-violet-500/20 px-4 py-1.5 text-xs">
@@ -522,25 +522,7 @@ export function Navbar({ isApp = false, isLanding = false }: { isApp?: boolean; 
               </DropdownMenuContent>
             </DropdownMenu>
 
-            {/* Theme Toggle Button (Hidden on Landing/Home page) */}
-            {!isLanding && (
-              <button
-                onClick={toggleTheme}
-                className={cn(
-                  "flex size-9 items-center justify-center rounded-full transition-all duration-200 cursor-pointer border hover:scale-105",
-                  isDark
-                    ? "bg-white/5 hover:bg-white/10 text-amber-300 border-white/10"
-                    : "bg-slate-100 hover:bg-slate-200 text-slate-800 border-slate-300 dark:bg-white/5 dark:text-amber-300",
-                )}
-                title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-              >
-                {theme === "dark" ? (
-                  <Sun className="size-4 text-amber-400 transition-transform duration-300 hover:rotate-90" />
-                ) : (
-                  <Moon className="size-4 text-indigo-600 transition-transform duration-300 hover:-rotate-12" />
-                )}
-              </button>
-            )}
+            
 
             {/* User Auth / Profile Area */}
             {!loading &&

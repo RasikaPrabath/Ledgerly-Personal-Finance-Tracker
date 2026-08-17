@@ -152,10 +152,9 @@ export function AppShell({
         {/* Desktop Sidebar — uses CSS variables for light/dark */}
         <aside
           className={cn(
-            "hidden lg:flex fixed top-[88px] bottom-4 left-4 z-40 w-64 flex-col rounded-3xl p-4 shadow-xl transition-all",
+            "hidden lg:flex relative my-4 ml-4 z-40 w-64 flex-col rounded-3xl p-4 shadow-xl transition-all shrink-0 self-start",
             "bg-card/80 dark:bg-card/75 backdrop-blur-xl border border-border/40 dark:border-primary/15",
           )}
-          style={{ height: "calc(100vh - 110px)" }}
         >
           <div className="flex items-center justify-between">
             <Link to="/" className="flex items-center gap-2">
@@ -225,7 +224,7 @@ export function AppShell({
         {/* Main Container */}
         <div className="flex flex-col flex-1 min-w-0">
           {/* Main Content Area */}
-          <main className="flex-1 px-3.5 pb-24 pt-4 sm:px-6 lg:px-10 lg:pb-12 lg:pt-8 lg:ml-72 ios-slide-in">
+          <main className="flex-1 px-3.5 pb-24 pt-4 sm:px-6 lg:px-10 lg:pb-12 lg:pt-8 ios-slide-in">
             <header className="mb-6 flex flex-col xs:flex-row items-start xs:items-center justify-between gap-3 sm:gap-4">
               <div className="min-w-0">
                 <h1 className="text-2xl font-bold tracking-tight sm:text-3xl bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/80">
@@ -248,8 +247,8 @@ export function AppShell({
         </div>
       </div>
 
-      {/* Mobile Bottom Tab Bar — uses CSS variables */}
-      <nav className="fixed bottom-0 left-0 right-0 z-50 h-16 border-t border-border/60 dark:border-primary/15 flex items-center justify-around px-2 lg:hidden shadow-2xl glass-nav backdrop-blur-2xl bg-white/85 dark:bg-[#060918]/85">
+      {/* Mobile Bottom Tab Bar — fixed at bottom */}
+      <nav className="fixed bottom-0 left-0 right-0 z-50 h-16 border-t border-border/60 dark:border-primary/15 flex items-center justify-around px-1 lg:hidden shadow-2xl glass-nav backdrop-blur-2xl bg-white/90 dark:bg-[#060918]/90 safe-area-bottom">
         {MOBILE_NAV.map((item) => (
           <Link
             key={item.to}
@@ -270,7 +269,7 @@ export function AppShell({
                 />
                 <span
                   className={cn(
-                    "text-[9.5px] mt-0.5 font-semibold tracking-tight truncate max-w-[56px] text-center leading-tight transition-colors duration-200",
+                    "text-[9px] mt-0.5 font-semibold tracking-tight truncate w-full text-center leading-tight transition-colors duration-200 px-0.5",
                     isActive ? "text-primary font-bold" : "text-muted-foreground",
                   )}
                 >

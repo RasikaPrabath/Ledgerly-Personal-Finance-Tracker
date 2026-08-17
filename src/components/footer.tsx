@@ -9,7 +9,7 @@ export function Footer({ isLanding = false }: { isLanding?: boolean }) {
         "relative z-10 mt-8 border-t",
         isLanding
           ? "border-white/8 text-white"
-          : "border-[#d2e9e2] text-[#0a4a35]",
+          : "border-border text-foreground",
       )}
     >
       <div className="mx-auto max-w-7xl px-5 lg:px-8 py-12">
@@ -23,7 +23,7 @@ export function Footer({ isLanding = false }: { isLanding?: boolean }) {
                   "grid size-9 place-items-center rounded-xl shadow-xs",
                   isLanding
                     ? "bg-gradient-to-br from-violet-600 to-indigo-600 text-white"
-                    : "bg-[#0a4a35] text-white",
+                    : "bg-primary text-white",
                 )}
               >
                 <Wallet className="size-4" />
@@ -31,7 +31,7 @@ export function Footer({ isLanding = false }: { isLanding?: boolean }) {
               <span
                 className={cn(
                   "font-bold text-xl tracking-tight",
-                  isLanding ? "text-white" : "text-[#0a4a35]",
+                  isLanding ? "text-white" : "text-foreground",
                 )}
               >
                 Ledgerly
@@ -40,7 +40,7 @@ export function Footer({ isLanding = false }: { isLanding?: boolean }) {
             <p
               className={cn(
                 "text-sm max-w-sm leading-relaxed font-normal",
-                isLanding ? "text-slate-400" : "text-[#0a4a35]/85",
+                isLanding ? "text-slate-400" : "text-muted-foreground",
               )}
             >
               Open-source, self-hosted friendly personal finance engine designed to let you see your
@@ -55,7 +55,7 @@ export function Footer({ isLanding = false }: { isLanding?: boolean }) {
                   "transition-colors",
                   isLanding
                     ? "text-slate-500 hover:text-violet-400"
-                    : "text-[#0a4a35]/80 hover:text-[#0a4a35]",
+                    : "text-muted-foreground hover:text-foreground",
                 )}
               >
                 <Github className="size-5" />
@@ -68,7 +68,7 @@ export function Footer({ isLanding = false }: { isLanding?: boolean }) {
                   "transition-colors",
                   isLanding
                     ? "text-slate-500 hover:text-violet-400"
-                    : "text-[#0a4a35]/80 hover:text-[#0a4a35]",
+                    : "text-muted-foreground hover:text-foreground",
                 )}
               >
                 <Twitter className="size-5" />
@@ -79,7 +79,7 @@ export function Footer({ isLanding = false }: { isLanding?: boolean }) {
                   "transition-colors",
                   isLanding
                     ? "text-slate-500 hover:text-violet-400"
-                    : "text-[#0a4a35]/80 hover:text-[#0a4a35]",
+                    : "text-muted-foreground hover:text-foreground",
                 )}
               >
                 <Globe className="size-5" />
@@ -94,7 +94,7 @@ export function Footer({ isLanding = false }: { isLanding?: boolean }) {
               <h3
                 className={cn(
                   "text-xs font-semibold uppercase tracking-wider",
-                  isLanding ? "text-slate-300" : "text-[#0a4a35]",
+                  isLanding ? "text-slate-300" : "text-foreground",
                 )}
               >
                 Product
@@ -113,7 +113,7 @@ export function Footer({ isLanding = false }: { isLanding?: boolean }) {
                         "text-xs sm:text-sm font-normal transition-colors",
                         isLanding
                           ? "text-slate-500 hover:text-violet-400"
-                          : "text-[#0a4a35]/80 hover:text-[#0a4a35]",
+                          : "text-muted-foreground hover:text-foreground",
                       )}
                     >
                       {item.label}
@@ -128,7 +128,7 @@ export function Footer({ isLanding = false }: { isLanding?: boolean }) {
               <h3
                 className={cn(
                   "text-xs font-semibold uppercase tracking-wider",
-                  isLanding ? "text-slate-300" : "text-[#0a4a35]",
+                  isLanding ? "text-slate-300" : "text-foreground",
                 )}
               >
                 Resources
@@ -147,7 +147,7 @@ export function Footer({ isLanding = false }: { isLanding?: boolean }) {
                         "text-xs sm:text-sm font-normal transition-colors",
                         isLanding
                           ? "text-slate-500 hover:text-violet-400"
-                          : "text-[#0a4a35]/80 hover:text-[#0a4a35]",
+                          : "text-muted-foreground hover:text-foreground",
                       )}
                     >
                       {item.label}
@@ -162,7 +162,7 @@ export function Footer({ isLanding = false }: { isLanding?: boolean }) {
               <h3
                 className={cn(
                   "text-xs font-semibold uppercase tracking-wider",
-                  isLanding ? "text-slate-300" : "text-[#0a4a35]",
+                  isLanding ? "text-slate-300" : "text-foreground",
                 )}
               >
                 Devs
@@ -183,7 +183,7 @@ export function Footer({ isLanding = false }: { isLanding?: boolean }) {
                         "text-xs sm:text-sm font-normal transition-colors",
                         isLanding
                           ? "text-slate-500 hover:text-violet-400"
-                          : "text-[#0a4a35]/80 hover:text-[#0a4a35]",
+                          : "text-muted-foreground hover:text-foreground",
                       )}
                     >
                       {item.label}
@@ -201,7 +201,7 @@ export function Footer({ isLanding = false }: { isLanding?: boolean }) {
             "mt-10 pt-6 border-t flex flex-row items-center justify-between gap-4 text-xs font-normal w-full",
             isLanding
               ? "border-white/8 text-slate-500"
-              : "border-[#d2e9e2] text-[#0a4a35]/75",
+              : "border-border text-muted-foreground",
           )}
         >
           <p>
