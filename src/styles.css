@@ -144,12 +144,12 @@
 }
 
 .dark {
-  --background: #060918;
+  --background: #03050d;
   --foreground: #f0f0f5;
-  --surface: #0a0e27;
-  --card: #0d1133;
+  --surface: #050816;
+  --card: #080b22;
   --card-foreground: #f0f0f5;
-  --popover: #0d1133;
+  --popover: #080b22;
   --popover-foreground: #f0f0f5;
 
   --primary: #2563eb;
@@ -159,7 +159,7 @@
   --secondary: rgba(59, 130, 246, 0.08);
   --secondary-foreground: #93c5fd;
 
-  --muted: #0d1133;
+  --muted: #080b22;
   --muted-foreground: #94a3b8;
 
   --accent: rgba(59, 130, 246, 0.1);
@@ -185,7 +185,7 @@
   --chart-4: #60a5fa;
   --chart-5: #c084fc;
 
-  --sidebar: #060918;
+  --sidebar: #03050d;
   --sidebar-foreground: #f0f0f5;
   --sidebar-primary: #2563eb;
   --sidebar-primary-foreground: #ffffff;
@@ -195,20 +195,20 @@
   --sidebar-ring: #2563eb;
 
   /* Dark Mode Deep Cards & Glass Nav Tokens — Creato Navy */
-  --bg-gradient-1: #060918;
-  --bg-gradient-2: #0a0e27;
-  --bg-gradient-3: #0d1133;
+  --bg-gradient-1: #03050d;
+  --bg-gradient-2: #050816;
+  --bg-gradient-3: #080b22;
 
   /* Deep Navy Cards & Translucent Navigation Bar */
-  --glass-bg-gradient: linear-gradient(135deg, rgba(13, 17, 51, 0.85) 0%, rgba(6, 9, 24, 0.95) 100%);
+  --glass-bg-gradient: linear-gradient(135deg, rgba(8, 11, 34, 0.85) 0%, rgba(3, 5, 13, 0.95) 100%);
   --glass-border-color: rgba(59, 130, 246, 0.12);
   --glass-card-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
 
   --glass-hover-border-color: rgba(59, 130, 246, 0.4);
   --glass-hover-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 30px rgba(59, 130, 246, 0.08);
 
-  --glass-nav-bg-start: rgba(6, 9, 24, 0.75);
-  --glass-nav-bg-end: rgba(6, 9, 24, 0.75);
+  --glass-nav-bg-start: rgba(3, 5, 13, 0.75);
+  --glass-nav-bg-end: rgba(3, 5, 13, 0.75);
   --glass-nav-border: rgba(59, 130, 246, 0.15);
   --tone-neutral-grad: none;
   --tone-positive-grad: none;

@@ -135,8 +135,9 @@ function RootShell({ children }: { children: ReactNode }) {
             __html: `
               (function() {
                 try {
-                  var stored = localStorage.getItem('theme');
-                  var isDark = stored ? (stored === 'dark') : window.matchMedia('(prefers-color-scheme: dark)').matches;
+                  var stored = localStorage.getItem('theme_guest');
+                  // We default to dark if not explicitly set to light
+                  var isDark = stored !== 'light';
                   if (isDark) document.documentElement.classList.add('dark');
                   else document.documentElement.classList.remove('dark');
                 } catch (e) {}

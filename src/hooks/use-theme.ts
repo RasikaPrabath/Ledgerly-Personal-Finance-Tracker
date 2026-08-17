@@ -11,8 +11,8 @@ function getInitialTheme(userId?: string): Theme {
   const key = getStorageKey(userId);
   const stored = localStorage.getItem(key) as Theme;
   if (stored === "light" || stored === "dark") return stored;
-  // Auto-detect from OS preference if no saved preference
-  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  // Default to dark mode
+  return "dark";
 }
 
 export function useTheme(userId?: string) {
