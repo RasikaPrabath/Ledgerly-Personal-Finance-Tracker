@@ -23,36 +23,30 @@ import { Button } from "@/components/ui/button";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 
-export const Route = createFileRoute("/")(
-  {
-    head: () => ({
-      meta: [
-        { title: "Ledgerly — Track spending, budgets & AI money insights" },
-        {
-          name: "description",
-          content:
-            "Log spending in seconds, keep category budgets honest, let recurring bills post themselves, and finish each month with an AI-written review of your habits.",
-        },
-        { property: "og:title", content: "Ledgerly — Know exactly where your money went." },
-        {
-          property: "og:description",
-          content:
-            "Category budgets, recurring bills, charts, CSV import and an AI-written monthly money review.",
-        },
-      ],
-    }),
-    component: Landing,
-  },
-);
+export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Ledgerly — Track spending, budgets & AI money insights" },
+      {
+        name: "description",
+        content:
+          "Log spending in seconds, keep category budgets honest, let recurring bills post themselves, and finish each month with an AI-written review of your habits.",
+      },
+      { property: "og:title", content: "Ledgerly — Know exactly where your money went." },
+      {
+        property: "og:description",
+        content:
+          "Category budgets, recurring bills, charts, CSV import and an AI-written monthly money review.",
+      },
+    ],
+  }),
+  component: Landing,
+});
 
 /* ─── Sparkle decoration component ─────────────────────────────── */
 function SparkleDecoration({ className = "" }: { className?: string }) {
   return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      className={className}
-    >
+    <svg viewBox="0 0 24 24" fill="none" className={className}>
       <path
         d="M12 0L14.59 8.41L23 11L14.59 13.59L12 22L9.41 13.59L1 11L9.41 8.41L12 0Z"
         fill="currentColor"
@@ -68,17 +62,27 @@ function DonutChart() {
       <svg viewBox="0 0 160 160" className="w-full h-auto">
         <circle cx="80" cy="80" r="60" fill="none" stroke="rgba(139,92,246,0.1)" strokeWidth="16" />
         <circle
-          cx="80" cy="80" r="60" fill="none"
-          stroke="url(#donut-grad-yellow)" strokeWidth="16"
-          strokeDasharray="377" strokeDashoffset="100"
+          cx="80"
+          cy="80"
+          r="60"
+          fill="none"
+          stroke="url(#donut-grad-yellow)"
+          strokeWidth="16"
+          strokeDasharray="377"
+          strokeDashoffset="100"
           strokeLinecap="round"
           transform="rotate(-90 80 80)"
           className="creato-ring-draw"
         />
         <circle
-          cx="80" cy="80" r="60" fill="none"
-          stroke="url(#donut-grad-purple)" strokeWidth="16"
-          strokeDasharray="377" strokeDashoffset="280"
+          cx="80"
+          cy="80"
+          r="60"
+          fill="none"
+          stroke="url(#donut-grad-purple)"
+          strokeWidth="16"
+          strokeDasharray="377"
+          strokeDashoffset="280"
           strokeLinecap="round"
           transform="rotate(170 80 80)"
         />
@@ -117,7 +121,15 @@ function LineChart() {
       </defs>
       {/* Grid lines */}
       {[20, 40, 60, 80, 100].map((y) => (
-        <line key={y} x1="0" y1={y} x2="300" y2={y} stroke="rgba(255,255,255,0.04)" strokeWidth="1" />
+        <line
+          key={y}
+          x1="0"
+          y1={y}
+          x2="300"
+          y2={y}
+          stroke="rgba(255,255,255,0.04)"
+          strokeWidth="1"
+        />
       ))}
       {/* Area fill */}
       <path
@@ -127,11 +139,25 @@ function LineChart() {
       {/* Line */}
       <path
         d="M0,100 L30,85 L60,90 L90,60 L120,70 L150,45 L180,55 L210,30 L240,35 L270,15 L300,20"
-        fill="none" stroke="url(#line-stroke)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"
+        fill="none"
+        stroke="url(#line-stroke)"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
       {/* Dots */}
       {[
-        [0, 100], [30, 85], [60, 90], [90, 60], [120, 70], [150, 45], [180, 55], [210, 30], [240, 35], [270, 15], [300, 20],
+        [0, 100],
+        [30, 85],
+        [60, 90],
+        [90, 60],
+        [120, 70],
+        [150, 45],
+        [180, 55],
+        [210, 30],
+        [240, 35],
+        [270, 15],
+        [300, 20],
       ].map(([x, y], i) => (
         <circle key={i} cx={x} cy={y} r="3" fill="#8b5cf6" stroke="#0a0e27" strokeWidth="1.5" />
       ))}
@@ -145,14 +171,28 @@ function Sparkline({ color = "#8b5cf6" }: { color?: string }) {
     <svg viewBox="0 0 80 30" className="w-16 h-6">
       <path
         d="M0,25 L10,20 L20,22 L30,15 L40,18 L50,10 L60,13 L70,5 L80,8"
-        fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
+        fill="none"
+        stroke={color}
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
       />
     </svg>
   );
 }
 
 /* ─── Stat Card for hero dashboard ────────────────────────────── */
-function StatCard({ label, value, change, color }: { label: string; value: string; change: string; color: string }) {
+function StatCard({
+  label,
+  value,
+  change,
+  color,
+}: {
+  label: string;
+  value: string;
+  change: string;
+  color: string;
+}) {
   return (
     <div className="creato-glass rounded-xl p-3 sm:p-4 space-y-1.5 creato-border-glow">
       <div className="flex items-center justify-between">
@@ -160,7 +200,9 @@ function StatCard({ label, value, change, color }: { label: string; value: strin
         <Sparkline color={color} />
       </div>
       <div className="text-lg sm:text-xl font-extrabold text-white">{value}</div>
-      <div className="text-[10px] font-semibold" style={{ color }}>{change}</div>
+      <div className="text-[10px] font-semibold" style={{ color }}>
+        {change}
+      </div>
     </div>
   );
 }
@@ -330,10 +372,7 @@ function FaqSection() {
   const [open, setOpen] = useState<number | null>(null);
 
   return (
-    <section
-      id="faq"
-      className="py-16 sm:py-24 relative overflow-hidden"
-    >
+    <section id="faq" className="py-16 sm:py-24 relative overflow-hidden">
       {/* Subtle background glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-purple-600/5 rounded-full blur-[120px] pointer-events-none" />
 
@@ -405,8 +444,6 @@ function Landing() {
     <div className="dark min-h-screen creato-bg text-white font-sans antialiased overflow-x-clip">
       <Navbar isLanding />
 
-
-
       {/* ─── HERO SECTION ──────────────────────────────────────────── */}
       <section className="relative w-full min-h-[calc(100vh-80px)] flex items-center py-16 sm:py-20 lg:py-0 overflow-hidden">
         {/* Background radial glows */}
@@ -427,8 +464,7 @@ function Landing() {
 
               {/* Headline */}
               <h1 className="text-4xl sm:text-5xl lg:text-[56px] xl:text-[64px] font-extrabold leading-[1.1] tracking-tight">
-                Grow your{" "}
-                <span className="creato-gradient-text">business</span>
+                Grow your <span className="creato-gradient-text">business</span>
                 <br />
                 to the next level
               </h1>
@@ -436,7 +472,8 @@ function Landing() {
               {/* Subtitle */}
               <p className="text-base sm:text-lg text-slate-400 leading-relaxed font-medium max-w-lg">
                 Our goal is to be at the heart of creative services industry as a digital enabler.
-                Log spending in seconds, keep category budgets honest, and let AI review your financial habits.
+                Log spending in seconds, keep category budgets honest, and let AI review your
+                financial habits.
               </p>
 
               {/* CTA Buttons */}
@@ -479,7 +516,10 @@ function Landing() {
                 <div className="flex items-center gap-2">
                   <div className="flex -space-x-2">
                     {[1, 2, 3, 4].map((i) => (
-                      <div key={i} className="size-8 rounded-full border-2 border-[#0a0e27] bg-gradient-to-br from-violet-500 to-indigo-500 flex items-center justify-center text-[10px] font-bold text-white">
+                      <div
+                        key={i}
+                        className="size-8 rounded-full border-2 border-[#0a0e27] bg-gradient-to-br from-violet-500 to-indigo-500 flex items-center justify-center text-[10px] font-bold text-white"
+                      >
                         {String.fromCharCode(64 + i)}
                       </div>
                     ))}
@@ -513,7 +553,10 @@ function Landing() {
                 </div>
 
                 {/* Floating stat card overlay - top right */}
-                <div className="absolute -top-4 -right-4 sm:-top-6 sm:-right-6 creato-glass rounded-xl p-3 border border-violet-500/20 shadow-[0_12px_40px_rgba(0,0,0,0.4)] creato-sparkle-float" style={{ animationDelay: "0.5s" }}>
+                <div
+                  className="absolute -top-4 -right-4 sm:-top-6 sm:-right-6 creato-glass rounded-xl p-3 border border-violet-500/20 shadow-[0_12px_40px_rgba(0,0,0,0.4)] creato-sparkle-float"
+                  style={{ animationDelay: "0.5s" }}
+                >
                   <div className="flex items-center gap-2">
                     <div className="size-8 rounded-lg bg-gradient-to-br from-violet-500 to-indigo-500 flex items-center justify-center">
                       <BarChart3 className="size-4 text-white" />
@@ -526,7 +569,10 @@ function Landing() {
                 </div>
 
                 {/* Floating stat card overlay - bottom left */}
-                <div className="absolute -bottom-4 -left-4 sm:-bottom-6 sm:-left-6 creato-glass rounded-xl p-3 border border-indigo-500/20 shadow-[0_12px_40px_rgba(0,0,0,0.4)] creato-sparkle-float" style={{ animationDelay: "1s" }}>
+                <div
+                  className="absolute -bottom-4 -left-4 sm:-bottom-6 sm:-left-6 creato-glass rounded-xl p-3 border border-indigo-500/20 shadow-[0_12px_40px_rgba(0,0,0,0.4)] creato-sparkle-float"
+                  style={{ animationDelay: "1s" }}
+                >
                   <div className="flex items-center gap-2">
                     <div className="size-8 rounded-lg bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center">
                       <Wallet className="size-4 text-white" />
@@ -555,7 +601,9 @@ function Landing() {
                   <span className="text-xs text-slate-400 font-medium">December 2024</span>
                   <h3 className="text-sm font-bold text-white mt-1">Spending Distribution</h3>
                 </div>
-                <span className="text-[10px] font-bold text-violet-300 bg-violet-500/15 px-2.5 py-1 rounded-full border border-violet-500/20">5.89%</span>
+                <span className="text-[10px] font-bold text-violet-300 bg-violet-500/15 px-2.5 py-1 rounded-full border border-violet-500/20">
+                  5.89%
+                </span>
               </div>
               <DonutChart />
             </div>
@@ -578,10 +626,7 @@ function Landing() {
       </section>
 
       {/* ─── SECTION: FEATURES ─────────────────────────────────────── */}
-      <section
-        id="features"
-        className="pt-12 pb-16 sm:py-20 lg:py-24 px-4 sm:px-8 relative"
-      >
+      <section id="features" className="pt-12 pb-16 sm:py-20 lg:py-24 px-4 sm:px-8 relative">
         {/* Background glow */}
         <div className="absolute top-0 left-0 w-[400px] h-[400px] bg-indigo-600/5 rounded-full blur-[100px] pointer-events-none" />
 
@@ -591,11 +636,13 @@ function Landing() {
               <Zap className="size-3.5" /> Features
             </div>
             <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
-              New ideas can come by way<br className="hidden sm:block" /> of{" "}
+              New ideas can come by way
+              <br className="hidden sm:block" /> of{" "}
               <span className="creato-gradient-text">experimenting</span>
             </h2>
             <p className="mt-3 sm:mt-4 text-sm sm:text-base text-slate-400 font-medium max-w-2xl mx-auto">
-              This web app provides all the tools, collaboration features and insights you need to innovate, create and build products at scale.
+              This web app provides all the tools, collaboration features and insights you need to
+              innovate, create and build products at scale.
             </p>
           </div>
 
@@ -619,10 +666,7 @@ function Landing() {
       </section>
 
       {/* ─── SECTION: HOW IT WORKS ─────────────────────────────────── */}
-      <section
-        id="how-it-works"
-        className="py-16 sm:py-24 px-4 sm:px-8 relative"
-      >
+      <section id="how-it-works" className="py-16 sm:py-24 px-4 sm:px-8 relative">
         <div className="absolute top-1/2 right-0 w-[300px] h-[300px] bg-violet-600/5 rounded-full blur-[100px] pointer-events-none -translate-y-1/2" />
 
         <div className="mx-auto max-w-7xl relative z-10">
@@ -631,21 +675,36 @@ function Landing() {
               <Sparkles className="size-3.5" /> Simple 3-Step Process
             </div>
             <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
-              How Ledgerly works in{" "}
-              <span className="creato-gradient-text">3 simple steps</span>
+              How Ledgerly works in <span className="creato-gradient-text">3 simple steps</span>
             </h2>
             <p className="mt-3 text-base text-slate-400 font-medium">
-              Managing your money doesn't have to be complicated. Start organizing your finances in minutes.
+              Managing your money doesn't have to be complicated. Start organizing your finances in
+              minutes.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 max-w-5xl mx-auto">
             {[
-              { step: "01", title: "1. Log or Import", desc: "Quickly log daily spending manually or import your bank statement CSV file with smart deduplication." },
-              { step: "02", title: "2. Set Budget Caps", desc: "Define monthly spending ceilings for groceries, dining, and bills with clear warning indicators before you overspend." },
-              { step: "03", title: "3. AI Monthly Reviews", desc: "Get a clear, plain-language financial summary generated by Gemini AI with 3 actionable tips for next month." },
+              {
+                step: "01",
+                title: "1. Log or Import",
+                desc: "Quickly log daily spending manually or import your bank statement CSV file with smart deduplication.",
+              },
+              {
+                step: "02",
+                title: "2. Set Budget Caps",
+                desc: "Define monthly spending ceilings for groceries, dining, and bills with clear warning indicators before you overspend.",
+              },
+              {
+                step: "03",
+                title: "3. AI Monthly Reviews",
+                desc: "Get a clear, plain-language financial summary generated by Gemini AI with 3 actionable tips for next month.",
+              },
             ].map((item) => (
-              <div key={item.step} className="creato-glass rounded-2xl p-6 creato-glass-hover space-y-4">
+              <div
+                key={item.step}
+                className="creato-glass rounded-2xl p-6 creato-glass-hover space-y-4"
+              >
                 <div className="size-11 rounded-xl bg-gradient-to-br from-violet-600 to-indigo-600 text-white flex items-center justify-center font-extrabold text-sm shadow-[0_4px_15px_rgba(139,92,246,0.3)]">
                   {item.step}
                 </div>
@@ -682,10 +741,11 @@ function Landing() {
                   <button
                     key={tab.id}
                     onClick={() => setActiveTabId(tab.id)}
-                    className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 shrink-0 cursor-pointer ${isActive
+                    className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 shrink-0 cursor-pointer ${
+                      isActive
                         ? "bg-gradient-to-r from-violet-600 to-indigo-600 text-white shadow-[0_6px_20px_rgba(139,92,246,0.3)]"
                         : "bg-transparent text-slate-400 hover:text-white hover:bg-white/5"
-                      }`}
+                    }`}
                   >
                     <IconComponent className="size-4" />
                     <span>{tab.label}</span>
@@ -737,9 +797,7 @@ function Landing() {
                           <div className="text-xs font-bold text-slate-500 uppercase tracking-wider">
                             {activeTab.statLabel}
                           </div>
-                          <div className="text-xl font-bold text-white">
-                            {activeTab.statValue}
-                          </div>
+                          <div className="text-xl font-bold text-white">{activeTab.statValue}</div>
                         </div>
                       </div>
                       <span className="text-xs font-bold text-white bg-gradient-to-r from-violet-600 to-indigo-600 px-3 py-1.5 rounded-full shadow-[0_4px_12px_rgba(139,92,246,0.25)]">
@@ -758,10 +816,7 @@ function Landing() {
       </section>
 
       {/* ─── SECTION: PRICING ──────────────────────────────────────── */}
-      <section
-        id="pricing"
-        className="py-16 sm:py-24 px-4 sm:px-8 relative"
-      >
+      <section id="pricing" className="py-16 sm:py-24 px-4 sm:px-8 relative">
         <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-violet-600/5 rounded-full blur-[120px] pointer-events-none" />
 
         <div className="mx-auto max-w-7xl text-center relative z-10">
@@ -810,11 +865,16 @@ function Landing() {
             </div>
 
             {/* Pro Plan */}
-            <div className="rounded-3xl p-8 space-y-6 flex flex-col justify-between relative creato-glass-hover" style={{
-              background: "linear-gradient(135deg, rgba(139,92,246,0.12) 0%, rgba(99,102,241,0.08) 100%)",
-              border: "1.5px solid rgba(139,92,246,0.35)",
-              boxShadow: "0 16px 50px rgba(139,92,246,0.15), inset 0 1px 0 rgba(255,255,255,0.05)",
-            }}>
+            <div
+              className="rounded-3xl p-8 space-y-6 flex flex-col justify-between relative creato-glass-hover"
+              style={{
+                background:
+                  "linear-gradient(135deg, rgba(139,92,246,0.12) 0%, rgba(99,102,241,0.08) 100%)",
+                border: "1.5px solid rgba(139,92,246,0.35)",
+                boxShadow:
+                  "0 16px 50px rgba(139,92,246,0.15), inset 0 1px 0 rgba(255,255,255,0.05)",
+              }}
+            >
               <div className="absolute -top-3.5 right-6 bg-gradient-to-r from-violet-600 to-indigo-600 text-white text-[10px] font-extrabold uppercase px-3.5 py-1 rounded-full shadow-[0_4px_15px_rgba(139,92,246,0.3)]">
                 Most Popular
               </div>
@@ -888,10 +948,7 @@ function Landing() {
       </section>
 
       {/* ─── SECTION: ABOUT ────────────────────────────────────────── */}
-      <section
-        id="about"
-        className="py-16 sm:py-24 px-4 sm:px-8 relative"
-      >
+      <section id="about" className="py-16 sm:py-24 px-4 sm:px-8 relative">
         <div className="mx-auto max-w-5xl grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative z-10">
           <div className="space-y-6">
             <div className="w-fit inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-violet-600/20 to-indigo-600/20 border border-violet-500/20 text-violet-300 text-xs font-bold uppercase tracking-wider">
@@ -950,11 +1007,15 @@ function Landing() {
       <FaqSection />
 
       {/* ─── CTA BANNER SECTION ────────────────────────────────────── */}
-      <section className="py-16 sm:py-20 px-4 sm:px-8 text-center relative overflow-hidden my-12 mx-4 sm:mx-8 max-w-6xl lg:mx-auto rounded-3xl" style={{
-        background: "linear-gradient(135deg, rgba(139,92,246,0.15) 0%, rgba(99,102,241,0.1) 50%, rgba(59,130,246,0.08) 100%)",
-        border: "1px solid rgba(139,92,246,0.2)",
-        boxShadow: "0 20px 60px rgba(139,92,246,0.1)",
-      }}>
+      <section
+        className="py-16 sm:py-20 px-4 sm:px-8 text-center relative overflow-hidden my-12 mx-4 sm:mx-8 max-w-6xl lg:mx-auto rounded-3xl"
+        style={{
+          background:
+            "linear-gradient(135deg, rgba(139,92,246,0.15) 0%, rgba(99,102,241,0.1) 50%, rgba(59,130,246,0.08) 100%)",
+          border: "1px solid rgba(139,92,246,0.2)",
+          boxShadow: "0 20px 60px rgba(139,92,246,0.1)",
+        }}
+      >
         {/* Glow effects */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[400px] h-[200px] bg-violet-600/10 rounded-full blur-[80px] pointer-events-none" />
 

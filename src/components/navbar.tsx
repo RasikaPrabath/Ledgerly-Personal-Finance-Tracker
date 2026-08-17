@@ -139,7 +139,15 @@ const getStoredUser = (): { user: User | null; avatarUrl: string | null } => {
   }
 };
 
-export function Navbar({ isApp = false, isLanding = false, hideThemeToggle = false }: { isApp?: boolean; isLanding?: boolean; hideThemeToggle?: boolean }) {
+export function Navbar({
+  isApp = false,
+  isLanding = false,
+  hideThemeToggle = false,
+}: {
+  isApp?: boolean;
+  isLanding?: boolean;
+  hideThemeToggle?: boolean;
+}) {
   const stored = getStoredUser();
   const [user, setUser] = useState<User | null>(stored.user);
   const [avatarUrl, setAvatarUrl] = useState<string | null>(stored.avatarUrl);
@@ -250,10 +258,10 @@ export function Navbar({ isApp = false, isLanding = false, hideThemeToggle = fal
 
   const filteredSearchItems = searchQuery.trim()
     ? quickSearchItems.filter(
-      (item) =>
-        item.label.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        item.category.toLowerCase().includes(searchQuery.toLowerCase()),
-    )
+        (item) =>
+          item.label.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          item.category.toLowerCase().includes(searchQuery.toLowerCase()),
+      )
     : quickSearchItems;
 
   return (
@@ -303,16 +311,16 @@ export function Navbar({ isApp = false, isLanding = false, hideThemeToggle = fal
                 style={
                   isLanding || isApp
                     ? {
-                      background:
-                        "linear-gradient(135deg, rgba(139,92,246,0.3) 0%, rgba(99,102,241,0.2) 100%)",
-                      border: "1px solid rgba(139,92,246,0.4)",
-                      boxShadow: "0 0 15px rgba(139,92,246,0.2)",
-                    }
+                        background:
+                          "linear-gradient(135deg, rgba(139,92,246,0.3) 0%, rgba(99,102,241,0.2) 100%)",
+                        border: "1px solid rgba(139,92,246,0.4)",
+                        boxShadow: "0 0 15px rgba(139,92,246,0.2)",
+                      }
                     : {
-                      background: "linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%)",
-                      border: "1px solid #6d28d9",
-                      boxShadow: "0 4px 12px rgba(124,58,237,0.2)",
-                    }
+                        background: "linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%)",
+                        border: "1px solid #6d28d9",
+                        boxShadow: "0 4px 12px rgba(124,58,237,0.2)",
+                      }
                 }
               >
                 <Wallet
@@ -516,13 +524,13 @@ export function Navbar({ isApp = false, isLanding = false, hideThemeToggle = fal
                     )}
                   >
                     <span>{c.label}</span>
-                    {currency === c.code && <span className="size-1.5 rounded-full bg-violet-400" />}
+                    {currency === c.code && (
+                      <span className="size-1.5 rounded-full bg-violet-400" />
+                    )}
                   </DropdownMenuItem>
                 ))}
               </DropdownMenuContent>
             </DropdownMenu>
-
-            
 
             {/* User Auth / Profile Area */}
             {!loading &&
@@ -535,14 +543,14 @@ export function Navbar({ isApp = false, isLanding = false, hideThemeToggle = fal
                         style={
                           isDark
                             ? {
-                              background: "rgba(139,92,246,0.15)",
-                              border: "1px solid rgba(139,92,246,0.35)",
-                              boxShadow: "0 0 15px rgba(139,92,246,0.2)",
-                            }
+                                background: "rgba(139,92,246,0.15)",
+                                border: "1px solid rgba(139,92,246,0.35)",
+                                boxShadow: "0 0 15px rgba(139,92,246,0.2)",
+                              }
                             : {
-                              background: "#f1f5f9",
-                              border: "1px solid #cbd5e1",
-                            }
+                                background: "#f1f5f9",
+                                border: "1px solid #cbd5e1",
+                              }
                         }
                       >
                         <div className="relative flex size-8 items-center justify-center overflow-hidden rounded-full text-xs font-black text-white bg-gradient-to-tr from-violet-600 to-indigo-600 ring-2 ring-violet-500/50">
@@ -573,31 +581,46 @@ export function Navbar({ isApp = false, isLanding = false, hideThemeToggle = fal
                         </span>
                       </DropdownMenuLabel>
 
-                      <DropdownMenuItem asChild className="cursor-pointer rounded-xl px-3 py-2 text-xs font-bold hover:bg-violet-500/20">
+                      <DropdownMenuItem
+                        asChild
+                        className="cursor-pointer rounded-xl px-3 py-2 text-xs font-bold hover:bg-violet-500/20"
+                      >
                         <Link to="/dashboard" className="flex items-center">
                           <LayoutDashboard className="mr-2.5 size-4 text-violet-400" />
                           Dashboard
                         </Link>
                       </DropdownMenuItem>
-                      <DropdownMenuItem asChild className="cursor-pointer rounded-xl px-3 py-2 text-xs font-bold hover:bg-violet-500/20">
+                      <DropdownMenuItem
+                        asChild
+                        className="cursor-pointer rounded-xl px-3 py-2 text-xs font-bold hover:bg-violet-500/20"
+                      >
                         <Link to="/transactions" className="flex items-center">
                           <ArrowLeftRight className="mr-2.5 size-4 text-indigo-400" />
                           Transactions
                         </Link>
                       </DropdownMenuItem>
-                      <DropdownMenuItem asChild className="cursor-pointer rounded-xl px-3 py-2 text-xs font-bold hover:bg-violet-500/20">
+                      <DropdownMenuItem
+                        asChild
+                        className="cursor-pointer rounded-xl px-3 py-2 text-xs font-bold hover:bg-violet-500/20"
+                      >
                         <Link to="/budgets" className="flex items-center">
                           <Target className="mr-2.5 size-4 text-emerald-400" />
                           Budgets & Limits
                         </Link>
                       </DropdownMenuItem>
-                      <DropdownMenuItem asChild className="cursor-pointer rounded-xl px-3 py-2 text-xs font-bold hover:bg-violet-500/20">
+                      <DropdownMenuItem
+                        asChild
+                        className="cursor-pointer rounded-xl px-3 py-2 text-xs font-bold hover:bg-violet-500/20"
+                      >
                         <Link to="/insights" className="flex items-center">
                           <Sparkles className="mr-2.5 size-4 text-purple-400" />
                           AI Insights
                         </Link>
                       </DropdownMenuItem>
-                      <DropdownMenuItem asChild className="cursor-pointer rounded-xl px-3 py-2 text-xs font-bold hover:bg-violet-500/20">
+                      <DropdownMenuItem
+                        asChild
+                        className="cursor-pointer rounded-xl px-3 py-2 text-xs font-bold hover:bg-violet-500/20"
+                      >
                         <Link to="/settings" className="flex items-center">
                           <Settings className="mr-2.5 size-4 text-slate-400" />
                           Account Settings
@@ -773,10 +796,7 @@ export function Navbar({ isApp = false, isLanding = false, hideThemeToggle = fal
       {/* ─── Command / Quick Search Overlay Modal ─── */}
       {searchOpen && (
         <div className="fixed inset-0 z-100 flex items-start justify-center pt-16 sm:pt-24 px-4 bg-black/70 backdrop-blur-md animate-in fade-in duration-200">
-          <div
-            className="fixed inset-0"
-            onClick={() => setSearchOpen(false)}
-          />
+          <div className="fixed inset-0" onClick={() => setSearchOpen(false)} />
           <div className="relative w-full max-w-lg rounded-2xl p-4 bg-[#0a0e27] border border-violet-500/40 shadow-[0_25px_70px_rgba(0,0,0,0.9)] text-white z-110 space-y-3">
             <div className="flex items-center gap-2 pb-2 border-b border-violet-900/40">
               <Search className="size-4 text-violet-400 shrink-0" />

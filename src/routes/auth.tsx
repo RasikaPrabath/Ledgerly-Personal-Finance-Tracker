@@ -305,20 +305,22 @@ function AuthPage() {
                     <button
                       type="button"
                       onClick={() => setMode("signin")}
-                      className={`py-2 text-xs font-semibold rounded-xl transition-all cursor-pointer ${mode === "signin"
+                      className={`py-2 text-xs font-semibold rounded-xl transition-all cursor-pointer ${
+                        mode === "signin"
                           ? "bg-background text-foreground shadow-sm border border-border/80"
                           : "text-muted-foreground hover:text-foreground"
-                        }`}
+                      }`}
                     >
                       Sign In
                     </button>
                     <button
                       type="button"
                       onClick={() => setMode("signup")}
-                      className={`py-2 text-xs font-semibold rounded-xl transition-all cursor-pointer ${mode === "signup"
+                      className={`py-2 text-xs font-semibold rounded-xl transition-all cursor-pointer ${
+                        mode === "signup"
                           ? "bg-background text-foreground shadow-sm border border-border/80"
                           : "text-muted-foreground hover:text-foreground"
-                        }`}
+                      }`}
                     >
                       Create Account
                     </button>
@@ -342,8 +344,9 @@ function AuthPage() {
                             }}
                             placeholder="Nimal Perera"
                             maxLength={60}
-                            className={`pl-10 h-12 bg-background border border-border shadow-2xs hover:border-border/80 focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:border-primary focus:bg-background text-foreground font-medium text-base sm:text-sm placeholder:text-muted-foreground rounded-2xl transition-all ${fieldErrors["name"] ? "border-red-500 ring-2 ring-red-500/20" : ""
-                              }`}
+                            className={`pl-10 h-12 bg-background border border-border shadow-2xs hover:border-border/80 focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:border-primary focus:bg-background text-foreground font-medium text-base sm:text-sm placeholder:text-muted-foreground rounded-2xl transition-all ${
+                              fieldErrors["name"] ? "border-red-500 ring-2 ring-red-500/20" : ""
+                            }`}
                           />
                         </div>
                         {fieldErrors["name"] && (
@@ -373,8 +376,9 @@ function AuthPage() {
                           placeholder="you@example.com"
                           maxLength={255}
                           required
-                          className={`pl-10 h-12 bg-background border border-border shadow-2xs hover:border-border/80 focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:border-primary focus:bg-background text-foreground font-medium text-base sm:text-sm placeholder:text-muted-foreground rounded-2xl transition-all ${fieldErrors["email"] ? "border-red-500 ring-2 ring-red-500/20" : ""
-                            }`}
+                          className={`pl-10 h-12 bg-background border border-border shadow-2xs hover:border-border/80 focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:border-primary focus:bg-background text-foreground font-medium text-base sm:text-sm placeholder:text-muted-foreground rounded-2xl transition-all ${
+                            fieldErrors["email"] ? "border-red-500 ring-2 ring-red-500/20" : ""
+                          }`}
                         />
                       </div>
                       {fieldErrors["email"] && (
@@ -413,8 +417,9 @@ function AuthPage() {
                           placeholder="••••••••"
                           maxLength={72}
                           required
-                          className={`pl-10 h-12 bg-background border border-border shadow-2xs hover:border-border/80 focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:border-primary focus:bg-background text-foreground font-medium text-base sm:text-sm placeholder:text-muted-foreground rounded-2xl transition-all ${fieldErrors["password"] ? "border-red-500 ring-2 ring-red-500/20" : ""
-                            }`}
+                          className={`pl-10 h-12 bg-background border border-border shadow-2xs hover:border-border/80 focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:border-primary focus:bg-background text-foreground font-medium text-base sm:text-sm placeholder:text-muted-foreground rounded-2xl transition-all ${
+                            fieldErrors["password"] ? "border-red-500 ring-2 ring-red-500/20" : ""
+                          }`}
                         />
                       </div>
                       {fieldErrors["password"] && (

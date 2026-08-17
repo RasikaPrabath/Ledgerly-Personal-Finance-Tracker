@@ -172,8 +172,7 @@ export function AppShell({
                 to={item.to}
                 className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-muted-foreground transition-all duration-200 hover:bg-primary/10 hover:text-foreground"
                 activeProps={{
-                  className:
-                    "bg-primary/15 border-l-2 border-primary text-foreground font-medium",
+                  className: "bg-primary/15 border-l-2 border-primary text-foreground font-medium",
                 }}
               >
                 <item.icon className="size-4" />
@@ -295,7 +294,15 @@ export function AppShell({
         title="Scroll to top"
         aria-label="Scroll to top"
       >
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="size-5">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="size-5"
+        >
           <path d="M18 15l-6-6-6 6" />
         </svg>
       </button>

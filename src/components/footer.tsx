@@ -7,9 +7,7 @@ export function Footer({ isLanding = false }: { isLanding?: boolean }) {
     <footer
       className={cn(
         "relative z-10 mt-8 border-t",
-        isLanding
-          ? "border-white/8 text-white"
-          : "border-border text-foreground",
+        isLanding ? "border-white/8 text-white" : "border-border text-foreground",
       )}
     >
       <div className="mx-auto max-w-7xl px-5 lg:px-8 py-12">
@@ -169,7 +167,11 @@ export function Footer({ isLanding = false }: { isLanding?: boolean }) {
               </h3>
               <ul className="mt-3.5 space-y-2">
                 {[
-                  { label: "GitHub", href: "https://github.com/RasikaPrabath/fullcycle-engineer", external: true },
+                  {
+                    label: "GitHub",
+                    href: "https://github.com/RasikaPrabath/fullcycle-engineer",
+                    external: true,
+                  },
                   { label: "API", href: "#" },
                   { label: "Issues", href: "#" },
                   { label: "Contrib.", href: "#" },
@@ -199,9 +201,7 @@ export function Footer({ isLanding = false }: { isLanding?: boolean }) {
         <div
           className={cn(
             "mt-10 pt-6 border-t flex flex-col sm:flex-row items-center sm:justify-between gap-4 text-xs font-normal w-full text-center sm:text-left",
-            isLanding
-              ? "border-white/8 text-slate-500"
-              : "border-border text-muted-foreground",
+            isLanding ? "border-white/8 text-slate-500" : "border-border text-muted-foreground",
           )}
         >
           <p>
