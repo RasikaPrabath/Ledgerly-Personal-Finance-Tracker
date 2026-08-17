@@ -199,7 +199,7 @@ function AuthPage() {
           className="lg:hidden absolute inset-0 w-full h-full object-cover object-center opacity-85 pointer-events-none"
         />
         {/* Soft Overlay - ONLY ON MOBILE (lg:hidden) */}
-        <div className="lg:hidden absolute inset-0 bg-gradient-to-b from-[#04110d]/80 via-[#061813]/70 to-[#04110d]/90 pointer-events-none" />
+        <div className="lg:hidden absolute inset-0 bg-gradient-to-b from-slate-950/90 via-slate-950/70 to-black/90 pointer-events-none" />
 
         {/* Subtle Ambient Gradient Glow Backgrounds for Desktop */}
         <div className="hidden lg:block absolute top-[15%] left-[20%] size-96 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
