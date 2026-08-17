@@ -445,7 +445,7 @@ function Landing() {
       <Navbar isLanding />
 
       {/* ─── HERO SECTION ──────────────────────────────────────────── */}
-      <section className="relative w-full min-h-[calc(80vh-80px)] flex items-center py-10 sm:py-12 lg:py-0 overflow-hidden">
+      <section className="relative w-full min-h-[calc(80vh-80px)] flex items-center pt-10 pb-8 lg:pt-16 lg:pb-12 overflow-hidden">
         {/* Background radial glows */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[600px] bg-gradient-to-b from-blue-600/8 via-blue-600/5 to-transparent rounded-full blur-[100px] pointer-events-none" />
         <div className="absolute bottom-0 right-0 w-[500px] h-[400px] bg-gradient-to-t from-blue-600/5 to-transparent rounded-full blur-[80px] pointer-events-none" />
