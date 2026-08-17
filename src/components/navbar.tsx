@@ -561,9 +561,9 @@ export function Navbar({
                         style={
                           isDark
                             ? {
-                                background: "rgba(139,92,246,0.15)",
-                                border: "1px solid rgba(139,92,246,0.35)",
-                                boxShadow: "0 0 15px rgba(139,92,246,0.2)",
+                                background: "rgba(37,99,235,0.15)",
+                                border: "1px solid rgba(37,99,235,0.35)",
+                                boxShadow: "0 0 15px rgba(37,99,235,0.2)",
                               }
                             : {
                                 background: "#f1f5f9",
