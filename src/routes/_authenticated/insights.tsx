@@ -51,7 +51,7 @@ function Markdown({ text }: { text: string }) {
           return (
             <h3
               key={i}
-              className="pt-3 text-sm font-semibold uppercase tracking-wider text-primary"
+              className="pt-3 text-sm font-bold uppercase tracking-wider text-foreground/80 dark:text-white/70"
             >
               {line.slice(3)}
             </h3>
@@ -65,7 +65,7 @@ function Markdown({ text }: { text: string }) {
         if (/^\s*[-*]\s/.test(line))
           return (
             <p key={i} className="flex gap-2 text-sm leading-relaxed text-muted-foreground">
-              <span className="text-primary">•</span>
+              <span className="text-foreground/50 dark:text-white/40 shrink-0">•</span>
               <span>{bold(line.replace(/^\s*[-*]\s/, ""))}</span>
             </p>
           );
@@ -106,7 +106,7 @@ function InsightsPage() {
           <Button
             onClick={() => mutation.mutate()}
             disabled={mutation.isPending}
-            className="hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-primary hover:bg-primary-hover text-white dark:text-primary-foreground shadow-sm border-0 rounded-full cursor-pointer"
+            className="hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-primary dark:bg-white hover:bg-primary-hover dark:hover:bg-slate-100 text-white dark:text-[#0c0d0e] shadow-sm border-0 rounded-full cursor-pointer"
           >
             <Sparkles className="size-4" />
             {mutation.isPending ? "Writing…" : `Review ${monthLabel(month)}`}
@@ -119,7 +119,7 @@ function InsightsPage() {
       ) : summaries.length ? (
         <div className="space-y-4">
           {summaries.map((s) => (
-            <article key={s.id} className="rounded-2xl border border-border bg-card p-6">
+            <article key={s.id} className="rounded-2xl border border-border/60 dark:border-white/6 bg-card dark:bg-[#161718] p-6 shadow-sm">
               <header className="mb-4 flex flex-wrap items-center justify-between gap-2">
                 <h2 className="text-lg font-semibold">{monthLabel(s.month)}</h2>
                 <span className="text-xs text-muted-foreground font-medium">
@@ -138,7 +138,7 @@ function InsightsPage() {
             <Button
               onClick={() => mutation.mutate()}
               disabled={mutation.isPending}
-              className="hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-primary hover:bg-primary-hover text-white dark:text-primary-foreground shadow-sm border-0 rounded-full cursor-pointer"
+              className="hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-primary dark:bg-white hover:bg-primary-hover dark:hover:bg-slate-100 text-white dark:text-[#0c0d0e] shadow-sm border-0 rounded-full cursor-pointer"
             >
               <Sparkles className="size-4" /> Generate review
             </Button>

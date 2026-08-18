@@ -225,7 +225,7 @@ function DashboardPage() {
           <MonthPicker value={month} onChange={setMonth} />
           <Button
             onClick={() => setDialogOpen(true)}
-            className="relative overflow-hidden hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-primary hover:bg-primary-hover text-white dark:text-primary-foreground shadow-md border-0 rounded-full cursor-pointer"
+            className="relative overflow-hidden hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-primary dark:bg-white hover:bg-primary-hover dark:hover:bg-slate-100 text-white dark:text-[#0c0d0e] shadow-md border-0 rounded-full cursor-pointer"
           >
             <Plus className="size-4" /> Add
           </Button>
@@ -233,12 +233,12 @@ function DashboardPage() {
       }
     >
       {/* Welcome Banner */}
-      <div className="glass-card p-3.5 sm:p-6 rounded-2xl relative overflow-hidden mb-4 sm:mb-6 bg-gradient-to-r from-blue-600/10 via-transparent to-blue-600/10 border border-blue-500/20 shadow-md">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,oklch(0.78_0.15_162_/_0.04),transparent_40%)]" />
+      <div className="bg-white dark:bg-[#161718] border border-slate-200/80 dark:border-white/5 p-4 sm:p-6 rounded-[24px] relative overflow-hidden mb-4 sm:mb-6 shadow-sm">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(139,92,246,0.02),transparent_40%)]" />
         <div className="relative z-10 flex items-center justify-between gap-3">
           <div className="min-w-0 flex-1">
             <h2 className="text-sm sm:text-lg font-extrabold tracking-tight flex items-center gap-2 text-foreground">
-              <Sparkles className="size-4 sm:size-5 text-blue-400 animate-pulse shrink-0" />
+              <Sparkles className="size-4 sm:size-5 text-white/70 animate-pulse shrink-0" />
               <span className="truncate">Hi, {profile?.display_name ?? "User"}! 👋</span>
             </h2>
             <p className="text-[11px] sm:text-sm text-muted-foreground mt-1 leading-relaxed font-medium hidden sm:block">
@@ -249,23 +249,23 @@ function DashboardPage() {
               Your financial dashboard is ready.
             </p>
           </div>
-          <span className="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-blue-600/20 text-blue-400 border border-blue-500/25 shrink-0">
-            <span className="size-1.5 rounded-full bg-blue-500 animate-ping" /> Live
+          <span className="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/8 text-white/60 border border-white/10 shrink-0">
+            <span className="size-1.5 rounded-full bg-white/60 animate-ping" /> Live
           </span>
         </div>
       </div>
 
-      <div className="grid gap-2.5 sm:gap-4 grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 xl:grid-cols-6">
+      <div className="grid gap-3.5 sm:gap-4 grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 xl:grid-cols-6">
         <StatCard
           label="Income"
           value={formatMoney(data?.income ?? 0, currency)}
-          tone="positive"
+          tone="pastelBlue"
           icon={<TrendingUp className="size-4" />}
         />
         <StatCard
           label="Expenses"
           value={formatMoney(data?.expense ?? 0, currency)}
-          tone="negative"
+          tone="pastelYellow"
           icon={<TrendingDown className="size-4" />}
           hint={
             data && data.prevExpense > 0
@@ -276,25 +276,26 @@ function DashboardPage() {
         <StatCard
           label="Net"
           value={formatMoney(data?.net ?? 0, currency)}
-          tone={(data?.net ?? 0) >= 0 ? "positive" : "negative"}
+          tone="pastelGreen"
           icon={<Wallet className="size-4" />}
         />
         <StatCard
           label="Daily Avg Spend"
           value={formatMoney(data?.dailyAvgSpend ?? 0, currency)}
-          tone="warning"
+          tone="pastelPurple"
           icon={<CalendarDays className="size-4" />}
           hint={`over ${data?.activeDaysCount ?? 1} days in ${monthLabel(month)}`}
         />
         <StatCard
           label="Transactions"
           value={String(data?.recent ? data.recent.length : 0)}
+          tone="neutral"
           hint="most recent shown below"
         />
         <StatCard
           label="Savings Rate"
           value={savingsRate !== null ? `${savingsRate}%` : "—"}
-          tone={savingsRateTone}
+          tone="neutral"
           icon={<PiggyBank className="size-4" />}
           hint={
             savingsRate === null
@@ -309,12 +310,12 @@ function DashboardPage() {
       </div>
 
       {/* Daily Cash Flow Breakdown Chart */}
-      <section className="glass-card p-3.5 sm:p-6 rounded-2xl relative overflow-hidden mt-4 sm:mt-6">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_-20%,var(--bg-glow-1),transparent_50%)]" />
+      <section className="bg-white dark:bg-[#161718] border border-slate-200/80 dark:border-white/5 p-4 sm:p-6 rounded-[24px] shadow-sm relative overflow-hidden mt-4 sm:mt-6">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_-20%,rgba(139,92,246,0.01),transparent_50%)]" />
         <div className="mb-3 sm:mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <h2 className="text-base font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/80 flex items-center gap-2">
-              <CalendarDays className="size-4 text-primary" /> Daily Cash Flow Breakdown
+              <CalendarDays className="size-4 text-foreground" /> Daily Cash Flow Breakdown
             </h2>
             <p className="text-xs text-muted-foreground mt-0.5 font-medium">
               Day-by-day spending and income across {monthLabel(month)} (1st to month end)
@@ -323,7 +324,7 @@ function DashboardPage() {
           <div className="flex items-center gap-2 text-xs font-semibold text-muted-foreground bg-secondary/50 px-3 py-1 rounded-lg border border-border/40 w-fit shrink-0">
             <span>
               Avg:{" "}
-              <strong className="text-primary">
+              <strong className="text-foreground">
                 {formatMoney(data?.dailyAvgSpend ?? 0, currency)}/day
               </strong>
             </span>
@@ -334,12 +335,12 @@ function DashboardPage() {
             <BarChart data={data?.dailyTrend ?? []} margin={{ left: -14, right: 4, top: 8 }}>
               <defs>
                 <linearGradient id="dailyIncomeGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#00D09C" stopOpacity={1} />
-                  <stop offset="100%" stopColor="#00846B" stopOpacity={0.7} />
+                  <stop offset="0%" stopColor="#86d8a3" stopOpacity={1} />
+                  <stop offset="100%" stopColor="#67b884" stopOpacity={0.8} />
                 </linearGradient>
                 <linearGradient id="dailyExpenseGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#FF5B4A" stopOpacity={1} />
-                  <stop offset="100%" stopColor="#D93829" stopOpacity={0.7} />
+                  <stop offset="0%" stopColor="#fed89e" stopOpacity={1} />
+                  <stop offset="100%" stopColor="#fdb68c" stopOpacity={0.8} />
                 </linearGradient>
               </defs>
               <CartesianGrid
@@ -388,8 +389,8 @@ function DashboardPage() {
       </section>
 
       <div className="mt-4 sm:mt-6 grid gap-3.5 sm:gap-4 lg:grid-cols-3">
-        <section className="glass-card p-4 sm:p-6 rounded-2xl relative overflow-hidden lg:col-span-2">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_-20%,var(--bg-glow-1),transparent_60%)]" />
+        <section className="bg-white dark:bg-[#161718] border border-slate-200/80 dark:border-white/5 p-4 sm:p-6 rounded-[24px] relative overflow-hidden lg:col-span-2 shadow-sm">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_-20%,rgba(139,92,246,0.01),transparent_60%)]" />
           <div className="mb-3 sm:mb-4">
             <h2 className="text-base font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/80">
               Six-month cash flow
@@ -403,16 +404,16 @@ function DashboardPage() {
               <AreaChart data={trend} margin={{ left: -14, right: 4, top: 8 }}>
                 <defs>
                   <linearGradient id="colorIncome" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#00D09C" stopOpacity={0.35} />
-                    <stop offset="95%" stopColor="#00D09C" stopOpacity={0} />
+                    <stop offset="5%" stopColor="#86d8a3" stopOpacity={0.35} />
+                    <stop offset="95%" stopColor="#86d8a3" stopOpacity={0} />
                   </linearGradient>
                   <linearGradient id="colorExpense" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#FF5B4A" stopOpacity={0.35} />
-                    <stop offset="95%" stopColor="#FF5B4A" stopOpacity={0} />
+                    <stop offset="5%" stopColor="#fed89e" stopOpacity={0.35} />
+                    <stop offset="95%" stopColor="#fed89e" stopOpacity={0} />
                   </linearGradient>
                   <linearGradient id="colorNet" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#8b5cf6" stopOpacity={0.3} />
-                    <stop offset="95%" stopColor="#8b5cf6" stopOpacity={0} />
+                    <stop offset="5%" stopColor="#60a5fa" stopOpacity={0.3} />
+                    <stop offset="95%" stopColor="#60a5fa" stopOpacity={0} />
                   </linearGradient>
                 </defs>
                 <CartesianGrid
@@ -450,7 +451,7 @@ function DashboardPage() {
                 <Area
                   type="monotone"
                   dataKey="income"
-                  stroke="#00D09C"
+                  stroke="#86d8a3"
                   strokeWidth={3}
                   fillOpacity={1}
                   fill="url(#colorIncome)"
@@ -459,7 +460,7 @@ function DashboardPage() {
                 <Area
                   type="monotone"
                   dataKey="expense"
-                  stroke="#FF5B4A"
+                  stroke="#fed89e"
                   strokeWidth={3}
                   fillOpacity={1}
                   fill="url(#colorExpense)"
@@ -468,7 +469,7 @@ function DashboardPage() {
                 <Area
                   type="monotone"
                   dataKey="net"
-                  stroke="#8b5cf6"
+                  stroke="#60a5fa"
                   strokeWidth={3}
                   fillOpacity={1}
                   fill="url(#colorNet)"
@@ -479,8 +480,8 @@ function DashboardPage() {
           </div>
         </section>
 
-        <section className="glass-card p-4 sm:p-6 rounded-2xl relative overflow-hidden">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_-20%,var(--bg-glow-3),transparent_60%)]" />
+        <section className="bg-white dark:bg-[#161718] border border-slate-200/80 dark:border-white/5 p-4 sm:p-6 rounded-[24px] relative overflow-hidden shadow-sm">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_-20%,rgba(139,92,246,0.01),transparent_60%)]" />
           <div className="mb-3 sm:mb-4">
             <h2 className="text-base font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/80">
               Where it went
@@ -544,8 +545,8 @@ function DashboardPage() {
       </div>
 
       <div className="mt-4 sm:mt-6 grid gap-3.5 sm:gap-4 lg:grid-cols-2">
-        <section className="glass-card p-4 sm:p-6 rounded-2xl relative overflow-hidden">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_-20%,var(--bg-glow-2),transparent_60%)]" />
+        <section className="bg-white dark:bg-[#161718] border border-slate-200/80 dark:border-white/5 p-4 sm:p-6 rounded-[24px] relative overflow-hidden shadow-sm">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_-20%,rgba(139,92,246,0.01),transparent_60%)]" />
           <div className="mb-3 sm:mb-4">
             <h2 className="text-base font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/80">
               Income vs expense
@@ -559,12 +560,12 @@ function DashboardPage() {
               <BarChart data={trend} margin={{ left: -14, right: 4, top: 8 }}>
                 <defs>
                   <linearGradient id="barIncome" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#00D09C" stopOpacity={1} />
-                    <stop offset="100%" stopColor="#059669" stopOpacity={0.8} />
+                    <stop offset="0%" stopColor="#86d8a3" stopOpacity={1} />
+                    <stop offset="100%" stopColor="#67b884" stopOpacity={0.8} />
                   </linearGradient>
                   <linearGradient id="barExpense" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#FF5B4A" stopOpacity={1} />
-                    <stop offset="100%" stopColor="#D93829" stopOpacity={0.7} />
+                    <stop offset="0%" stopColor="#fed89e" stopOpacity={1} />
+                    <stop offset="100%" stopColor="#fdb68c" stopOpacity={0.8} />
                   </linearGradient>
                 </defs>
                 <CartesianGrid
@@ -607,8 +608,8 @@ function DashboardPage() {
           </div>
         </section>
 
-        <section className="glass-card p-4 sm:p-6 rounded-2xl relative overflow-hidden">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_-20%,var(--bg-glow-3),transparent_60%)]" />
+        <section className="bg-white dark:bg-[#161718] border border-slate-200/80 dark:border-white/5 p-4 sm:p-6 rounded-[24px] relative overflow-hidden shadow-sm">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_-20%,rgba(139,92,246,0.01),transparent_60%)]" />
           <div className="mb-3 sm:mb-4">
             <h2 className="text-base font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/80">
               Budget progress
@@ -687,7 +688,7 @@ function DashboardPage() {
         ) : data?.recent.length ? (
           <>
             {/* Mobile View: Compact List */}
-            <ul className="md:hidden divide-y divide-border/20 overflow-hidden rounded-2xl border border-border/20 bg-card/75 dark:bg-black/40 backdrop-blur-md shadow-sm">
+            <ul className="md:hidden divide-y divide-border/20 overflow-hidden rounded-[24px] border border-slate-200/80 dark:border-white/5 bg-white dark:bg-[#161718] shadow-sm">
               {data.recent.map((t) => (
                 <li
                   key={t.id}
@@ -709,7 +710,7 @@ function DashboardPage() {
                   </div>
                   <span
                     className={`tabular text-sm font-extrabold shrink-0 ${
-                      t.type === "income" ? "text-primary" : "text-destructive"
+                      t.type === "income" ? "text-emerald-400" : "text-destructive"
                     }`}
                   >
                     {t.type === "income" ? "+" : "-"}
@@ -720,9 +721,9 @@ function DashboardPage() {
             </ul>
 
             {/* Desktop View: Table */}
-            <div className="hidden md:block overflow-hidden rounded-2xl border border-border/20 bg-card/75 dark:bg-black/40 backdrop-blur-md shadow-sm">
+            <div className="hidden md:block overflow-hidden rounded-[24px] border border-slate-200/80 dark:border-white/5 bg-white dark:bg-[#161718] shadow-sm">
               <Table>
-                <TableHeader className="bg-secondary/30">
+                <TableHeader className="bg-slate-50 dark:bg-[#0c0d0e]/60">
                   <TableRow className="border-b border-border/20 hover:bg-transparent">
                     <TableHead className="w-[130px] font-extrabold text-xs uppercase tracking-wider text-muted-foreground py-3.5 pl-5">
                       Date

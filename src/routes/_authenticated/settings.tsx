@@ -266,7 +266,7 @@ function SettingsPage() {
             <Button
               onClick={() => profileMutation.mutate()}
               disabled={profileMutation.isPending}
-              className="hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-primary hover:bg-primary-hover text-white dark:text-primary-foreground shadow-md border-0 rounded-full cursor-pointer"
+              className="hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-primary dark:bg-white hover:bg-primary-hover dark:hover:bg-slate-100 text-white dark:text-[#0c0d0e] shadow-md border-0 rounded-full cursor-pointer"
             >
               Save profile
             </Button>
@@ -328,7 +328,7 @@ function SettingsPage() {
             <Button
               onClick={() => categoryMutation.mutate()}
               disabled={categoryMutation.isPending}
-              className="hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-primary hover:bg-primary-hover text-white dark:text-primary-foreground shadow-md border-0 rounded-full cursor-pointer"
+              className="hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-primary dark:bg-white hover:bg-primary-hover dark:hover:bg-slate-100 text-white dark:text-[#0c0d0e] shadow-md border-0 rounded-full cursor-pointer"
             >
               <Plus className="size-4" /> Add category
             </Button>
@@ -359,7 +359,7 @@ function SettingsPage() {
                   size="icon"
                   variant="ghost"
                   aria-label={`Edit ${c.name}`}
-                  className="size-8 text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors cursor-pointer"
+                  className="size-8 text-muted-foreground hover:text-foreground hover:bg-white/8 transition-colors cursor-pointer"
                   onClick={() => handleEditCatClick(c)}
                 >
                   <Pencil className="size-4 text-primary" />
@@ -503,7 +503,7 @@ function SettingsPage() {
             <Button
               onClick={() => editMutation.mutate()}
               disabled={editMutation.isPending}
-              className="hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-primary hover:bg-primary-hover text-white dark:text-primary-foreground shadow-md border-0 rounded-full h-10 cursor-pointer"
+              className="hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-primary dark:bg-white hover:bg-primary-hover dark:hover:bg-slate-100 text-white dark:text-[#0c0d0e] shadow-md border-0 rounded-full h-10 cursor-pointer"
             >
               {editMutation.isPending ? "Saving…" : "Save Changes"}
             </Button>

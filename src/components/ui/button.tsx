@@ -10,14 +10,14 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-primary text-primary-foreground border-0 hover:bg-primary-hover active:bg-primary/95 shadow-sm font-extrabold active:scale-[0.98] transition-all",
+          "bg-primary text-white dark:bg-white dark:text-[#0c0d0e] border-0 hover:bg-primary-hover dark:hover:bg-slate-100 hover:scale-[1.02] active:scale-[0.98] shadow-md font-extrabold transition-all duration-200",
         destructive:
-          "bg-red-500/15 text-red-600 dark:text-red-400 border border-red-500/30 hover:bg-red-500/25 shadow-xs font-bold active:scale-[0.98]",
+          "bg-red-500/15 text-red-600 dark:text-red-400 border border-red-500/30 hover:bg-red-500/25 hover:scale-[1.01] active:scale-[0.98] shadow-xs font-bold transition-all",
         outline:
-          "border border-border bg-card text-foreground hover:bg-secondary hover:border-primary/50 shadow-xs",
+          "border border-border bg-background dark:bg-[#232425] dark:border-white/10 dark:text-white/90 text-foreground hover:bg-secondary dark:hover:bg-white/8 hover:border-primary/40 dark:hover:border-white/20 shadow-xs transition-all duration-200",
         secondary:
-          "bg-secondary text-secondary-foreground hover:bg-secondary/80 border border-border/70 shadow-xs",
-        ghost: "text-foreground hover:bg-secondary hover:text-foreground",
+          "bg-secondary text-secondary-foreground dark:bg-[#232425] dark:text-white/80 dark:border-white/8 hover:bg-secondary/80 dark:hover:bg-white/10 border border-border/70 shadow-xs transition-all duration-200",
+        ghost: "text-foreground dark:text-white/80 hover:bg-secondary dark:hover:bg-white/8 hover:text-foreground transition-all duration-150",
         link: "text-primary underline-offset-4 hover:underline",
       },
       size: {

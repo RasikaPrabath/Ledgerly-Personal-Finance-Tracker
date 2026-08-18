@@ -11,7 +11,7 @@ export function StatCard({
   label: string;
   value: string;
   hint?: string | undefined;
-  tone?: "neutral" | "positive" | "negative" | "warning";
+  tone?: "neutral" | "positive" | "negative" | "warning" | "pastelBlue" | "pastelYellow" | "pastelGreen" | "pastelPurple";
   icon?: ReactNode | undefined;
 }) {
   const toneConfig = {
@@ -20,6 +20,7 @@ export function StatCard({
       glow: "",
       iconBg: "bg-muted/40 text-muted-foreground",
       grad: "var(--tone-neutral-grad)",
+      cardBg: "glass-card bg-card/45 dark:bg-[#161718]/80 dark:border-white/5",
     },
     positive: {
       text: "text-emerald-600 dark:text-emerald-400",
@@ -27,34 +28,71 @@ export function StatCard({
       iconBg:
         "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20",
       grad: "var(--tone-positive-grad)",
+      cardBg: "glass-card bg-card/45 dark:bg-[#161718]/80 dark:border-white/5",
     },
     negative: {
       text: "text-[#ff3b30] dark:text-[#ff453a]",
       glow: "",
       iconBg: "bg-[#ff3b30]/10 text-[#ff3b30] dark:text-[#ff453a] border border-[#ff3b30]/20",
       grad: "var(--tone-negative-grad)",
+      cardBg: "glass-card bg-card/45 dark:bg-[#161718]/80 dark:border-white/5",
     },
     warning: {
       text: "text-amber-600 dark:text-amber-400",
       glow: "",
       iconBg: "bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20",
       grad: "var(--tone-warning-grad)",
+      cardBg: "glass-card bg-card/45 dark:bg-[#161718]/80 dark:border-white/5",
+    },
+    pastelBlue: {
+      text: "text-slate-900 dark:text-slate-950 font-bold",
+      glow: "",
+      iconBg: "bg-white/5 text-blue-700",
+      grad: "",
+      cardBg: "bg-[#f0f0f0] border border-white/10 shadow-sm",
+    },
+    pastelYellow: {
+      text: "text-slate-900 dark:text-slate-950 font-bold",
+      glow: "",
+      iconBg: "bg-amber-500/10 text-amber-700",
+      grad: "",
+      cardBg: "bg-[#fed89e] border border-amber-200/50 shadow-sm",
+    },
+    pastelGreen: {
+      text: "text-slate-900 dark:text-slate-950 font-bold",
+      glow: "",
+      iconBg: "bg-emerald-600/10 text-emerald-700",
+      grad: "",
+      cardBg: "bg-[#d2f3e8] border border-emerald-200/50 shadow-sm",
+    },
+    pastelPurple: {
+      text: "text-slate-900 dark:text-slate-950 font-bold",
+      glow: "",
+      iconBg: "bg-violet-600/10 text-violet-700",
+      grad: "",
+      cardBg: "bg-[#e0d7f9] border border-violet-200/50 shadow-sm",
     },
   }[tone];
 
   return (
     <div
-      className="glass-card glass-card-hover p-3 sm:p-6 rounded-2xl relative overflow-hidden transition-all duration-300"
-      style={{ backgroundImage: toneConfig.grad }}
+      className={cn(
+        "p-4 sm:p-5 rounded-[20px] relative overflow-hidden transition-all duration-300 shadow-md",
+        toneConfig.cardBg,
+      )}
+      style={toneConfig.grad ? { backgroundImage: toneConfig.grad } : undefined}
     >
       <div className="flex items-center justify-between">
-        <p className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-muted-foreground leading-tight">
+        <p className={cn(
+          "text-[10px] sm:text-xs font-semibold uppercase tracking-wider leading-tight",
+          tone.startsWith("pastel") ? "text-slate-700 font-bold" : "text-muted-foreground"
+        )}>
           {label}
         </p>
         {icon && (
           <span
             className={cn(
-              "grid size-7 sm:size-8 place-items-center rounded-xl shrink-0",
+              "grid size-7 sm:size-8 place-items-center rounded-lg shrink-0",
               toneConfig.iconBg,
             )}
           >
@@ -64,14 +102,17 @@ export function StatCard({
       </div>
       <p
         className={cn(
-          "mt-2 sm:mt-3 text-xl sm:text-3xl font-extrabold tracking-tight tabular",
+          "mt-3 text-lg sm:text-2xl font-bold tracking-tight tabular",
           toneConfig.text,
         )}
       >
         {value}
       </p>
       {hint && (
-        <p className="mt-1 text-[10px] sm:text-xs text-muted-foreground font-semibold leading-tight">
+        <p className={cn(
+          "mt-1 text-[10px] sm:text-xs font-semibold leading-tight",
+          tone.startsWith("pastel") ? "text-slate-600" : "text-muted-foreground"
+        )}>
           {hint}
         </p>
       )}

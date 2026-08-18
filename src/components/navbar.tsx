@@ -271,11 +271,11 @@ export function Navbar({
     <header className="relative z-50 w-full transition-all duration-300">
       {/* ─── Top Announcement Banner (Landing Page) ─── */}
       {isLanding && (
-        <div className="relative bg-gradient-to-r from-blue-950 via-blue-900 to-blue-950 text-white border-b border-blue-500/20 px-4 py-1.5 text-xs">
+        <div className="relative bg-gradient-to-r from-[#161718] via-[#1e1f20] to-[#161718] text-white border-b border-white/8 px-4 py-1.5 text-xs">
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-3">
             <div className="flex items-center gap-2 overflow-hidden text-ellipsis whitespace-nowrap">
-              <span className="inline-flex items-center gap-1 rounded-full bg-blue-500/20 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-blue-300 border border-blue-400/30 shrink-0">
-                <Sparkles className="size-3 text-blue-300 animate-pulse" />
+              <span className="inline-flex items-center gap-1 rounded-full bg-white/8 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white/70 border border-white/10 shrink-0">
+                <Sparkles className="size-3 text-white/70 animate-pulse" />
                 v2.5 Release
               </span>
               <span className="text-slate-200 text-[11px] sm:text-xs font-medium">
@@ -285,7 +285,7 @@ export function Navbar({
             <div className="flex items-center gap-3 shrink-0">
               <a
                 href="#features"
-                className="hidden sm:inline-flex items-center gap-1 text-[11px] font-bold text-blue-300 hover:text-white transition-colors"
+                className="hidden sm:inline-flex items-center gap-1 text-[11px] font-bold text-white/70 hover:text-white transition-colors"
               >
                 Explore Features <ChevronRight className="size-3" />
               </a>
@@ -299,7 +299,7 @@ export function Navbar({
         className={cn(
           "relative transition-all duration-300 px-4 py-3 sm:px-8",
           isLanding
-            ? "bg-[#060918]/85 backdrop-blur-xl border-b border-blue-500/15 shadow-[0_4px_30px_rgba(0,0,0,0.5)]"
+            ? "bg-[#0c0d0e]/90 backdrop-blur-xl border-b border-white/6 shadow-[0_4px_30px_rgba(0,0,0,0.5)]"
             : isApp
               ? "bg-[#060918]/90 backdrop-blur-md border-b border-slate-800/60 shadow-lg text-white"
               : "bg-white/95 dark:bg-[#060918]/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-xs text-slate-900 dark:text-white",
@@ -342,7 +342,7 @@ export function Navbar({
                   >
                     Ledgerly
                   </p>
-                  <span className="hidden sm:inline-flex items-center rounded-full bg-blue-500/15 px-1.5 py-0.5 text-[9px] font-extrabold text-blue-400 border border-blue-500/30">
+                  <span className="hidden sm:inline-flex items-center rounded-full bg-white/6 px-1.5 py-0.5 text-[9px] font-extrabold text-white/55 border border-white/10">
                     PRO v2.5
                   </span>
                 </div>
@@ -373,9 +373,9 @@ export function Navbar({
                 <DropdownMenuContent
                   align="start"
                   sideOffset={12}
-                  className="w-96 rounded-2xl p-3 bg-[#0a0e27]/95 backdrop-blur-2xl border border-blue-500/30 shadow-[0_25px_60px_rgba(0,0,0,0.7)] text-white grid grid-cols-1 gap-1"
+                  className="w-96 rounded-2xl p-3 bg-[#161718]/95 backdrop-blur-2xl border border-white/10 shadow-[0_25px_60px_rgba(0,0,0,0.7)] text-white grid grid-cols-1 gap-1"
                 >
-                  <div className="px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-widest text-blue-400 flex items-center justify-between border-b border-blue-900/40 mb-1">
+                  <div className="px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-widest text-white/55 flex items-center justify-between border-b border-white/8 mb-1">
                     <span>Platform Features</span>
                     <span className="text-slate-400 font-mono">6 Modules</span>
                   </div>
@@ -383,19 +383,19 @@ export function Navbar({
                     <DropdownMenuItem
                       key={item.title}
                       asChild
-                      className="cursor-pointer rounded-xl p-2.5 hover:bg-blue-600/15 focus:bg-blue-600/15 transition-all group"
+                      className="cursor-pointer rounded-xl p-2.5 hover:bg-white/6 focus:bg-white/6 transition-all group"
                     >
                       <a href={item.href} className="flex items-start gap-3">
-                        <div className="p-2 rounded-lg bg-blue-500/10 border border-blue-500/20 text-blue-300 group-hover:bg-blue-600 group-hover:text-white transition-all shrink-0">
+                        <div className="p-2 rounded-lg bg-white/6 border border-white/8 text-white/70 group-hover:bg-white/15 group-hover:text-white transition-all shrink-0">
                           <item.icon className="size-4" />
                         </div>
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center justify-between gap-1">
-                            <span className="text-xs font-bold text-white group-hover:text-blue-300 transition-colors">
+                            <span className="text-xs font-bold text-white group-hover:text-white/70 transition-colors">
                               {item.title}
                             </span>
                             {item.badge && (
-                              <span className="text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-500/30">
+                              <span className="text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-white/8 text-white/70 border border-white/10">
                                 {item.badge}
                               </span>
                             )}
@@ -421,23 +421,23 @@ export function Navbar({
                 <DropdownMenuContent
                   align="start"
                   sideOffset={12}
-                  className="w-80 rounded-2xl p-2.5 bg-[#0a0e27]/95 backdrop-blur-2xl border border-blue-500/30 shadow-[0_25px_60px_rgba(0,0,0,0.7)] text-white"
+                  className="w-80 rounded-2xl p-2.5 bg-[#161718]/95 backdrop-blur-2xl border border-white/10 shadow-[0_25px_60px_rgba(0,0,0,0.7)] text-white"
                 >
-                  <div className="px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-widest text-blue-400 border-b border-blue-900/40 mb-1">
+                  <div className="px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-widest text-white/55 border-b border-white/8 mb-1">
                     Financial Calculators
                   </div>
                   {TOOLS_HIGHLIGHTS.map((item) => (
                     <DropdownMenuItem
                       key={item.title}
                       asChild
-                      className="cursor-pointer rounded-xl p-2.5 hover:bg-blue-600/15 focus:bg-blue-600/15 transition-all group"
+                      className="cursor-pointer rounded-xl p-2.5 hover:bg-white/6 focus:bg-white/6 transition-all group"
                     >
                       <a href={item.href} className="flex items-start gap-3">
-                        <div className="p-2 rounded-lg bg-blue-500/10 border border-blue-500/20 text-blue-300 group-hover:bg-blue-600 group-hover:text-white transition-all shrink-0">
+                        <div className="p-2 rounded-lg bg-white/6 border border-white/8 text-white/70 group-hover:bg-white/15 group-hover:text-white transition-all shrink-0">
                           <item.icon className="size-4" />
                         </div>
                         <div>
-                          <span className="text-xs font-bold text-white group-hover:text-blue-300 transition-colors">
+                          <span className="text-xs font-bold text-white group-hover:text-white/70 transition-colors">
                             {item.title}
                           </span>
                           <p className="text-[11px] text-slate-400 leading-snug">{item.desc}</p>
@@ -481,8 +481,8 @@ export function Navbar({
                 className={cn(
                   "flex md:hidden size-9 items-center justify-center rounded-full transition-all cursor-pointer border shadow-xs",
                   isDark
-                    ? "border-blue-500/30 bg-blue-600/10 text-white hover:bg-blue-600/20"
-                    : "border-slate-300 bg-slate-100 text-slate-900 hover:bg-slate-200 dark:border-blue-500/30 dark:bg-blue-600/10 dark:text-white dark:hover:bg-blue-600/20",
+                    ? "border-white/10 bg-white/5 text-white hover:bg-white/8"
+                    : "border-slate-300 bg-slate-100 text-slate-900 hover:bg-slate-200 dark:border-white/10 dark:bg-white/5 dark:text-white dark:hover:bg-white/8",
                 )}
                 title="Toggle Theme"
               >
@@ -496,12 +496,12 @@ export function Navbar({
               className={cn(
                 "hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-200 cursor-pointer border",
                 isDark
-                  ? "bg-white/5 hover:bg-white/10 text-slate-300 border-white/10 hover:border-blue-500/40"
+                  ? "bg-white/5 hover:bg-white/10 text-slate-300 border-white/10 hover:border-white/15"
                   : "bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-200 dark:bg-white/5 dark:text-slate-300",
               )}
               title="Quick Search (Ctrl+K)"
             >
-              <Search className="size-3.5 text-blue-400" />
+              <Search className="size-3.5 text-white/55" />
               <span className="text-[11px] text-slate-400">Search...</span>
               <kbd className="inline-flex items-center gap-0.5 rounded bg-slate-800/80 px-1.5 py-0.5 text-[9px] font-mono text-slate-400 border border-slate-700">
                 <Command className="size-2.5" />K
@@ -515,19 +515,19 @@ export function Navbar({
                   className={cn(
                     "hidden md:flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer border",
                     isDark
-                      ? "bg-blue-950/40 hover:bg-blue-900/50 text-blue-300 border-blue-500/30"
-                      : "bg-slate-100 hover:bg-slate-200 text-slate-800 border-slate-300 dark:bg-blue-950/40 dark:text-blue-300",
+                      ? "bg-white/5 hover:bg-white/8 text-white/70 border-white/10"
+                      : "bg-slate-100 hover:bg-slate-200 text-slate-800 border-slate-300 dark:bg-white/5 dark:text-white/70",
                   )}
                   title="Currency Display Format"
                 >
-                  <Globe className="size-3.5 text-blue-400" />
+                  <Globe className="size-3.5 text-white/55" />
                   <span>{currency}</span>
                   <ChevronDown className="size-3 opacity-60" />
                 </button>
               </DropdownMenuTrigger>
               <DropdownMenuContent
                 align="end"
-                className="w-36 rounded-xl p-1.5 bg-[#0a0e27]/95 backdrop-blur-xl border border-blue-500/30 text-white"
+                className="w-36 rounded-xl p-1.5 bg-[#161718]/95 backdrop-blur-xl border border-white/10 text-white"
               >
                 <DropdownMenuLabel className="px-2 py-1 text-[9px] font-bold uppercase tracking-wider text-slate-400">
                   Select Currency
@@ -538,12 +538,12 @@ export function Navbar({
                     onClick={() => handleCurrencyChange(c.code)}
                     className={cn(
                       "cursor-pointer rounded-lg px-2 py-1.5 text-xs font-semibold flex items-center justify-between",
-                      currency === c.code ? "bg-blue-600/30 text-blue-300" : "hover:bg-white/5",
+                      currency === c.code ? "bg-white/10 text-white/70" : "hover:bg-white/5",
                     )}
                   >
                     <span>{c.label}</span>
                     {currency === c.code && (
-                      <span className="size-1.5 rounded-full bg-blue-400" />
+                      <span className="size-1.5 rounded-full bg-white/60" />
                     )}
                   </DropdownMenuItem>
                 ))}
@@ -579,16 +579,16 @@ export function Navbar({
                           )}
                         </div>
                         <span className="absolute bottom-1 left-7 size-2.5 rounded-full bg-emerald-500 ring-2 ring-[#060918]" />
-                        <ChevronDown className="size-3.5 text-blue-400 ml-1" />
+                        <ChevronDown className="size-3.5 text-white/55 ml-1" />
                       </button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent
                       align="end"
                       sideOffset={12}
-                      className="w-60 rounded-2xl p-2 bg-[#0a0e27]/95 backdrop-blur-2xl border border-blue-500/35 shadow-[0_25px_60px_rgba(0,0,0,0.7)] text-white"
+                      className="w-60 rounded-2xl p-2 bg-[#161718]/95 backdrop-blur-2xl border border-white/10 shadow-[0_25px_60px_rgba(0,0,0,0.7)] text-white"
                     >
-                      <DropdownMenuLabel className="px-3 py-2 border-b border-blue-900/40 mb-1">
-                        <span className="block text-[10px] uppercase font-bold text-blue-400">
+                      <DropdownMenuLabel className="px-3 py-2 border-b border-white/8 mb-1">
+                        <span className="block text-[10px] uppercase font-bold text-white/55">
                           Signed In Account
                         </span>
                         <span
@@ -601,25 +601,25 @@ export function Navbar({
 
                       <DropdownMenuItem
                         asChild
-                        className="cursor-pointer rounded-xl px-3 py-2 text-xs font-bold hover:bg-blue-500/20"
+                        className="cursor-pointer rounded-xl px-3 py-2 text-xs font-bold hover:bg-white/8"
                       >
                         <Link to="/dashboard" className="flex items-center">
-                          <LayoutDashboard className="mr-2.5 size-4 text-blue-400" />
+                          <LayoutDashboard className="mr-2.5 size-4 text-white/55" />
                           Dashboard
                         </Link>
                       </DropdownMenuItem>
                       <DropdownMenuItem
                         asChild
-                        className="cursor-pointer rounded-xl px-3 py-2 text-xs font-bold hover:bg-blue-500/20"
+                        className="cursor-pointer rounded-xl px-3 py-2 text-xs font-bold hover:bg-white/8"
                       >
                         <Link to="/transactions" className="flex items-center">
-                          <ArrowLeftRight className="mr-2.5 size-4 text-blue-400" />
+                          <ArrowLeftRight className="mr-2.5 size-4 text-white/55" />
                           Transactions
                         </Link>
                       </DropdownMenuItem>
                       <DropdownMenuItem
                         asChild
-                        className="cursor-pointer rounded-xl px-3 py-2 text-xs font-bold hover:bg-blue-500/20"
+                        className="cursor-pointer rounded-xl px-3 py-2 text-xs font-bold hover:bg-white/8"
                       >
                         <Link to="/budgets" className="flex items-center">
                           <Target className="mr-2.5 size-4 text-emerald-400" />
@@ -628,16 +628,16 @@ export function Navbar({
                       </DropdownMenuItem>
                       <DropdownMenuItem
                         asChild
-                        className="cursor-pointer rounded-xl px-3 py-2 text-xs font-bold hover:bg-blue-500/20"
+                        className="cursor-pointer rounded-xl px-3 py-2 text-xs font-bold hover:bg-white/8"
                       >
                         <Link to="/insights" className="flex items-center">
-                          <Sparkles className="mr-2.5 size-4 text-blue-400" />
+                          <Sparkles className="mr-2.5 size-4 text-white/55" />
                           AI Insights
                         </Link>
                       </DropdownMenuItem>
                       <DropdownMenuItem
                         asChild
-                        className="cursor-pointer rounded-xl px-3 py-2 text-xs font-bold hover:bg-blue-500/20"
+                        className="cursor-pointer rounded-xl px-3 py-2 text-xs font-bold hover:bg-white/8"
                       >
                         <Link to="/settings" className="flex items-center">
                           <Settings className="mr-2.5 size-4 text-slate-400" />
@@ -675,7 +675,7 @@ export function Navbar({
                   <Link
                     to="/auth"
                     search={{ mode: "signup" }}
-                    className="relative group overflow-hidden inline-flex items-center justify-center gap-1.5 px-4 sm:px-5 py-2 text-xs font-extrabold text-white rounded-full bg-gradient-to-r from-blue-600 via-blue-600 to-blue-600 shadow-[0_0_20px_rgba(139,92,246,0.4)] hover:shadow-[0_0_30px_rgba(139,92,246,0.6)] transition-all duration-300 hover:scale-[1.03] active:scale-95 cursor-pointer border border-blue-400/30"
+                    className="relative group overflow-hidden inline-flex items-center justify-center gap-1.5 px-4 sm:px-5 py-2 text-xs font-extrabold text-white rounded-full bg-gradient-to-r from-white via-white to-white shadow-[0_0_20px_rgba(139,92,246,0.4)] hover:shadow-[0_0_30px_rgba(139,92,246,0.6)] transition-all duration-300 hover:scale-[1.03] active:scale-95 cursor-pointer border border-white/10"
                   >
                     <span className="relative z-10 flex items-center gap-1.5">
                       Get Started Free
@@ -694,7 +694,7 @@ export function Navbar({
                 className={cn(
                   "flex size-9 items-center justify-center rounded-full transition-all lg:hidden cursor-pointer border shadow-xs",
                   isDark
-                    ? "border-blue-500/30 bg-blue-600/10 text-white hover:bg-blue-600/20"
+                    ? "border-white/10 bg-white/5 text-white hover:bg-white/8"
                     : "border-slate-300 bg-slate-100 text-slate-900 hover:bg-slate-200",
                 )}
                 title="Mobile Menu Navigation"
@@ -714,11 +714,11 @@ export function Navbar({
             />
             <div
               ref={mobileMenuRef}
-              className="absolute right-3 left-3 top-[calc(100%+8px)] z-70 rounded-3xl p-4 lg:hidden bg-[#0a0e27]/95 backdrop-blur-2xl border border-blue-500/30 shadow-[0_25px_60px_rgba(0,0,0,0.8)] text-white space-y-3"
+              className="absolute right-3 left-3 top-[calc(100%+8px)] z-70 rounded-3xl p-4 lg:hidden bg-[#161718]/95 backdrop-blur-2xl border border-white/10 shadow-[0_25px_60px_rgba(0,0,0,0.8)] text-white space-y-3"
             >
               {/* Quick Search inside Mobile Drawer */}
               <div className="relative">
-                <Search className="absolute left-3 top-2.5 size-4 text-blue-400" />
+                <Search className="absolute left-3 top-2.5 size-4 text-white/55" />
                 <input
                   type="text"
                   placeholder="Search features or pages..."
@@ -727,12 +727,12 @@ export function Navbar({
                     setSearchOpen(true);
                   }}
                   readOnly
-                  className="w-full pl-9 pr-4 py-2 rounded-xl bg-white/5 border border-blue-500/20 text-xs text-white placeholder-slate-400 cursor-pointer"
+                  className="w-full pl-9 pr-4 py-2 rounded-xl bg-white/5 border border-white/8 text-xs text-white placeholder-slate-400 cursor-pointer"
                 />
               </div>
 
               {/* Category Nav Header */}
-              <div className="px-2 text-[10px] font-extrabold uppercase tracking-widest text-blue-400 flex items-center justify-between">
+              <div className="px-2 text-[10px] font-extrabold uppercase tracking-widest text-white/55 flex items-center justify-between">
                 <span>Navigation & Features</span>
                 <span className="text-slate-400 font-mono">Ledgerly v2.5</span>
               </div>
@@ -743,26 +743,26 @@ export function Navbar({
                     key={item.title}
                     href={item.href}
                     onClick={() => setMobileMenuOpen(false)}
-                    className="flex flex-col p-2.5 rounded-xl bg-white/5 border border-white/5 hover:bg-blue-600/20 transition-all"
+                    className="flex flex-col p-2.5 rounded-xl bg-white/5 border border-white/5 hover:bg-white/8 transition-all"
                   >
-                    <item.icon className="size-4 text-blue-400 mb-1" />
+                    <item.icon className="size-4 text-white/55 mb-1" />
                     <span className="text-xs font-bold text-white">{item.title}</span>
                     <span className="text-[10px] text-slate-400 truncate">{item.desc}</span>
                   </a>
                 ))}
               </div>
 
-              <div className="border-t border-blue-900/40 my-2" />
+              <div className="border-t border-white/8 my-2" />
 
               {/* Currency & Actions row */}
               <div className="flex items-center justify-between gap-2 px-1">
                 <div className="flex items-center gap-1.5 text-xs text-slate-300">
-                  <Globe className="size-3.5 text-blue-400" />
+                  <Globe className="size-3.5 text-white/55" />
                   <span>Currency:</span>
                   <select
                     value={currency}
                     onChange={(e) => handleCurrencyChange(e.target.value)}
-                    className="bg-blue-950/60 border border-blue-500/30 text-blue-300 text-xs rounded-lg px-2 py-1 font-bold outline-none"
+                    className="bg-blue-950/60 border border-white/10 text-white/70 text-xs rounded-lg px-2 py-1 font-bold outline-none"
                   >
                     {CURRENCIES.map((c) => (
                       <option key={c.code} value={c.code} className="bg-[#0a0e27] text-white">
@@ -773,7 +773,7 @@ export function Navbar({
                 </div>
               </div>
 
-              <div className="border-t border-blue-900/40 my-2" />
+              <div className="border-t border-white/8 my-2" />
 
               {/* Auth Action Buttons */}
               {user ? (
@@ -816,8 +816,8 @@ export function Navbar({
         <div className="fixed inset-0 z-100 flex items-start justify-center pt-16 sm:pt-24 px-4 bg-black/70 backdrop-blur-md animate-in fade-in duration-200">
           <div className="fixed inset-0" onClick={() => setSearchOpen(false)} />
           <div className="relative w-full max-w-lg rounded-2xl p-4 bg-[#0a0e27] border border-blue-500/40 shadow-[0_25px_70px_rgba(0,0,0,0.9)] text-white z-110 space-y-3">
-            <div className="flex items-center gap-2 pb-2 border-b border-blue-900/40">
-              <Search className="size-4 text-blue-400 shrink-0" />
+            <div className="flex items-center gap-2 pb-2 border-b border-white/8">
+              <Search className="size-4 text-white/55 shrink-0" />
               <input
                 type="text"
                 autoFocus
@@ -841,10 +841,10 @@ export function Navbar({
                     key={item.label}
                     href={item.href}
                     onClick={() => setSearchOpen(false)}
-                    className="flex items-center justify-between p-2.5 rounded-xl hover:bg-blue-600/20 focus:bg-blue-600/20 transition-all group cursor-pointer"
+                    className="flex items-center justify-between p-2.5 rounded-xl hover:bg-white/8 focus:bg-white/8 transition-all group cursor-pointer"
                   >
                     <div className="flex items-center gap-3">
-                      <div className="p-1.5 rounded-lg bg-blue-500/10 border border-blue-500/20 text-blue-300 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                      <div className="p-1.5 rounded-lg bg-white/6 border border-white/8 text-white/70 group-hover:bg-white/15 group-hover:text-white transition-colors">
                         <item.icon className="size-4" />
                       </div>
                       <span className="text-xs font-bold text-slate-200 group-hover:text-white">

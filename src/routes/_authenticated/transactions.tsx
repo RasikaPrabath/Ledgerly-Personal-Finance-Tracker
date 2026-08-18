@@ -211,7 +211,7 @@ function TransactionsPage() {
               setEditing(null);
               setDialogOpen(true);
             }}
-            className="hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-primary hover:bg-primary-hover text-white dark:text-primary-foreground shadow-md border-0 rounded-full cursor-pointer"
+            className="hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-primary dark:bg-white hover:bg-primary-hover dark:hover:bg-slate-100 text-white dark:text-[#0c0d0e] shadow-md border-0 rounded-full cursor-pointer"
           >
             <Plus className="size-4" /> Add
           </Button>
@@ -285,7 +285,7 @@ function TransactionsPage() {
             onClick={() => setViewMode("daily")}
             className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-4 py-1.5 rounded-lg text-xs transition-all duration-200 cursor-pointer ${
               viewMode === "daily"
-                ? "bg-primary text-primary-foreground font-extrabold shadow-md scale-[1.02]"
+                ? "bg-[#1c1c1e] text-white dark:bg-white dark:text-[#0c0d0e] font-extrabold shadow-md scale-[1.02]"
                 : "text-muted-foreground hover:text-foreground font-semibold hover:bg-black/5 dark:hover:bg-white/5"
             }`}
           >
@@ -296,7 +296,7 @@ function TransactionsPage() {
             onClick={() => setViewMode("table")}
             className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-4 py-1.5 rounded-lg text-xs transition-all duration-200 cursor-pointer ${
               viewMode === "table"
-                ? "bg-primary text-primary-foreground font-extrabold shadow-md scale-[1.02]"
+                ? "bg-[#1c1c1e] text-white dark:bg-white dark:text-[#0c0d0e] font-extrabold shadow-md scale-[1.02]"
                 : "text-muted-foreground hover:text-foreground font-semibold hover:bg-black/5 dark:hover:bg-white/5"
             }`}
           >
@@ -339,14 +339,14 @@ function TransactionsPage() {
                             {isToday ? "Today" : group.date}
                           </span>
                           {isToday && (
-                            <span className="text-[10px] font-bold uppercase tracking-wider bg-primary/20 text-primary px-2 py-0.5 rounded-full border border-primary/30 shrink-0">
+                            <span className="text-[10px] font-bold uppercase tracking-wider bg-white/10 text-white/80 px-2 py-0.5 rounded-full border border-white/15 shrink-0">
                               Current Day
                             </span>
                           )}
                         </div>
                         <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-xs font-bold tabular ml-auto">
                           {group.income > 0 && (
-                            <span className="text-primary">
+                            <span className="text-emerald-400">
                               +{formatMoney(group.income, currency)}
                             </span>
                           )}
@@ -358,7 +358,7 @@ function TransactionsPage() {
                           <span
                             className={`px-2 py-0.5 rounded-md border text-[11px] whitespace-nowrap ${
                               netDay >= 0
-                                ? "bg-primary/10 border-primary/20 text-primary"
+                                ? "bg-emerald-400/10 border-emerald-400/20 text-emerald-400"
                                 : "bg-destructive/10 border-destructive/20 text-destructive"
                             }`}
                           >
@@ -412,7 +412,7 @@ function TransactionsPage() {
                             <div className="flex items-center gap-2 sm:gap-3 md:w-2/5 justify-end shrink-0">
                               <span
                                 className={`tabular text-sm sm:text-base font-extrabold whitespace-nowrap ${
-                                  t.type === "income" ? "text-primary" : "text-destructive"
+                                  t.type === "income" ? "text-emerald-400" : "text-destructive"
                                 }`}
                               >
                                 {t.type === "income" ? "+" : "-"}
@@ -497,7 +497,7 @@ function TransactionsPage() {
                         </TableCell>
                         <TableCell
                           className={`tabular text-right font-extrabold ${
-                            t.type === "income" ? "text-primary" : "text-destructive"
+                            t.type === "income" ? "text-emerald-400" : "text-destructive"
                           }`}
                         >
                           {t.type === "income" ? "+" : "-"}
@@ -601,7 +601,7 @@ function TransactionsPage() {
         <DialogContent className="w-[90vw] max-w-[350px] sm:w-full sm:max-w-md p-3.5 sm:p-6 gap-2.5 sm:gap-4 max-h-[92vh] overflow-y-auto mx-auto">
           <DialogHeader className="space-y-0.5 text-left">
             <DialogTitle className="text-base sm:text-xl font-extrabold tracking-tight text-foreground flex items-center gap-2">
-              <FileText className="size-5 text-primary" /> Generate PDF Statement
+              <FileText className="size-5 text-foreground/70" /> Generate PDF Statement
             </DialogTitle>
             <DialogDescription className="text-[11px] sm:text-sm text-muted-foreground font-medium">
               Select any month below to generate and download a branded PDF financial statement with
@@ -631,7 +631,7 @@ function TransactionsPage() {
               type="button"
               onClick={() => handleGeneratePdfForMonth(pdfMonth)}
               disabled={isGeneratingPdf}
-              className="w-2/3 flex-1 h-9 sm:h-10 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-primary hover:bg-primary-hover text-white dark:text-primary-foreground shadow-md border-0 rounded-full text-[11px] sm:text-xs cursor-pointer px-2 sm:px-3"
+              className="w-2/3 flex-1 h-9 sm:h-10 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-primary dark:bg-white hover:bg-primary-hover dark:hover:bg-slate-100 text-white dark:text-[#0c0d0e] shadow-md border-0 rounded-full text-[11px] sm:text-xs cursor-pointer px-2 sm:px-3"
             >
               <Download className="size-3.5 sm:size-4 shrink-0" /> Download PDF Statement
             </Button>
@@ -654,7 +654,7 @@ function TransactionsPage() {
               <span className="font-bold text-foreground">"{deleteTarget?.name}"</span>{" "}
               {deleteTarget && (
                 <span
-                  className={`font-extrabold ${deleteTarget.type === "income" ? "text-primary" : "text-destructive"}`}
+                  className={`font-extrabold ${deleteTarget.type === "income" ? "text-emerald-400" : "text-destructive"}`}
                 >
                   ({deleteTarget.type === "income" ? "+" : "-"}
                   {formatMoney(deleteTarget.amount, currency)})

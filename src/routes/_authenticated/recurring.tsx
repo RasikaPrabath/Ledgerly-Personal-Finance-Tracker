@@ -286,7 +286,7 @@ function RecurringPage() {
           </div>
         </div>
         <Button
-          className="mt-5 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-primary hover:bg-primary-hover text-white dark:text-primary-foreground shadow-md border-0 rounded-full cursor-pointer"
+          className="mt-5 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-primary dark:bg-white hover:bg-primary-hover dark:hover:bg-slate-100 text-white dark:text-[#0c0d0e] shadow-md border-0 rounded-full cursor-pointer"
           onClick={() => createMutation.mutate()}
           disabled={createMutation.isPending}
         >
@@ -312,7 +312,7 @@ function RecurringPage() {
                   </div>
                   <span
                     className={`tabular font-medium ${
-                      r.type === "income" ? "text-primary" : "text-destructive"
+                      r.type === "income" ? "text-emerald-400" : "text-destructive"
                     }`}
                   >
                     {r.type === "income" ? "+" : "-"}

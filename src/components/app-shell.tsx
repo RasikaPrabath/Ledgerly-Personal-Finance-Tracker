@@ -145,20 +145,20 @@ export function AppShell({
   }
 
   return (
-    <div className="min-h-screen flex flex-col grid-noise bg-background dark:bg-[#070b1a]">
+    <div className="min-h-screen flex flex-col bg-background dark:bg-[#0c0d0e] text-[#181818] dark:text-white font-sans antialiased">
       <Navbar isApp />
 
       <div className="flex-1 flex relative">
-        {/* Desktop Sidebar — uses CSS variables for light/dark */}
+        {/* Desktop Sidebar — styled to match the dark mockup */}
         <aside
           className={cn(
-            "hidden lg:flex relative my-4 ml-4 z-40 w-64 flex-col rounded-3xl p-4 shadow-xl transition-all shrink-0 self-start",
-            "bg-card/80 dark:bg-card/75 backdrop-blur-xl border border-border/40 dark:border-primary/15",
+            "hidden lg:flex relative my-4 ml-4 z-40 w-64 flex-col rounded-3xl p-5 shadow-2xl transition-all shrink-0 self-start",
+            "bg-white dark:bg-[#161718] border border-slate-200/80 dark:border-white/5",
           )}
         >
           <div className="flex items-center justify-between">
             <Link to="/" className="flex items-center gap-2">
-              <span className="grid size-9 place-items-center rounded-xl bg-primary/15 text-primary">
+              <span className="grid size-9 place-items-center rounded-xl bg-white/8 text-foreground">
                 <Wallet className="size-5" />
               </span>
               <span className="text-sm font-semibold tracking-tight text-foreground">Ledgerly</span>
@@ -170,9 +170,9 @@ export function AppShell({
               <Link
                 key={item.to}
                 to={item.to}
-                className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-muted-foreground transition-all duration-200 hover:bg-primary/10 hover:text-foreground"
+                className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-muted-foreground transition-all duration-200 hover:bg-white/5 hover:text-foreground"
                 activeProps={{
-                  className: "bg-primary/15 border-l-2 border-primary text-foreground font-medium",
+                  className: "bg-white/8 border-l-2 border-white/40 text-foreground font-medium",
                 }}
               >
                 <item.icon className="size-4" />
@@ -181,10 +181,10 @@ export function AppShell({
             ))}
           </nav>
 
-          <div className="mt-4 rounded-2xl border border-border/50 dark:border-primary/15 bg-card/60 backdrop-blur-md p-3.5 shadow-md">
+          <div className="mt-4 rounded-2xl border border-slate-200/80 dark:border-white/5 bg-slate-50/50 dark:bg-[#0c0d0e]/60 p-3.5 shadow-sm">
             <div className="flex items-center gap-3">
               <div className="relative">
-                <Avatar className="size-10 ring-2 ring-primary/40 border border-background">
+                <Avatar className="size-10 ring-2 ring-white/20 border border-background">
                   {avatarUrl && (
                     <AvatarImage
                       src={avatarUrl}
@@ -192,18 +192,18 @@ export function AppShell({
                       className="object-cover"
                     />
                   )}
-                  <AvatarFallback className="text-xs font-bold bg-primary/20 text-primary">
+                  <AvatarFallback className="text-xs font-bold bg-white/10 text-foreground">
                     {(profile?.display_name ?? "U").substring(0, 2).toUpperCase()}
                   </AvatarFallback>
                 </Avatar>
-                <span className="absolute bottom-0 right-0 size-2.5 rounded-full bg-primary ring-2 ring-background animate-pulse" />
+                <span className="absolute bottom-0 right-0 size-2.5 rounded-full bg-emerald-400 ring-2 ring-background animate-pulse" />
               </div>
               <div className="min-w-0 flex-1">
                 <p className="truncate text-xs font-extrabold text-foreground">
                   {profile?.display_name ?? "Account Holder"}
                 </p>
                 <p className="text-[10px] text-muted-foreground font-semibold flex items-center gap-1 mt-0.5">
-                  <span className="inline-block size-1.5 rounded-full bg-primary/60" />
+                  <span className="inline-block size-1.5 rounded-full bg-emerald-400/60" />
                   {profile?.currency ?? "LKR"} Ledger
                 </p>
               </div>
@@ -247,29 +247,29 @@ export function AppShell({
       </div>
 
       {/* Mobile Bottom Tab Bar — fixed at bottom */}
-      <nav className="fixed bottom-0 left-0 right-0 z-50 h-16 border-t border-border/60 dark:border-primary/15 flex items-center justify-around px-1 lg:hidden shadow-2xl glass-nav backdrop-blur-2xl bg-white/90 dark:bg-[#060918]/90 safe-area-bottom">
+      <nav className="fixed bottom-0 left-0 right-0 z-50 h-16 border-t border-border/60 dark:border-white/5 flex items-center justify-around px-1 lg:hidden shadow-2xl glass-nav backdrop-blur-2xl bg-white/95 dark:bg-[#0c0d0e]/95 safe-area-bottom">
         {MOBILE_NAV.map((item) => (
           <Link
             key={item.to}
             to={item.to}
             className="flex flex-col items-center justify-center flex-1 min-w-0 py-1 transition-all duration-200 relative group"
-            activeProps={{ className: "!text-primary" }}
+            activeProps={{ className: "!text-foreground" }}
           >
             {({ isActive }) => (
               <>
                 {isActive && (
-                  <span className="absolute -top-[1px] w-8 h-[2px] bg-primary rounded-full" />
+                  <span className="absolute -top-[1px] w-8 h-[2px] bg-foreground rounded-full" />
                 )}
                 <item.icon
                   className={cn(
                     "size-[18px] transition-all duration-300",
-                    isActive ? "text-primary scale-110" : "text-muted-foreground",
+                    isActive ? "text-foreground scale-110" : "text-muted-foreground",
                   )}
                 />
                 <span
                   className={cn(
                     "text-[9px] mt-0.5 font-semibold tracking-tight truncate w-full text-center leading-tight transition-colors duration-200 px-0.5",
-                    isActive ? "text-primary font-bold" : "text-muted-foreground",
+                    isActive ? "text-foreground font-bold" : "text-muted-foreground",
                   )}
                 >
                   {item.label}
@@ -285,8 +285,8 @@ export function AppShell({
         onClick={scrollToTop}
         className={cn(
           "fixed z-50 right-5 bottom-20 lg:bottom-8 size-11 rounded-full flex items-center justify-center shadow-lg transition-all duration-300 cursor-pointer",
-          "bg-primary text-primary-foreground hover:bg-primary-hover hover:scale-110 active:scale-95",
-          "shadow-[0_4px_20px_rgba(124,58,237,0.25)] hover:shadow-[0_8px_30px_rgba(124,58,237,0.35)]",
+          "bg-white dark:bg-[#232425] text-[#0c0d0e] dark:text-white hover:bg-slate-200 dark:hover:bg-white/10 hover:scale-110 active:scale-95",
+          "shadow-[0_4px_20px_rgba(0,0,0,0.3)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.4)]",
           showScrollTop
             ? "opacity-100 translate-y-0"
             : "opacity-0 translate-y-4 pointer-events-none",

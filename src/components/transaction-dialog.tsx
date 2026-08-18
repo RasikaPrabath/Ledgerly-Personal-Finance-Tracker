@@ -199,7 +199,7 @@ export function TransactionDialog({
                       }}
                       className={`px-2 py-0.5 rounded-md text-[9px] sm:text-[10px] transition-all cursor-pointer ${
                         date === todayISO()
-                          ? "bg-primary text-primary-foreground shadow-xs font-bold"
+                          ? "bg-[#1c1c1e] text-white dark:bg-white dark:text-[#0c0d0e] shadow-xs font-bold"
                           : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white font-medium"
                       }`}
                     >
@@ -224,7 +224,7 @@ export function TransactionDialog({
                           const yest = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
                           return date === yest;
                         })()
-                          ? "bg-primary text-primary-foreground shadow-xs font-bold"
+                          ? "bg-[#1c1c1e] text-white dark:bg-white dark:text-[#0c0d0e] shadow-xs font-bold"
                           : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white font-medium"
                       }`}
                     >
@@ -327,7 +327,7 @@ export function TransactionDialog({
             <Button
               type="submit"
               disabled={mutation.isPending}
-              className="w-full h-8 sm:h-10 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-primary hover:bg-primary-hover text-white dark:text-primary-foreground shadow-md border-0 rounded-full text-xs sm:text-sm cursor-pointer"
+              className="w-full h-8 sm:h-10 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-[#1c1c1e] dark:bg-white hover:bg-[#2a2a2e] dark:hover:bg-slate-100 text-white dark:text-[#0c0d0e] shadow-md border-0 rounded-full text-xs sm:text-sm cursor-pointer"
             >
               {existing ? "Save changes" : "Add transaction"}
             </Button>

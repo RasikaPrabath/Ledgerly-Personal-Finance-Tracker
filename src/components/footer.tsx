@@ -21,7 +21,7 @@ export function Footer({ isLanding = false }: { isLanding?: boolean }) {
                   "grid size-9 place-items-center rounded-xl shadow-xs",
                   isLanding
                     ? "bg-gradient-to-br from-blue-600 to-blue-600 text-white"
-                    : "bg-primary text-white",
+                    : "bg-[#1c1c1e] dark:bg-white text-white dark:text-[#0c0d0e]",
                 )}
               >
                 <Wallet className="size-4" />
