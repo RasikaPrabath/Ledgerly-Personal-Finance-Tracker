@@ -9,11 +9,13 @@ import {
   ChevronDown,
   FileSpreadsheet,
   Github,
+  MessageSquare,
   Repeat,
   ShieldCheck,
   Sparkles,
   Star,
   Target,
+  TrendingUp,
   Twitter,
   Users,
   Wallet,
@@ -244,6 +246,7 @@ const ATTRIBUTES_TABS = [
   {
     id: "net-worth",
     label: "Net Worth & Spending",
+    shortLabel: "Net Worth",
     icon: BarChart3,
     title: "Real-time Net Worth & Cash Flow Monitor",
     subtitle:
@@ -261,6 +264,7 @@ const ATTRIBUTES_TABS = [
   {
     id: "budgets",
     label: "Category Budgets",
+    shortLabel: "Budgets",
     icon: Target,
     title: "Smart Category Caps & Overrun Alerts",
     subtitle:
@@ -278,6 +282,7 @@ const ATTRIBUTES_TABS = [
   {
     id: "recurring",
     label: "Recurring Bills",
+    shortLabel: "Bills",
     icon: Repeat,
     title: "Automated Bill & Subscription Scheduler",
     subtitle:
@@ -295,6 +300,7 @@ const ATTRIBUTES_TABS = [
   {
     id: "import",
     label: "Bank CSV Import",
+    shortLabel: "Import",
     icon: FileSpreadsheet,
     title: "Seamless Bank Statement Column Mapping",
     subtitle:
@@ -312,6 +318,7 @@ const ATTRIBUTES_TABS = [
   {
     id: "ai-review",
     label: "AI Money Insights",
+    shortLabel: "AI Review",
     icon: Sparkles,
     title: "Gemini 3.6 AI Monthly Financial Review",
     subtitle:
@@ -329,6 +336,7 @@ const ATTRIBUTES_TABS = [
   {
     id: "security",
     label: "Bank-Grade Security",
+    shortLabel: "Security",
     icon: ShieldCheck,
     title: "Database-Level Row-Level Security (RLS)",
     subtitle:
@@ -348,15 +356,31 @@ const ATTRIBUTES_TABS = [
 const FAQS = [
   {
     q: "Is Ledgerly really free?",
-    a: "Yes. The Free plan has no time limit and includes unlimited transactions, 6 budget categories, CSV import, recurring rules, and 6-month trend charts. Pro adds AI reviews and more.",
+    a: "Yes. The Free plan has no time limit and includes unlimited manual transactions, 6 budget categories, CSV import, recurring rules, and 6-month trend charts. Pro adds AI reviews and more.",
   },
   {
     q: "How does the AI monthly review work?",
     a: "When you click 'Generate review', Ledgerly sends your real transaction data to Google Gemini 3.6 Flash. The AI returns a personalised markdown report covering where your money went, how it compares to last month, your budget results, and 3 specific action items.",
   },
   {
-    q: "Is my financial data private?",
+    q: "Is my data private?",
     a: "Absolutely. Every database table has Row-Level Security enabled. This means your records are enforced at the database level to be readable only by you — not even other authenticated users can see them.",
+  },
+  {
+    q: "Can I import transactions from my bank?",
+    a: "Yes, you can easily upload bank CSV statement files. Ledgerly automatically parses transactions, allows you to assign categories, and helps you import large histories in seconds.",
+  },
+  {
+    q: "How do category budgets work?",
+    a: "You can set monthly budget caps on your spending categories (e.g. Groceries, Dining Out). As you log transactions, progress indicators will track your spending in real time and warn you when you approach your limits.",
+  },
+  {
+    q: "Can I share my ledger with family members?",
+    a: "Yes! Our Team / Collaborative plan supports shared ledgers. You can invite up to 5 household members to join, view, and record expenses under a single unified dashboard.",
+  },
+  {
+    q: "Can I export or delete my ledger records?",
+    a: "Yes. You have full ownership of your data. You can download all your transaction data as a CSV spreadsheet at any time, or permanently delete your account and records instantly from settings.",
   },
 ];
 
@@ -421,7 +445,7 @@ function ActivePreview({ id }: { id: string }) {
               </div>
               <span className="text-[9px] text-slate-300 bg-white/5 border border-white/10 px-2 py-0.5 rounded-full font-medium">Live Balance</span>
             </div>
-            
+
             <div className="grid grid-cols-2 gap-3">
               <div className="border border-white/5 bg-white/[0.02] rounded-xl p-3">
                 <span className="text-[10px] text-slate-450 font-medium block">Checking & Savings</span>
@@ -463,7 +487,7 @@ function ActivePreview({ id }: { id: string }) {
                   <div className="h-full bg-gradient-to-r from-emerald-500/80 to-teal-400/80 rounded-full w-[64%]" />
                 </div>
               </div>
-              
+
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between text-[11px] font-medium text-slate-300">
                   <span>Dining Out</span>
@@ -713,7 +737,7 @@ function Landing() {
 
       {/* ─── HERO SECTION ──────────────────────────────────────────── */}
       <section className="relative w-full pt-8 pb-10 lg:pt-14 lg:pb-20 overflow-hidden">
-        <div className="mx-auto max-w-7xl px-5 lg:px-8 w-full relative z-10">
+        <div className="mx-auto max-w-[1360px] px-5 lg:px-8 w-full relative z-10">
           <div className="text-center max-w-4xl mx-auto space-y-6">
             {/* Badge */}
             <div className="w-fit mx-auto inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-md">
@@ -797,14 +821,14 @@ function Landing() {
           </div>
 
           {/* ─── INTERACTIVE SHOWCASE WIDGET (Compact details) ─────────── */}
-          <div className="mt-16 w-full max-w-5xl mx-auto creato-glass rounded-3xl border border-white/10 p-6 md:p-8 bg-slate-955/40 backdrop-blur-2xl relative overflow-hidden animate-fade-in-up opacity-0" style={{ animationDelay: "0.2s" }}>
+          <div className="mt-16 w-full max-w-[1360px] mx-auto creato-glass rounded-3xl border border-white/10 p-6 md:p-8 bg-slate-955/40 backdrop-blur-2xl relative overflow-hidden animate-fade-in-up opacity-0" style={{ animationDelay: "0.2s" }}>
             {/* Background Soft Glows */}
             <div className="absolute -top-40 -right-40 w-96 h-96 bg-blue-500/10 rounded-full blur-[100px] pointer-events-none" />
             <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-cyan-600/10 rounded-full blur-[100px] pointer-events-none" />
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch relative z-10">
               {/* Left Column: Selector Buttons & Highlights */}
-              <div className="lg:col-span-5 flex flex-col justify-between space-y-6">
+              <div className="lg:col-span-3 flex flex-col justify-between space-y-6">
                 <div className="space-y-3.5">
                   <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-slate-300 text-[10px] font-bold uppercase tracking-wider">
                     <Sparkles className="size-3 text-cyan-400" /> Live Demo Showcase
@@ -818,7 +842,8 @@ function Landing() {
                 </div>
 
                 {/* Vertical tabs for desktop, horizontal scroll tabs for mobile */}
-                <div className="flex lg:flex-col overflow-x-auto lg:overflow-visible gap-2 pb-2 lg:pb-0 no-scrollbar">
+                {/* Horizontal scroll tabs for mobile, vertical tabs for desktop (small & compact buttons) */}
+                <div className="flex lg:flex-col overflow-x-auto lg:overflow-visible gap-1.5 pb-2 lg:pb-0 no-scrollbar w-full justify-center lg:justify-start">
                   {ATTRIBUTES_TABS.map((tab) => {
                     const TabIcon = tab.icon;
                     const isActive = activeTabId === tab.id;
@@ -826,14 +851,14 @@ function Landing() {
                       <button
                         key={tab.id}
                         onClick={() => setActiveTabId(tab.id)}
-                        className={`flex items-center gap-2.5 px-4 py-2.5 rounded-xl border text-xs font-semibold whitespace-nowrap transition-all duration-300 cursor-pointer ${
-                          isActive
-                            ? "bg-white text-slate-950 border-white shadow-[0_4px_20px_rgba(255,255,255,0.15)]"
-                            : "bg-white/5 border-white/5 text-slate-400 hover:bg-white/10 hover:border-white/10 hover:text-white"
-                        }`}
+                        className={`flex items-center justify-center gap-1.5 px-5 py-2.5 lg:px-4 lg:py-2.5 rounded-lg lg:rounded-xl border text-xs font-bold transition-all duration-300 cursor-pointer ${isActive
+                            ? "bg-white text-slate-950 border-white shadow-[0_4px_20px_rgba(255,255,255,0.15)] font-extrabold"
+                            : "bg-white/5 border-white/5 text-slate-400 hover:bg-white/10 hover:border-white/10 hover:text-white font-medium"
+                          }`}
+                        title={tab.label}
                       >
-                        <TabIcon className={`size-4 ${isActive ? "text-slate-950" : "text-slate-400"}`} />
-                        <span>{tab.label}</span>
+                        <TabIcon className={`size-4 shrink-0 ${isActive ? "text-slate-950" : "text-slate-400"}`} />
+                        <span className="hidden lg:inline">{tab.label}</span>
                       </button>
                     );
                   })}
@@ -851,7 +876,7 @@ function Landing() {
               </div>
 
               {/* Right Column: Virtual App Window */}
-              <div className="lg:col-span-7 flex flex-col justify-center">
+              <div className="lg:col-span-9 flex flex-col justify-center">
                 <div className="w-full border border-white/10 rounded-2xl bg-black/50 backdrop-blur-xl p-5 md:p-6 shadow-2xl relative flex flex-col justify-between min-h-[350px] md:min-h-[380px]">
                   {/* Window Chrome Header Bar */}
                   <div className="absolute top-4 left-4 flex gap-1.5 z-20">
@@ -859,13 +884,37 @@ function Landing() {
                     <span className="size-2 rounded-full bg-[#ffbd2e]" />
                     <span className="size-2 rounded-full bg-[#27c93f]" />
                   </div>
-                  
+
                   {/* Tab Render Screen */}
                   <div className="pt-6 flex-1 flex flex-col justify-between">
                     <ActivePreview id={activeTabId} />
                   </div>
                 </div>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ─── SECTION: STATS / PROOF ───────────────────────────────── */}
+      <section className="py-8 sm:py-12 border-y border-white/5 bg-white/[0.01] relative overflow-hidden">
+        <div className="mx-auto max-w-[1360px] px-5 lg:px-8 w-full relative z-10">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 lg:gap-12 text-center">
+            <div className="space-y-1">
+              <div className="text-2xl sm:text-4xl font-extrabold text-white creato-gradient-text">$124M+</div>
+              <div className="text-[10px] sm:text-xs text-slate-400 uppercase tracking-widest font-semibold">Transactions Logged</div>
+            </div>
+            <div className="space-y-1">
+              <div className="text-2xl sm:text-4xl font-extrabold text-white creato-gradient-text">15,000+</div>
+              <div className="text-[10px] sm:text-xs text-slate-400 uppercase tracking-widest font-semibold">Active Members</div>
+            </div>
+            <div className="space-y-1">
+              <div className="text-2xl sm:text-4xl font-extrabold text-white creato-gradient-text">99.99%</div>
+              <div className="text-[10px] sm:text-xs text-slate-400 uppercase tracking-widest font-semibold">Service Uptime</div>
+            </div>
+            <div className="space-y-1">
+              <div className="text-2xl sm:text-4xl font-extrabold text-white creato-gradient-text">4.9 / 5</div>
+              <div className="text-[10px] sm:text-xs text-slate-400 uppercase tracking-widest font-semibold">App Store Rating</div>
             </div>
           </div>
         </div>
@@ -907,6 +956,62 @@ function Landing() {
         </div>
       </section>
 
+      {/* ─── SECTION: HOW IT WORKS ─────────────────────────────────── */}
+      <section id="how-it-works" className="py-12 sm:py-16 lg:py-20 px-4 sm:px-8 relative overflow-hidden">
+        <div className="mx-auto max-w-5xl relative z-10">
+          <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
+            <div className="w-fit mx-auto inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-slate-300 text-xs font-medium uppercase tracking-wider mb-4">
+              <TrendingUp className="size-3.5" /> Workflow
+            </div>
+            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-white">
+              <span className="creato-title-text">Three steps to </span>
+              <span className="creato-gradient-text">clarity</span>
+            </h2>
+            <p className="mt-3 text-sm text-slate-400 max-w-xl mx-auto font-normal">
+              No complex setups, no learning curve. Get complete clarity over your balances in under 5 minutes.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+            {/* Step 1 */}
+            <div className="creato-glass rounded-3xl p-6 sm:p-8 space-y-4 border border-white/5 bg-white/[0.01] hover:border-white/10 transition-all duration-300 relative">
+              <div className="absolute top-4 right-6 text-5xl font-black text-white/5">01</div>
+              <div className="size-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 flex items-center justify-center">
+                <Sparkles className="size-6" />
+              </div>
+              <h3 className="text-lg font-bold text-white mt-4">1. Connect or Record</h3>
+              <p className="text-xs sm:text-sm text-slate-400 font-normal leading-relaxed">
+                Log your daily transactions manually using our fast hotkeys, or upload your bank CSV statement file.
+              </p>
+            </div>
+
+            {/* Step 2 */}
+            <div className="creato-glass rounded-3xl p-6 sm:p-8 space-y-4 border border-white/5 bg-white/[0.01] hover:border-white/10 transition-all duration-300 relative">
+              <div className="absolute top-4 right-6 text-5xl font-black text-white/5">02</div>
+              <div className="size-12 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center">
+                <Wallet className="size-6" />
+              </div>
+              <h3 className="text-lg font-bold text-white mt-4">2. Set Category Limits</h3>
+              <p className="text-xs sm:text-sm text-slate-400 font-normal leading-relaxed">
+                Define monthly budget caps for Food, Travel, Rent, and other categories to stay within your bounds.
+              </p>
+            </div>
+
+            {/* Step 3 */}
+            <div className="creato-glass rounded-3xl p-6 sm:p-8 space-y-4 border border-white/5 bg-white/[0.01] hover:border-white/10 transition-all duration-300 relative">
+              <div className="absolute top-4 right-6 text-5xl font-black text-white/5">03</div>
+              <div className="size-12 rounded-2xl bg-violet-500/10 border border-violet-500/20 text-violet-400 flex items-center justify-center">
+                <Sparkles className="size-6" />
+              </div>
+              <h3 className="text-lg font-bold text-white mt-4">3. Analyze & Review</h3>
+              <p className="text-xs sm:text-sm text-slate-400 font-normal leading-relaxed">
+                Receive Gemini AI-driven monthly breakdowns, real-time metrics, and custom charts detailing savings rate.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* ─── SECTION: PRICING ──────────────────────────────────────── */}
       <section id="pricing" className="py-10 sm:py-14 lg:py-16 px-4 sm:px-8 relative animate-fade-in-up opacity-0" style={{ animationDelay: "0.5s" }}>
         <div className="mx-auto max-w-7xl text-center relative z-10">
@@ -921,42 +1026,196 @@ function Landing() {
             Start tracking for free today. Upgrade anytime as your financial goals grow.
           </p>
 
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-5 max-w-5xl mx-auto text-left">
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto text-left items-stretch w-full">
             {/* Free Plan */}
-            <div className="creato-glass rounded-2xl p-6 flex flex-col justify-between animate-fade-in-up opacity-0" style={{ animationDelay: "0.6s" }}>
-              <div>
-                <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Free Forever</span>
-                <div className="text-3xl font-semibold text-white mt-1.5">$0</div>
-                <p className="text-xs text-slate-400 mt-2">Unlimited transactions, 6 category budget caps, bank CSV file import.</p>
+            <div className="creato-glass rounded-3xl p-6 md:p-8 flex flex-col justify-between border border-white/5 bg-white/[0.01] hover:border-white/15 hover:bg-white/[0.03] transition-all duration-300 w-full">
+              <div className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold text-slate-450 uppercase tracking-wider">Free Forever</span>
+                  <span className="text-[9px] font-bold px-2 py-0.5 rounded bg-white/5 text-slate-400 border border-white/10">Starter</span>
+                </div>
+                <div>
+                  <div className="text-3xl md:text-4xl font-extrabold text-white">$0</div>
+                  <p className="text-xs text-slate-455 mt-1">Perfect to get started tracking</p>
+                </div>
+                
+                <div className="border-t border-white/5 pt-4 space-y-2.5">
+                  <div className="flex items-start gap-2.5 text-xs text-slate-350">
+                    <Check className="size-4 text-emerald-450 shrink-0 mt-0.5" />
+                    <span>Unlimited manual transactions</span>
+                  </div>
+                  <div className="flex items-start gap-2.5 text-xs text-slate-355">
+                    <Check className="size-4 text-emerald-455 shrink-0 mt-0.5" />
+                    <span>6 category budget caps</span>
+                  </div>
+                  <div className="flex items-start gap-2.5 text-xs text-slate-355">
+                    <Check className="size-4 text-emerald-455 shrink-0 mt-0.5" />
+                    <span>Bank CSV statement import</span>
+                  </div>
+                </div>
               </div>
-              <Link to="/auth" className="w-full py-2.5 rounded-full bg-white/5 border border-white/10 hover:bg-white/10 text-white text-center font-medium text-xs hover:-translate-y-0.5 transition-all block mt-5">
+
+              <Link to="/auth" className="w-full py-3 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 text-white text-center font-bold text-xs hover:-translate-y-0.5 transition-all block mt-8">
                 Get Started
               </Link>
             </div>
 
             {/* Pro Plan */}
-            <div className="creato-glass rounded-2xl p-6 flex flex-col justify-between relative animate-fade-in-up opacity-0" style={{ animationDelay: "0.7s", background: "rgba(22, 23, 24, 0.6)", backdropFilter: "blur(20px)", WebkitBackdropFilter: "blur(20px)", border: "1.5px solid rgba(139, 92, 246, 0.35)", boxShadow: "0 10px 40px rgba(139, 92, 246, 0.08), inset 0 1px 0 rgba(255,255,255,0.05)" }}>
-              <div className="absolute -top-3 right-4 bg-white text-[#0c0d0e] text-[9px] font-bold uppercase px-2.5 py-0.5 rounded-full">Popular</div>
-              <div>
-                <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Pro Edition</span>
-                <div className="text-3xl font-semibold text-white mt-1.5">$4.99 <span className="text-xs text-slate-500 font-medium">/ mo</span></div>
-                <p className="text-xs text-slate-400 mt-2">Everything in Free + Gemini AI Reviews & unlimited budgets.</p>
+            <div className="creato-glass rounded-3xl p-6 md:p-8 flex flex-col justify-between relative border border-violet-500/40 bg-violet-950/[0.08] hover:border-violet-500/60 shadow-[0_20px_50px_rgba(139,92,246,0.08)] transition-all duration-300 md:-translate-y-2 w-full">
+              <div className="absolute -top-3 right-6 bg-violet-600 text-white text-[9px] font-extrabold uppercase px-2.5 py-0.5 rounded-full border border-violet-400/30">
+                Most Popular
               </div>
-              <Link to="/auth" className="w-full py-2.5 rounded-full bg-white text-[#0c0d0e] text-center font-semibold text-xs hover:bg-slate-200 hover:-translate-y-0.5 transition-all block mt-5">
+
+              <div className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold text-violet-400 uppercase tracking-wider">Pro Edition</span>
+                  <span className="text-[9px] font-bold px-2 py-0.5 rounded bg-violet-500/10 text-violet-300 border border-violet-500/20">AI Review</span>
+                </div>
+                <div>
+                  <div className="text-3xl md:text-4xl font-extrabold text-white">
+                    $4.99 <span className="text-sm font-medium text-slate-450">/ mo</span>
+                  </div>
+                  <p className="text-xs text-slate-400 mt-1">Unlock full financial powers</p>
+                </div>
+
+                <div className="border-t border-violet-500/20 pt-4 space-y-2.5">
+                  <div className="flex items-start gap-2.5 text-xs text-slate-300">
+                    <Check className="size-4 text-violet-450 shrink-0 mt-0.5" />
+                    <span><strong>Everything in Free</strong></span>
+                  </div>
+                  <div className="flex items-start gap-2.5 text-xs text-slate-300">
+                    <Check className="size-4 text-violet-455 shrink-0 mt-0.5" />
+                    <span>Gemini AI monthly reviews</span>
+                  </div>
+                  <div className="flex items-start gap-2.5 text-xs text-slate-300">
+                    <Check className="size-4 text-violet-455 shrink-0 mt-0.5" />
+                    <span>Unlimited category budgets</span>
+                  </div>
+                  <div className="flex items-start gap-2.5 text-xs text-slate-300">
+                    <Check className="size-4 text-violet-455 shrink-0 mt-0.5" />
+                    <span>Customizable money insights</span>
+                  </div>
+                </div>
+              </div>
+
+              <Link to="/auth" className="w-full py-3 rounded-2xl bg-white text-[#0c0d0e] text-center font-extrabold text-xs hover:bg-slate-200 hover:-translate-y-0.5 transition-all block mt-8 shadow-lg shadow-violet-500/10">
                 Start Trial
               </Link>
             </div>
 
             {/* Team Plan */}
-            <div className="creato-glass rounded-2xl p-6 flex flex-col justify-between animate-fade-in-up opacity-0" style={{ animationDelay: "0.8s" }}>
-              <div>
-                <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Family / Team</span>
-                <div className="text-3xl font-semibold text-white mt-1.5">$9.99 <span className="text-xs text-slate-500 font-medium">/ mo</span></div>
-                <p className="text-xs text-slate-400 mt-2">Shared household ledgers for up to 5 members.</p>
+            <div className="creato-glass rounded-3xl p-6 md:p-8 flex flex-col justify-between border border-white/5 bg-white/[0.01] opacity-85 hover:opacity-100 hover:border-white/15 hover:bg-white/[0.03] transition-all duration-300 w-full">
+              <div className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">Family / Team</span>
+                  <span className="text-[9px] font-bold px-2 py-0.5 rounded bg-white/5 text-slate-400 border border-white/10">Multi-User</span>
+                </div>
+                <div>
+                  <div className="text-3xl md:text-4xl font-extrabold text-white">
+                    $9.99 <span className="text-sm font-medium text-slate-405">/ mo</span>
+                  </div>
+                  <p className="text-xs text-slate-450 mt-1">Share ledgers with household</p>
+                </div>
+
+                <div className="border-t border-white/5 pt-4 space-y-2.5">
+                  <div className="flex items-start gap-2.5 text-xs text-slate-355">
+                    <Check className="size-4 text-emerald-450 shrink-0 mt-0.5" />
+                    <span>Shared household ledgers</span>
+                  </div>
+                  <div className="flex items-start gap-2.5 text-xs text-slate-355">
+                    <Check className="size-4 text-emerald-455 shrink-0 mt-0.5" />
+                    <span>Up to 5 collaborative members</span>
+                  </div>
+                  <div className="flex items-start gap-2.5 text-xs text-slate-355">
+                    <Check className="size-4 text-emerald-455 shrink-0 mt-0.5" />
+                    <span>Access control & tracking details</span>
+                  </div>
+                </div>
               </div>
-              <Button disabled variant="secondary" className="w-full py-2.5 rounded-full font-medium opacity-40 cursor-not-allowed border border-white/10 bg-white/5 text-white text-xs mt-5">
+
+              <Button disabled variant="secondary" className="w-full py-2 md:py-3 rounded-xl md:rounded-2xl font-bold opacity-50 cursor-not-allowed border border-white/10 bg-white/5 text-white text-[11px] md:text-xs mt-6 md:mt-8">
                 Coming Soon
               </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ─── SECTION: TESTIMONIALS ─────────────────────────────────── */}
+      <section id="testimonials" className="py-12 sm:py-16 lg:py-20 px-4 sm:px-8 relative overflow-hidden">
+        <div className="mx-auto max-w-5xl relative z-10">
+          <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
+            <div className="w-fit mx-auto inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-slate-300 text-xs font-medium uppercase tracking-wider mb-4">
+              <MessageSquare className="size-3.5" /> Reviews
+            </div>
+            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-white">
+              <span className="creato-title-text">Loved by </span>
+              <span className="creato-gradient-text">thousands</span>
+            </h2>
+            <p className="mt-3 text-sm text-slate-400 max-w-xl mx-auto font-normal">
+              See how Ledgerly helps tech founders, developers, and families manage their financial health.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="creato-glass rounded-3xl p-6 sm:p-8 space-y-4 border border-white/5 bg-white/[0.01]">
+              <div className="flex items-center gap-1 text-amber-400">
+                <Star className="size-3.5 fill-amber-400" />
+                <Star className="size-3.5 fill-amber-400" />
+                <Star className="size-3.5 fill-amber-400" />
+                <Star className="size-3.5 fill-amber-400" />
+                <Star className="size-3.5 fill-amber-400" />
+              </div>
+              <p className="text-xs sm:text-sm text-slate-350 leading-relaxed font-normal">
+                "The Row-Level Security sold it for me. I wanted my transaction data completely private from everyone else, and Ledgerly enforces that beautifully at the DB level. The Gemini AI monthly reviews are also incredibly smart!"
+              </p>
+              <div className="flex items-center gap-3 pt-2">
+                <div className="size-8 rounded-full bg-slate-800 border border-white/10 flex items-center justify-center font-bold text-xs text-white">AH</div>
+                <div>
+                  <div className="text-xs font-bold text-white">Alex H.</div>
+                  <div className="text-[10px] text-slate-455">Software Engineer</div>
+                </div>
+              </div>
+            </div>
+
+            <div className="creato-glass rounded-3xl p-6 sm:p-8 space-y-4 border border-white/5 bg-white/[0.01]">
+              <div className="flex items-center gap-1 text-amber-400">
+                <Star className="size-3.5 fill-amber-400" />
+                <Star className="size-3.5 fill-amber-400" />
+                <Star className="size-3.5 fill-amber-400" />
+                <Star className="size-3.5 fill-amber-400" />
+                <Star className="size-3.5 fill-amber-400" />
+              </div>
+              <p className="text-xs sm:text-sm text-slate-350 leading-relaxed font-normal">
+                "We share a ledger with my husband to track house bills and groceries. Being able to see spending rings updates in real time has completely cleared up our financial arguments. The UI looks incredibly clean and modern."
+              </p>
+              <div className="flex items-center gap-3 pt-2">
+                <div className="size-8 rounded-full bg-slate-800 border border-white/10 flex items-center justify-center font-bold text-xs text-white">MS</div>
+                <div>
+                  <div className="text-xs font-bold text-white">Maria S.</div>
+                  <div className="text-[10px] text-slate-455">Family Administrator</div>
+                </div>
+              </div>
+            </div>
+
+            <div className="creato-glass rounded-3xl p-6 sm:p-8 space-y-4 border border-white/5 bg-white/[0.01]">
+              <div className="flex items-center gap-1 text-amber-400">
+                <Star className="size-3.5 fill-amber-400" />
+                <Star className="size-3.5 fill-amber-400" />
+                <Star className="size-3.5 fill-amber-400" />
+                <Star className="size-3.5 fill-amber-400" />
+                <Star className="size-3.5 fill-amber-400" />
+              </div>
+              <p className="text-xs sm:text-sm text-slate-355 leading-relaxed font-normal">
+                "Ledgerly is precisely what I needed as a freelancer. Importing my bank CSV statements takes less than a minute, and the custom budget limits make sure I keep my business expenses isolated from personal ones."
+              </p>
+              <div className="flex items-center gap-3 pt-2">
+                <div className="size-8 rounded-full bg-slate-800 border border-white/10 flex items-center justify-center font-bold text-xs text-white">DK</div>
+                <div>
+                  <div className="text-xs font-bold text-white">David K.</div>
+                  <div className="text-[10px] text-slate-455">Creative Designer</div>
+                </div>
+              </div>
             </div>
           </div>
         </div>

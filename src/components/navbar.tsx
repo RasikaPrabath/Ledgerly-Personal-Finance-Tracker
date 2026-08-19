@@ -670,136 +670,52 @@ export function Navbar({
 
             {/* Mobile Hamburger Toggle Button */}
             {!isApp && (
-              <button
-                ref={mobileToggleRef}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setMobileMenuOpen((prev) => !prev);
-                }}
-                className={cn(
-                  "relative z-80 flex size-9 items-center justify-center rounded-full transition-all lg:hidden cursor-pointer border shadow-xs select-none touch-manipulation",
-                  isDark
-                    ? "border-white/10 bg-white/5 text-white hover:bg-white/8"
-                    : "border-slate-300 bg-slate-100 text-slate-900 hover:bg-slate-200",
-                )}
-                title="Mobile Menu Navigation"
-                aria-label="Toggle Mobile Menu"
-              >
-                {mobileMenuOpen ? (
-                  <X className="size-4.5 pointer-events-none" />
-                ) : (
-                  <Menu className="size-4.5 pointer-events-none" />
-                )}
-              </button>
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <button
+                    ref={mobileToggleRef}
+                    className={cn(
+                      "relative z-80 flex size-9 items-center justify-center rounded-full transition-all lg:hidden border shadow-xs select-none touch-manipulation cursor-pointer",
+                      isDark
+                        ? "border-white/10 bg-white/5 text-white hover:bg-white/8"
+                        : "border-slate-300 bg-slate-100 text-slate-900 hover:bg-slate-200",
+                    )}
+                    title="Mobile Menu Navigation"
+                    aria-label="Toggle Mobile Menu"
+                  >
+                    <Menu className="size-4.5 pointer-events-none" />
+                  </button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent
+                  align="end"
+                  className="w-48 rounded-xl p-1 bg-black/40 backdrop-blur-md border border-white/10 shadow-[0_15px_30px_rgba(0,0,0,0.4)] text-white"
+                >
+                  <DropdownMenuItem asChild className="cursor-pointer rounded-lg px-3 py-2 text-xs font-semibold hover:bg-white/10">
+                    <a href="#features">Features</a>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem asChild className="cursor-pointer rounded-lg px-3 py-2 text-xs font-semibold hover:bg-white/10">
+                    <a href="#pricing">Pricing</a>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem asChild className="cursor-pointer rounded-lg px-3 py-2 text-xs font-semibold hover:bg-white/10">
+                    <a href="#faq">FAQ</a>
+                  </DropdownMenuItem>
+                  <DropdownMenuSeparator className="bg-white/10 my-1" />
+                  {user ? (
+                    <DropdownMenuItem asChild className="cursor-pointer rounded-lg px-3 py-2 text-xs font-semibold hover:bg-white/10">
+                      <Link to="/dashboard">Dashboard</Link>
+                    </DropdownMenuItem>
+                  ) : (
+                    <DropdownMenuItem asChild className="cursor-pointer rounded-lg px-3 py-2 text-xs font-semibold hover:bg-white/10">
+                      <Link to="/auth">Sign In / Sign Up</Link>
+                    </DropdownMenuItem>
+                  )}
+                </DropdownMenuContent>
+              </DropdownMenu>
             )}
           </div>
         </div>
 
-        {/* ─── Mobile Drawer Menu Overlay ─── */}
-        {mobileMenuOpen && !isApp && (
-          <>
-            <div
-              className="fixed inset-0 z-60 lg:hidden"
-              onClick={(e) => {
-                e.stopPropagation();
-                setMobileMenuOpen(false);
-              }}
-            >
-              <button
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setMobileMenuOpen(false);
-                }}
-                className="absolute top-4 right-4 grid size-10 place-items-center rounded-full bg-[#18191c]/90 hover:bg-[#222428] text-white border border-white/20 shadow-xl backdrop-blur-xl transition-all cursor-pointer z-80"
-                aria-label="Close menu"
-              >
-                <X className="size-5" />
-              </button>
-            </div>
-            <div
-              ref={mobileMenuRef}
-              className="fixed right-4 top-16 z-70 w-64 rounded-3xl p-4 lg:hidden bg-[#0c0d0f]/95 border border-white/15 text-white space-y-3 shadow-[0_25px_60px_rgba(0,0,0,0.9)] backdrop-blur-2xl animate-in fade-in zoom-in-95 duration-200"
-            >
-              {/* Menu Links */}
-              <a
-                href="#features"
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-200 hover:text-white hover:bg-white/8 transition-all"
-              >
-                <Zap className="size-4 text-slate-400" />
-                <span>Features</span>
-              </a>
-
-              <a
-                href="#pricing"
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-200 hover:text-white hover:bg-white/8 transition-all"
-              >
-                <Wallet className="size-4 text-slate-400" />
-                <span>Pricing</span>
-              </a>
-
-              <a
-                href="#faq"
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-200 hover:text-white hover:bg-white/8 transition-all"
-              >
-                <HelpCircle className="size-4 text-slate-400" />
-                <span>FAQ</span>
-              </a>
-
-              <div className="border-t border-white/10 my-1" />
-
-              {/* Currency Selector */}
-              <div className="flex items-center justify-between gap-2 px-3 py-1 text-xs text-slate-300">
-                <span className="flex items-center gap-2 font-medium"><Globe className="size-4 text-slate-400" /> Currency</span>
-                <select
-                  value={currency}
-                  onChange={(e) => handleCurrencyChange(e.target.value)}
-                  className="bg-[#1c1d22] border border-white/15 text-white text-xs rounded-lg px-2.5 py-1 font-bold outline-none cursor-pointer"
-                >
-                  {CURRENCIES.map((c) => (
-                    <option key={c.code} value={c.code} className="bg-[#161718] text-white">
-                      {c.code}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div className="border-t border-white/10 my-1" />
-
-              {/* Action Button */}
-              {user ? (
-                <Link
-                  to="/dashboard"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="flex w-full items-center justify-center gap-2 rounded-2xl py-3 text-xs font-bold text-[#0c0d0e] bg-white hover:bg-slate-200 shadow-lg transition-all"
-                >
-                  <LayoutDashboard className="size-4" />
-                  Dashboard
-                </Link>
-              ) : location.pathname === "/auth" ? (
-                <Link
-                  to="/"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="flex w-full items-center justify-center gap-2 rounded-2xl py-3 text-xs font-bold text-slate-200 bg-white/8 hover:bg-white/15 border border-white/15 transition-all"
-                >
-                  <ArrowRight className="size-4 rotate-180" />
-                  Back to Home
-                </Link>
-              ) : (
-                <Link
-                  to="/auth"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="flex w-full items-center justify-center gap-2 rounded-2xl py-3 text-xs font-bold text-[#0c0d0e] bg-white hover:bg-slate-200 shadow-lg transition-all"
-                >
-                  <LayoutDashboard className="size-4" />
-                  Dashboard
-                </Link>
-              )}
-            </div>
-          </>
-        )}
+        
       </nav>
 
       {/* ─── Command / Quick Search Overlay Modal ─── */}
