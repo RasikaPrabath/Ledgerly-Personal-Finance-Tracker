@@ -91,7 +91,7 @@ export function StatCard({
   return (
     <div
       className={cn(
-        "p-4 sm:p-5 rounded-[20px] relative overflow-hidden transition-all duration-300 shadow-md",
+        "p-4 sm:p-5 rounded-2xl relative overflow-hidden transition-all duration-300 shadow-md",
         toneConfig.cardBg,
       )}
       style={toneConfig.grad ? { backgroundImage: toneConfig.grad } : undefined}

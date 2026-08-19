@@ -248,7 +248,7 @@ function DashboardPage() {
       }
     >
       {/* Welcome Banner */}
-      <div className="glass-card p-4 sm:p-5 rounded-[20px] relative overflow-hidden mb-4 sm:mb-5 shadow-xl border border-white/[0.06] bg-gradient-to-br from-blue-500/[0.03] to-transparent backdrop-blur-xl w-full group transition-all duration-300">
+      <div className="glass-card p-4 sm:p-5 rounded-2xl relative overflow-hidden mb-4 sm:mb-5 shadow-xl border border-white/[0.06] bg-gradient-to-br from-blue-500/[0.03] to-transparent backdrop-blur-xl w-full group transition-all duration-300">
         {/* Subtle decorative glowing mesh matching the blue/cyan Ledgerly theme */}
         <div className="absolute -top-12 -right-12 w-48 h-48 rounded-full bg-gradient-to-br from-blue-500/15 to-transparent blur-[40px] pointer-events-none group-hover:scale-105 transition-transform duration-500" />
         <div className="absolute -bottom-12 -left-12 w-48 h-48 rounded-full bg-gradient-to-br from-cyan-500/8 to-transparent blur-[40px] pointer-events-none group-hover:scale-105 transition-transform duration-500" />
@@ -338,7 +338,7 @@ function DashboardPage() {
       </div>
 
       {/* Daily Cash Flow Breakdown Chart */}
-      <section className="glass-card p-3 sm:p-4 rounded-[16px] relative overflow-hidden mt-3 sm:mt-4">
+      <section className="glass-card p-3 sm:p-4 rounded-2xl relative overflow-hidden mt-3 sm:mt-4">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_-20%,rgba(6,182,212,0.04),transparent_50%)]" />
         <div className="mb-3 sm:mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
@@ -417,7 +417,7 @@ function DashboardPage() {
       </section>
 
       <div className="mt-3 sm:mt-4 grid gap-3 sm:gap-3.5 lg:grid-cols-3">
-        <section className="glass-card p-3 sm:p-4 rounded-[16px] relative overflow-hidden lg:col-span-2">
+        <section className="glass-card p-3 sm:p-4 rounded-2xl relative overflow-hidden lg:col-span-2">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_-20%,rgba(6,182,212,0.02),transparent_60%)]" />
           <div className="mb-3 sm:mb-4">
             <h2 className="text-base font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/80">
@@ -508,7 +508,7 @@ function DashboardPage() {
           </div>
         </section>
 
-        <section className="glass-card p-3 sm:p-4 rounded-[16px] relative overflow-hidden">
+        <section className="glass-card p-3 sm:p-4 rounded-2xl relative overflow-hidden">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_-20%,rgba(139,92,246,0.01),transparent_60%)]" />
           <div className="mb-3 sm:mb-4">
             <h2 className="text-base font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/80">
@@ -586,7 +586,7 @@ function DashboardPage() {
       </div>
 
       <div className="mt-3 sm:mt-4 grid gap-3 sm:gap-3.5 lg:grid-cols-2">
-        <section className="glass-card p-3 sm:p-4 rounded-[16px] relative overflow-hidden">
+        <section className="glass-card p-3 sm:p-4 rounded-2xl relative overflow-hidden">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_-20%,rgba(139,92,246,0.01),transparent_60%)]" />
           <div className="mb-3 sm:mb-4">
             <h2 className="text-base font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/80">
@@ -649,7 +649,7 @@ function DashboardPage() {
           </div>
         </section>
 
-        <section className="glass-card p-3 sm:p-4 rounded-[16px] relative overflow-hidden">
+        <section className="glass-card p-3 sm:p-4 rounded-2xl relative overflow-hidden">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_-20%,rgba(139,92,246,0.01),transparent_60%)]" />
           <div className="mb-3 sm:mb-4">
             <h2 className="text-base font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/80">
@@ -729,7 +729,7 @@ function DashboardPage() {
         ) : data?.recent.length ? (
           <>
             {/* Mobile View: Compact List */}
-            <ul className="md:hidden divide-y divide-border/20 overflow-hidden rounded-[16px] glass-card">
+            <ul className="md:hidden divide-y divide-border/20 overflow-hidden rounded-2xl glass-card">
               {data.recent.map((t) => (
                 <li
                   key={t.id}
@@ -761,7 +761,7 @@ function DashboardPage() {
             </ul>
 
             {/* Desktop View: Table */}
-            <div className="hidden md:block overflow-hidden rounded-[16px] glass-card">
+            <div className="hidden md:block overflow-hidden rounded-2xl glass-card">
               <Table>
                 <TableHeader className="bg-slate-50 dark:bg-[#0c0d0e]/60">
                   <TableRow className="border-b border-border/20 hover:bg-transparent">
