@@ -743,16 +743,10 @@ function Landing() {
 
   return (
     <div className="dark min-h-screen creato-bg text-white font-sans antialiased overflow-x-clip relative">
-      {/* ── 3 Places Ambient Deep Blue Glow Effects ── */}
+      {/* ── Top Hero Section Ambient Deep Blue Glow (Vibrant & Balanced) ── */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden z-0">
-        {/* Glow Place 1: Top Hero Header Section */}
-        <div className="absolute top-[-5%] left-[20%] w-[700px] h-[700px] rounded-full bg-blue-600/[0.15] blur-[160px] animate-slow-breath" />
-        
-        {/* Glow Place 2: Middle Interactive Live Demo Showcase Section */}
-        <div className="absolute top-[35%] right-[8%] w-[650px] h-[650px] rounded-full bg-indigo-600/[0.14] blur-[170px] animate-slow-breath" style={{ animationDelay: "4s" }} />
-        
-        {/* Glow Place 3: Bottom FAQ Section */}
-        <div className="absolute bottom-[8%] left-[15%] w-[700px] h-[700px] rounded-full bg-blue-700/[0.15] blur-[160px] animate-slow-breath" style={{ animationDelay: "8s" }} />
+        {/* Glow Place 1: Top Hero Header Section Only */}
+        <div className="absolute top-[-5%] left-[20%] w-[700px] h-[700px] rounded-full bg-blue-600/[0.12] blur-[160px] animate-slow-breath" />
       </div>
 
       <Navbar isLanding />
@@ -843,15 +837,15 @@ function Landing() {
           </div>
 
           {/* ─── INTERACTIVE SHOWCASE WIDGET (Compact details) ─────────── */}
-          <div className="mt-16 w-full max-w-[1360px] mx-auto creato-glass rounded-3xl border border-white/10 p-6 md:p-8 bg-slate-955/40 backdrop-blur-2xl relative overflow-hidden animate-fade-in-up opacity-0" style={{ animationDelay: "0.2s" }}>
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch relative z-10">
+          <div className="mt-12 sm:mt-16 w-full max-w-[1360px] mx-auto creato-glass rounded-3xl border border-white/10 p-5 sm:p-7 md:p-8 bg-slate-955/40 backdrop-blur-2xl relative overflow-hidden animate-fade-in-up opacity-0" style={{ animationDelay: "0.2s" }}>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch relative z-10">
               {/* Left Column: Selector Buttons & Highlights */}
-              <div className="lg:col-span-3 flex flex-col justify-between space-y-6">
-                <div className="space-y-3.5">
+              <div className="lg:col-span-4 xl:col-span-4 flex flex-col justify-between space-y-5 min-w-0">
+                <div className="space-y-3">
                   <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-slate-300 text-[10px] font-bold uppercase tracking-wider">
                     <Sparkles className="size-3 text-cyan-400" /> Live Demo Showcase
                   </div>
-                  <h3 className="text-xl sm:text-2xl font-semibold text-white tracking-tight leading-snug">
+                  <h3 className="text-xl sm:text-2xl xl:text-3xl font-semibold text-white tracking-tight leading-snug break-words">
                     {activeTab.title}
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-400 font-normal leading-relaxed">
@@ -859,9 +853,8 @@ function Landing() {
                   </p>
                 </div>
 
-                {/* Vertical tabs for desktop, horizontal scroll tabs for mobile */}
-                {/* Horizontal scroll tabs for mobile, vertical tabs for desktop (small & compact buttons) */}
-                <div className="flex lg:flex-col overflow-x-auto lg:overflow-visible gap-1.5 pb-2 lg:pb-0 no-scrollbar w-full justify-center lg:justify-start">
+                {/* Responsive Tab Buttons (Flex-wrap on mobile/tablet, full-width vertical list on desktop) */}
+                <div className="flex flex-wrap lg:flex-col gap-2 pb-1 lg:pb-0 w-full">
                   {ATTRIBUTES_TABS.map((tab) => {
                     const TabIcon = tab.icon;
                     const isActive = activeTabId === tab.id;
@@ -869,14 +862,14 @@ function Landing() {
                       <button
                         key={tab.id}
                         onClick={() => setActiveTabId(tab.id)}
-                        className={`flex items-center justify-center gap-1.5 px-2.5 py-1.5 sm:px-3 sm:py-2 lg:px-4 lg:py-2.5 rounded-md sm:rounded-lg lg:rounded-xl border text-[11px] sm:text-xs font-bold transition-all duration-300 cursor-pointer ${isActive
-                          ? "bg-white text-slate-950 border-white shadow-[0_2px_12px_rgba(255,255,255,0.15)] font-extrabold"
-                          : "bg-white/5 border-white/5 text-slate-400 hover:bg-white/10 hover:border-white/10 hover:text-white font-medium"
+                        className={`flex items-center gap-2 px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl border text-xs font-semibold transition-all duration-300 cursor-pointer ${isActive
+                          ? "bg-white text-slate-950 border-white shadow-none font-extrabold"
+                          : "bg-white/5 border-white/5 text-slate-300 hover:bg-white/10 hover:border-white/15 hover:text-white font-medium"
                           }`}
                         title={tab.label}
                       >
-                        <TabIcon className={`size-3.5 sm:size-4 shrink-0 ${isActive ? "text-slate-950" : "text-slate-400"}`} />
-                        <span className="hidden lg:inline">{tab.label}</span>
+                        <TabIcon className={`size-4 shrink-0 ${isActive ? "text-slate-950" : "text-slate-400"}`} />
+                        <span>{tab.label}</span>
                       </button>
                     );
                   })}
@@ -894,17 +887,17 @@ function Landing() {
               </div>
 
               {/* Right Column: Virtual App Window */}
-              <div className="lg:col-span-9 flex flex-col justify-center">
-                <div className="w-full border border-white/10 rounded-2xl bg-black/50 backdrop-blur-xl p-5 md:p-6 shadow-2xl relative flex flex-col justify-between min-h-[350px] md:min-h-[380px]">
+              <div className="lg:col-span-8 xl:col-span-8 flex flex-col justify-center min-w-0">
+                <div className="w-full border border-white/12 rounded-2xl bg-[#090a10] backdrop-blur-2xl p-4 sm:p-6 relative flex flex-col justify-between min-h-[340px] sm:min-h-[380px] overflow-hidden">
                   {/* Window Chrome Header Bar */}
                   <div className="absolute top-4 left-4 flex gap-1.5 z-20">
-                    <span className="size-2 rounded-full bg-[#ff5f56]" />
-                    <span className="size-2 rounded-full bg-[#ffbd2e]" />
-                    <span className="size-2 rounded-full bg-[#27c93f]" />
+                    <span className="size-2.5 rounded-full bg-[#ff5f56]" />
+                    <span className="size-2.5 rounded-full bg-[#ffbd2e]" />
+                    <span className="size-2.5 rounded-full bg-[#27c93f]" />
                   </div>
 
                   {/* Tab Render Screen */}
-                  <div className="pt-6 flex-1 flex flex-col justify-between">
+                  <div className="pt-6 flex-1 flex flex-col justify-between min-w-0">
                     <ActivePreview id={activeTabId} />
                   </div>
                 </div>
@@ -994,8 +987,8 @@ function Landing() {
             {/* Step 1 */}
             <div className="creato-glass rounded-3xl p-6 sm:p-8 space-y-4 border border-white/5 bg-white/[0.01] hover:border-white/10 transition-all duration-300 relative">
               <div className="absolute top-4 right-6 text-5xl font-black text-white/5">01</div>
-              <div className="size-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 flex items-center justify-center">
-                <Sparkles className="size-6" />
+              <div className="size-12 rounded-2xl bg-white/5 border border-white/10 text-slate-200 flex items-center justify-center">
+                <Sparkles className="size-6 text-white" />
               </div>
               <h3 className="text-lg font-bold text-white mt-4">1. Connect or Record</h3>
               <p className="text-xs sm:text-sm text-slate-400 font-normal leading-relaxed">
@@ -1006,8 +999,8 @@ function Landing() {
             {/* Step 2 */}
             <div className="creato-glass rounded-3xl p-6 sm:p-8 space-y-4 border border-white/5 bg-white/[0.01] hover:border-white/10 transition-all duration-300 relative">
               <div className="absolute top-4 right-6 text-5xl font-black text-white/5">02</div>
-              <div className="size-12 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center">
-                <Wallet className="size-6" />
+              <div className="size-12 rounded-2xl bg-white/5 border border-white/10 text-slate-200 flex items-center justify-center">
+                <Wallet className="size-6 text-white" />
               </div>
               <h3 className="text-lg font-bold text-white mt-4">2. Set Category Limits</h3>
               <p className="text-xs sm:text-sm text-slate-400 font-normal leading-relaxed">
@@ -1018,8 +1011,8 @@ function Landing() {
             {/* Step 3 */}
             <div className="creato-glass rounded-3xl p-6 sm:p-8 space-y-4 border border-white/5 bg-white/[0.01] hover:border-white/10 transition-all duration-300 relative">
               <div className="absolute top-4 right-6 text-5xl font-black text-white/5">03</div>
-              <div className="size-12 rounded-2xl bg-violet-500/10 border border-violet-500/20 text-violet-400 flex items-center justify-center">
-                <Sparkles className="size-6" />
+              <div className="size-12 rounded-2xl bg-white/5 border border-white/10 text-slate-200 flex items-center justify-center">
+                <Sparkles className="size-6 text-white" />
               </div>
               <h3 className="text-lg font-bold text-white mt-4">3. Analyze & Review</h3>
               <p className="text-xs sm:text-sm text-slate-400 font-normal leading-relaxed">

@@ -684,12 +684,12 @@ html {
   animation: border-glow 4s ease-in-out infinite;
 }
 
-/* Dark glass card for landing page - flat border style with zero box-shadow */
+/* Dark glass card for landing page - rich deep dark solid style */
 @utility creato-glass {
-  background: rgba(10, 11, 15, 0.85) !important;
-  backdrop-filter: blur(28px);
-  -webkit-backdrop-filter: blur(28px);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(10, 11, 18, 0.85) !important;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow: none !important;
 }
 
@@ -698,8 +698,8 @@ html {
 
   &:hover {
     transform: translateY(-5px);
-    background: rgba(14, 16, 22, 0.92) !important;
-    border-color: rgba(37, 99, 235, 0.25);
+    background: rgba(14, 16, 26, 0.92) !important;
+    border-color: rgba(255, 255, 255, 0.18);
     box-shadow: none !important;
   }
 }
@@ -719,19 +719,17 @@ html {
   -webkit-text-fill-color: transparent;
 }
 
-/* Landing dark background - ultra subtle deep royal blue radial ambient lighting */
+/* Landing dark background - balanced rich top radial glow */
 @utility creato-bg {
   background: 
-    radial-gradient(ellipse 70% 35% at 50% -10%, rgba(29, 78, 216, 0.07), transparent 70%),
-    radial-gradient(ellipse 50% 30% at 85% 40%, rgba(37, 99, 235, 0.04), transparent 65%),
-    radial-gradient(ellipse 60% 35% at 15% 80%, rgba(30, 58, 138, 0.05), transparent 70%),
+    radial-gradient(ellipse 80% 40% at 50% -10%, rgba(29, 78, 216, 0.11), transparent 70%),
     linear-gradient(180deg, #07080f 0%, #05060b 45%, #030407 100%) !important;
 }
 
 @media (max-width: 768px) {
   .creato-bg {
     background: 
-      radial-gradient(ellipse 90% 25% at 50% 0%, rgba(29, 78, 216, 0.08), transparent 70%),
+      radial-gradient(ellipse 85% 25% at 50% 0%, rgba(29, 78, 216, 0.12), transparent 70%),
       linear-gradient(180deg, #07080f 0%, #05060b 45%, #030407 100%) !important;
   }
 
