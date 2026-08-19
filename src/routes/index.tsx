@@ -743,11 +743,16 @@ function Landing() {
 
   return (
     <div className="dark min-h-screen creato-bg text-white font-sans antialiased overflow-x-clip relative">
-      {/* ── Deep Blue Subtle Ambient Glow Orbs ── */}
+      {/* ── 3 Places Ambient Deep Blue Glow Effects ── */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden z-0">
-        <div className="absolute top-[-8%] left-[20%] w-[750px] h-[750px] rounded-full bg-blue-600/[0.05] blur-[200px]" />
-        <div className="absolute top-[35%] right-[5%] w-[650px] h-[650px] rounded-full bg-indigo-600/[0.04] blur-[200px]" />
-        <div className="absolute bottom-[15%] left-[10%] w-[750px] h-[750px] rounded-full bg-blue-700/[0.04] blur-[200px]" />
+        {/* Glow Place 1: Top Hero Header Section */}
+        <div className="absolute top-[-5%] left-[20%] w-[700px] h-[700px] rounded-full bg-blue-600/[0.15] blur-[160px] animate-slow-breath" />
+        
+        {/* Glow Place 2: Middle Interactive Live Demo Showcase Section */}
+        <div className="absolute top-[35%] right-[8%] w-[650px] h-[650px] rounded-full bg-indigo-600/[0.14] blur-[170px] animate-slow-breath" style={{ animationDelay: "4s" }} />
+        
+        {/* Glow Place 3: Bottom FAQ Section */}
+        <div className="absolute bottom-[8%] left-[15%] w-[700px] h-[700px] rounded-full bg-blue-700/[0.15] blur-[160px] animate-slow-breath" style={{ animationDelay: "8s" }} />
       </div>
 
       <Navbar isLanding />
