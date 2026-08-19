@@ -191,9 +191,9 @@ function AuthPage() {
     <div className="dark min-h-screen flex flex-col text-foreground relative">
       {/* ── Full-viewport background: grid + glows behind everything including navbar ── */}
       <div className="fixed inset-0 -z-10 bg-black creato-bg">
-        <div className="absolute top-[5%] left-[10%] w-[550px] h-[550px] rounded-full bg-violet-600/[0.25] blur-[140px] pointer-events-none" />
-        <div className="absolute bottom-[5%] right-[10%] w-[600px] h-[600px] rounded-full bg-indigo-500/[0.22] blur-[150px] pointer-events-none" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[550px] rounded-full bg-violet-500/[0.18] blur-[130px] pointer-events-none" />
+        <div className="absolute top-[5%] left-[10%] w-[550px] h-[550px] rounded-full bg-cyan-500/[0.25] blur-[140px] pointer-events-none" />
+        <div className="absolute bottom-[5%] right-[10%] w-[600px] h-[600px] rounded-full bg-blue-600/[0.22] blur-[150px] pointer-events-none" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[550px] rounded-full bg-sky-500/[0.18] blur-[130px] pointer-events-none" />
       </div>
 
       <Navbar isLanding hideThemeToggle />
@@ -278,7 +278,7 @@ function AuthPage() {
                     your account, then return to sign in.
                   </p>
                   <Button
-                    className="w-full mt-3 h-12 bg-gradient-to-r from-violet-650 to-indigo-650 hover:brightness-110 text-white font-extrabold text-xs sm:text-sm rounded-full transition-all shadow-[0_4px_20px_rgba(139,92,246,0.3)] active:scale-[0.98] cursor-pointer border-0"
+                    className="w-full mt-3 h-12 bg-gradient-to-r from-blue-600 to-cyan-600 hover:brightness-110 text-white font-extrabold text-xs sm:text-sm rounded-full transition-all shadow-[0_4px_20px_rgba(6,182,212,0.3)] active:scale-[0.98] cursor-pointer border-0"
                     onClick={() => {
                       setCheckEmail(false);
                       setMode("signin");
@@ -311,7 +311,7 @@ function AuthPage() {
                       type="button"
                       onClick={() => setMode("signin")}
                       className={`py-2 text-xs font-semibold rounded-xl transition-all cursor-pointer ${mode === "signin"
-                        ? "bg-white/10 text-white shadow-sm border border-violet-500/35"
+                        ? "bg-white/10 text-white shadow-sm border border-cyan-500/35"
                         : "text-muted-foreground hover:text-foreground"
                         }`}
                     >
@@ -321,7 +321,7 @@ function AuthPage() {
                       type="button"
                       onClick={() => setMode("signup")}
                       className={`py-2 text-xs font-semibold rounded-xl transition-all cursor-pointer ${mode === "signup"
-                        ? "bg-white/10 text-white shadow-sm border border-violet-500/35"
+                        ? "bg-white/10 text-white shadow-sm border border-cyan-500/35"
                         : "text-muted-foreground hover:text-foreground"
                         }`}
                     >
@@ -336,7 +336,7 @@ function AuthPage() {
                           Full Name
                         </Label>
                         <div className="relative group">
-                          <User className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-muted-foreground group-focus-within:text-violet-400 transition-colors pointer-events-none" />
+                          <User className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-muted-foreground group-focus-within:text-cyan-400 transition-colors pointer-events-none" />
                           <Input
                             id="name"
                             value={name}
@@ -347,7 +347,7 @@ function AuthPage() {
                             }}
                             placeholder="Nimal Perera"
                             maxLength={60}
-                            className={`pl-10 h-12 dark:bg-white/[0.02] bg-background border border-white/10 shadow-2xs hover:border-white/15 focus-visible:ring-2 focus-visible:ring-violet-500/20 focus-visible:border-violet-500/60 focus:dark:bg-white/[0.05] text-foreground font-medium text-base sm:text-sm placeholder:text-muted-foreground rounded-2xl transition-all ${fieldErrors["name"] ? "border-red-500 ring-2 ring-red-500/20" : ""
+                            className={`pl-10 h-12 dark:bg-white/[0.02] bg-background border border-white/10 shadow-2xs hover:border-white/15 focus-visible:ring-2 focus-visible:ring-cyan-500/20 focus-visible:border-cyan-500/60 focus:dark:bg-white/[0.05] text-foreground font-medium text-base sm:text-sm placeholder:text-muted-foreground rounded-2xl transition-all ${fieldErrors["name"] ? "border-red-500 ring-2 ring-red-500/20" : ""
                               }`}
                           />
                         </div>
@@ -364,7 +364,7 @@ function AuthPage() {
                         Email Address
                       </Label>
                       <div className="relative group">
-                        <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-muted-foreground group-focus-within:text-violet-400 transition-colors pointer-events-none" />
+                        <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-muted-foreground group-focus-within:text-cyan-400 transition-colors pointer-events-none" />
                         <Input
                           id="email"
                           type="email"
@@ -378,7 +378,7 @@ function AuthPage() {
                           placeholder="you@example.com"
                           maxLength={255}
                           required
-                          className={`pl-10 h-12 dark:bg-white/[0.02] bg-background border border-white/10 shadow-2xs hover:border-white/15 focus-visible:ring-2 focus-visible:ring-violet-500/20 focus-visible:border-violet-500/60 focus:dark:bg-white/[0.05] text-foreground font-medium text-base sm:text-sm placeholder:text-muted-foreground rounded-2xl transition-all ${fieldErrors["email"] ? "border-red-500 ring-2 ring-red-500/20" : ""
+                          className={`pl-10 h-12 dark:bg-white/[0.02] bg-background border border-white/10 shadow-2xs hover:border-white/15 focus-visible:ring-2 focus-visible:ring-cyan-500/20 focus-visible:border-cyan-500/60 focus:dark:bg-white/[0.05] text-foreground font-medium text-base sm:text-sm placeholder:text-muted-foreground rounded-2xl transition-all ${fieldErrors["email"] ? "border-red-500 ring-2 ring-red-500/20" : ""
                             }`}
                         />
                       </div>
@@ -397,14 +397,14 @@ function AuthPage() {
                         {mode === "signin" && (
                           <a
                             href="#"
-                            className="text-[11px] font-medium text-violet-400 hover:text-violet-300 hover:underline transition-colors"
+                            className="text-[11px] font-medium text-cyan-400 hover:text-cyan-300 hover:underline transition-colors"
                           >
                             Forgot password?
                           </a>
                         )}
                       </div>
                       <div className="relative group">
-                        <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-muted-foreground group-focus-within:text-violet-400 transition-colors pointer-events-none" />
+                        <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-muted-foreground group-focus-within:text-cyan-400 transition-colors pointer-events-none" />
                         <Input
                           id="password"
                           type="password"
@@ -418,7 +418,7 @@ function AuthPage() {
                           placeholder="••••••••"
                           maxLength={72}
                           required
-                          className={`pl-10 h-12 dark:bg-white/[0.02] bg-background border border-white/10 shadow-2xs hover:border-white/15 focus-visible:ring-2 focus-visible:ring-violet-500/20 focus-visible:border-violet-500/60 focus:dark:bg-white/[0.05] text-foreground font-medium text-base sm:text-sm placeholder:text-muted-foreground rounded-2xl transition-all ${fieldErrors["password"] ? "border-red-500 ring-2 ring-red-500/20" : ""
+                          className={`pl-10 h-12 dark:bg-white/[0.02] bg-background border border-white/10 shadow-2xs hover:border-white/15 focus-visible:ring-2 focus-visible:ring-cyan-500/20 focus-visible:border-cyan-500/60 focus:dark:bg-white/[0.05] text-foreground font-medium text-base sm:text-sm placeholder:text-muted-foreground rounded-2xl transition-all ${fieldErrors["password"] ? "border-red-500 ring-2 ring-red-500/20" : ""
                             }`}
                         />
                       </div>
@@ -431,7 +431,7 @@ function AuthPage() {
 
                     <Button
                       type="submit"
-                      className="w-full h-12 mt-3 bg-gradient-to-r from-violet-650 to-indigo-650 hover:brightness-110 text-white font-extrabold text-xs sm:text-sm rounded-full transition-all shadow-[0_4px_20px_rgba(139,92,246,0.3)] active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2 border-0"
+                      className="w-full h-12 mt-3 bg-gradient-to-r from-blue-600 to-cyan-600 hover:brightness-110 text-white font-extrabold text-xs sm:text-sm rounded-full transition-all shadow-[0_4px_20px_rgba(6,182,212,0.3)] active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2 border-0"
                       disabled={busy}
                     >
                       <span>{mode === "signup" ? "Create Account" : "Sign In"}</span>

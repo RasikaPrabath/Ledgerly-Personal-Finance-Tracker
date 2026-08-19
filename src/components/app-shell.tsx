@@ -145,11 +145,11 @@ export function AppShell({
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-background dark:bg-black dark:creato-bg text-[#181818] dark:text-white font-sans antialiased overflow-x-clip relative">
-      {/* Premium Dark Glow Background Elements for Authenticated Layout */}
-      <div className="absolute top-[-5%] left-[15%] w-[500px] h-[500px] rounded-full bg-violet-600/[0.12] blur-[140px] pointer-events-none z-0" />
-      <div className="absolute top-[30%] right-[-5%] w-[600px] h-[600px] rounded-full bg-indigo-500/[0.1] blur-[150px] pointer-events-none z-0" />
-      <div className="absolute bottom-[10%] left-[5%] w-[500px] h-[500px] rounded-full bg-violet-600/[0.12] blur-[140px] pointer-events-none z-0" />
+    <div className="min-h-screen flex flex-col bg-[#090a0f] creato-bg text-foreground dark:text-white font-sans antialiased overflow-x-clip relative">
+      {/* Premium Subtle Dark Glow Background Elements for Authenticated Layout */}
+      <div className="absolute top-[-5%] left-[15%] w-[500px] h-[500px] rounded-full bg-cyan-500/[0.04] blur-[140px] pointer-events-none z-0" />
+      <div className="absolute top-[30%] right-[-5%] w-[600px] h-[600px] rounded-full bg-blue-600/[0.04] blur-[150px] pointer-events-none z-0" />
+      <div className="absolute bottom-[10%] left-[5%] w-[500px] h-[500px] rounded-full bg-sky-500/[0.04] blur-[140px] pointer-events-none z-0" />
 
       <Navbar isApp />
 

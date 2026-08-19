@@ -77,15 +77,15 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
 });
 
 const IOS_PIE_COLORS = [
-  "#8b5cf6", // Violet
-  "#60a5fa", // Blue
-  "#c084fc", // Purple
+  "#2563eb", // Vibrant Blue
+  "#60a5fa", // Sky Blue
+  "#06b6d4", // Cyan
   "#fbbf24", // Golden Amber
   "#34d399", // Emerald
   "#f97316", // Orange
-  "#ec4899", // Pink
-  "#818cf8", // Indigo
-  "#a78bfa", // Light Violet
+  "#ec4899", // Coral Pink
+  "#0284c7", // Deep Cyan
+  "#38bdf8", // Bright Cyan
 ];
 
 const ChartTooltip = ({ active, payload, label, currency }: any) => {
@@ -282,7 +282,7 @@ function DashboardPage() {
         <StatCard
           label="Daily Avg Spend"
           value={formatMoney(data?.dailyAvgSpend ?? 0, currency)}
-          tone="pastelPurple"
+          tone="pastelCyan"
           icon={<CalendarDays className="size-4" />}
           hint={`over ${data?.activeDaysCount ?? 1} days in ${monthLabel(month)}`}
         />
@@ -311,7 +311,7 @@ function DashboardPage() {
 
       {/* Daily Cash Flow Breakdown Chart */}
       <section className="glass-card p-4 sm:p-6 rounded-[24px] relative overflow-hidden mt-4 sm:mt-6">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_-20%,rgba(139,92,246,0.01),transparent_50%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_-20%,rgba(6,182,212,0.04),transparent_50%)]" />
         <div className="mb-3 sm:mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <h2 className="text-base font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/80 flex items-center gap-2">

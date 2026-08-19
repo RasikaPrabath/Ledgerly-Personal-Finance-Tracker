@@ -11,7 +11,7 @@ export function StatCard({
   label: string;
   value: string;
   hint?: string | undefined;
-  tone?: "neutral" | "positive" | "negative" | "warning" | "pastelBlue" | "pastelYellow" | "pastelGreen" | "pastelPurple";
+  tone?: "neutral" | "positive" | "negative" | "warning" | "pastelBlue" | "pastelYellow" | "pastelGreen" | "pastelCyan" | "pastelPurple";
   icon?: ReactNode | undefined;
 }) {
   const toneConfig = {
@@ -38,39 +38,46 @@ export function StatCard({
       cardBg: "glass-card bg-card/45 dark:bg-[#161718]/80 dark:border-white/5",
     },
     warning: {
-      text: "text-amber-600 dark:text-amber-400",
+      text: "text-[#d97706] dark:text-[#f59e0b]",
       glow: "",
       iconBg: "bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20",
       grad: "var(--tone-warning-grad)",
       cardBg: "glass-card bg-card/45 dark:bg-[#161718]/80 dark:border-white/5",
     },
     pastelBlue: {
-      text: "text-slate-900 dark:text-slate-950 font-bold",
+      text: "text-blue-500 dark:text-blue-400 font-bold",
       glow: "",
-      iconBg: "bg-white/5 text-blue-700",
+      iconBg: "bg-blue-500/10 text-blue-500 dark:text-blue-400 border border-blue-500/20",
       grad: "",
-      cardBg: "bg-[#f0f0f0] border border-white/10 shadow-sm",
+      cardBg: "glass-card bg-card/60 dark:bg-[#161718]/90 dark:border-blue-500/20 shadow-md",
     },
     pastelYellow: {
-      text: "text-slate-900 dark:text-slate-950 font-bold",
+      text: "text-amber-500 dark:text-amber-400 font-bold",
       glow: "",
-      iconBg: "bg-amber-500/10 text-amber-700",
+      iconBg: "bg-amber-500/10 text-amber-500 dark:text-amber-400 border border-amber-500/20",
       grad: "",
-      cardBg: "bg-[#fed89e] border border-amber-200/50 shadow-sm",
+      cardBg: "glass-card bg-card/60 dark:bg-[#161718]/90 dark:border-amber-500/20 shadow-md",
     },
     pastelGreen: {
-      text: "text-slate-900 dark:text-slate-950 font-bold",
+      text: "text-emerald-500 dark:text-emerald-400 font-bold",
       glow: "",
-      iconBg: "bg-emerald-600/10 text-emerald-700",
+      iconBg: "bg-emerald-500/10 text-emerald-500 dark:text-emerald-400 border border-emerald-500/20",
       grad: "",
-      cardBg: "bg-[#d2f3e8] border border-emerald-200/50 shadow-sm",
+      cardBg: "glass-card bg-card/60 dark:bg-[#161718]/90 dark:border-emerald-500/20 shadow-md",
+    },
+    pastelCyan: {
+      text: "text-cyan-500 dark:text-cyan-400 font-bold",
+      glow: "",
+      iconBg: "bg-cyan-500/10 text-cyan-500 dark:text-cyan-400 border border-cyan-500/20",
+      grad: "",
+      cardBg: "glass-card bg-card/60 dark:bg-[#161718]/90 dark:border-cyan-500/20 shadow-md",
     },
     pastelPurple: {
-      text: "text-slate-900 dark:text-slate-950 font-bold",
+      text: "text-cyan-500 dark:text-cyan-400 font-bold",
       glow: "",
-      iconBg: "bg-violet-600/10 text-violet-700",
+      iconBg: "bg-cyan-500/10 text-cyan-500 dark:text-cyan-400 border border-cyan-500/20",
       grad: "",
-      cardBg: "bg-[#e0d7f9] border border-violet-200/50 shadow-sm",
+      cardBg: "glass-card bg-card/60 dark:bg-[#161718]/90 dark:border-cyan-500/20 shadow-md",
     },
   }[tone];
 
@@ -84,8 +91,7 @@ export function StatCard({
     >
       <div className="flex items-center justify-between">
         <p className={cn(
-          "text-[10px] sm:text-xs font-semibold uppercase tracking-wider leading-tight",
-          tone.startsWith("pastel") ? "text-slate-700 font-bold" : "text-muted-foreground"
+          "text-[10px] sm:text-xs font-semibold uppercase tracking-wider leading-tight text-muted-foreground font-bold"
         )}>
           {label}
         </p>
@@ -110,8 +116,7 @@ export function StatCard({
       </p>
       {hint && (
         <p className={cn(
-          "mt-1 text-[10px] sm:text-xs font-semibold leading-tight",
-          tone.startsWith("pastel") ? "text-slate-600" : "text-muted-foreground"
+          "mt-1 text-[10px] sm:text-xs font-semibold leading-tight text-muted-foreground/80"
         )}>
           {hint}
         </p>

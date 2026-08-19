@@ -318,9 +318,9 @@ export function Navbar({
                       : {
                         width: "44px",
                         height: "44px",
-                          background: "linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%)",
-                          border: "1px solid #7c3aed",
-                          boxShadow: "0 4px 12px rgba(99,102,241,0.2)",
+                          background: "linear-gradient(135deg, #2563eb 0%, #06b6d4 100%)",
+                          border: "1px solid #0284c7",
+                          boxShadow: "0 4px 12px rgba(37,99,235,0.25)",
                       }
                 }
               >
@@ -560,9 +560,9 @@ export function Navbar({
                         style={
                           isDark
                             ? {
-                              background: "rgba(139,92,246,0.15)",
-                              border: "1px solid rgba(139,92,246,0.35)",
-                              boxShadow: "0 0 15px rgba(139,92,246,0.15)",
+                              background: "rgba(6,182,212,0.15)",
+                              border: "1px solid rgba(6,182,212,0.35)",
+                              boxShadow: "0 0 15px rgba(6,182,212,0.2)",
                             }
                             : {
                               background: "#f1f5f9",
@@ -570,7 +570,7 @@ export function Navbar({
                             }
                         }
                       >
-                        <div className="relative flex size-8 items-center justify-center overflow-hidden rounded-full text-xs font-black text-white bg-gradient-to-tr from-violet-600 to-indigo-650 ring-2 ring-violet-500/50">
+                        <div className="relative flex size-8 items-center justify-center overflow-hidden rounded-full text-xs font-black text-white bg-gradient-to-tr from-blue-600 to-cyan-500 ring-2 ring-cyan-500/50">
                           {avatarUrl ? (
                             <img src={avatarUrl} alt="Avatar" className="size-full object-cover" />
                           ) : (

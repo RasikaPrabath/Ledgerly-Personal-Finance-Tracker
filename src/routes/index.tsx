@@ -79,7 +79,7 @@ function DonutChart() {
           cy="80"
           r="60"
           fill="none"
-          stroke="url(#donut-grad-purple)"
+          stroke="url(#donut-grad-cyan)"
           strokeWidth="16"
           strokeDasharray="377"
           strokeDashoffset="280"
@@ -91,9 +91,9 @@ function DonutChart() {
             <stop offset="0%" stopColor="#fbbf24" />
             <stop offset="100%" stopColor="#f59e0b" />
           </linearGradient>
-          <linearGradient id="donut-grad-purple" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#8b5cf6" />
-            <stop offset="100%" stopColor="#6366f1" />
+          <linearGradient id="donut-grad-cyan" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#06b6d4" />
+            <stop offset="100%" stopColor="#2563eb" />
           </linearGradient>
         </defs>
       </svg>
@@ -111,11 +111,11 @@ function LineChart() {
     <svg viewBox="0 0 300 120" className="w-full h-auto">
       <defs>
         <linearGradient id="line-fill" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="rgba(139,92,246,0.3)" />
-          <stop offset="100%" stopColor="rgba(139,92,246,0)" />
+          <stop offset="0%" stopColor="rgba(6,182,212,0.3)" />
+          <stop offset="100%" stopColor="rgba(6,182,212,0)" />
         </linearGradient>
         <linearGradient id="line-stroke" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor="#8b5cf6" />
+          <stop offset="0%" stopColor="#06b6d4" />
           <stop offset="100%" stopColor="#60a5fa" />
         </linearGradient>
       </defs>
@@ -159,14 +159,14 @@ function LineChart() {
         [270, 15],
         [300, 20],
       ].map(([x, y], i) => (
-        <circle key={i} cx={x} cy={y} r="3" fill="#8b5cf6" stroke="#0a0e27" strokeWidth="1.5" />
+        <circle key={i} cx={x} cy={y} r="3" fill="#06b6d4" stroke="#0a0e27" strokeWidth="1.5" />
       ))}
     </svg>
   );
 }
 
 /* ─── Mini Sparkline ───────────────────────────────────────────── */
-function Sparkline({ color = "#8b5cf6" }: { color?: string }) {
+function Sparkline({ color = "#06b6d4" }: { color?: string }) {
   return (
     <svg viewBox="0 0 80 30" className="w-16 h-6">
       <path
@@ -447,7 +447,7 @@ function ActivePreview({ id }: { id: string }) {
           <div className="space-y-4">
             <div className="flex items-center justify-between border-b border-white/5 pb-3">
               <div className="flex items-center gap-2">
-                <span className="size-1.5 rounded-full bg-violet-400" />
+                <span className="size-1.5 rounded-full bg-cyan-400" />
                 <span className="text-[10px] font-bold uppercase tracking-wider text-slate-300">Smart Category Ceilings</span>
               </div>
               <span className="text-[9px] text-slate-300 bg-white/5 border border-white/10 px-2 py-0.5 rounded-full font-medium">Active Warnings</span>
@@ -467,10 +467,10 @@ function ActivePreview({ id }: { id: string }) {
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between text-[11px] font-medium text-slate-300">
                   <span>Dining Out</span>
-                  <span className="text-violet-400 font-semibold">$185 / $200 (92% Used)</span>
+                  <span className="text-cyan-400 font-semibold">$185 / $200 (92% Used)</span>
                 </div>
                 <div className="w-full h-1.5 bg-white/5 rounded-full overflow-hidden border border-white/8">
-                  <div className="h-full bg-gradient-to-r from-violet-500/80 to-indigo-400/80 rounded-full w-[92.5%]" />
+                  <div className="h-full bg-gradient-to-r from-cyan-500/80 to-blue-500/80 rounded-full w-[92.5%]" />
                 </div>
               </div>
 
@@ -550,7 +550,7 @@ function ActivePreview({ id }: { id: string }) {
           <div className="space-y-3.5">
             <div className="flex items-center justify-between border-b border-white/5 pb-3">
               <div className="flex items-center gap-2">
-                <span className="size-1.5 rounded-full bg-violet-400" />
+                <span className="size-1.5 rounded-full bg-cyan-400" />
                 <span className="text-[10px] font-bold uppercase tracking-wider text-slate-300">Column Mapper & Deduplicator</span>
               </div>
               <span className="text-[9px] text-slate-300 bg-white/5 border border-white/10 px-2 py-0.5 rounded-full font-medium">Zero Duplicates</span>
@@ -607,7 +607,7 @@ function ActivePreview({ id }: { id: string }) {
           <div className="space-y-3.5">
             <div className="flex items-center justify-between border-b border-white/5 pb-3">
               <div className="flex items-center gap-2">
-                <span className="size-1.5 rounded-full bg-violet-400" />
+                <span className="size-1.5 rounded-full bg-cyan-400" />
                 <span className="text-[10px] font-bold uppercase tracking-wider text-slate-300">Gemini AI Advisor</span>
               </div>
               <span className="text-[9px] text-slate-300 bg-white/5 border border-white/10 px-2 py-0.5 rounded-full font-medium">AI Money Review</span>
@@ -622,8 +622,8 @@ function ActivePreview({ id }: { id: string }) {
                 "Your dining expenses increased by 14% this month. Try setting a weekly cap of $40 to save approximately $160 next month."
               </p>
               <div className="flex gap-1.5">
-                <span className="text-[8px] bg-violet-500/10 text-violet-400 border border-violet-500/20 px-2.5 py-0.5 rounded-full font-semibold">Tip 1: Cap dining</span>
-                <span className="text-[8px] bg-violet-500/10 text-violet-400 border border-violet-500/20 px-2.5 py-0.5 rounded-full font-semibold">Tip 2: Automate bills</span>
+                <span className="text-[8px] bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 px-2.5 py-0.5 rounded-full font-semibold">Tip 1: Cap dining</span>
+                <span className="text-[8px] bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 px-2.5 py-0.5 rounded-full font-semibold">Tip 2: Automate bills</span>
               </div>
             </div>
           </div>
@@ -639,14 +639,14 @@ function ActivePreview({ id }: { id: string }) {
           <div className="space-y-3.5">
             <div className="flex items-center justify-between border-b border-white/5 pb-3">
               <div className="flex items-center gap-2">
-                <span className="size-1.5 rounded-full bg-indigo-400" />
+                <span className="size-1.5 rounded-full bg-cyan-400" />
                 <span className="text-[10px] font-bold uppercase tracking-wider text-slate-300">Database Row Level Security (RLS)</span>
               </div>
               <span className="text-[9px] text-slate-350 bg-white/5 border border-white/10 px-2 py-0.5 rounded-full font-medium">Verified Guard</span>
             </div>
 
             <div className="flex flex-col items-center justify-center p-4 border border-white/5 rounded-xl bg-white/[0.01] space-y-2">
-              <div className="size-10 rounded-full bg-violet-500/10 border border-violet-500/20 flex items-center justify-center text-violet-400">
+              <div className="size-10 rounded-full bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400">
                 <ShieldCheck className="size-5" />
               </div>
               <div className="text-center">
@@ -705,9 +705,9 @@ function Landing() {
   return (
     <div className="dark min-h-screen creato-bg text-white font-sans antialiased overflow-x-clip relative">
       {/* Premium Dark Glow Background Elements */}
-      <div className="absolute top-[-15%] left-[10%] w-[650px] h-[650px] rounded-full bg-violet-600/[0.18] blur-[165px] pointer-events-none z-0" />
-      <div className="absolute top-[35%] right-[-10%] w-[750px] h-[750px] rounded-full bg-indigo-500/[0.15] blur-[180px] pointer-events-none z-0" />
-      <div className="absolute bottom-[5%] left-[5%] w-[650px] h-[650px] rounded-full bg-violet-600/[0.18] blur-[165px] pointer-events-none z-0" />
+      <div className="absolute top-[-15%] left-[10%] w-[650px] h-[650px] rounded-full bg-cyan-500/[0.18] blur-[165px] pointer-events-none z-0" />
+      <div className="absolute top-[35%] right-[-10%] w-[750px] h-[750px] rounded-full bg-blue-600/[0.15] blur-[180px] pointer-events-none z-0" />
+      <div className="absolute bottom-[5%] left-[5%] w-[650px] h-[650px] rounded-full bg-sky-500/[0.18] blur-[165px] pointer-events-none z-0" />
 
       <Navbar isLanding />
 
@@ -799,15 +799,15 @@ function Landing() {
           {/* ─── INTERACTIVE SHOWCASE WIDGET (Compact details) ─────────── */}
           <div className="mt-16 w-full max-w-5xl mx-auto creato-glass rounded-3xl border border-white/10 p-6 md:p-8 bg-slate-955/40 backdrop-blur-2xl relative overflow-hidden animate-fade-in-up opacity-0" style={{ animationDelay: "0.2s" }}>
             {/* Background Soft Glows */}
-            <div className="absolute -top-40 -right-40 w-96 h-96 bg-indigo-500/10 rounded-full blur-[100px] pointer-events-none" />
-            <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-violet-600/10 rounded-full blur-[100px] pointer-events-none" />
+            <div className="absolute -top-40 -right-40 w-96 h-96 bg-blue-500/10 rounded-full blur-[100px] pointer-events-none" />
+            <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-cyan-600/10 rounded-full blur-[100px] pointer-events-none" />
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch relative z-10">
               {/* Left Column: Selector Buttons & Highlights */}
               <div className="lg:col-span-5 flex flex-col justify-between space-y-6">
                 <div className="space-y-3.5">
                   <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-slate-300 text-[10px] font-bold uppercase tracking-wider">
-                    <Sparkles className="size-3 text-purple-400" /> Live Demo Showcase
+                    <Sparkles className="size-3 text-cyan-400" /> Live Demo Showcase
                   </div>
                   <h3 className="text-xl sm:text-2xl font-semibold text-white tracking-tight leading-snug">
                     {activeTab.title}
@@ -974,13 +974,13 @@ function Landing() {
           background: "rgba(22, 23, 24, 0.65)",
           backdropFilter: "blur(20px)",
           WebkitBackdropFilter: "blur(20px)",
-          border: "1px solid rgba(139, 92, 246, 0.2)",
+          border: "1px solid rgba(6, 182, 212, 0.2)",
           boxShadow: "0 20px 60px rgba(0, 0, 0, 0.4)",
           animationDelay: "0.8s",
         }}
       >
         {/* Soft internal gradient glow */}
-        <div className="absolute inset-0 m-auto w-[350px] h-[180px] rounded-full bg-violet-600/10 blur-[80px] pointer-events-none z-0" />
+        <div className="absolute inset-0 m-auto w-[350px] h-[180px] rounded-full bg-cyan-600/10 blur-[80px] pointer-events-none z-0" />
 
         <div className="mx-auto max-w-4xl space-y-3 relative z-10">
           <div className="w-fit mx-auto inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/10 bg-white/5 text-slate-300 text-xs font-semibold uppercase">
