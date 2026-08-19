@@ -160,7 +160,7 @@ export function Navbar({
 
   const mobileMenuRef = useRef<HTMLDivElement | null>(null);
   const mobileToggleRef = useRef<HTMLButtonElement | null>(null);
-  const { theme, toggleTheme } = useTheme(user?.id);
+  const { theme } = useTheme(user?.id);
   const { location } = useRouterState();
   const isDashboard = location.pathname === '/dashboard';
 
@@ -473,21 +473,6 @@ export function Navbar({
 
           {/* Controls & Quick Actions (Right) */}
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-            {/* Mobile Theme Toggle (Only on Dashboard) */}
-            {isDashboard && !hideThemeToggle && (
-              <button
-                onClick={toggleTheme}
-                className={cn(
-                  "flex md:hidden size-9 items-center justify-center rounded-full transition-all cursor-pointer border shadow-xs",
-                  isDark
-                    ? "border-white/10 bg-white/5 text-white hover:bg-white/8"
-                    : "border-slate-300 bg-slate-100 text-slate-900 hover:bg-slate-200 dark:border-white/10 dark:bg-white/5 dark:text-white dark:hover:bg-white/8",
-                )}
-                title="Toggle Theme"
-              >
-                {theme === "dark" ? <Sun className="size-4.5" /> : <Moon className="size-4.5" />}
-              </button>
-            )}
 
             {/* Quick Command / Search Trigger */}
             <button
@@ -556,21 +541,9 @@ export function Navbar({
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
                       <button
-                        className="relative flex items-center gap-2 rounded-full p-1 pr-2.5 transition-all duration-200 hover:scale-105 cursor-pointer border"
-                        style={
-                          isDark
-                            ? {
-                              background: "rgba(6,182,212,0.15)",
-                              border: "1px solid rgba(6,182,212,0.35)",
-                              boxShadow: "0 0 15px rgba(6,182,212,0.2)",
-                            }
-                            : {
-                              background: "#f1f5f9",
-                              border: "1px solid #cbd5e1",
-                            }
-                        }
+                        className="relative flex items-center gap-2 rounded-full p-1 pr-2.5 transition-all duration-200 hover:scale-105 cursor-pointer border border-white/10 bg-white/5 hover:bg-white/10 text-white shadow-xs"
                       >
-                        <div className="relative flex size-8 items-center justify-center overflow-hidden rounded-full text-xs font-black text-white bg-gradient-to-tr from-blue-600 to-cyan-500 ring-2 ring-cyan-500/50">
+                        <div className="relative flex size-8 items-center justify-center overflow-hidden rounded-full text-xs font-black text-white bg-gradient-to-tr from-slate-700 to-slate-800 border border-white/15">
                           {avatarUrl ? (
                             <img src={avatarUrl} alt="Avatar" className="size-full object-cover" />
                           ) : (

@@ -147,7 +147,7 @@
   --background: #0c0d0e;
   --foreground: #e8e8ea;
   --surface: rgba(255, 255, 255, 0.065);
-  --card: rgba(255, 255, 255, 0.055);
+  --card: #090a0d;
   --card-foreground: #e8e8ea;
   --popover: rgba(30, 31, 32, 0.65);
   --popover-foreground: #e8e8ea;
@@ -201,7 +201,7 @@
   --bg-gradient-3: #1a1b1c;
 
   /* Matte Cards & Navigation */
-  --glass-bg-gradient: #161718;
+  --glass-bg-gradient: #090a0d;
   --glass-border-color: rgba(255, 255, 255, 0.06);
   --glass-card-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
 
@@ -379,13 +379,13 @@
   border-color: var(--border);
 }
 
-/* Dark mode: translucent glass card matching homepage */
+/* Dark mode: sleek deep black glass card matching luxury design */
 .dark .glass-card {
-  background: rgba(255, 255, 255, 0.055) !important;
+  background: #090a0d !important;
   backdrop-filter: blur(20px) !important;
   -webkit-backdrop-filter: blur(20px) !important;
   border-color: rgba(255, 255, 255, 0.08) !important;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6) !important;
 }
 
 /* Custom sleek slim scrollbar matching Creato Vibrant Theme */

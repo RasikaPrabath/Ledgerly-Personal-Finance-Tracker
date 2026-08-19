@@ -144,7 +144,7 @@ export function TransactionDialog({
                     className={`flex items-center justify-center gap-2 py-2.5 px-4 rounded-full text-sm font-bold capitalize transition-all duration-200 cursor-pointer border-2 ${
                       isActive
                         ? isExpense
-                          ? "border-red-500 text-red-500 bg-red-500/5"
+                          ? "border-[#ff453a] text-[#ff453a] bg-[#ff453a]/10"
                           : "border-emerald-500 text-emerald-500 bg-emerald-500/5"
                         : "border-border text-muted-foreground hover:border-border/80 hover:text-foreground bg-transparent"
                     }`}

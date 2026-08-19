@@ -66,11 +66,11 @@ export function StatCard({
       cardBg: "glass-card bg-card/60 dark:bg-[#161718]/90 dark:border-emerald-500/20 shadow-md",
     },
     pastelRed: {
-      text: "text-red-500 dark:text-red-400 font-bold",
+      text: "text-[#ff3b30] dark:text-[#ff453a] font-bold",
       glow: "",
-      iconBg: "bg-red-500/10 text-red-500 dark:text-red-400 border border-red-500/20",
+      iconBg: "bg-[#ff3b30]/10 text-[#ff3b30] dark:text-[#ff453a] border border-[#ff3b30]/20",
       grad: "",
-      cardBg: "glass-card bg-card/60 dark:bg-[#161718]/90 dark:border-red-500/20 shadow-md",
+      cardBg: "glass-card bg-card/60 dark:bg-[#090a0d]/90 dark:border-[#ff453a]/20 shadow-md",
     },
     pastelCyan: {
       text: "text-cyan-500 dark:text-cyan-400 font-bold",

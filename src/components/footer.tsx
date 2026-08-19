@@ -7,7 +7,7 @@ export function Footer({ isLanding = false }: { isLanding?: boolean }) {
     <footer
       className={cn(
         "relative z-10 mt-8 border-t",
-        isLanding ? "border-white/8 text-white" : "border-border text-foreground",
+        isLanding ? "border-white/8 text-white max-lg:bg-[#0a0b0e]/90 max-lg:backdrop-blur-xl max-lg:border-white/10" : "border-border text-foreground max-lg:bg-[#0a0b0e]/90 max-lg:backdrop-blur-xl max-lg:border-white/10",
       )}
     >
       <div className="mx-auto max-w-7xl px-5 lg:px-8 py-12">
@@ -20,7 +20,7 @@ export function Footer({ isLanding = false }: { isLanding?: boolean }) {
                 className={cn(
                   "grid size-9 place-items-center rounded-xl shadow-xs",
                   isLanding
-                    ? "bg-gradient-to-br from-blue-600 to-blue-600 text-white"
+                    ? "bg-white/10 border border-white/15 text-white"
                     : "bg-[#1c1c1e] dark:bg-white text-white dark:text-[#0c0d0e]",
                 )}
               >

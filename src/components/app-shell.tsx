@@ -146,11 +146,11 @@ export function AppShell({
 
   return (
     <div className="dark min-h-screen flex flex-col bg-[#06070a] text-white font-sans antialiased overflow-x-clip relative">
-      {/* Mobile & Desktop Ambient Light Background Glows (Very subtle soft aura) */}
-      <div className="pointer-events-none fixed inset-0 overflow-hidden z-0">
-        <div className="absolute top-[-10%] left-[10%] sm:left-[25%] w-[320px] sm:w-[500px] h-[320px] sm:h-[500px] rounded-full bg-cyan-500/[0.05] blur-[140px] sm:blur-[180px]" />
-        <div className="absolute top-[40%] right-[-10%] sm:right-[5%] w-[360px] sm:w-[550px] h-[360px] sm:h-[550px] rounded-full bg-blue-600/[0.04] blur-[150px] sm:blur-[190px]" />
-        <div className="absolute bottom-[10%] left-[5%] sm:left-[15%] w-[320px] sm:w-[500px] h-[320px] sm:h-[500px] rounded-full bg-sky-500/[0.05] blur-[140px] sm:blur-[180px]" />
+      {/* Desktop Only Ambient Light Background Glows (Very subtle soft aura) */}
+      <div className="hidden lg:block pointer-events-none fixed inset-0 overflow-hidden z-0">
+        <div className="absolute top-[-10%] left-[25%] w-[500px] h-[500px] rounded-full bg-cyan-500/[0.04] blur-[180px]" />
+        <div className="absolute top-[40%] right-[5%] w-[550px] h-[550px] rounded-full bg-blue-600/[0.03] blur-[190px]" />
+        <div className="absolute bottom-[10%] left-[15%] w-[500px] h-[500px] rounded-full bg-sky-500/[0.04] blur-[180px]" />
       </div>
 
       <Navbar isApp />
@@ -254,7 +254,7 @@ export function AppShell({
       </div>
 
       {/* Mobile Bottom Tab Bar — fixed at bottom */}
-      <nav className="fixed bottom-0 left-0 right-0 z-50 h-16 flex items-center justify-around px-1 lg:hidden shadow-2xl backdrop-blur-2xl bg-[#06070a]/95 text-white safe-area-bottom">
+      <nav className="fixed bottom-0 left-0 right-0 z-50 h-16 flex items-center justify-around px-1 lg:hidden shadow-2xl backdrop-blur-xl bg-[#0a0b0e]/90 border-t border-white/10 text-white safe-area-bottom">
         {MOBILE_NAV.map((item) => (
           <Link
             key={item.to}
