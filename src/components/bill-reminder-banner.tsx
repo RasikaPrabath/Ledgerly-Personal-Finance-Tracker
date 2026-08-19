@@ -239,7 +239,7 @@ export function BillReminderBanner({ variant = "bell" }: { variant?: "bell" | "s
     <>
       <Popover open={isOpen} onOpenChange={setIsOpen}>
         <PopoverTrigger asChild>
-          <button className="inline-flex items-center justify-center size-6 rounded-full bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 border border-amber-500/25 transition-all cursor-pointer relative shrink-0 ml-1.5 focus:outline-none">
+          <button className="inline-flex items-center justify-center size-7 rounded-full bg-amber-500/15 hover:bg-amber-500/25 text-amber-400 border border-amber-500/30 shadow-[0_0_12px_rgba(245,158,11,0.25)] transition-all cursor-pointer relative shrink-0 focus:outline-none">
             <Bell className="size-3.5 animate-pulse text-amber-400" />
             <span className="absolute -top-1 -right-1 size-3.5 rounded-full bg-red-500 border border-background text-[8px] font-black text-white flex items-center justify-center leading-none">
               {upcomingBills.length}

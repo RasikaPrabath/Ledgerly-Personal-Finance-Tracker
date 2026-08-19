@@ -728,11 +728,6 @@ function Landing() {
 
   return (
     <div className="dark min-h-screen creato-bg text-white font-sans antialiased overflow-x-clip relative">
-      {/* Premium Dark Glow Background Elements */}
-      <div className="absolute top-[-15%] left-[10%] w-[650px] h-[650px] rounded-full bg-cyan-500/[0.18] blur-[165px] pointer-events-none z-0" />
-      <div className="absolute top-[35%] right-[-10%] w-[750px] h-[750px] rounded-full bg-blue-600/[0.15] blur-[180px] pointer-events-none z-0" />
-      <div className="absolute bottom-[5%] left-[5%] w-[650px] h-[650px] rounded-full bg-sky-500/[0.18] blur-[165px] pointer-events-none z-0" />
-
       <Navbar isLanding />
 
       {/* ─── HERO SECTION ──────────────────────────────────────────── */}
@@ -822,10 +817,6 @@ function Landing() {
 
           {/* ─── INTERACTIVE SHOWCASE WIDGET (Compact details) ─────────── */}
           <div className="mt-16 w-full max-w-[1360px] mx-auto creato-glass rounded-3xl border border-white/10 p-6 md:p-8 bg-slate-955/40 backdrop-blur-2xl relative overflow-hidden animate-fade-in-up opacity-0" style={{ animationDelay: "0.2s" }}>
-            {/* Background Soft Glows */}
-            <div className="absolute -top-40 -right-40 w-96 h-96 bg-blue-500/10 rounded-full blur-[100px] pointer-events-none" />
-            <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-cyan-600/10 rounded-full blur-[100px] pointer-events-none" />
-
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch relative z-10">
               {/* Left Column: Selector Buttons & Highlights */}
               <div className="lg:col-span-3 flex flex-col justify-between space-y-6">
@@ -852,8 +843,8 @@ function Landing() {
                         key={tab.id}
                         onClick={() => setActiveTabId(tab.id)}
                         className={`flex items-center justify-center gap-1.5 px-2.5 py-1.5 sm:px-3 sm:py-2 lg:px-4 lg:py-2.5 rounded-md sm:rounded-lg lg:rounded-xl border text-[11px] sm:text-xs font-bold transition-all duration-300 cursor-pointer ${isActive
-                            ? "bg-white text-slate-950 border-white shadow-[0_2px_12px_rgba(255,255,255,0.15)] font-extrabold"
-                            : "bg-white/5 border-white/5 text-slate-400 hover:bg-white/10 hover:border-white/10 hover:text-white font-medium"
+                          ? "bg-white text-slate-950 border-white shadow-[0_2px_12px_rgba(255,255,255,0.15)] font-extrabold"
+                          : "bg-white/5 border-white/5 text-slate-400 hover:bg-white/10 hover:border-white/10 hover:text-white font-medium"
                           }`}
                         title={tab.label}
                       >
@@ -1038,7 +1029,7 @@ function Landing() {
                   <div className="text-3xl md:text-4xl font-extrabold text-white">$0</div>
                   <p className="text-xs text-slate-455 mt-1">Perfect to get started tracking</p>
                 </div>
-                
+
                 <div className="border-t border-white/5 pt-4 space-y-2.5">
                   <div className="flex items-start gap-2.5 text-xs text-slate-350">
                     <Check className="size-4 text-emerald-450 shrink-0 mt-0.5" />

@@ -249,10 +249,6 @@ function DashboardPage() {
     >
       {/* Welcome Banner */}
       <div className="glass-card p-4 sm:p-5 rounded-2xl relative overflow-hidden mb-4 sm:mb-5 shadow-xl border border-white/[0.06] bg-gradient-to-br from-blue-500/[0.03] to-transparent backdrop-blur-xl w-full group transition-all duration-300">
-        {/* Subtle decorative glowing mesh matching the blue/cyan Ledgerly theme */}
-        <div className="absolute -top-12 -right-12 w-48 h-48 rounded-full bg-gradient-to-br from-blue-500/15 to-transparent blur-[40px] pointer-events-none group-hover:scale-105 transition-transform duration-500" />
-        <div className="absolute -bottom-12 -left-12 w-48 h-48 rounded-full bg-gradient-to-br from-cyan-500/8 to-transparent blur-[40px] pointer-events-none group-hover:scale-105 transition-transform duration-500" />
-
         <div className="relative z-10 flex items-center justify-between gap-4">
           <div className="min-w-0 flex-1">
             <h2 className="text-base sm:text-lg font-black tracking-tight flex items-center gap-2.5 text-white">
