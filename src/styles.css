@@ -67,7 +67,7 @@
 :root {
   --radius: 0.375rem;
   /* Creato Dark Slate Theme Palette — Reduced Light Glare */
-  --background: #090a0f;
+  --background: #07080f;
   --foreground: #f8fafc;
   --surface: #12141c;
   --card: #161718;
@@ -773,4 +773,10 @@ html {
 
 @utility animate-fade-in {
   animation: fade-in 1s ease-out forwards;
+}
+
+/* iOS Safari status bar and rubber-band bounce fill */
+html, body {
+  background-color: #07080f !important;
+  color-scheme: dark;
 }
