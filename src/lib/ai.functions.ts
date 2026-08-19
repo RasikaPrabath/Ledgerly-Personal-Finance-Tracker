@@ -184,14 +184,21 @@ export const scanReceipt = createServerFn({ method: "POST" })
       .join("\n");
 
     const promptText = `Analyze this receipt, bill, or invoice image and extract the transaction details.
+Identify all items purchased. Group the items by their logical categories (e.g. all groceries together, all personal care items together, all medicines/healthcare together).
+For each category group, create an entry in the "items" array. If there is only one category of item, or it's a simple receipt, return a single item in the array.
+
 Return strictly valid JSON only (no markdown, no code block formatting) matching this exact format:
 {
   "merchant": "Store or Vendor Name",
-  "amount": 1234.50,
   "date": "YYYY-MM-DD",
-  "type": "expense",
-  "note": "Brief description of purchase",
-  "category_id": "matching_category_id_or_null"
+  "items": [
+    {
+      "amount": 1234.50,
+      "type": "expense",
+      "note": "Description of items in this group (e.g. Milk, Bread, Eggs)",
+      "category_id": "matching_category_id_or_null"
+    }
+  ]
 }
 
 Today's date is ${new Date().toISOString().slice(0, 10)}.
@@ -265,13 +272,26 @@ ${categoryList}`;
     const cleaned = jsonStr.replace(/```json\s*|\s*```/g, "").trim();
     try {
       const parsed = JSON.parse(cleaned);
+      const items = Array.isArray(parsed.items) && parsed.items.length > 0
+        ? parsed.items.map((item: any) => ({
+            amount: Number(item.amount || 0),
+            type: (item.type === "income" ? "income" : "expense") as "income" | "expense",
+            note: String(item.note || parsed.merchant || "Receipt Item"),
+            category_id: item.category_id && item.category_id !== "null" ? String(item.category_id) : null,
+          }))
+        : [
+            {
+              amount: Number(parsed.amount || 0),
+              type: (parsed.type === "income" ? "income" : "expense") as "income" | "expense",
+              note: String(parsed.note || parsed.merchant || "Receipt Scan"),
+              category_id: parsed.category_id && parsed.category_id !== "null" ? String(parsed.category_id) : null,
+            }
+          ];
+
       return {
         merchant: String(parsed.merchant || ""),
-        amount: Number(parsed.amount || 0),
         date: String(parsed.date || new Date().toISOString().slice(0, 10)),
-        type: (parsed.type === "income" ? "income" : "expense") as "income" | "expense",
-        note: String(parsed.note || parsed.merchant || ""),
-        category_id: parsed.category_id ? String(parsed.category_id) : null,
+        items,
       };
     } catch {
       throw new Error("AI could not parse structured data from receipt. Please verify image clarity.");

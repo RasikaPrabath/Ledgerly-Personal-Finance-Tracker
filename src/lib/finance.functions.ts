@@ -262,6 +262,25 @@ export const createTransaction = createServerFn({ method: "POST" })
     return { ok: true };
   });
 
+export const createMultipleTransactions = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) => z.array(transactionInput).parse(d))
+  .handler(async ({ data, context }) => {
+    const rows = data.map((item) => ({
+      user_id: context.userId,
+      type: item.type,
+      amount: item.amount,
+      occurred_on: item.occurred_on,
+      category_id: item.category_id ?? null,
+      note: item.note ?? null,
+      source: "manual" as const,
+    }));
+
+    const { error } = await context.supabase.from("transactions").insert(rows);
+    if (error) throw new Error(error.message);
+    return { ok: true };
+  });
+
 export const updateTransaction = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d: unknown) => transactionUpdate.parse(d))
