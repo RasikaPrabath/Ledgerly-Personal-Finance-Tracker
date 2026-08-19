@@ -278,7 +278,7 @@ export function Navbar({
     : quickSearchItems;
 
   return (
-    <header className="relative z-30 w-full transition-all duration-300">
+    <header className="relative z-30 w-full transition-all duration-300 pt-[env(safe-area-inset-top,0px)]">
 
       {/* ─── Main Navigation Header ─── */}
       <nav

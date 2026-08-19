@@ -776,7 +776,29 @@ html {
 }
 
 /* iOS Safari status bar and rubber-band bounce fill */
-html, body {
+html {
   background-color: #07080f !important;
   color-scheme: dark;
+}
+
+body {
+  background-color: #07080f !important;
+  color-scheme: dark;
+  min-height: 100vh;
+  min-height: -webkit-fill-available;
+}
+
+/* Fixed safe area background overlay for iOS Safari status bar notch */
+@supports (padding-top: env(safe-area-inset-top)) {
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: env(safe-area-inset-top, 44px);
+    background-color: #07080f;
+    z-index: 99999;
+    pointer-events: none;
+  }
 }
