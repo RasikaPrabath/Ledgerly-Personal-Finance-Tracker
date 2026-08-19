@@ -851,13 +851,13 @@ function Landing() {
                       <button
                         key={tab.id}
                         onClick={() => setActiveTabId(tab.id)}
-                        className={`flex items-center justify-center gap-1.5 px-5 py-2.5 lg:px-4 lg:py-2.5 rounded-lg lg:rounded-xl border text-xs font-bold transition-all duration-300 cursor-pointer ${isActive
-                            ? "bg-white text-slate-950 border-white shadow-[0_4px_20px_rgba(255,255,255,0.15)] font-extrabold"
+                        className={`flex items-center justify-center gap-1.5 px-2.5 py-1.5 sm:px-3 sm:py-2 lg:px-4 lg:py-2.5 rounded-md sm:rounded-lg lg:rounded-xl border text-[11px] sm:text-xs font-bold transition-all duration-300 cursor-pointer ${isActive
+                            ? "bg-white text-slate-950 border-white shadow-[0_2px_12px_rgba(255,255,255,0.15)] font-extrabold"
                             : "bg-white/5 border-white/5 text-slate-400 hover:bg-white/10 hover:border-white/10 hover:text-white font-medium"
                           }`}
                         title={tab.label}
                       >
-                        <TabIcon className={`size-4 shrink-0 ${isActive ? "text-slate-950" : "text-slate-400"}`} />
+                        <TabIcon className={`size-3.5 sm:size-4 shrink-0 ${isActive ? "text-slate-950" : "text-slate-400"}`} />
                         <span className="hidden lg:inline">{tab.label}</span>
                       </button>
                     );
