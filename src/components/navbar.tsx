@@ -699,53 +699,64 @@ export function Navbar({
         {mobileMenuOpen && !isApp && (
           <>
             <div
-              className="fixed inset-0 z-60 bg-black/40 backdrop-blur-xs lg:hidden"
+              className="fixed inset-0 z-60 lg:hidden"
               onClick={(e) => {
                 e.stopPropagation();
                 setMobileMenuOpen(false);
               }}
-            />
+            >
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setMobileMenuOpen(false);
+                }}
+                className="absolute top-4 right-4 grid size-10 place-items-center rounded-full bg-[#18191c]/90 hover:bg-[#222428] text-white border border-white/20 shadow-xl backdrop-blur-xl transition-all cursor-pointer z-80"
+                aria-label="Close menu"
+              >
+                <X className="size-5" />
+              </button>
+            </div>
             <div
               ref={mobileMenuRef}
-              className="absolute right-4 top-[calc(100%+8px)] z-70 w-52 rounded-2xl p-2 lg:hidden creato-glass text-white space-y-1.5 shadow-2xl shadow-black/85 animate-in fade-in zoom-in-95 duration-150"
+              className="fixed right-4 top-16 z-70 w-64 rounded-3xl p-4 lg:hidden bg-[#0c0d0f]/95 border border-white/15 text-white space-y-3 shadow-[0_25px_60px_rgba(0,0,0,0.9)] backdrop-blur-2xl animate-in fade-in zoom-in-95 duration-200"
             >
               {/* Menu Links */}
               <a
                 href="#features"
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition-all"
+                className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-200 hover:text-white hover:bg-white/8 transition-all"
               >
-                <Zap className="size-3.5 text-slate-400" />
+                <Zap className="size-4 text-slate-400" />
                 <span>Features</span>
               </a>
 
               <a
                 href="#pricing"
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition-all"
+                className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-200 hover:text-white hover:bg-white/8 transition-all"
               >
-                <Wallet className="size-3.5 text-slate-400" />
+                <Wallet className="size-4 text-slate-400" />
                 <span>Pricing</span>
               </a>
 
               <a
                 href="#faq"
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition-all"
+                className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-200 hover:text-white hover:bg-white/8 transition-all"
               >
-                <HelpCircle className="size-3.5 text-slate-400" />
+                <HelpCircle className="size-4 text-slate-400" />
                 <span>FAQ</span>
               </a>
 
-              <div className="border-t border-white/8 my-1" />
+              <div className="border-t border-white/10 my-1" />
 
               {/* Currency Selector */}
-              <div className="flex items-center justify-between gap-2 px-3 py-1 text-[11px] text-slate-400">
-                <span className="flex items-center gap-1.5"><Globe className="size-3.5 text-slate-400" /> Currency</span>
+              <div className="flex items-center justify-between gap-2 px-3 py-1 text-xs text-slate-300">
+                <span className="flex items-center gap-2 font-medium"><Globe className="size-4 text-slate-400" /> Currency</span>
                 <select
                   value={currency}
                   onChange={(e) => handleCurrencyChange(e.target.value)}
-                  className="bg-[#161718] border border-white/10 text-white/70 text-[10px] rounded-md px-1.5 py-0.5 font-semibold outline-none"
+                  className="bg-[#1c1d22] border border-white/15 text-white text-xs rounded-lg px-2.5 py-1 font-bold outline-none cursor-pointer"
                 >
                   {CURRENCIES.map((c) => (
                     <option key={c.code} value={c.code} className="bg-[#161718] text-white">
@@ -755,47 +766,36 @@ export function Navbar({
                 </select>
               </div>
 
-              <div className="border-t border-white/8 my-1" />
+              <div className="border-t border-white/10 my-1" />
 
-              {/* Auth / Dashboard */}
+              {/* Action Button */}
               {user ? (
                 <Link
                   to="/dashboard"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex w-full items-center justify-center gap-1.5 rounded-xl py-2 text-xs font-semibold text-[#0c0d0e] bg-white hover:bg-slate-200 shadow-md"
+                  className="flex w-full items-center justify-center gap-2 rounded-2xl py-3 text-xs font-bold text-[#0c0d0e] bg-white hover:bg-slate-200 shadow-lg transition-all"
                 >
-                  <LayoutDashboard className="size-3.5" />
+                  <LayoutDashboard className="size-4" />
                   Dashboard
                 </Link>
               ) : location.pathname === "/auth" ? (
                 <Link
                   to="/"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex w-full items-center justify-center gap-1.5 rounded-xl py-2 text-xs font-semibold text-slate-300 bg-white/5 hover:bg-white/10 border border-white/10"
+                  className="flex w-full items-center justify-center gap-2 rounded-2xl py-3 text-xs font-bold text-slate-200 bg-white/8 hover:bg-white/15 border border-white/15 transition-all"
                 >
-                  <ArrowRight className="size-3.5 rotate-180" />
+                  <ArrowRight className="size-4 rotate-180" />
                   Back to Home
                 </Link>
               ) : (
-                <div className="grid grid-cols-2 gap-1.5 pt-0.5">
-                  <Link
-                    to="/auth"
-                    search={{ mode: "signin" }}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="flex items-center justify-center py-2 rounded-xl border border-white/10 text-xs font-semibold text-slate-300 bg-white/5 hover:bg-white/10"
-                  >
-                    Sign in
-                  </Link>
-                  <Link
-                    to="/auth"
-                    search={{ mode: "signup" }}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="flex items-center justify-center gap-0.5 py-2 rounded-xl text-xs font-semibold text-[#0c0d0e] bg-white hover:bg-slate-200 shadow-sm"
-                  >
-                    Signup
-                    <ArrowRight className="size-3" />
-                  </Link>
-                </div>
+                <Link
+                  to="/auth"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex w-full items-center justify-center gap-2 rounded-2xl py-3 text-xs font-bold text-[#0c0d0e] bg-white hover:bg-slate-200 shadow-lg transition-all"
+                >
+                  <LayoutDashboard className="size-4" />
+                  Dashboard
+                </Link>
               )}
             </div>
           </>

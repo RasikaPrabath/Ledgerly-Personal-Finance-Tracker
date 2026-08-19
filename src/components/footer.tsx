@@ -6,29 +6,29 @@ export function Footer({ isLanding = false }: { isLanding?: boolean }) {
   return (
     <footer
       className={cn(
-        "relative z-10 mt-8 border-t",
+        "relative z-10 mt-6 lg:mt-8 border-t",
         isLanding ? "border-white/8 text-white max-lg:bg-[#0a0b0e]/90 max-lg:backdrop-blur-xl max-lg:border-white/10" : "border-border text-foreground max-lg:bg-[#0a0b0e]/90 max-lg:backdrop-blur-xl max-lg:border-white/10",
       )}
     >
-      <div className="mx-auto max-w-7xl px-5 lg:px-8 py-12">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 sm:py-8 lg:py-12">
         {/* Top: Logo + nav columns */}
-        <div className="grid gap-10 grid-cols-2 lg:grid-cols-5">
+        <div className="grid gap-6 lg:gap-10 grid-cols-1 lg:grid-cols-5">
           {/* Brand column */}
-          <div className="col-span-2 lg:col-span-2 space-y-4">
-            <Link to="/" className="flex items-center gap-2.5 group w-fit">
+          <div className="lg:col-span-2 space-y-2.5 sm:space-y-3 lg:space-y-4">
+            <Link to="/" className="flex items-center gap-2 group w-fit">
               <span
                 className={cn(
-                  "grid size-9 place-items-center rounded-xl shadow-xs",
+                  "grid size-7 sm:size-8 lg:size-9 place-items-center rounded-lg lg:rounded-xl shadow-xs",
                   isLanding
                     ? "bg-white/10 border border-white/15 text-white"
                     : "bg-[#1c1c1e] dark:bg-white text-white dark:text-[#0c0d0e]",
                 )}
               >
-                <Wallet className="size-4" />
+                <Wallet className="size-3.5 sm:size-4" />
               </span>
               <span
                 className={cn(
-                  "font-bold text-xl tracking-tight",
+                  "font-bold text-base sm:text-lg lg:text-xl tracking-tight",
                   isLanding ? "text-white" : "text-foreground",
                 )}
               >
@@ -37,14 +37,14 @@ export function Footer({ isLanding = false }: { isLanding?: boolean }) {
             </Link>
             <p
               className={cn(
-                "text-sm max-w-sm leading-relaxed font-normal",
+                "text-xs sm:text-sm max-w-sm leading-snug sm:leading-relaxed font-normal opacity-90",
                 isLanding ? "text-slate-400" : "text-muted-foreground",
               )}
             >
               Open-source, self-hosted friendly personal finance engine designed to let you see your
               habits without sacrificing your data privacy.
             </p>
-            <div className="flex gap-4 pt-1">
+            <div className="flex gap-3.5 lg:gap-4 pt-0.5 lg:pt-1">
               <a
                 href="https://github.com/RasikaPrabath/fullcycle-engineer"
                 target="_blank"
@@ -56,7 +56,7 @@ export function Footer({ isLanding = false }: { isLanding?: boolean }) {
                     : "text-muted-foreground hover:text-foreground",
                 )}
               >
-                <Github className="size-5" />
+                <Github className="size-4 lg:size-5" />
               </a>
               <a
                 href="https://twitter.com"
@@ -69,7 +69,7 @@ export function Footer({ isLanding = false }: { isLanding?: boolean }) {
                     : "text-muted-foreground hover:text-foreground",
                 )}
               >
-                <Twitter className="size-5" />
+                <Twitter className="size-4 lg:size-5" />
               </a>
               <a
                 href="#"
@@ -80,24 +80,24 @@ export function Footer({ isLanding = false }: { isLanding?: boolean }) {
                     : "text-muted-foreground hover:text-foreground",
                 )}
               >
-                <Globe className="size-5" />
+                <Globe className="size-4 lg:size-5" />
               </a>
             </div>
           </div>
 
           {/* Nav columns container - grouped to be horizontal on mobile */}
-          <div className="col-span-2 lg:col-span-3 grid grid-cols-2 sm:grid-cols-3 gap-6">
+          <div className="lg:col-span-3 grid grid-cols-3 gap-3 sm:gap-6 pt-1 lg:pt-0">
             {/* Product Column */}
             <div>
               <h3
                 className={cn(
-                  "text-xs font-semibold uppercase tracking-wider",
+                  "text-[11px] sm:text-xs font-semibold uppercase tracking-wider",
                   isLanding ? "text-slate-300" : "text-foreground",
                 )}
               >
                 Product
               </h3>
-              <ul className="mt-3.5 space-y-2">
+              <ul className="mt-2 sm:mt-3.5 space-y-1.5 sm:space-y-2">
                 {[
                   { label: "Features", href: "#features" },
                   { label: "Pricing", href: "#pricing" },
@@ -125,13 +125,13 @@ export function Footer({ isLanding = false }: { isLanding?: boolean }) {
             <div>
               <h3
                 className={cn(
-                  "text-xs font-semibold uppercase tracking-wider",
+                  "text-[11px] sm:text-xs font-semibold uppercase tracking-wider",
                   isLanding ? "text-slate-300" : "text-foreground",
                 )}
               >
                 Resources
               </h3>
-              <ul className="mt-3.5 space-y-2">
+              <ul className="mt-2 sm:mt-3.5 space-y-1.5 sm:space-y-2">
                 {[
                   { label: "Doc.", href: "#" },
                   { label: "Hosting", href: "#" },
@@ -159,13 +159,13 @@ export function Footer({ isLanding = false }: { isLanding?: boolean }) {
             <div>
               <h3
                 className={cn(
-                  "text-xs font-semibold uppercase tracking-wider",
+                  "text-[11px] sm:text-xs font-semibold uppercase tracking-wider",
                   isLanding ? "text-slate-300" : "text-foreground",
                 )}
               >
                 Devs
               </h3>
-              <ul className="mt-3.5 space-y-2">
+              <ul className="mt-2 sm:mt-3.5 space-y-1.5 sm:space-y-2">
                 {[
                   {
                     label: "GitHub",
@@ -200,7 +200,7 @@ export function Footer({ isLanding = false }: { isLanding?: boolean }) {
         {/* Bottom copyright */}
         <div
           className={cn(
-            "mt-10 pt-6 border-t flex flex-col sm:flex-row items-center sm:justify-between gap-4 text-xs font-normal w-full text-center sm:text-left",
+            "mt-5 sm:mt-10 pt-4 sm:pt-6 border-t flex flex-col sm:flex-row items-center sm:justify-between gap-2 sm:gap-4 text-[11px] sm:text-xs font-normal w-full text-center sm:text-left",
             isLanding ? "border-white/8 text-slate-500" : "border-border text-muted-foreground",
           )}
         >
@@ -208,7 +208,7 @@ export function Footer({ isLanding = false }: { isLanding?: boolean }) {
             © {new Date().getFullYear()} Ledgerly.{" "}
             <span className="hidden sm:inline">Released under the MIT License.</span>
           </p>
-          <div className="flex gap-4">
+          <div className="flex gap-3 sm:gap-4">
             <a href="#" className="hover:underline">
               Privacy
             </a>

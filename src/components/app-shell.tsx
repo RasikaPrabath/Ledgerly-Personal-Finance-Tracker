@@ -254,22 +254,22 @@ export function AppShell({
       </div>
 
       {/* Mobile Bottom Tab Bar — fixed at bottom */}
-      <nav className="fixed bottom-0 left-0 right-0 z-50 h-16 flex items-center justify-around px-1 lg:hidden shadow-2xl backdrop-blur-xl bg-[#0a0b0e]/90 border-t border-white/10 text-white safe-area-bottom">
+      <nav className="fixed bottom-0 left-0 right-0 z-50 h-14 flex items-center justify-around px-1 lg:hidden shadow-2xl backdrop-blur-xl bg-[#0a0b0e]/90 border-t border-white/10 text-white safe-area-bottom">
         {MOBILE_NAV.map((item) => (
           <Link
             key={item.to}
             to={item.to}
-            className="flex flex-col items-center justify-center flex-1 min-w-0 py-1 transition-all duration-200 relative group"
+            className="flex flex-col items-center justify-center flex-1 min-w-0 py-0.5 transition-all duration-200 relative group"
             activeProps={{ className: "!text-foreground" }}
           >
             {({ isActive }) => (
               <>
                 {isActive && (
-                  <span className="absolute -top-[1px] w-8 h-[2px] bg-foreground rounded-full" />
+                  <span className="absolute -top-[1px] w-7 h-[2px] bg-foreground rounded-full" />
                 )}
                 <item.icon
                   className={cn(
-                    "size-[18px] transition-all duration-300",
+                    "size-4 transition-all duration-300",
                     isActive ? "text-foreground scale-110" : "text-muted-foreground",
                   )}
                 />
