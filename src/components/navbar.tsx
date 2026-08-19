@@ -156,12 +156,22 @@ export function Navbar({
   const [currency, setCurrency] = useState("USD");
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+  const [scrolled, setScrolled] = useState(false);
 
   const mobileMenuRef = useRef<HTMLDivElement | null>(null);
   const mobileToggleRef = useRef<HTMLButtonElement | null>(null);
   const { theme, toggleTheme } = useTheme(user?.id);
   const { location } = useRouterState();
   const isDashboard = location.pathname === '/dashboard';
+
+  useEffect(() => {
+    if (!isLanding) return;
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 20);
+    };
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [isLanding]);
 
   useEffect(() => {
     const savedCurr = localStorage.getItem("preferred_currency");
@@ -261,48 +271,26 @@ export function Navbar({
 
   const filteredSearchItems = searchQuery.trim()
     ? quickSearchItems.filter(
-        (item) =>
-          item.label.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          item.category.toLowerCase().includes(searchQuery.toLowerCase()),
-      )
+      (item) =>
+        item.label.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        item.category.toLowerCase().includes(searchQuery.toLowerCase()),
+    )
     : quickSearchItems;
 
   return (
-    <header className="relative z-50 w-full transition-all duration-300">
-      {/* ─── Top Announcement Banner (Landing Page) ─── */}
-      {isLanding && (
-        <div className="relative bg-gradient-to-r from-[#161718] via-[#1e1f20] to-[#161718] text-white border-b border-white/8 px-4 py-1.5 text-xs">
-          <div className="mx-auto flex max-w-7xl items-center justify-between gap-3">
-            <div className="flex items-center gap-2 overflow-hidden text-ellipsis whitespace-nowrap">
-              <span className="inline-flex items-center gap-1 rounded-full bg-white/8 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white/70 border border-white/10 shrink-0">
-                <Sparkles className="size-3 text-white/70 animate-pulse" />
-                v2.5 Release
-              </span>
-              <span className="text-slate-200 text-[11px] sm:text-xs font-medium">
-                AI Monthly Reviews, Bank CSV Import & Category Budgets are live!
-              </span>
-            </div>
-            <div className="flex items-center gap-3 shrink-0">
-              <a
-                href="#features"
-                className="hidden sm:inline-flex items-center gap-1 text-[11px] font-bold text-white/70 hover:text-white transition-colors"
-              >
-                Explore Features <ChevronRight className="size-3" />
-              </a>
-            </div>
-          </div>
-        </div>
-      )}
+    <header className="sticky top-0 z-50 w-full transition-all duration-300">
 
       {/* ─── Main Navigation Header ─── */}
       <nav
         className={cn(
-          "relative transition-all duration-300 px-4 py-3 sm:px-8",
+          "relative transition-all duration-300 px-4 sm:px-8",
           isLanding
-            ? "bg-[#0c0d0e]/90 backdrop-blur-xl border-b border-white/6 shadow-[0_4px_30px_rgba(0,0,0,0.5)]"
+            ? scrolled
+              ? "bg-black/65 backdrop-blur-xl shadow-[0_4px_30px_rgba(0,0,0,0.5)] py-2 sm:py-2.5"
+              : "bg-transparent py-4 sm:py-5"
             : isApp
-              ? "bg-[#060918]/90 backdrop-blur-md border-b border-slate-800/60 shadow-lg text-white"
-              : "bg-white/95 dark:bg-[#060918]/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-xs text-slate-900 dark:text-white",
+              ? "bg-[#060918]/90 backdrop-blur-md border-b border-slate-800/60 shadow-lg text-white py-3"
+              : "bg-white/95 dark:bg-[#060918]/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-xs text-slate-900 dark:text-white py-3",
         )}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 sm:gap-6">
@@ -310,25 +298,36 @@ export function Navbar({
           <div className="flex items-center gap-3 shrink-0">
             <Link to="/" className="flex items-center gap-2.5 sm:gap-3 group">
               <span
-                className="relative grid size-9 sm:size-11 place-items-center rounded-xl sm:rounded-2xl transition-all duration-300 group-hover:scale-105 group-hover:shadow-[0_0_20px_rgba(139,92,246,0.5)]"
+                className="relative grid place-items-center rounded-lg sm:rounded-xl transition-all duration-300 group-hover:scale-105"
                 style={
-                  isLanding || isApp
+                  isLanding
                     ? {
+                      width: "32px",
+                      height: "32px",
+                      background: "rgba(255,255,255,0.08)",
+                      border: "1px solid rgba(255,255,255,0.15)",
+                    }
+                    : isLanding || isApp
+                      ? {
+                        width: "44px",
+                        height: "44px",
                         background: "rgba(255,255,255,0.1)",
                         border: "1px solid rgba(255,255,255,0.2)",
                         boxShadow: "0 0 15px rgba(255,255,255,0.1)",
                       }
-                    : {
-                        background: "linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%)",
-                        border: "1px solid #1e40af",
-                        boxShadow: "0 4px 12px rgba(37,99,235,0.2)",
+                      : {
+                        width: "44px",
+                        height: "44px",
+                          background: "linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%)",
+                          border: "1px solid #7c3aed",
+                          boxShadow: "0 4px 12px rgba(99,102,241,0.2)",
                       }
                 }
               >
                 <Wallet
                   className={cn(
-                    "size-4 sm:size-5 transition-transform duration-300 group-hover:rotate-[-6deg]",
-                    "text-white",
+                    "transition-transform duration-300 group-hover:rotate-[-6deg] text-white",
+                    isLanding ? "size-3.5" : "size-4 sm:size-5",
                   )}
                 />
               </span>
@@ -336,8 +335,8 @@ export function Navbar({
                 <div className="flex items-center gap-2">
                   <p
                     className={cn(
-                      "text-base sm:text-lg font-black tracking-tight flex items-center gap-1.5 font-sans",
-                      isDark ? "text-white" : "text-slate-900 dark:text-white",
+                      "font-black tracking-tight flex items-center gap-1.5 font-sans",
+                      isLanding ? "text-sm sm:text-base text-white" : isDark ? "text-white" : "text-slate-900 dark:text-white",
                     )}
                   >
                     Ledgerly
@@ -365,7 +364,7 @@ export function Navbar({
               {/* Features Mega Dropdown */}
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <button className="group flex items-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/5 transition-all cursor-pointer">
+                  <button className="group flex items-center gap-1.5 text-xs font-medium px-2.5 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 transition-all cursor-pointer">
                     <span>Features</span>
                     <ChevronDown className="size-3 text-slate-400 group-hover:text-white transition-transform group-hover:rotate-180" />
                   </button>
@@ -373,7 +372,7 @@ export function Navbar({
                 <DropdownMenuContent
                   align="start"
                   sideOffset={12}
-                  className="w-96 rounded-2xl p-3 bg-[#161718]/95 backdrop-blur-2xl border border-white/10 shadow-[0_25px_60px_rgba(0,0,0,0.7)] text-white grid grid-cols-1 gap-1"
+                  className="w-96 rounded-2xl p-3 bg-black/60 backdrop-blur-2xl border border-white/10 shadow-[0_25px_60px_rgba(0,0,0,0.5)] text-white grid grid-cols-1 gap-1"
                 >
                   <div className="px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-widest text-white/55 flex items-center justify-between border-b border-white/8 mb-1">
                     <span>Platform Features</span>
@@ -413,7 +412,7 @@ export function Navbar({
               {/* Tools & Calculators Dropdown */}
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <button className="group flex items-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/5 transition-all cursor-pointer">
+                  <button className="group flex items-center gap-1.5 text-xs font-medium px-2.5 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 transition-all cursor-pointer">
                     <span>Tools</span>
                     <ChevronDown className="size-3 text-slate-400 group-hover:text-white transition-transform group-hover:rotate-180" />
                   </button>
@@ -421,7 +420,7 @@ export function Navbar({
                 <DropdownMenuContent
                   align="start"
                   sideOffset={12}
-                  className="w-80 rounded-2xl p-2.5 bg-[#161718]/95 backdrop-blur-2xl border border-white/10 shadow-[0_25px_60px_rgba(0,0,0,0.7)] text-white"
+                  className="w-80 rounded-2xl p-2.5 bg-black/60 backdrop-blur-2xl border border-white/10 shadow-[0_25px_60px_rgba(0,0,0,0.5)] text-white"
                 >
                   <div className="px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-widest text-white/55 border-b border-white/8 mb-1">
                     Financial Calculators
@@ -451,21 +450,21 @@ export function Navbar({
               {/* Direct Links */}
               <a
                 href="#pricing"
-                className="text-xs font-semibold px-3 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/5 transition-all flex items-center gap-1.5"
+                className="text-xs font-medium px-2.5 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 transition-all flex items-center gap-1.5"
               >
                 <span>Pricing</span>
               </a>
 
               <a
                 href="#about"
-                className="text-xs font-semibold px-3 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/5 transition-all flex items-center gap-1.5"
+                className="text-xs font-medium px-2.5 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 transition-all flex items-center gap-1.5"
               >
                 <span>About</span>
               </a>
 
               <a
                 href="#faq"
-                className="text-xs font-semibold px-3 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/5 transition-all flex items-center gap-1.5"
+                className="text-xs font-medium px-2.5 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 transition-all flex items-center gap-1.5"
               >
                 <span>FAQ</span>
               </a>
@@ -527,7 +526,7 @@ export function Navbar({
               </DropdownMenuTrigger>
               <DropdownMenuContent
                 align="end"
-                className="w-36 rounded-xl p-1.5 bg-[#161718]/95 backdrop-blur-xl border border-white/10 text-white"
+                className="w-36 rounded-xl p-1.5 bg-black/60 backdrop-blur-xl border border-white/10 shadow-[0_15px_30px_rgba(0,0,0,0.4)] text-white"
               >
                 <DropdownMenuLabel className="px-2 py-1 text-[9px] font-bold uppercase tracking-wider text-slate-400">
                   Select Currency
@@ -561,17 +560,17 @@ export function Navbar({
                         style={
                           isDark
                             ? {
-                                background: "rgba(37,99,235,0.15)",
-                                border: "1px solid rgba(37,99,235,0.35)",
-                                boxShadow: "0 0 15px rgba(37,99,235,0.2)",
-                              }
+                              background: "rgba(139,92,246,0.15)",
+                              border: "1px solid rgba(139,92,246,0.35)",
+                              boxShadow: "0 0 15px rgba(139,92,246,0.15)",
+                            }
                             : {
-                                background: "#f1f5f9",
-                                border: "1px solid #cbd5e1",
-                              }
+                              background: "#f1f5f9",
+                              border: "1px solid #cbd5e1",
+                            }
                         }
                       >
-                        <div className="relative flex size-8 items-center justify-center overflow-hidden rounded-full text-xs font-black text-white bg-gradient-to-tr from-blue-600 to-blue-600 ring-2 ring-blue-500/50">
+                        <div className="relative flex size-8 items-center justify-center overflow-hidden rounded-full text-xs font-black text-white bg-gradient-to-tr from-violet-600 to-indigo-650 ring-2 ring-violet-500/50">
                           {avatarUrl ? (
                             <img src={avatarUrl} alt="Avatar" className="size-full object-cover" />
                           ) : (
@@ -585,7 +584,7 @@ export function Navbar({
                     <DropdownMenuContent
                       align="end"
                       sideOffset={12}
-                      className="w-60 rounded-2xl p-2 bg-[#161718]/95 backdrop-blur-2xl border border-white/10 shadow-[0_25px_60px_rgba(0,0,0,0.7)] text-white"
+                      className="w-60 rounded-2xl p-2 bg-black/60 backdrop-blur-2xl border border-white/10 shadow-[0_25px_60px_rgba(0,0,0,0.5)] text-white"
                     >
                       <DropdownMenuLabel className="px-3 py-2 border-b border-white/8 mb-1">
                         <span className="block text-[10px] uppercase font-bold text-white/55">
@@ -598,7 +597,7 @@ export function Navbar({
                           {user.email ?? "Account"}
                         </span>
                       </DropdownMenuLabel>
-
+ 
                       <DropdownMenuItem
                         asChild
                         className="cursor-pointer rounded-xl px-3 py-2 text-xs font-bold hover:bg-white/8"
@@ -622,7 +621,7 @@ export function Navbar({
                         className="cursor-pointer rounded-xl px-3 py-2 text-xs font-bold hover:bg-white/8"
                       >
                         <Link to="/budgets" className="flex items-center">
-                          <Target className="mr-2.5 size-4 text-emerald-400" />
+                          <Target className="mr-2.5 size-4 text-white/55" />
                           Budgets & Limits
                         </Link>
                       </DropdownMenuItem>
@@ -640,13 +639,13 @@ export function Navbar({
                         className="cursor-pointer rounded-xl px-3 py-2 text-xs font-bold hover:bg-white/8"
                       >
                         <Link to="/settings" className="flex items-center">
-                          <Settings className="mr-2.5 size-4 text-slate-400" />
+                          <Settings className="mr-2.5 size-4 text-white/55" />
                           Account Settings
                         </Link>
                       </DropdownMenuItem>
-
-                      <DropdownMenuSeparator className="bg-blue-900/40 my-1" />
-
+ 
+                      <DropdownMenuSeparator className="bg-white/8 my-1" />
+ 
                       <DropdownMenuItem
                         onClick={() => supabase.auth.signOut()}
                         className="cursor-pointer rounded-xl px-3 py-2 text-xs font-bold text-red-400 hover:bg-red-500/20 focus:bg-red-500/20"
@@ -658,32 +657,42 @@ export function Navbar({
                   </DropdownMenu>
                 </div>
               ) : (
-                <div className="flex items-center gap-2">
+                location.pathname === "/auth" ? (
                   <Link
-                    to="/auth"
-                    search={{ mode: "signin" }}
-                    className={cn(
-                      "hidden sm:inline-flex items-center justify-center px-4 py-1.5 text-xs font-bold transition-all rounded-full border cursor-pointer",
-                      isDark
-                        ? "text-slate-200 hover:text-white bg-white/5 hover:bg-white/10 border-white/15"
-                        : "text-slate-800 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 border-slate-300",
-                    )}
+                    to="/"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-bold text-slate-300 hover:text-white bg-white/5 hover:bg-white/10 border border-white/15 rounded-full transition-all cursor-pointer shadow-xs group"
                   >
-                    Sign in
+                    <ArrowRight className="size-3.5 rotate-180 transition-transform group-hover:-translate-x-0.5" />
+                    Back to Home
                   </Link>
+                ) : (
+                  <div className="flex items-center gap-2">
+                    <Link
+                      to="/auth"
+                      search={{ mode: "signin" }}
+                      className={cn(
+                        "hidden sm:inline-flex items-center justify-center px-4 py-1.5 text-xs font-bold transition-all rounded-full border cursor-pointer",
+                        isDark
+                          ? "text-slate-200 hover:text-white bg-white/5 hover:bg-white/10 border-white/15"
+                          : "text-slate-800 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 border-slate-300",
+                      )}
+                    >
+                      Sign in
+                    </Link>
 
-                  <Link
-                    to="/auth"
-                    search={{ mode: "signup" }}
-                    className="relative group overflow-hidden inline-flex items-center justify-center gap-1.5 px-4 sm:px-5 py-2 text-xs font-extrabold text-white rounded-full bg-gradient-to-r from-white via-white to-white shadow-[0_0_20px_rgba(139,92,246,0.4)] hover:shadow-[0_0_30px_rgba(139,92,246,0.6)] transition-all duration-300 hover:scale-[1.03] active:scale-95 cursor-pointer border border-white/10"
-                  >
-                    <span className="relative z-10 flex items-center gap-1.5">
-                      Get Started Free
-                      <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
-                    </span>
-                    <span className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/20 to-white/0 transform -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
-                  </Link>
-                </div>
+                    <Link
+                      to="/auth"
+                      search={{ mode: "signup" }}
+                      className="relative group overflow-hidden inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-4 py-1.5 text-xs font-semibold text-[#0c0d0e] rounded-full bg-white hover:bg-slate-200 shadow-md transition-all duration-300 hover:scale-[1.03] active:scale-95 cursor-pointer border border-white/10"
+                    >
+                      <span className="relative z-10 flex items-center gap-1.5">
+                        Get Started Free
+                        <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
+                      </span>
+                      <span className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/20 to-white/0 transform -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
+                    </Link>
+                  </div>
+                )
               ))}
 
             {/* Mobile Hamburger Toggle Button */}
@@ -709,89 +718,87 @@ export function Navbar({
         {mobileMenuOpen && !isApp && (
           <>
             <div
-              className="fixed inset-0 z-60 bg-black/60 backdrop-blur-xs lg:hidden"
+              className="fixed inset-0 z-60 bg-transparent lg:hidden"
               onClick={() => setMobileMenuOpen(false)}
             />
             <div
               ref={mobileMenuRef}
-              className="absolute right-3 left-3 top-[calc(100%+8px)] z-70 rounded-3xl p-4 lg:hidden bg-[#161718]/95 backdrop-blur-2xl border border-white/10 shadow-[0_25px_60px_rgba(0,0,0,0.8)] text-white space-y-3"
+              className="absolute right-4 top-[calc(100%+8px)] z-70 w-52 rounded-2xl p-2 lg:hidden creato-glass text-white space-y-1.5 shadow-2xl shadow-black/85 animate-in fade-in zoom-in-95 duration-150"
             >
-              {/* Quick Search inside Mobile Drawer */}
-              <div className="relative">
-                <Search className="absolute left-3 top-2.5 size-4 text-white/55" />
-                <input
-                  type="text"
-                  placeholder="Search features or pages..."
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    setSearchOpen(true);
-                  }}
-                  readOnly
-                  className="w-full pl-9 pr-4 py-2 rounded-xl bg-white/5 border border-white/8 text-xs text-white placeholder-slate-400 cursor-pointer"
-                />
+              {/* Menu Links */}
+              <a
+                href="#features"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition-all"
+              >
+                <Zap className="size-3.5 text-slate-400" />
+                <span>Features</span>
+              </a>
+
+              <a
+                href="#pricing"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition-all"
+              >
+                <Wallet className="size-3.5 text-slate-400" />
+                <span>Pricing</span>
+              </a>
+
+              <a
+                href="#faq"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition-all"
+              >
+                <HelpCircle className="size-3.5 text-slate-400" />
+                <span>FAQ</span>
+              </a>
+
+              <div className="border-t border-white/8 my-1" />
+
+              {/* Currency Selector */}
+              <div className="flex items-center justify-between gap-2 px-3 py-1 text-[11px] text-slate-400">
+                <span className="flex items-center gap-1.5"><Globe className="size-3.5 text-slate-400" /> Currency</span>
+                <select
+                  value={currency}
+                  onChange={(e) => handleCurrencyChange(e.target.value)}
+                  className="bg-[#161718] border border-white/10 text-white/70 text-[10px] rounded-md px-1.5 py-0.5 font-semibold outline-none"
+                >
+                  {CURRENCIES.map((c) => (
+                    <option key={c.code} value={c.code} className="bg-[#161718] text-white">
+                      {c.code}
+                    </option>
+                  ))}
+                </select>
               </div>
 
-              {/* Category Nav Header */}
-              <div className="px-2 text-[10px] font-extrabold uppercase tracking-widest text-white/55 flex items-center justify-between">
-                <span>Navigation & Features</span>
-                <span className="text-slate-400 font-mono">Ledgerly v2.5</span>
-              </div>
+              <div className="border-t border-white/8 my-1" />
 
-              <div className="grid grid-cols-2 gap-2">
-                {FEATURE_HIGHLIGHTS.slice(0, 4).map((item) => (
-                  <a
-                    key={item.title}
-                    href={item.href}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="flex flex-col p-2.5 rounded-xl bg-white/5 border border-white/5 hover:bg-white/8 transition-all"
-                  >
-                    <item.icon className="size-4 text-white/55 mb-1" />
-                    <span className="text-xs font-bold text-white">{item.title}</span>
-                    <span className="text-[10px] text-slate-400 truncate">{item.desc}</span>
-                  </a>
-                ))}
-              </div>
-
-              <div className="border-t border-white/8 my-2" />
-
-              {/* Currency & Actions row */}
-              <div className="flex items-center justify-between gap-2 px-1">
-                <div className="flex items-center gap-1.5 text-xs text-slate-300">
-                  <Globe className="size-3.5 text-white/55" />
-                  <span>Currency:</span>
-                  <select
-                    value={currency}
-                    onChange={(e) => handleCurrencyChange(e.target.value)}
-                    className="bg-blue-950/60 border border-white/10 text-white/70 text-xs rounded-lg px-2 py-1 font-bold outline-none"
-                  >
-                    {CURRENCIES.map((c) => (
-                      <option key={c.code} value={c.code} className="bg-[#0a0e27] text-white">
-                        {c.label}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-
-              <div className="border-t border-white/8 my-2" />
-
-              {/* Auth Action Buttons */}
+              {/* Auth / Dashboard */}
               {user ? (
                 <Link
                   to="/dashboard"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl py-2.5 text-xs font-bold text-white bg-gradient-to-r from-blue-600 to-blue-600"
+                  className="flex w-full items-center justify-center gap-1.5 rounded-xl py-2 text-xs font-semibold text-[#0c0d0e] bg-white hover:bg-slate-200 shadow-md"
                 >
-                  <LayoutDashboard className="size-4" />
-                  Go to Dashboard
+                  <LayoutDashboard className="size-3.5" />
+                  Dashboard
+                </Link>
+              ) : location.pathname === "/auth" ? (
+                <Link
+                  to="/"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex w-full items-center justify-center gap-1.5 rounded-xl py-2 text-xs font-semibold text-slate-300 bg-white/5 hover:bg-white/10 border border-white/10"
+                >
+                  <ArrowRight className="size-3.5 rotate-180" />
+                  Back to Home
                 </Link>
               ) : (
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-2 gap-1.5 pt-0.5">
                   <Link
                     to="/auth"
                     search={{ mode: "signin" }}
                     onClick={() => setMobileMenuOpen(false)}
-                    className="flex items-center justify-center py-2.5 rounded-xl border border-white/15 text-xs font-bold text-white bg-white/5 hover:bg-white/10"
+                    className="flex items-center justify-center py-2 rounded-xl border border-white/10 text-xs font-semibold text-slate-300 bg-white/5 hover:bg-white/10"
                   >
                     Sign in
                   </Link>
@@ -799,10 +806,10 @@ export function Navbar({
                     to="/auth"
                     search={{ mode: "signup" }}
                     onClick={() => setMobileMenuOpen(false)}
-                    className="flex items-center justify-center gap-1 py-2.5 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-blue-600 to-blue-600"
+                    className="flex items-center justify-center gap-0.5 py-2 rounded-xl text-xs font-semibold text-[#0c0d0e] bg-white hover:bg-slate-200 shadow-sm"
                   >
-                    Get started
-                    <ArrowRight className="size-3.5" />
+                    Signup
+                    <ArrowRight className="size-3" />
                   </Link>
                 </div>
               )}

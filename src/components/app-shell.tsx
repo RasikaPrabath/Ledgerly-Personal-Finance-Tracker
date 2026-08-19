@@ -145,7 +145,12 @@ export function AppShell({
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-background dark:bg-[#0c0d0e] text-[#181818] dark:text-white font-sans antialiased">
+    <div className="min-h-screen flex flex-col bg-background dark:bg-black dark:creato-bg text-[#181818] dark:text-white font-sans antialiased overflow-x-clip relative">
+      {/* Premium Dark Glow Background Elements for Authenticated Layout */}
+      <div className="absolute top-[-5%] left-[15%] w-[500px] h-[500px] rounded-full bg-violet-600/[0.12] blur-[140px] pointer-events-none z-0" />
+      <div className="absolute top-[30%] right-[-5%] w-[600px] h-[600px] rounded-full bg-indigo-500/[0.1] blur-[150px] pointer-events-none z-0" />
+      <div className="absolute bottom-[10%] left-[5%] w-[500px] h-[500px] rounded-full bg-violet-600/[0.12] blur-[140px] pointer-events-none z-0" />
+
       <Navbar isApp />
 
       <div className="flex-1 flex relative">
@@ -153,7 +158,7 @@ export function AppShell({
         <aside
           className={cn(
             "hidden lg:flex relative my-4 ml-4 z-40 w-64 flex-col rounded-3xl p-5 shadow-2xl transition-all shrink-0 self-start",
-            "bg-white dark:bg-[#161718] border border-slate-200/80 dark:border-white/5",
+            "bg-white/70 dark:bg-white/[0.05] backdrop-blur-xl border border-slate-200/80 dark:border-white/5",
           )}
         >
           <div className="flex items-center justify-between">
@@ -247,7 +252,7 @@ export function AppShell({
       </div>
 
       {/* Mobile Bottom Tab Bar — fixed at bottom */}
-      <nav className="fixed bottom-0 left-0 right-0 z-50 h-16 border-t border-border/60 dark:border-white/5 flex items-center justify-around px-1 lg:hidden shadow-2xl glass-nav backdrop-blur-2xl bg-white/95 dark:bg-[#0c0d0e]/95 safe-area-bottom">
+      <nav className="fixed bottom-0 left-0 right-0 z-50 h-16 border-t border-border/60 dark:border-white/5 flex items-center justify-around px-1 lg:hidden shadow-2xl glass-nav backdrop-blur-2xl bg-white/95 dark:bg-black/60 safe-area-bottom">
         {MOBILE_NAV.map((item) => (
           <Link
             key={item.to}

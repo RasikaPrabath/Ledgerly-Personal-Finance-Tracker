@@ -13,7 +13,7 @@
 
 @theme inline {
   --font-sans:
-    "Lexend", "Outfit", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    "Outfit", "Inter", "Lexend", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-weight-extrabold: 700;
   --font-weight-bold: 600;
   --font-weight-semibold: 500;
@@ -146,10 +146,10 @@
 .dark {
   --background: #0c0d0e;
   --foreground: #e8e8ea;
-  --surface: #161718;
-  --card: #161718;
+  --surface: rgba(255, 255, 255, 0.065);
+  --card: rgba(255, 255, 255, 0.055);
   --card-foreground: #e8e8ea;
-  --popover: #1e1f20;
+  --popover: rgba(30, 31, 32, 0.65);
   --popover-foreground: #e8e8ea;
 
   /* Neutral white primary — no blue */
@@ -208,8 +208,8 @@
   --glass-hover-border-color: rgba(255, 255, 255, 0.15);
   --glass-hover-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
 
-  --glass-nav-bg-start: rgba(12, 13, 14, 0.9);
-  --glass-nav-bg-end: rgba(12, 13, 14, 0.9);
+  --glass-nav-bg-start: rgba(0, 0, 0, 0.85);
+  --glass-nav-bg-end: rgba(0, 0, 0, 0.85);
   --glass-nav-border: rgba(255, 255, 255, 0.06);
   --tone-neutral-grad: none;
   --tone-positive-grad: none;
@@ -222,12 +222,19 @@
     border-color: var(--color-border);
   }
 
+  .dark .bg-card,
+  .dark .bg-surface,
+  .dark .bg-popover {
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
   html,
   body {
     font-family:
-      "Lexend",
       "Outfit",
       "Inter",
+      "Lexend",
       -apple-system,
       BlinkMacSystemFont,
       "Segoe UI",
@@ -251,8 +258,9 @@
   h5,
   h6 {
     font-family:
-      "Lexend",
       "Outfit",
+      "Inter",
+      "Lexend",
       -apple-system,
       BlinkMacSystemFont,
       sans-serif;
@@ -371,13 +379,13 @@
   border-color: var(--border);
 }
 
-/* Dark mode: solid matte card — overrides the translucent glass effect */
+/* Dark mode: translucent glass card matching homepage */
 .dark .glass-card {
-  background: #161718 !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  border-color: rgba(255, 255, 255, 0.06) !important;
-  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.3) !important;
+  background: rgba(255, 255, 255, 0.055) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important;
 }
 
 /* Custom sleek slim scrollbar matching Creato Violet Theme */
@@ -591,11 +599,11 @@ html {
 
   0%,
   100% {
-    border-color: rgba(59, 130, 246, 0.15);
+    border-color: rgba(255, 255, 255, 0.08);
   }
 
   50% {
-    border-color: rgba(59, 130, 246, 0.35);
+    border-color: rgba(255, 255, 255, 0.25);
   }
 }
 
@@ -642,26 +650,34 @@ html {
 
 /* Dark glass card for landing page */
 @utility creato-glass {
-  background: linear-gradient(135deg, rgba(15, 18, 40, 0.7) 0%, rgba(10, 14, 39, 0.85) 100%);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(59, 130, 246, 0.12);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  background: rgba(10, 11, 12, 0.75) !important;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.05), 0 10px 30px rgba(0, 0, 0, 0.5);
 }
 
 @utility creato-glass-hover {
   transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 
   &:hover {
-    transform: translateY(-6px);
-    border-color: rgba(59, 130, 246, 0.35);
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), 0 0 30px rgba(59, 130, 246, 0.08);
+    transform: translateY(-4px);
+    background: rgba(15, 16, 18, 0.85) !important;
+    border-color: rgba(139, 92, 246, 0.3);
+    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.1), 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 30px rgba(139, 92, 246, 0.08);
   }
 }
 
 /* Gradient text utility */
 @utility creato-gradient-text {
-  background: linear-gradient(135deg, #c084fc 0%, #818cf8 40%, #60a5fa 100%);
+  background: linear-gradient(135deg, #c084fc 0%, #6366f1 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@utility creato-title-text {
+  background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -669,12 +685,22 @@ html {
 
 /* Landing dark background */
 @utility creato-bg {
-  background: linear-gradient(180deg, #060918 0%, #0a0e27 30%, #0d1133 60%, #0a0e27 100%);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.12) 0%, rgba(0, 0, 0, 0) 55%),
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    #000000 !important;
+  background-size: 100% 100%, 45px 45px, 45px 45px;
 }
 
 @media (max-width: 768px) {
   .creato-bg {
-    background: linear-gradient(180deg, #020817 0%, #06112c 50%, #020817 100%) !important;
+    background:
+      radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.12) 0%, rgba(0, 0, 0, 0) 60%),
+      linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      #000000 !important;
+    background-size: 100% 100%, 45px 45px, 45px 45px;
   }
 
   :root {
@@ -689,10 +715,32 @@ html {
   }
 }
 
-/* Navbar glass for dark landing */
-@utility creato-nav-glass {
-  background: rgba(6, 9, 24, 0.75);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border-bottom: 1px solid rgba(59, 130, 246, 0.1);
+@keyframes fade-in-up {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  0% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+@utility animate-fade-in-up {
+  animation: fade-in-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@utility animate-fade-in {
+  animation: fade-in 1s ease-out forwards;
 }
