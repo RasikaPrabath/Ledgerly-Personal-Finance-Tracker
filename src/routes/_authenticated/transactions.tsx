@@ -593,12 +593,12 @@ function TransactionsPage() {
       <TransactionDialog open={dialogOpen} onOpenChange={setDialogOpen} existing={editing} />
 
       <Dialog open={pdfDialogOpen} onOpenChange={setPdfDialogOpen}>
-        <DialogContent className="w-[90vw] max-w-[350px] sm:w-full sm:max-w-md p-3.5 sm:p-6 gap-2.5 sm:gap-4 max-h-[92vh] overflow-y-auto mx-auto">
+        <DialogContent className="w-[92vw] max-w-[380px] sm:w-full sm:max-w-md rounded-[28px] sm:rounded-[32px] p-3.5 sm:p-5 gap-2.5 sm:gap-3 max-h-[88vh] overflow-y-auto mx-auto">
           <DialogHeader className="space-y-0.5 text-left">
-            <DialogTitle className="text-base sm:text-xl font-extrabold tracking-tight text-foreground flex items-center gap-2">
+            <DialogTitle className="text-base sm:text-lg font-extrabold tracking-tight text-foreground flex items-center gap-2">
               <FileText className="size-5 text-foreground/70" /> Generate PDF Statement
             </DialogTitle>
-            <DialogDescription className="text-[11px] sm:text-sm text-muted-foreground font-medium">
+            <DialogDescription className="text-[11px] sm:text-xs text-muted-foreground font-medium">
               Select any month below to generate and download a branded PDF financial statement with
               category breakdown.
             </DialogDescription>
@@ -636,7 +636,7 @@ function TransactionsPage() {
 
       {/* Mobile-Responsive Delete Confirmation Dialog */}
       <AlertDialog open={!!deleteTarget} onOpenChange={(open) => !open && setDeleteTarget(null)}>
-        <AlertDialogContent className="w-[90vw] max-w-[350px] sm:w-full sm:max-w-md rounded-2xl p-4 sm:p-6 glass-card border border-border/50 bg-card/95 backdrop-blur-xl shadow-2xl">
+        <AlertDialogContent className="w-[92vw] max-w-[380px] sm:w-full sm:max-w-md rounded-[28px] sm:rounded-[32px] p-3.5 sm:p-5 glass-card border border-border/50 bg-card/95 backdrop-blur-xl shadow-2xl">
           <AlertDialogHeader className="text-left space-y-2">
             <AlertDialogTitle className="flex items-center gap-2.5 text-base sm:text-lg font-extrabold text-foreground">
               <div className="size-9 rounded-xl bg-destructive/15 border border-destructive/30 flex items-center justify-center shrink-0">

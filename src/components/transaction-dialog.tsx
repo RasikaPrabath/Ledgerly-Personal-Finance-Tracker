@@ -277,12 +277,12 @@ export function TransactionDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="w-[90vw] max-w-[350px] sm:w-full sm:max-w-md p-3.5 sm:p-6 gap-2.5 sm:gap-4 max-h-[92vh] overflow-y-auto mx-auto">
+      <DialogContent className="w-[92vw] sm:w-full max-w-[380px] sm:max-w-md p-3.5 sm:p-5 gap-2.5 sm:gap-3 max-h-[88vh] overflow-y-auto mx-auto rounded-[28px] sm:rounded-[32px] border border-white/10 shadow-2xl backdrop-blur-xl bg-card">
         <DialogHeader className="space-y-0.5 text-left">
-          <DialogTitle className="text-base sm:text-xl font-extrabold tracking-tight text-foreground flex items-center justify-between">
-            <span>{scannedItems.length > 0 ? "Review Receipt Splits" : (existing ? "Edit transaction" : "Add transaction")}</span>
+          <DialogTitle className="text-base sm:text-lg font-black tracking-tight text-foreground flex items-center justify-between">
+            <span>{scannedItems.length > 0 ? "Review Receipt Splits" : (existing ? "Edit Transaction" : "Add Transaction")}</span>
           </DialogTitle>
-          <DialogDescription className="text-[11px] sm:text-sm text-muted-foreground font-medium">
+          <DialogDescription className="text-[11px] sm:text-xs text-muted-foreground font-medium">
             {scannedItems.length > 0
               ? `Review categories and amounts detected for ${scannedMerchant || "Receipt"}`
               : "Record what moved, when it moved, or scan a receipt photo with AI."}
@@ -423,12 +423,12 @@ export function TransactionDialog({
               e.preventDefault();
               mutation.mutate();
             }}
-            className="space-y-2.5 sm:space-y-4"
+            className="space-y-2.5 sm:space-y-3"
           >
-            <div className="space-y-2.5 sm:space-y-4 my-0.5">
+            <div className="space-y-2 sm:space-y-2.5 my-0.5">
               {/* AI Receipt Scan Banner */}
               {!existing && (
-                <div className="rounded-2xl p-3 bg-blue-950/20 border border-blue-500/20">
+                <div className="rounded-2xl p-2.5 bg-blue-950/25 border border-blue-500/25 shadow-sm">
                   {/* Standard file upload (Gallery/Files) */}
                   <input
                     type="file"
@@ -447,36 +447,36 @@ export function TransactionDialog({
                     className="hidden"
                   />
                   <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <div className="size-8 rounded-xl bg-blue-500/15 grid place-items-center shrink-0 border border-blue-500/25 text-blue-400">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <div className="size-8 rounded-xl bg-blue-500/20 grid place-items-center shrink-0 border border-blue-500/30 text-blue-400">
                         {isScanning ? (
-                          <Loader2 className="size-4 animate-spin text-blue-400" />
+                          <Loader2 className="size-3.5 animate-spin text-blue-400" />
                         ) : (
-                          <Sparkles className="size-4 text-blue-400" />
+                          <Sparkles className="size-3.5 text-blue-400" />
                         )}
                       </div>
                       <div className="min-w-0">
-                        <p className="text-xs font-bold text-white tracking-tight truncate flex items-center gap-1.5">
+                        <p className="text-[11px] sm:text-xs font-bold text-white tracking-tight truncate flex items-center gap-1.5">
                           <span>AI Receipt Scanner</span>
-                          <span className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">PRO</span>
+                          <span className="text-[9px] font-bold px-1.5 py-0.2 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30">PRO</span>
                         </p>
                         <p className="text-[10px] text-slate-400 font-medium truncate mt-0.5">
                           Snap camera photo or upload receipt
                         </p>
                       </div>
                     </div>
-                    <div className="flex items-center gap-2 shrink-0">
+                    <div className="flex items-center gap-1.5 shrink-0">
                       <button
                         type="button"
                         disabled={isScanning}
                         onClick={() => cameraInputRef.current?.click()}
                         title="Snap photo with camera"
-                        className="size-8 rounded-full bg-white hover:bg-slate-200 text-slate-950 shrink-0 cursor-pointer flex items-center justify-center border-none outline-none ring-0 focus:outline-none focus:ring-0 focus-visible:ring-0 shadow-none appearance-none"
+                        className="size-8 rounded-full bg-white hover:bg-slate-200 text-slate-950 shrink-0 cursor-pointer flex items-center justify-center border-none outline-none transition-all active:scale-95 shadow-md"
                       >
                         {isScanning ? (
-                          <Loader2 className="size-4 animate-spin" />
+                          <Loader2 className="size-3.5 animate-spin" />
                         ) : (
-                          <Camera className="size-4" />
+                          <Camera className="size-3.5" />
                         )}
                       </button>
                       <button
@@ -484,17 +484,17 @@ export function TransactionDialog({
                         disabled={isScanning}
                         onClick={() => fileInputRef.current?.click()}
                         title="Upload receipt photo or PDF"
-                        className="size-8 rounded-full bg-white/10 hover:bg-white/20 text-white shrink-0 cursor-pointer flex items-center justify-center border-none outline-none ring-0 focus:outline-none focus:ring-0 focus-visible:ring-0 shadow-none appearance-none"
+                        className="size-8 rounded-full bg-white/10 hover:bg-white/20 text-white shrink-0 cursor-pointer flex items-center justify-center border border-white/10 transition-all active:scale-95 shadow-sm"
                       >
-                        <Upload className="size-4" />
+                        <Upload className="size-3.5" />
                       </button>
                     </div>
                   </div>
                 </div>
               )}
 
-              {/* Outline Button Style Toggle */}
-              <div className="grid grid-cols-2 gap-2">
+              {/* Expense / Income Pill Toggle */}
+              <div className="grid grid-cols-2 gap-1.5">
                 {(["expense", "income"] as const).map((t) => {
                   const isActive = type === t;
                   const isExpense = t === "expense";
@@ -508,28 +508,28 @@ export function TransactionDialog({
                         setType(t);
                         setCategoryId("none");
                       }}
-                      className={`flex items-center justify-center gap-2 py-2.5 px-4 rounded-full text-sm font-bold capitalize transition-all duration-200 cursor-pointer border-2 ${
+                      className={`flex items-center justify-center gap-1.5 h-9 px-3 rounded-full text-xs font-bold capitalize transition-all duration-200 cursor-pointer border ${
                         isActive
                           ? isExpense
-                            ? "border-[#ff453a] text-[#ff453a] bg-[#ff453a]/10"
-                            : "border-emerald-500 text-emerald-500 bg-emerald-500/5"
+                            ? "border-[#ff453a] text-[#ff453a] bg-[#ff453a]/15 shadow-xs"
+                            : "border-emerald-500 text-emerald-500 bg-emerald-500/10 shadow-xs"
                           : "border-border text-muted-foreground hover:border-border/80 hover:text-foreground bg-transparent"
                       }`}
                     >
-                      <Icon className="size-4 shrink-0" />
+                      <Icon className="size-3.5 shrink-0" />
                       {t}
                     </button>
                   );
                 })}
               </div>
 
-              <div className="grid gap-2.5 sm:gap-3.5 sm:grid-cols-2">
+              <div className="grid gap-2.5 sm:grid-cols-2">
                 <div className="space-y-1">
                   <Label
                     htmlFor="amount"
-                    className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5"
+                    className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1"
                   >
-                    <Wallet className="size-3 sm:size-3.5 text-primary" /> Amount
+                    <Wallet className="size-3 text-primary" /> Amount
                   </Label>
                   <Input
                     id="amount"
@@ -540,7 +540,7 @@ export function TransactionDialog({
                       if (fieldErrors["amount"]) setFieldErrors((prev) => ({ ...prev, amount: "" }));
                     }}
                     placeholder="0.00"
-                    className={`h-8 sm:h-10 text-xs sm:text-sm ${fieldErrors["amount"] ? "border-destructive focus-visible:ring-destructive" : ""}`}
+                    className={`h-9 text-sm font-semibold rounded-xl ${fieldErrors["amount"] ? "border-destructive focus-visible:ring-destructive" : ""}`}
                   />
                   {fieldErrors["amount"] && (
                     <p className="text-[10px] sm:text-xs font-semibold text-destructive">
@@ -552,11 +552,11 @@ export function TransactionDialog({
                   <div className="flex items-center justify-between">
                     <Label
                       htmlFor="date"
-                      className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5"
+                      className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1"
                     >
-                      <Calendar className="size-3 sm:size-3.5 text-primary" /> Date
+                      <Calendar className="size-3 text-primary" /> Date
                     </Label>
-                    <div className="flex items-center gap-0.5 bg-transparent p-0.5 rounded-lg border border-border">
+                    <div className="flex items-center gap-0.5 bg-transparent p-0.5 rounded-full border border-border">
                       <button
                         type="button"
                         onClick={() => {
@@ -564,7 +564,7 @@ export function TransactionDialog({
                           if (fieldErrors["occurred_on"])
                             setFieldErrors((prev) => ({ ...prev, occurred_on: "" }));
                         }}
-                        className={`px-2 py-0.5 rounded-md text-[9px] sm:text-[10px] transition-all cursor-pointer ${
+                        className={`px-2 py-0.5 rounded-full text-[10px] transition-all cursor-pointer ${
                           date === todayISO()
                             ? "bg-[#1c1c1e] text-white dark:bg-white dark:text-[#0c0d0e] shadow-xs font-bold"
                             : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white font-medium"
@@ -584,7 +584,7 @@ export function TransactionDialog({
                           if (fieldErrors["occurred_on"])
                             setFieldErrors((prev) => ({ ...prev, occurred_on: "" }));
                         }}
-                        className={`px-2 py-0.5 rounded-md text-[9px] sm:text-[10px] transition-all cursor-pointer ${
+                        className={`px-2 py-0.5 rounded-full text-[10px] transition-all cursor-pointer ${
                           (() => {
                             const d = new Date();
                             d.setDate(d.getDate() - 1);
@@ -608,7 +608,7 @@ export function TransactionDialog({
                       if (fieldErrors["occurred_on"])
                         setFieldErrors((prev) => ({ ...prev, occurred_on: "" }));
                     }}
-                    className={`h-8 sm:h-10 text-xs sm:text-sm ${fieldErrors["occurred_on"] ? "border-destructive focus-visible:ring-destructive" : ""}`}
+                    className={`h-9 text-sm font-semibold rounded-xl ${fieldErrors["occurred_on"] ? "border-destructive focus-visible:ring-destructive" : ""}`}
                   />
                   {fieldErrors["occurred_on"] && (
                     <p className="text-[10px] sm:text-xs font-semibold text-destructive">
@@ -619,8 +619,8 @@ export function TransactionDialog({
               </div>
 
               <div className="space-y-1">
-                <Label className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-                  <Tag className="size-3 sm:size-3.5 text-primary" /> Category
+                <Label className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1">
+                  <Tag className="size-3 text-primary" /> Category
                 </Label>
                 <Select
                   value={categoryId}
@@ -631,13 +631,13 @@ export function TransactionDialog({
                   }}
                 >
                   <SelectTrigger
-                    className={`h-8 sm:h-10 text-xs sm:text-sm ${fieldErrors["category_id"] ? "border-destructive focus-visible:ring-destructive" : ""}`}
+                    className={`h-9 text-sm rounded-xl ${fieldErrors["category_id"] ? "border-destructive focus-visible:ring-destructive" : ""}`}
                   >
                     <SelectValue placeholder="Choose a category" />
                   </SelectTrigger>
-                  <SelectContent>
+                  <SelectContent className="rounded-xl">
                     {visible.map((c) => (
-                      <SelectItem key={c.id} value={c.id}>
+                      <SelectItem key={c.id} value={c.id} className="rounded-lg">
                         {c.name}
                       </SelectItem>
                     ))}
@@ -654,11 +654,11 @@ export function TransactionDialog({
                 <div className="flex justify-between items-center">
                   <Label
                     htmlFor="note"
-                    className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5"
+                    className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1"
                   >
-                    <FileText className="size-3 sm:size-3.5 text-primary" /> Note
+                    <FileText className="size-3 text-primary" /> Note
                   </Label>
-                  <span className="text-[9px] sm:text-[10px] text-muted-foreground">
+                  <span className="text-[9px] sm:text-[10px] text-muted-foreground font-medium">
                     {note.length}/300
                   </span>
                 </div>
@@ -669,10 +669,10 @@ export function TransactionDialog({
                     setNote(e.target.value);
                     if (fieldErrors["note"]) setFieldErrors((prev) => ({ ...prev, note: "" }));
                   }}
-                  placeholder="Lunch with the team"
+                  placeholder="Lunch with the team..."
                   maxLength={300}
                   rows={2}
-                  className={`min-h-[48px] sm:min-h-[60px] text-xs sm:text-sm py-1.5 ${fieldErrors["note"] ? "border-destructive focus-visible:ring-destructive" : ""}`}
+                  className={`min-h-[48px] text-sm py-1.5 rounded-xl ${fieldErrors["note"] ? "border-destructive focus-visible:ring-destructive" : ""}`}
                 />
                 {fieldErrors["note"] && (
                   <p className="text-[10px] sm:text-xs font-semibold text-destructive">
@@ -682,19 +682,19 @@ export function TransactionDialog({
               </div>
             </div>
 
-            <DialogFooter className="grid grid-cols-2 gap-2.5 pt-2 sm:pt-3 sm:space-x-0">
+            <DialogFooter className="grid grid-cols-2 gap-2 pt-2.5 sm:pt-3 sm:space-x-0">
               <Button
                 type="button"
                 variant="outline"
                 onClick={() => onOpenChange(false)}
-                className="w-full h-8 sm:h-10 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-semibold gap-1.5 bg-card border border-border text-foreground hover:bg-secondary hover:border-primary/50 shadow-sm rounded-full text-xs sm:text-sm cursor-pointer"
+                className="w-full h-9 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-bold gap-1 bg-card border border-border text-foreground hover:bg-secondary hover:border-primary/50 shadow-xs rounded-full text-xs sm:text-sm cursor-pointer"
               >
                 Cancel
               </Button>
               <Button
                 type="submit"
                 disabled={mutation.isPending}
-                className="w-full h-8 sm:h-10 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-[#1c1c1e] dark:bg-white hover:bg-[#2a2a2e] dark:hover:bg-slate-100 text-white dark:text-[#0c0d0e] shadow-md border-0 rounded-full text-xs sm:text-sm cursor-pointer"
+                className="w-full h-9 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1 bg-[#1c1c1e] dark:bg-white hover:bg-[#2a2a2e] dark:hover:bg-slate-100 text-white dark:text-[#0c0d0e] shadow-sm border-0 rounded-full text-xs sm:text-sm cursor-pointer"
               >
                 {existing ? "Save changes" : "Add transaction"}
               </Button>

@@ -123,11 +123,11 @@ function BudgetsPage() {
       description={`Category ceilings for ${monthLabel(month)}.`}
       actions={<MonthPicker value={month} onChange={setMonth} />}
     >
-      <section className="rounded-2xl border border-white/10 glass-card p-5">
-        <h2 className="font-semibold">Set a budget</h2>
-        <div className="mt-4 grid gap-4 sm:grid-cols-[1fr_1fr_auto] sm:items-start">
-          <div className="space-y-2">
-            <Label>Category</Label>
+      <section className="rounded-2xl border border-white/10 glass-card p-4 sm:p-5">
+        <h2 className="text-base sm:text-lg font-bold">Set a budget</h2>
+        <div className="mt-4 grid gap-4 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
+          <div className="space-y-1.5">
+            <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Category</Label>
             <Select
               value={categoryId}
               onValueChange={(val) => {
@@ -137,11 +137,11 @@ function BudgetsPage() {
               }}
             >
               <SelectTrigger
-                className={
+                className={`h-11 sm:h-10 text-sm ${
                   fieldErrors["category_id"]
                     ? "border-destructive focus-visible:ring-destructive"
                     : ""
-                }
+                }`}
               >
                 <SelectValue placeholder="Choose a category" />
               </SelectTrigger>
@@ -159,8 +159,8 @@ function BudgetsPage() {
               </p>
             )}
           </div>
-          <div className="space-y-2">
-            <Label htmlFor="limit">Monthly limit</Label>
+          <div className="space-y-1.5">
+            <Label htmlFor="limit" className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Monthly limit</Label>
             <Input
               id="limit"
               inputMode="decimal"
@@ -171,11 +171,11 @@ function BudgetsPage() {
                   setFieldErrors((prev) => ({ ...prev, limit_amount: "" }));
               }}
               placeholder="25000"
-              className={
+              className={`h-11 sm:h-10 text-sm font-semibold ${
                 fieldErrors["limit_amount"]
                   ? "border-destructive focus-visible:ring-destructive"
                   : ""
-              }
+              }`}
             />
             {fieldErrors["limit_amount"] && (
               <p className="text-xs font-semibold text-destructive mt-1">
@@ -186,7 +186,7 @@ function BudgetsPage() {
           <Button
             onClick={() => saveMutation.mutate()}
             disabled={saveMutation.isPending}
-            className="sm:mt-8 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-primary dark:bg-white hover:bg-primary-hover dark:hover:bg-slate-100 text-white dark:text-[#0c0d0e] shadow-md border-0 rounded-full cursor-pointer"
+            className="w-full sm:w-auto h-11 sm:h-10 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-primary dark:bg-white hover:bg-primary-hover dark:hover:bg-slate-100 text-white dark:text-[#0c0d0e] shadow-md border-0 rounded-full text-sm cursor-pointer"
           >
             Save budget
           </Button>
