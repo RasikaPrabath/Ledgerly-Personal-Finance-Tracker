@@ -140,34 +140,10 @@ function DashboardPage() {
   const [dialogOpen, setDialogOpen] = useState(false);
   const [activePieIndex, setActivePieIndex] = useState<number | null>(null);
   const queryClient = useQueryClient();
-  const materialize = useServerFn(materializeDueRecurring);
-
   const { data: profile } = useQuery(profileQuery());
   const { data, isPending, isError, refetch } = useQuery(dashboardQuery(month));
   const { data: rules = [] } = useQuery(recurringQuery());
   const currency = profile?.currency ?? "LKR";
-
-  const hasUpcomingBills = useMemo(() => {
-    const futureDate = new Date();
-    futureDate.setDate(futureDate.getDate() + 7);
-    const maxDueDate = futureDate.toISOString().slice(0, 10);
-    return rules.some((r) => {
-      if (!r.active) return false;
-      if (r.end_date && r.next_run_on > r.end_date) return false;
-      return r.next_run_on <= maxDueDate;
-    });
-  }, [rules]);
-
-  useEffect(() => {
-    materialize({})
-      .then((res) => {
-        if (res.created > 0) {
-          queryClient.invalidateQueries({ queryKey: ["dashboard"] });
-          queryClient.invalidateQueries({ queryKey: ["transactions"] });
-        }
-      })
-      .catch(() => undefined);
-  }, [materialize, queryClient]);
 
   const trend = useMemo(
     () =>
@@ -272,32 +248,34 @@ function DashboardPage() {
       }
     >
       {/* Welcome Banner */}
-      <div className="glass-card p-4 sm:p-6 rounded-[24px] relative overflow-hidden mb-4 sm:mb-6 shadow-sm border border-white/5 bg-white/[0.02] w-full">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(6,182,212,0.02),transparent_40%)]" />
-        <div className="relative z-10 flex flex-col justify-between h-full flex-1 gap-3">
+      <div className="glass-card p-4 sm:p-5 rounded-[20px] relative overflow-hidden mb-4 sm:mb-5 shadow-xl border border-white/[0.06] bg-gradient-to-br from-blue-500/[0.03] to-transparent backdrop-blur-xl w-full group transition-all duration-300">
+        {/* Subtle decorative glowing mesh matching the blue/cyan Ledgerly theme */}
+        <div className="absolute -top-12 -right-12 w-48 h-48 rounded-full bg-gradient-to-br from-blue-500/15 to-transparent blur-[40px] pointer-events-none group-hover:scale-105 transition-transform duration-500" />
+        <div className="absolute -bottom-12 -left-12 w-48 h-48 rounded-full bg-gradient-to-br from-cyan-500/8 to-transparent blur-[40px] pointer-events-none group-hover:scale-105 transition-transform duration-500" />
+
+        <div className="relative z-10 flex items-center justify-between gap-4">
           <div className="min-w-0 flex-1">
-            <h2 className="text-sm sm:text-lg font-extrabold tracking-tight flex items-center gap-2 text-foreground flex-wrap">
-              <Sparkles className="size-4 sm:size-5 text-white/70 animate-pulse shrink-0" />
-              <span className="truncate">Hi, {profile?.display_name ?? "User"}! 👋</span>
-              <BillReminderBanner />
+            <h2 className="text-base sm:text-lg font-black tracking-tight flex items-center gap-2.5 text-white">
+              <Sparkles className="size-4.5 text-cyan-400 shrink-0 animate-pulse" />
+              <span className="truncate">
+                Hi, <span className="bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-cyan-300 font-extrabold">{profile?.display_name ?? "User"}</span>! 👋
+              </span>
+              <span className="inline-flex items-center gap-1 text-[8px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 shadow-[0_0_8px_rgba(6,182,212,0.15)] shrink-0">
+                <span className="size-1.5 rounded-full bg-cyan-400 animate-pulse" /> Live
+              </span>
             </h2>
-            <p className="text-[11px] sm:text-sm text-muted-foreground mt-2 leading-relaxed font-medium hidden sm:block">
-              Track budgets, analyze recurring bills, and view real-time insights of your cash-flow
-              habits.
-            </p>
-            <p className="text-[11px] text-muted-foreground mt-1 font-medium sm:hidden">
-              Your financial dashboard is ready.
+            <p className="text-[11px] sm:text-xs text-white/80 mt-2 leading-relaxed font-medium max-w-2xl">
+              Track budgets, analyze recurring bills, and view real-time insights of your cash-flow habits.
+              <span className="hidden sm:inline"> Import statements, monitor category spending limits, and harness AI-powered insights to boost your savings rate.</span>
             </p>
           </div>
-          <div className="flex items-center justify-between border-t border-white/5 pt-2 mt-auto">
-            <span className="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/8 text-white/60 border border-white/10 shrink-0">
-              <span className="size-1.5 rounded-full bg-white/60 animate-ping" /> Live
-            </span>
+          <div className="shrink-0 flex items-center gap-2">
+            <BillReminderBanner variant="bell" />
           </div>
         </div>
       </div>
 
-      <div className="grid gap-3.5 sm:gap-4 grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 xl:grid-cols-6">
+      <div className="grid gap-2 sm:gap-3.5 grid-cols-3 xl:grid-cols-6">
         <StatCard
           label="Income"
           value={formatMoney(data?.income ?? 0, currency)}
@@ -360,7 +338,7 @@ function DashboardPage() {
       </div>
 
       {/* Daily Cash Flow Breakdown Chart */}
-      <section className="glass-card p-4 sm:p-6 rounded-[24px] relative overflow-hidden mt-4 sm:mt-6">
+      <section className="glass-card p-3 sm:p-4 rounded-[16px] relative overflow-hidden mt-3 sm:mt-4">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_-20%,rgba(6,182,212,0.04),transparent_50%)]" />
         <div className="mb-3 sm:mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
@@ -380,8 +358,8 @@ function DashboardPage() {
             </span>
           </div>
         </div>
-        <div className="mt-3 sm:mt-4 h-64 sm:h-72 min-h-[250px]">
-          <ResponsiveContainer width="100%" height="100%" minHeight={250}>
+        <div className="mt-2.5 sm:mt-3 h-52 sm:h-60 min-h-[180px]">
+          <ResponsiveContainer width="100%" height="100%" minHeight={180}>
             <BarChart data={data?.dailyTrend ?? []} margin={{ left: -14, right: 4, top: 8 }}>
               <defs>
                 <linearGradient id="dailyIncomeGrad" x1="0" y1="0" x2="0" y2="1">
@@ -438,8 +416,8 @@ function DashboardPage() {
         </div>
       </section>
 
-      <div className="mt-4 sm:mt-6 grid gap-3.5 sm:gap-4 lg:grid-cols-3">
-        <section className="glass-card p-4 sm:p-6 rounded-[24px] relative overflow-hidden lg:col-span-2">
+      <div className="mt-3 sm:mt-4 grid gap-3 sm:gap-3.5 lg:grid-cols-3">
+        <section className="glass-card p-3 sm:p-4 rounded-[16px] relative overflow-hidden lg:col-span-2">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_-20%,rgba(6,182,212,0.02),transparent_60%)]" />
           <div className="mb-3 sm:mb-4">
             <h2 className="text-base font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/80">
@@ -449,7 +427,7 @@ function DashboardPage() {
               Your income, expenses &amp; net savings across the last 6 months
             </p>
           </div>
-          <div className="mt-3 sm:mt-4 h-64 sm:h-72">
+          <div className="mt-2.5 sm:mt-3 h-52 sm:h-60">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={trend} margin={{ left: -14, right: 4, top: 8 }}>
                 <defs>
@@ -530,7 +508,7 @@ function DashboardPage() {
           </div>
         </section>
 
-        <section className="glass-card p-4 sm:p-6 rounded-[24px] relative overflow-hidden">
+        <section className="glass-card p-3 sm:p-4 rounded-[16px] relative overflow-hidden">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_-20%,rgba(139,92,246,0.01),transparent_60%)]" />
           <div className="mb-3 sm:mb-4">
             <h2 className="text-base font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/80">
@@ -541,7 +519,7 @@ function DashboardPage() {
             </p>
           </div>
           {data?.breakdown.length ? (
-            <div className="mt-4 sm:mt-6 h-80 sm:h-96 relative flex items-center justify-center pt-2">
+            <div className="mt-2.5 sm:mt-3 h-64 sm:h-72 relative flex items-center justify-center pt-1">
               {/* iOS Ring Center Display */}
               <div className="absolute top-[45%] left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center justify-center text-center pointer-events-none w-[140px] sm:w-[160px]">
                 <span className="text-[10px] sm:text-xs font-extrabold uppercase tracking-widest text-muted-foreground/80">
@@ -563,8 +541,8 @@ function DashboardPage() {
                     nameKey="name"
                     cx="50%"
                     cy="45%"
-                    innerRadius={70}
-                    outerRadius={105}
+                    innerRadius={55}
+                    outerRadius={85}
                     paddingAngle={5}
                     cornerRadius={8}
                     onMouseEnter={(_, index) => setActivePieIndex(index)}
@@ -607,8 +585,8 @@ function DashboardPage() {
         </section>
       </div>
 
-      <div className="mt-4 sm:mt-6 grid gap-3.5 sm:gap-4 lg:grid-cols-2">
-        <section className="glass-card p-4 sm:p-6 rounded-[24px] relative overflow-hidden">
+      <div className="mt-3 sm:mt-4 grid gap-3 sm:gap-3.5 lg:grid-cols-2">
+        <section className="glass-card p-3 sm:p-4 rounded-[16px] relative overflow-hidden">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_-20%,rgba(139,92,246,0.01),transparent_60%)]" />
           <div className="mb-3 sm:mb-4">
             <h2 className="text-base font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/80">
@@ -618,7 +596,7 @@ function DashboardPage() {
               Monthly side-by-side comparison — green is money in, red is money out
             </p>
           </div>
-          <div className="mt-3 sm:mt-4 h-60 sm:h-64">
+          <div className="mt-2.5 sm:mt-3 h-48 sm:h-52">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={trend} margin={{ left: -14, right: 4, top: 8 }}>
                 <defs>
@@ -671,7 +649,7 @@ function DashboardPage() {
           </div>
         </section>
 
-        <section className="glass-card p-4 sm:p-6 rounded-[24px] relative overflow-hidden">
+        <section className="glass-card p-3 sm:p-4 rounded-[16px] relative overflow-hidden">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_-20%,rgba(139,92,246,0.01),transparent_60%)]" />
           <div className="mb-3 sm:mb-4">
             <h2 className="text-base font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/80">
@@ -688,7 +666,7 @@ function DashboardPage() {
                 return (
                   <li
                     key={b.id}
-                    className="p-3.5 rounded-xl bg-card/45 dark:bg-black/35 border border-border/20 shadow-sm backdrop-blur-sm"
+                    className="p-2.5 sm:p-3 rounded-xl bg-card/45 dark:bg-black/35 border border-border/20 shadow-sm backdrop-blur-sm"
                   >
                     <div className="flex items-center justify-between text-xs sm:text-sm font-bold mb-2">
                       <span className="flex items-center gap-1.5 truncate mr-2">
@@ -736,7 +714,7 @@ function DashboardPage() {
         </section>
       </div>
 
-      <section className="mt-6 sm:mt-8">
+      <section className="mt-4 sm:mt-5">
         <div className="mb-4">
           <h2 className="text-base sm:text-lg font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/90">
             Recent activity
@@ -751,7 +729,7 @@ function DashboardPage() {
         ) : data?.recent.length ? (
           <>
             {/* Mobile View: Compact List */}
-            <ul className="md:hidden divide-y divide-border/20 overflow-hidden rounded-[24px] glass-card">
+            <ul className="md:hidden divide-y divide-border/20 overflow-hidden rounded-[16px] glass-card">
               {data.recent.map((t) => (
                 <li
                   key={t.id}
@@ -783,23 +761,23 @@ function DashboardPage() {
             </ul>
 
             {/* Desktop View: Table */}
-            <div className="hidden md:block overflow-hidden rounded-[24px] glass-card">
+            <div className="hidden md:block overflow-hidden rounded-[16px] glass-card">
               <Table>
                 <TableHeader className="bg-slate-50 dark:bg-[#0c0d0e]/60">
                   <TableRow className="border-b border-border/20 hover:bg-transparent">
-                    <TableHead className="w-[130px] font-extrabold text-xs uppercase tracking-wider text-muted-foreground py-3.5 pl-5">
+                    <TableHead className="w-[120px] font-extrabold text-[10px] uppercase tracking-wider text-muted-foreground py-2.5 pl-4">
                       Date
                     </TableHead>
-                    <TableHead className="font-extrabold text-xs uppercase tracking-wider text-muted-foreground py-3.5">
+                    <TableHead className="font-extrabold text-[10px] uppercase tracking-wider text-muted-foreground py-2.5">
                       Note / Description
                     </TableHead>
-                    <TableHead className="font-extrabold text-xs uppercase tracking-wider text-muted-foreground py-3.5">
+                    <TableHead className="font-extrabold text-[10px] uppercase tracking-wider text-muted-foreground py-2.5">
                       Category
                     </TableHead>
-                    <TableHead className="w-[120px] font-extrabold text-xs uppercase tracking-wider text-muted-foreground py-3.5">
+                    <TableHead className="w-[100px] font-extrabold text-[10px] uppercase tracking-wider text-muted-foreground py-2.5">
                       Type
                     </TableHead>
-                    <TableHead className="text-right font-extrabold text-xs uppercase tracking-wider text-muted-foreground py-3.5 pr-5">
+                    <TableHead className="text-right font-extrabold text-[10px] uppercase tracking-wider text-muted-foreground py-2.5 pr-4">
                       Amount
                     </TableHead>
                   </TableRow>
@@ -810,25 +788,25 @@ function DashboardPage() {
                       key={t.id}
                       className="hover:bg-black/10 dark:hover:bg-white/5 transition-colors border-b border-border/10"
                     >
-                      <TableCell className="tabular whitespace-nowrap font-bold text-xs text-muted-foreground py-3.5 pl-5">
+                      <TableCell className="tabular whitespace-nowrap font-bold text-xs text-muted-foreground py-2.5 pl-4">
                         {t.occurred_on}
                       </TableCell>
-                      <TableCell className="font-bold text-sm text-foreground py-3.5">
+                      <TableCell className="font-bold text-xs text-foreground py-2.5">
                         {t.note || t.categoryName || "Transaction"}
                       </TableCell>
-                      <TableCell className="text-xs font-medium text-muted-foreground py-3.5">
+                      <TableCell className="text-xs font-medium text-muted-foreground py-2.5">
                         {t.categoryName ? (
-                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-secondary/50 border border-border/20 text-foreground">
+                          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-bold bg-secondary/50 border border-border/20 text-foreground">
                             {t.categoryName}
                           </span>
                         ) : (
                           <span className="text-muted-foreground/50">—</span>
                         )}
                       </TableCell>
-                      <TableCell className="py-3.5">
+                      <TableCell className="py-2.5">
                         <span
                           className={cn(
-                            "inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider border",
+                            "inline-flex items-center px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase tracking-wider border",
                             t.type === "income"
                               ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
                               : "border-[#ff3b30]/30 bg-[#ff3b30]/10 text-[#ff3b30] dark:text-[#ff453a]",
@@ -839,7 +817,7 @@ function DashboardPage() {
                       </TableCell>
                       <TableCell
                         className={cn(
-                          "tabular text-right text-sm font-extrabold py-3.5 pr-5",
+                          "tabular text-right text-xs font-extrabold py-2.5 pr-4",
                           t.type === "income"
                             ? "text-emerald-500 dark:text-emerald-400"
                             : "text-[#ff3b30] dark:text-[#ff453a]",

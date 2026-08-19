@@ -179,7 +179,7 @@ function RecurringPage() {
       }
     >
       {/* Smart Bill Reminders */}
-      <BillReminderBanner />
+      <BillReminderBanner variant="section" />
 
       <section className="rounded-2xl border border-border bg-card p-5">
         <h2 className="font-semibold">New recurring rule</h2>
