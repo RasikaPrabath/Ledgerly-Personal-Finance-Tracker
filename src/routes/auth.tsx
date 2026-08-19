@@ -190,9 +190,9 @@ function AuthPage() {
   return (
     <div className="dark min-h-screen flex flex-col text-foreground relative creato-bg overflow-x-clip">
       {/* ── Ambient Deep Blue Glows ── */}
-      <div className="absolute top-[5%] left-[5%] w-[280px] h-[280px] sm:w-[600px] sm:h-[600px] rounded-full bg-blue-600/[0.10] blur-[100px] sm:blur-[160px] pointer-events-none z-0" />
-      <div className="absolute bottom-[5%] right-[5%] w-[280px] h-[280px] sm:w-[650px] sm:h-[650px] rounded-full bg-indigo-700/[0.08] blur-[100px] sm:blur-[170px] pointer-events-none z-0" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[280px] h-[280px] sm:w-[600px] sm:h-[600px] rounded-full bg-blue-500/[0.07] blur-[90px] sm:blur-[150px] pointer-events-none z-0" />
+      <div className="absolute top-[5%] left-[5%] w-[280px] h-[280px] sm:w-[600px] sm:h-[600px] rounded-full bg-blue-600/[0.05] blur-[100px] sm:blur-[180px] pointer-events-none z-0" />
+      <div className="absolute bottom-[5%] right-[5%] w-[280px] h-[280px] sm:w-[650px] sm:h-[650px] rounded-full bg-indigo-700/[0.04] blur-[100px] sm:blur-[190px] pointer-events-none z-0" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[280px] h-[280px] sm:w-[600px] sm:h-[600px] rounded-full bg-blue-500/[0.035] blur-[90px] sm:blur-[170px] pointer-events-none z-0" />
 
       <Navbar isLanding hideThemeToggle />
 

@@ -148,9 +148,9 @@ export function AppShell({
     <div className="dark min-h-screen flex flex-col bg-[#06070a] text-white font-sans antialiased overflow-x-clip relative">
       {/* Ambient Light Background Glows (Subtle Deep Royal Blue Aura) */}
       <div className="pointer-events-none fixed inset-0 overflow-hidden z-0">
-        <div className="absolute top-[-10%] left-[20%] w-[650px] h-[650px] rounded-full bg-blue-600/[0.06] blur-[180px]" />
-        <div className="absolute top-[35%] right-[5%] w-[600px] h-[600px] rounded-full bg-indigo-600/[0.05] blur-[190px]" />
-        <div className="absolute bottom-[5%] left-[10%] w-[650px] h-[650px] rounded-full bg-blue-700/[0.06] blur-[180px]" />
+        <div className="absolute top-[-10%] left-[20%] w-[650px] h-[650px] rounded-full bg-blue-600/[0.03] blur-[200px]" />
+        <div className="absolute top-[35%] right-[5%] w-[600px] h-[600px] rounded-full bg-indigo-600/[0.025] blur-[200px]" />
+        <div className="absolute bottom-[5%] left-[10%] w-[650px] h-[650px] rounded-full bg-blue-700/[0.03] blur-[200px]" />
       </div>
 
       <Navbar isApp />
