@@ -428,7 +428,7 @@ export function TransactionDialog({
             <div className="space-y-2.5 sm:space-y-4 my-0.5">
               {/* AI Receipt Scan Banner */}
               {!existing && (
-                <div className="relative overflow-hidden rounded-2xl p-3 bg-gradient-to-r from-blue-500/10 via-cyan-500/10 to-emerald-500/10 border border-blue-500/20 shadow-xs">
+                <div className="rounded-2xl p-3 bg-blue-950/20 border border-blue-500/20">
                   {/* Standard file upload (Gallery/Files) */}
                   <input
                     type="file"
@@ -448,49 +448,46 @@ export function TransactionDialog({
                   />
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <div className="size-8 rounded-xl bg-blue-500/20 grid place-items-center shrink-0 border border-blue-500/30 text-blue-400">
+                      <div className="size-8 rounded-xl bg-blue-500/15 grid place-items-center shrink-0 border border-blue-500/25 text-blue-400">
                         {isScanning ? (
-                          <Loader2 className="size-4 animate-spin text-cyan-400" />
+                          <Loader2 className="size-4 animate-spin text-blue-400" />
                         ) : (
-                          <Sparkles className="size-4 text-cyan-400 animate-pulse" />
+                          <Sparkles className="size-4 text-blue-400" />
                         )}
                       </div>
                       <div className="min-w-0">
-                        <p className="text-xs font-extrabold text-foreground tracking-tight truncate flex items-center gap-1">
+                        <p className="text-xs font-bold text-white tracking-tight truncate flex items-center gap-1.5">
                           <span>AI Receipt Scanner</span>
-                          <span className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-cyan-500/20 text-cyan-400 border border-cyan-500/30">PRO</span>
+                          <span className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">PRO</span>
                         </p>
-                        <p className="text-[10px] text-muted-foreground font-medium truncate">
+                        <p className="text-[10px] text-slate-400 font-medium truncate mt-0.5">
                           Snap camera photo or upload receipt
                         </p>
                       </div>
                     </div>
                     <div className="flex items-center gap-2 shrink-0">
-                      <Button
+                      <button
                         type="button"
                         disabled={isScanning}
                         onClick={() => cameraInputRef.current?.click()}
-                        size="icon"
                         title="Snap photo with camera"
-                        className="size-8 rounded-full bg-cyan-500 hover:bg-cyan-600 text-slate-950 shrink-0 cursor-pointer shadow-xs"
+                        className="size-8 rounded-full bg-white hover:bg-slate-200 text-slate-950 shrink-0 cursor-pointer flex items-center justify-center border-none outline-none ring-0 focus:outline-none focus:ring-0 focus-visible:ring-0 shadow-none appearance-none"
                       >
                         {isScanning ? (
                           <Loader2 className="size-4 animate-spin" />
                         ) : (
                           <Camera className="size-4" />
                         )}
-                      </Button>
-                      <Button
+                      </button>
+                      <button
                         type="button"
                         disabled={isScanning}
                         onClick={() => fileInputRef.current?.click()}
-                        size="icon"
-                        variant="outline"
                         title="Upload receipt photo or PDF"
-                        className="size-8 rounded-full border-white/20 bg-white/5 hover:bg-white/10 text-foreground shrink-0 cursor-pointer shadow-xs"
+                        className="size-8 rounded-full bg-white/10 hover:bg-white/20 text-white shrink-0 cursor-pointer flex items-center justify-center border-none outline-none ring-0 focus:outline-none focus:ring-0 focus-visible:ring-0 shadow-none appearance-none"
                       >
                         <Upload className="size-4" />
-                      </Button>
+                      </button>
                     </div>
                   </div>
                 </div>
