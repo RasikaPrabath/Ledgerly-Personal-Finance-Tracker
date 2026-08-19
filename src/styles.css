@@ -551,11 +551,11 @@ html {
 
   0%,
   100% {
-    box-shadow: 0 0 20px rgba(59, 130, 246, 0.15), 0 0 60px rgba(59, 130, 246, 0.05);
+    box-shadow: 0 0 15px rgba(37, 99, 235, 0.12), 0 0 45px rgba(29, 78, 216, 0.06);
   }
 
   50% {
-    box-shadow: 0 0 30px rgba(59, 130, 246, 0.25), 0 0 80px rgba(59, 130, 246, 0.1);
+    box-shadow: 0 0 25px rgba(37, 99, 235, 0.22), 0 0 65px rgba(30, 64, 175, 0.12);
   }
 }
 
@@ -577,7 +577,7 @@ html {
   }
 
   50% {
-    text-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+    text-shadow: 0 0 15px rgba(59, 130, 246, 0.25);
   }
 
   100% {
@@ -603,7 +603,8 @@ html {
   }
 
   50% {
-    border-color: rgba(255, 255, 255, 0.25);
+    border-color: rgba(37, 99, 235, 0.3);
+    box-shadow: 0 0 12px rgba(37, 99, 235, 0.12);
   }
 }
 
@@ -650,11 +651,11 @@ html {
 
 /* Dark glass card for landing page */
 @utility creato-glass {
-  background: rgba(10, 11, 12, 0.75) !important;
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: rgba(10, 11, 15, 0.85) !important;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.05), 0 10px 30px rgba(0, 0, 0, 0.5);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.05), 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(29, 78, 216, 0.06);
 }
 
 @utility creato-glass-hover {
@@ -662,45 +663,41 @@ html {
 
   &:hover {
     transform: translateY(-4px);
-    background: rgba(15, 16, 18, 0.85) !important;
-    border-color: rgba(37, 99, 235, 0.3);
-    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.1), 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 30px rgba(6, 182, 212, 0.12);
+    background: rgba(14, 16, 22, 0.9) !important;
+    border-color: rgba(37, 99, 235, 0.25);
+    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.1), 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 25px rgba(37, 99, 235, 0.15);
   }
 }
 
 /* Gradient text utility */
 @utility creato-gradient-text {
-  background: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%);
+  background: linear-gradient(135deg, #38bdf8 0%, #2563eb 60%, #1d4ed8 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 @utility creato-title-text {
-  background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
+  background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-/* Landing dark background */
+/* Landing dark background - subtle deep royal blue radial ambient lighting */
 @utility creato-bg {
-  background:
-    radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.12) 0%, rgba(0, 0, 0, 0) 55%),
-    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    #000000 !important;
-  background-size: 100% 100%, 45px 45px, 45px 45px;
+  background: 
+    radial-gradient(ellipse 80% 45% at 50% -10%, rgba(29, 78, 216, 0.14), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 85% 40%, rgba(37, 99, 235, 0.09), transparent 65%),
+    radial-gradient(ellipse 70% 45% at 15% 80%, rgba(30, 58, 138, 0.11), transparent 70%),
+    linear-gradient(180deg, #07080f 0%, #05060b 45%, #030407 100%) !important;
 }
 
 @media (max-width: 768px) {
   .creato-bg {
-    background:
-      radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.12) 0%, rgba(0, 0, 0, 0) 60%),
-      linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-      #000000 !important;
-    background-size: 100% 100%, 45px 45px, 45px 45px;
+    background: 
+      radial-gradient(ellipse 100% 35% at 50% 0%, rgba(29, 78, 216, 0.15), transparent 70%),
+      linear-gradient(180deg, #07080f 0%, #05060b 45%, #030407 100%) !important;
   }
 
   :root {

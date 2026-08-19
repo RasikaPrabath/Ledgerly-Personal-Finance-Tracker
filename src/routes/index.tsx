@@ -728,10 +728,17 @@ function Landing() {
 
   return (
     <div className="dark min-h-screen creato-bg text-white font-sans antialiased overflow-x-clip relative">
+      {/* ── Deep Blue Subtle Ambient Glow Orbs ── */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden z-0">
+        <div className="absolute top-[-8%] left-[20%] w-[750px] h-[750px] rounded-full bg-blue-600/[0.10] blur-[180px]" />
+        <div className="absolute top-[35%] right-[5%] w-[650px] h-[650px] rounded-full bg-indigo-600/[0.08] blur-[190px]" />
+        <div className="absolute bottom-[15%] left-[10%] w-[750px] h-[750px] rounded-full bg-blue-700/[0.09] blur-[180px]" />
+      </div>
+
       <Navbar isLanding />
 
       {/* ─── HERO SECTION ──────────────────────────────────────────── */}
-      <section className="relative w-full pt-8 pb-10 lg:pt-14 lg:pb-20 overflow-hidden">
+      <section className="relative w-full pt-8 pb-10 lg:pt-14 lg:pb-20 overflow-hidden z-10">
         <div className="mx-auto max-w-[1360px] px-5 lg:px-8 w-full relative z-10">
           <div className="text-center max-w-4xl mx-auto space-y-6">
             {/* Badge */}
