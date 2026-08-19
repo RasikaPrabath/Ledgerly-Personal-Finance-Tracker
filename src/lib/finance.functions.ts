@@ -417,16 +417,28 @@ export const deleteRecurring = createServerFn({ method: "POST" })
     return { ok: true };
   });
 
-/** Turns every due occurrence of every active rule into a real transaction. */
+/** Turns every due occurrence of active rules (or upcoming bills within 7 days) into real transactions. */
 export const materializeDueRecurring = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .handler(async ({ context }) => {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  .inputValidator((d: any) => {
+    const raw = d?.data ?? d ?? {};
+    return {
+      includeUpcoming: Boolean(raw.includeUpcoming),
+    };
+  })
+  .handler(async ({ data, context }) => {
     const today = todayISO();
+    const futureDate = new Date();
+    futureDate.setDate(futureDate.getDate() + 7);
+    const maxDate = data?.includeUpcoming ? futureDate.toISOString().slice(0, 10) : today;
+
     const { data: rules, error } = await context.supabase
       .from("recurring_rules")
       .select("id, type, amount, frequency, category_id, label, next_run_on, end_date, active")
       .eq("active", true)
-      .lte("next_run_on", today);
+      .lte("next_run_on", maxDate);
+
     if (error) throw new Error(error.message);
     if (!rules?.length) return { created: 0 };
 
@@ -437,16 +449,19 @@ export const materializeDueRecurring = createServerFn({ method: "POST" })
       let cursor = rule.next_run_on;
       let guard = 0;
       let stillActive = true;
-      while (cursor <= today && guard < 400) {
+      const targetLimit = cursor > today ? cursor : today;
+
+      while (cursor <= targetLimit && guard < 400) {
         if (rule.end_date && cursor > rule.end_date) {
           stillActive = false;
           break;
         }
+        const actualOccurredOn = cursor > today ? today : cursor;
         inserts.push({
           user_id: context.userId,
           type: rule.type,
           amount: rule.amount,
-          occurred_on: cursor,
+          occurred_on: actualOccurredOn,
           category_id: rule.category_id,
           note: rule.label,
           source: "recurring",
@@ -459,12 +474,25 @@ export const materializeDueRecurring = createServerFn({ method: "POST" })
       updates.push({ id: rule.id, next_run_on: cursor, active: stillActive });
     }
 
+    let actualCreated = 0;
     if (inserts.length) {
-      const { error: insertError } = await context.supabase
+      // Fetch existing import_hashes to avoid relying on ON CONFLICT (partial index
+      // cannot be targeted by upsert — see transactions_import_hash_idx).
+      const hashes = inserts.map((r) => r["import_hash"] as string);
+      const { data: existing } = await context.supabase
         .from("transactions")
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        .upsert(inserts as any, { onConflict: "user_id,import_hash", ignoreDuplicates: true });
-      if (insertError) throw new Error(insertError.message);
+        .select("import_hash")
+        .in("import_hash", hashes);
+      const existingSet = new Set((existing ?? []).map((r) => r.import_hash));
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const newRows = (inserts as any[]).filter((r) => !existingSet.has(r["import_hash"]));
+      if (newRows.length) {
+        const { error: insertError } = await context.supabase
+          .from("transactions")
+          .insert(newRows);
+        if (insertError) throw new Error(insertError.message);
+        actualCreated = newRows.length;
+      }
     }
     for (const u of updates) {
       await context.supabase
@@ -472,7 +500,58 @@ export const materializeDueRecurring = createServerFn({ method: "POST" })
         .update({ next_run_on: u.next_run_on, active: u.active })
         .eq("id", u.id);
     }
-    return { created: inserts.length };
+    return { created: actualCreated };
+  });
+
+export const payRecurringRule = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  .inputValidator((d: any) => {
+    const raw = d?.data ?? d ?? {};
+    if (!raw.ruleId) throw new Error("Missing ruleId");
+    return {
+      ruleId: String(raw.ruleId),
+    };
+  })
+  .handler(async ({ data, context }) => {
+    const today = todayISO();
+    const { data: rule, error } = await context.supabase
+      .from("recurring_rules")
+      .select("id, type, amount, frequency, category_id, label, next_run_on, end_date, active")
+      .eq("id", data.ruleId)
+      .single();
+
+    if (error || !rule) throw new Error("Recurring rule not found");
+
+    const occurredOn = rule.next_run_on <= today ? rule.next_run_on : today;
+    const importHash = `rec:${rule.id}:${occurredOn}:${Date.now()}`;
+
+    const { error: insertError } = await context.supabase.from("transactions").insert({
+      user_id: context.userId,
+      type: rule.type,
+      amount: rule.amount,
+      occurred_on: occurredOn,
+      category_id: rule.category_id,
+      note: rule.label,
+      source: "recurring",
+      recurring_rule_id: rule.id,
+      import_hash: importHash,
+    });
+
+    if (insertError) throw new Error(insertError.message);
+
+    const nextRun = advanceDate(rule.next_run_on, rule.frequency);
+    let stillActive = true;
+    if (rule.end_date && nextRun > rule.end_date) {
+      stillActive = false;
+    }
+
+    await context.supabase
+      .from("recurring_rules")
+      .update({ next_run_on: nextRun, active: stillActive })
+      .eq("id", rule.id);
+
+    return { ok: true, created: 1, next_run_on: nextRun };
   });
 
 /* ------------------------------- csv import ------------------------------- */
@@ -498,9 +577,21 @@ export const importTransactions = createServerFn({ method: "POST" })
       import_hash: `csv:${r.occurred_on}:${r.type}:${r.amount}:${(r.note ?? "").slice(0, 60)}`,
     }));
 
+    // Pre-filter duplicates instead of relying on ON CONFLICT (partial index
+    // cannot be targeted by upsert — see transactions_import_hash_idx).
+    const csvHashes = rows.map((r) => r.import_hash);
+    const { data: existingRows } = await context.supabase
+      .from("transactions")
+      .select("import_hash")
+      .in("import_hash", csvHashes);
+    const existingHashSet = new Set((existingRows ?? []).map((r) => r.import_hash));
+    const newRows = rows.filter((r) => !existingHashSet.has(r.import_hash));
+
+    if (!newRows.length) return { created: 0, skipped: rows.length };
+
     const { data: inserted, error } = await context.supabase
       .from("transactions")
-      .upsert(rows, { onConflict: "user_id,import_hash", ignoreDuplicates: true })
+      .insert(newRows)
       .select("id");
     if (error) throw new Error(error.message);
 

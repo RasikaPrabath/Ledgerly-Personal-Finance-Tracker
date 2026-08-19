@@ -44,11 +44,13 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { dashboardQuery, profileQuery } from "@/lib/queries";
+import { dashboardQuery, profileQuery, recurringQuery } from "@/lib/queries";
 import { materializeDueRecurring } from "@/lib/finance.functions";
 import { currentMonth, monthLabel, shortMonthLabel } from "@/lib/dates";
 import { formatMoney, formatCompact } from "@/lib/money";
 import { cn } from "@/lib/utils";
+
+import { BillReminderBanner } from "@/components/bill-reminder-banner";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   loader: async ({ context }) => {
@@ -142,7 +144,19 @@ function DashboardPage() {
 
   const { data: profile } = useQuery(profileQuery());
   const { data, isPending, isError, refetch } = useQuery(dashboardQuery(month));
+  const { data: rules = [] } = useQuery(recurringQuery());
   const currency = profile?.currency ?? "LKR";
+
+  const hasUpcomingBills = useMemo(() => {
+    const futureDate = new Date();
+    futureDate.setDate(futureDate.getDate() + 7);
+    const maxDueDate = futureDate.toISOString().slice(0, 10);
+    return rules.some((r) => {
+      if (!r.active) return false;
+      if (r.end_date && r.next_run_on > r.end_date) return false;
+      return r.next_run_on <= maxDueDate;
+    });
+  }, [rules]);
 
   useEffect(() => {
     materialize({})
@@ -257,27 +271,38 @@ function DashboardPage() {
         </>
       }
     >
-      {/* Welcome Banner */}
-      <div className="glass-card p-4 sm:p-6 rounded-[24px] relative overflow-hidden mb-4 sm:mb-6">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(6,182,212,0.02),transparent_40%)]" />
-        <div className="relative z-10 flex items-center justify-between gap-3">
-          <div className="min-w-0 flex-1">
-            <h2 className="text-sm sm:text-lg font-extrabold tracking-tight flex items-center gap-2 text-foreground">
-              <Sparkles className="size-4 sm:size-5 text-white/70 animate-pulse shrink-0" />
-              <span className="truncate">Hi, {profile?.display_name ?? "User"}! 👋</span>
-            </h2>
-            <p className="text-[11px] sm:text-sm text-muted-foreground mt-1 leading-relaxed font-medium hidden sm:block">
-              Track budgets, analyze recurring bills, and view real-time insights of your cash-flow
-              habits.
-            </p>
-            <p className="text-[11px] text-muted-foreground mt-0.5 font-medium sm:hidden">
-              Your financial dashboard is ready.
-            </p>
+      {/* Welcome & Bill Reminders Grid */}
+      <div className={cn(
+        "grid grid-cols-1 gap-4 sm:gap-6 mb-4 sm:mb-6",
+        hasUpcomingBills ? "lg:grid-cols-2" : "grid-cols-1"
+      )}>
+        {/* Welcome Banner */}
+        <div className="glass-card p-4 sm:p-6 rounded-[24px] relative overflow-hidden flex flex-col justify-between h-full min-h-[110px] shadow-sm border border-white/5 bg-white/[0.02]">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(6,182,212,0.02),transparent_40%)]" />
+          <div className="relative z-10 flex flex-col justify-between h-full flex-1 gap-3">
+            <div className="min-w-0 flex-1">
+              <h2 className="text-sm sm:text-lg font-extrabold tracking-tight flex items-center gap-2 text-foreground">
+                <Sparkles className="size-4 sm:size-5 text-white/70 animate-pulse shrink-0" />
+                <span className="truncate">Hi, {profile?.display_name ?? "User"}! 👋</span>
+              </h2>
+              <p className="text-[11px] sm:text-sm text-muted-foreground mt-2 leading-relaxed font-medium hidden sm:block">
+                Track budgets, analyze recurring bills, and view real-time insights of your cash-flow
+                habits.
+              </p>
+              <p className="text-[11px] text-muted-foreground mt-1 font-medium sm:hidden">
+                Your financial dashboard is ready.
+              </p>
+            </div>
+            <div className="flex items-center justify-between border-t border-white/5 pt-2 mt-auto">
+              <span className="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/8 text-white/60 border border-white/10 shrink-0">
+                <span className="size-1.5 rounded-full bg-white/60 animate-ping" /> Live
+              </span>
+            </div>
           </div>
-          <span className="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/8 text-white/60 border border-white/10 shrink-0">
-            <span className="size-1.5 rounded-full bg-white/60 animate-ping" /> Live
-          </span>
         </div>
+
+        {/* Smart Subscription & Bill Reminders */}
+        <BillReminderBanner />
       </div>
 
       <div className="grid gap-3.5 sm:gap-4 grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 xl:grid-cols-6">

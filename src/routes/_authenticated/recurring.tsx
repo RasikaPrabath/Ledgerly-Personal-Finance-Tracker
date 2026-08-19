@@ -36,6 +36,7 @@ import {
 } from "@/lib/finance.functions";
 import { recurringInput } from "@/lib/schemas";
 import { todayISO } from "@/lib/dates";
+import { BillReminderBanner } from "@/components/bill-reminder-banner";
 import { formatMoney } from "@/lib/money";
 
 export const Route = createFileRoute("/_authenticated/recurring")({
@@ -173,10 +174,13 @@ function RecurringPage() {
           disabled={runMutation.isPending}
           className="hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-white dark:bg-white/5 backdrop-blur-md border border-gray-200 text-gray-700 dark:text-foreground hover:bg-gray-50 hover:border-emerald-500 dark:hover:border-emerald-400/60 hover:text-emerald-700 dark:hover:text-emerald-300 shadow-none"
         >
-          <Play className="size-4" /> Run due now
+          <Play className="size-4" /> Check & Run Due Now
         </Button>
       }
     >
+      {/* Smart Bill Reminders */}
+      <BillReminderBanner />
+
       <section className="rounded-2xl border border-border bg-card p-5">
         <h2 className="font-semibold">New recurring rule</h2>
         <div className="mt-4 grid gap-4 md:grid-cols-3">
