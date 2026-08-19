@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState, useMemo } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { CalendarDays, Download, FileText, LayoutList, Pencil, Plus, Trash2 } from "lucide-react";
+import { CalendarDays, Download, FileText, LayoutList, Pencil, Plus, Sparkles, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { AppShell } from "@/components/app-shell";
 import { MonthPicker } from "@/components/month-picker";
@@ -59,7 +59,7 @@ export const Route = createFileRoute("/_authenticated/transactions")({
         content: "Search, filter and edit every income and expense record in your ledger.",
       },
       { property: "og:title", content: "Transactions — Ledgerly" },
-      { property: "og:description", content: "Search, filter and edit your income and expenses." },
+      { property: "og:description", content: "Search, filter and your income and expenses." },
     ],
   }),
   component: TransactionsPage,

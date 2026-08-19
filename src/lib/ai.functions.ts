@@ -163,3 +163,117 @@ export const generateMonthlySummary = createServerFn({ method: "POST" })
 
     return { month, content: text };
   });
+
+const scanReceiptInput = z.object({
+  imageBase64: z.string(),
+  mimeType: z.string().default("image/jpeg"),
+});
+
+export const scanReceipt = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) => scanReceiptInput.parse(d))
+  .handler(async ({ data, context }) => {
+    const apiKey = process.env["GOOGLE_GENERATIVE_AI_API_KEY"];
+    if (!apiKey) throw new Error("Gemini AI API key is not configured in .env file.");
+
+    const { data: categories } = await context.supabase
+      .from("categories")
+      .select("id, name, kind");
+    const categoryList = (categories ?? [])
+      .map((c) => `ID: ${c.id}, Name: ${c.name}, Kind: ${c.kind}`)
+      .join("\n");
+
+    const promptText = `Analyze this receipt, bill, or invoice image and extract the transaction details.
+Return strictly valid JSON only (no markdown, no code block formatting) matching this exact format:
+{
+  "merchant": "Store or Vendor Name",
+  "amount": 1234.50,
+  "date": "YYYY-MM-DD",
+  "type": "expense",
+  "note": "Brief description of purchase",
+  "category_id": "matching_category_id_or_null"
+}
+
+Today's date is ${new Date().toISOString().slice(0, 10)}.
+If date is missing, default to today's date (${new Date().toISOString().slice(0, 10)}).
+Extract numeric float amount without currency symbols.
+Match category_id to the most appropriate category ID from this list if relevant (otherwise null):
+${categoryList}`;
+
+    const cleanBase64 = data.imageBase64.replace(/^data:[^;]+;base64,/, "");
+    let jsonStr = "";
+
+    try {
+      const res = await generateText({
+        model: google(MODEL),
+        messages: [
+          {
+            role: "user",
+            content: [
+              { type: "text", text: promptText },
+              { type: "image", image: `data:${data.mimeType};base64,${cleanBase64}` },
+            ],
+          },
+        ],
+      });
+      jsonStr = res.text;
+    } catch {
+      const fallbacks = ["gemini-2.0-flash", "gemini-1.5-flash", "gemini-1.5-pro"];
+      for (const fbModel of fallbacks) {
+        try {
+          const resp = await fetch(
+            `https://generativelanguage.googleapis.com/v1beta/models/${fbModel}:generateContent?key=${apiKey}`,
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                contents: [
+                  {
+                    role: "user",
+                    parts: [
+                      { text: promptText },
+                      {
+                        inline_data: {
+                          mime_type: data.mimeType,
+                          data: cleanBase64,
+                        },
+                      },
+                    ],
+                  },
+                ],
+              }),
+            },
+          );
+          if (resp.ok) {
+            const json = await resp.json();
+            const candidateText = json.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (candidateText) {
+              jsonStr = candidateText;
+              break;
+            }
+          }
+        } catch {
+          // Continue to next fallback
+        }
+      }
+    }
+
+    if (!jsonStr) {
+      throw new Error("Could not process receipt image with AI.");
+    }
+
+    const cleaned = jsonStr.replace(/```json\s*|\s*```/g, "").trim();
+    try {
+      const parsed = JSON.parse(cleaned);
+      return {
+        merchant: String(parsed.merchant || ""),
+        amount: Number(parsed.amount || 0),
+        date: String(parsed.date || new Date().toISOString().slice(0, 10)),
+        type: (parsed.type === "income" ? "income" : "expense") as "income" | "expense",
+        note: String(parsed.note || parsed.merchant || ""),
+        category_id: parsed.category_id ? String(parsed.category_id) : null,
+      };
+    } catch {
+      throw new Error("AI could not parse structured data from receipt. Please verify image clarity.");
+    }
+  });

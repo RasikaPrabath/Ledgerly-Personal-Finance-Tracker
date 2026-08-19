@@ -1,9 +1,10 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
-import { Calendar, FileText, Tag, Wallet, TrendingDown, TrendingUp } from "lucide-react";
+import { Calendar, Camera, FileText, Tag, Wallet, TrendingDown, TrendingUp, Sparkles, Loader2, Upload, CheckCircle2 } from "lucide-react";
 import { createTransaction, updateTransaction } from "@/lib/finance.functions";
+import { scanReceipt } from "@/lib/ai.functions";
 import { categoriesQuery } from "@/lib/queries";
 import { transactionInput } from "@/lib/schemas";
 import { todayISO } from "@/lib/dates";
@@ -49,6 +50,7 @@ export function TransactionDialog({
   const { data: categories = [] } = useQuery(categoriesQuery());
   const create = useServerFn(createTransaction);
   const update = useServerFn(updateTransaction);
+  const runScan = useServerFn(scanReceipt);
 
   const [type, setType] = useState<"income" | "expense">("expense");
   const [amount, setAmount] = useState("");
@@ -56,6 +58,9 @@ export function TransactionDialog({
   const [categoryId, setCategoryId] = useState<string>("none");
   const [note, setNote] = useState("");
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+  const [isScanning, setIsScanning] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const cameraInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
     if (!open) return;
@@ -104,17 +109,67 @@ export function TransactionDialog({
     onError: (error) => toast.error(error instanceof Error ? error.message : "Failed to save"),
   });
 
+  const handleReceiptScan = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    if (!file.type.startsWith("image/") && file.type !== "application/pdf") {
+      toast.error("Please upload an image file (JPEG, PNG, WEBP) or PDF receipt.");
+      return;
+    }
+
+    setIsScanning(true);
+    const toastId = toast.loading("AI is reading your receipt... 🪄");
+
+    try {
+      const reader = new FileReader();
+      reader.onload = async () => {
+        try {
+          const base64 = reader.result as string;
+          const result = await runScan({
+            data: {
+              imageBase64: base64,
+              mimeType: file.type || "image/jpeg",
+            },
+          });
+
+          if (result) {
+            if (result.amount > 0) setAmount(String(result.amount));
+            if (result.date) setDate(result.date);
+            if (result.type) setType(result.type);
+            if (result.note) setNote(result.note);
+            if (result.category_id && result.category_id !== "null") {
+              setCategoryId(result.category_id);
+            }
+            toast.success("Receipt scanned! Fields auto-filled by AI ✨", { id: toastId });
+          }
+        } catch (err) {
+          console.error(err);
+          toast.error(err instanceof Error ? err.message : "Failed to parse receipt with AI", { id: toastId });
+        } finally {
+          setIsScanning(false);
+          if (fileInputRef.current) fileInputRef.current.value = "";
+        }
+      };
+      reader.readAsDataURL(file);
+    } catch (err) {
+      console.error(err);
+      toast.error("Error reading file", { id: toastId });
+      setIsScanning(false);
+    }
+  };
+
   const visible = categories.filter((c) => c.kind === type);
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="w-[90vw] max-w-[350px] sm:w-full sm:max-w-md p-3.5 sm:p-6 gap-2.5 sm:gap-4 max-h-[92vh] overflow-y-auto mx-auto">
         <DialogHeader className="space-y-0.5 text-left">
-          <DialogTitle className="text-base sm:text-xl font-extrabold tracking-tight text-foreground">
-            {existing ? "Edit transaction" : "Add transaction"}
+          <DialogTitle className="text-base sm:text-xl font-extrabold tracking-tight text-foreground flex items-center justify-between">
+            <span>{existing ? "Edit transaction" : "Add transaction"}</span>
           </DialogTitle>
           <DialogDescription className="text-[11px] sm:text-sm text-muted-foreground font-medium">
-            Record what moved, when it moved, and which category it belongs to.
+            Record what moved, when it moved, or scan a receipt photo with AI.
           </DialogDescription>
         </DialogHeader>
 
@@ -126,6 +181,76 @@ export function TransactionDialog({
           className="space-y-2.5 sm:space-y-4"
         >
           <div className="space-y-2.5 sm:space-y-4 my-0.5">
+            {/* AI Receipt Scan Banner */}
+            {!existing && (
+              <div className="relative overflow-hidden rounded-2xl p-3 bg-gradient-to-r from-blue-500/10 via-cyan-500/10 to-emerald-500/10 border border-blue-500/20 shadow-xs">
+                {/* Standard file upload (Gallery/Files) */}
+                <input
+                  type="file"
+                  ref={fileInputRef}
+                  onChange={handleReceiptScan}
+                  accept="image/*,application/pdf"
+                  className="hidden"
+                />
+                {/* Direct Camera capture (Live Camera snap on phones) */}
+                <input
+                  type="file"
+                  ref={cameraInputRef}
+                  onChange={handleReceiptScan}
+                  accept="image/*"
+                  capture="environment"
+                  className="hidden"
+                />
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <div className="size-8 rounded-xl bg-blue-500/20 grid place-items-center shrink-0 border border-blue-500/30 text-blue-400">
+                      {isScanning ? (
+                        <Loader2 className="size-4 animate-spin text-cyan-400" />
+                      ) : (
+                        <Sparkles className="size-4 text-cyan-400 animate-pulse" />
+                      )}
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-xs font-extrabold text-foreground tracking-tight truncate flex items-center gap-1">
+                        <span>AI Receipt Scanner</span>
+                        <span className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-cyan-500/20 text-cyan-400 border border-cyan-500/30">PRO</span>
+                      </p>
+                      <p className="text-[10px] text-muted-foreground font-medium truncate">
+                        Snap camera photo or upload receipt
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <Button
+                      type="button"
+                      disabled={isScanning}
+                      onClick={() => cameraInputRef.current?.click()}
+                      size="icon"
+                      title="Snap photo with camera"
+                      className="size-8 rounded-full bg-cyan-500 hover:bg-cyan-600 text-slate-950 shrink-0 cursor-pointer shadow-xs"
+                    >
+                      {isScanning ? (
+                        <Loader2 className="size-4 animate-spin" />
+                      ) : (
+                        <Camera className="size-4" />
+                      )}
+                    </Button>
+                    <Button
+                      type="button"
+                      disabled={isScanning}
+                      onClick={() => fileInputRef.current?.click()}
+                      size="icon"
+                      variant="outline"
+                      title="Upload receipt photo or PDF"
+                      className="size-8 rounded-full border-white/20 bg-white/5 hover:bg-white/10 text-foreground shrink-0 cursor-pointer shadow-xs"
+                    >
+                      <Upload className="size-4" />
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            )}
+
             {/* Outline Button Style Toggle */}
             <div className="grid grid-cols-2 gap-2">
               {(["expense", "income"] as const).map((t) => {
