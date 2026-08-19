@@ -203,7 +203,7 @@ function SettingsPage() {
   return (
     <AppShell title="Settings" description="Your profile, currency and categories.">
       <div className="grid gap-6 lg:grid-cols-2">
-        <section className="rounded-2xl border border-border bg-card p-5">
+        <section className="rounded-2xl border border-white/10 glass-card p-5">
           <h2 className="font-semibold">Profile</h2>
           <div className="mt-4 space-y-4">
             <div className="space-y-2">
@@ -273,7 +273,7 @@ function SettingsPage() {
           </div>
         </section>
 
-        <section className="rounded-2xl border border-border bg-card p-5">
+        <section className="rounded-2xl border border-white/10 glass-card p-5">
           <h2 className="font-semibold">Add a category</h2>
           <div className="mt-4 space-y-4">
             <div className="space-y-2">
@@ -336,7 +336,7 @@ function SettingsPage() {
         </section>
       </div>
 
-      <section className="mt-6 rounded-2xl border border-border bg-card p-5">
+      <section className="mt-6 rounded-2xl border border-white/10 glass-card p-5">
         <h2 className="font-semibold">Your categories</h2>
         <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {categories.map((c) => (

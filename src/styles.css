@@ -379,9 +379,9 @@
   border-color: var(--border);
 }
 
-/* Dark mode: sleek deep black glass card matching luxury design */
+/* Dark mode: sleek deep glass card matching dark navy midnight luxury design */
 .dark .glass-card {
-  background: #090a0d !important;
+  background: linear-gradient(135deg, rgba(15, 20, 32, 0.95) 0%, rgba(11, 14, 22, 0.92) 50%, rgba(6, 8, 14, 0.95) 100%) !important;
   backdrop-filter: blur(20px) !important;
   -webkit-backdrop-filter: blur(20px) !important;
   border-color: rgba(255, 255, 255, 0.08) !important;

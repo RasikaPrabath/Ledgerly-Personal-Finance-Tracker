@@ -123,7 +123,7 @@ function BudgetsPage() {
       description={`Category ceilings for ${monthLabel(month)}.`}
       actions={<MonthPicker value={month} onChange={setMonth} />}
     >
-      <section className="rounded-2xl border border-border bg-card p-5">
+      <section className="rounded-2xl border border-white/10 glass-card p-5">
         <h2 className="font-semibold">Set a budget</h2>
         <div className="mt-4 grid gap-4 sm:grid-cols-[1fr_1fr_auto] sm:items-start">
           <div className="space-y-2">
@@ -203,7 +203,7 @@ function BudgetsPage() {
               const pct = Math.min(100, Math.round((b.spent / safeLimit) * 100));
               const left = b.limit_amount - b.spent;
               return (
-                <li key={b.id} className="rounded-2xl border border-border bg-card p-5">
+                <li key={b.id} className="rounded-2xl border border-white/10 glass-card p-5">
                   <div className="flex items-start justify-between gap-3">
                     <div>
                       <p className="font-medium">{catName.get(b.category_id) ?? "Category"}</p>

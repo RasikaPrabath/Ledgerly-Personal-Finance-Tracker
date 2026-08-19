@@ -181,7 +181,7 @@ function RecurringPage() {
       {/* Smart Bill Reminders */}
       <BillReminderBanner variant="section" />
 
-      <section className="rounded-2xl border border-border bg-card p-5">
+      <section className="rounded-2xl border border-white/10 glass-card p-5">
         <h2 className="font-semibold">New recurring rule</h2>
         <div className="mt-4 grid gap-4 md:grid-cols-3">
           <div className="space-y-2">
@@ -304,7 +304,7 @@ function RecurringPage() {
         ) : rules.length ? (
           <ul className="grid gap-4 md:grid-cols-2">
             {rules.map((r) => (
-              <li key={r.id} className="rounded-2xl border border-border bg-card p-5">
+              <li key={r.id} className="rounded-2xl border border-white/10 glass-card p-5">
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <p className="font-medium">{r.label}</p>

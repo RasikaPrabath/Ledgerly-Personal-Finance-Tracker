@@ -229,7 +229,7 @@ function ImportPage() {
       title="Import CSV"
       description="Upload a bank statement, match the columns, preview the result, then import. Repeated imports skip duplicates."
     >
-      <section className="rounded-2xl border border-dashed border-border bg-card/50 p-8 text-center">
+      <section className="rounded-2xl border border-dashed border-white/10 glass-card p-8 text-center">
         <FileSpreadsheet className="mx-auto size-8 text-primary" />
         <h2 className="mt-4 font-semibold">Choose a .csv file</h2>
         <p className="mx-auto mt-1 max-w-md text-sm text-muted-foreground">
@@ -253,7 +253,7 @@ function ImportPage() {
 
       {headers.length > 0 && (
         <>
-          <section className="mt-6 rounded-2xl border border-border bg-card p-5">
+          <section className="mt-6 rounded-2xl border border-white/10 glass-card p-5">
             <h2 className="font-semibold">Map your columns</h2>
             <div className="mt-4 grid gap-4 md:grid-cols-3">
               {mapField("date", "Date column")}
@@ -293,7 +293,7 @@ function ImportPage() {
               </Button>
             </div>
 
-            <div className="overflow-x-auto rounded-2xl border border-border bg-card">
+            <div className="overflow-x-auto rounded-2xl border border-white/10 glass-card">
               <Table>
                 <TableHeader>
                   <TableRow>
