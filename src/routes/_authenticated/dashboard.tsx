@@ -88,30 +88,44 @@ const IOS_PIE_COLORS = [
   "#38bdf8", // Bright Cyan
 ];
 
-const ChartTooltip = ({ active, payload, label, currency }: any) => {
+const ChartTooltip = ({ active, payload, label, currency, totalSpent }: any) => {
   if (active && payload && payload.length) {
     return (
-      <div className="glass-card px-4 py-3 rounded-2xl text-xs font-semibold shadow-2xl border border-primary/20 backdrop-blur-xl relative overflow-hidden bg-card/95 text-foreground">
+      <div className="z-[100] px-4 py-3 rounded-2xl text-xs font-semibold shadow-2xl border border-primary/30 dark:border-white/20 bg-slate-950 dark:bg-[#090d16] text-foreground relative overflow-hidden pointer-events-none">
         {label && (
           <p className="text-muted-foreground/80 mb-2 font-extrabold tracking-wider uppercase text-[10px]">
             {label}
           </p>
         )}
         <div className="space-y-1.5">
-          {payload.map((pld: any) => (
-            <p key={pld.name || pld.dataKey} className="flex items-center justify-between gap-5">
-              <span className="flex items-center gap-2 text-muted-foreground font-medium">
-                <span
-                  className="size-2.5 rounded-full inline-block shadow-sm"
-                  style={{ backgroundColor: pld.color || pld.fill }}
-                />
-                <span className="font-bold text-foreground">{pld.name || "Amount"}:</span>
-              </span>
-              <span className="text-foreground tabular font-black">
-                {formatMoney(pld.value, currency)}
-              </span>
-            </p>
-          ))}
+          {payload.map((pld: any) => {
+            const val = Number(pld.value ?? 0);
+            const calcTotal = totalSpent ?? pld.payload?.totalSpent;
+            const pct =
+              calcTotal && calcTotal > 0
+                ? ((val / calcTotal) * 100).toFixed(1)
+                : null;
+
+            return (
+              <p key={pld.name || pld.dataKey} className="flex items-center justify-between gap-4">
+                <span className="flex items-center gap-2 text-muted-foreground font-medium">
+                  <span
+                    className="size-2.5 rounded-full inline-block shadow-sm shrink-0"
+                    style={{ backgroundColor: pld.color || pld.fill }}
+                  />
+                  <span className="font-bold text-foreground">{pld.name || "Amount"}:</span>
+                </span>
+                <span className="text-foreground tabular font-black flex items-center gap-2">
+                  <span>{formatMoney(val, currency)}</span>
+                  {pct !== null && (
+                    <span className="text-[10px] font-extrabold text-primary dark:text-cyan-400 bg-primary/15 dark:bg-cyan-500/20 px-2 py-0.5 rounded-full border border-primary/30 dark:border-cyan-500/30">
+                      {pct}%
+                    </span>
+                  )}
+                </span>
+              </p>
+            );
+          })}
         </div>
       </div>
     );
@@ -122,6 +136,7 @@ const ChartTooltip = ({ active, payload, label, currency }: any) => {
 function DashboardPage() {
   const [month, setMonth] = useState(currentMonth());
   const [dialogOpen, setDialogOpen] = useState(false);
+  const [activePieIndex, setActivePieIndex] = useState<number | null>(null);
   const queryClient = useQueryClient();
   const materialize = useServerFn(materializeDueRecurring);
 
@@ -151,6 +166,16 @@ function DashboardPage() {
   );
 
   const expenseDelta = data ? data.expense - data.prevExpense : 0;
+
+  const totalSpent = useMemo(
+    () => data?.breakdown.reduce((sum, b) => sum + b.total, 0) ?? 0,
+    [data?.breakdown],
+  );
+
+  const activePieSlice =
+    activePieIndex !== null && data?.breakdown && data.breakdown[activePieIndex]
+      ? data.breakdown[activePieIndex]
+      : null;
 
   const savingsRate =
     data && data.income > 0 ? Math.round(((data.income - data.expense) / data.income) * 100) : null;
@@ -259,13 +284,13 @@ function DashboardPage() {
         <StatCard
           label="Income"
           value={formatMoney(data?.income ?? 0, currency)}
-          tone="pastelBlue"
+          tone="pastelGreen"
           icon={<TrendingUp className="size-4" />}
         />
         <StatCard
           label="Expenses"
           value={formatMoney(data?.expense ?? 0, currency)}
-          tone="pastelYellow"
+          tone="pastelRed"
           icon={<TrendingDown className="size-4" />}
           hint={
             data && data.prevExpense > 0
@@ -276,13 +301,13 @@ function DashboardPage() {
         <StatCard
           label="Net"
           value={formatMoney(data?.net ?? 0, currency)}
-          tone="pastelGreen"
+          tone={(data?.net ?? 0) >= 0 ? "pastelGreen" : "pastelRed"}
           icon={<Wallet className="size-4" />}
         />
         <StatCard
           label="Daily Avg Spend"
           value={formatMoney(data?.dailyAvgSpend ?? 0, currency)}
-          tone="pastelCyan"
+          tone="pastelRed"
           icon={<CalendarDays className="size-4" />}
           hint={`over ${data?.activeDaysCount ?? 1} days in ${monthLabel(month)}`}
         />
@@ -295,7 +320,15 @@ function DashboardPage() {
         <StatCard
           label="Savings Rate"
           value={savingsRate !== null ? `${savingsRate}%` : "—"}
-          tone="neutral"
+          tone={
+            savingsRate === null
+              ? "neutral"
+              : savingsRate >= 20
+                ? "pastelGreen"
+                : savingsRate >= 0
+                  ? "warning"
+                  : "pastelRed"
+          }
           icon={<PiggyBank className="size-4" />}
           hint={
             savingsRate === null
@@ -339,8 +372,8 @@ function DashboardPage() {
                   <stop offset="100%" stopColor="#67b884" stopOpacity={0.8} />
                 </linearGradient>
                 <linearGradient id="dailyExpenseGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#fed89e" stopOpacity={1} />
-                  <stop offset="100%" stopColor="#fdb68c" stopOpacity={0.8} />
+                  <stop offset="0%" stopColor="#ff453a" stopOpacity={1} />
+                  <stop offset="100%" stopColor="#dc2626" stopOpacity={0.8} />
                 </linearGradient>
               </defs>
               <CartesianGrid
@@ -408,8 +441,8 @@ function DashboardPage() {
                     <stop offset="95%" stopColor="#86d8a3" stopOpacity={0} />
                   </linearGradient>
                   <linearGradient id="colorExpense" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#fed89e" stopOpacity={0.35} />
-                    <stop offset="95%" stopColor="#fed89e" stopOpacity={0} />
+                    <stop offset="5%" stopColor="#ff453a" stopOpacity={0.35} />
+                    <stop offset="95%" stopColor="#ff453a" stopOpacity={0} />
                   </linearGradient>
                   <linearGradient id="colorNet" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="5%" stopColor="#60a5fa" stopOpacity={0.3} />
@@ -460,7 +493,7 @@ function DashboardPage() {
                 <Area
                   type="monotone"
                   dataKey="expense"
-                  stroke="#fed89e"
+                  stroke="#ff453a"
                   strokeWidth={3}
                   fillOpacity={1}
                   fill="url(#colorExpense)"
@@ -491,17 +524,17 @@ function DashboardPage() {
             </p>
           </div>
           {data?.breakdown.length ? (
-            <div className="mt-3 sm:mt-4 h-64 sm:h-72 relative flex items-center justify-center">
+            <div className="mt-4 sm:mt-6 h-80 sm:h-96 relative flex items-center justify-center pt-2">
               {/* iOS Ring Center Display */}
-              <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none pb-8 sm:pb-9">
+              <div className="absolute top-[45%] left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center justify-center text-center pointer-events-none w-[140px] sm:w-[160px]">
                 <span className="text-[10px] sm:text-xs font-extrabold uppercase tracking-widest text-muted-foreground/80">
                   Total Spent
                 </span>
-                <span className="text-base sm:text-lg font-black tracking-tight text-foreground tabular mt-0.5">
-                  {formatMoney(
-                    data.breakdown.reduce((sum, b) => sum + b.total, 0),
-                    currency,
-                  )}
+                <span className="text-sm sm:text-base font-black tracking-tight text-foreground tabular mt-0.5 truncate w-full">
+                  {formatMoney(totalSpent, currency)}
+                </span>
+                <span className="text-[10px] font-bold text-muted-foreground/70 mt-0.5">
+                  {data.breakdown.length} {data.breakdown.length === 1 ? "category" : "categories"}
                 </span>
               </div>
 
@@ -511,25 +544,38 @@ function DashboardPage() {
                     data={data.breakdown}
                     dataKey="total"
                     nameKey="name"
-                    innerRadius={62}
-                    outerRadius={90}
+                    cx="50%"
+                    cy="45%"
+                    innerRadius={70}
+                    outerRadius={105}
                     paddingAngle={5}
                     cornerRadius={8}
+                    onMouseEnter={(_, index) => setActivePieIndex(index)}
+                    onMouseLeave={() => setActivePieIndex(null)}
                   >
-                    {data.breakdown.map((slice) => (
+                    {data.breakdown.map((slice, index) => (
                       <Cell
                         key={slice.id}
                         fill={slice.color}
                         stroke="var(--card)"
-                        strokeWidth={3}
+                        strokeWidth={activePieIndex === index ? 5 : 3}
+                        style={{
+                          transform: activePieIndex === index ? "scale(1.04)" : "scale(1)",
+                          transformOrigin: "center center",
+                          transition: "all 0.2s ease-in-out",
+                          cursor: "pointer",
+                        }}
                       />
                     ))}
                   </Pie>
-                  <Tooltip content={<ChartTooltip currency={currency} />} />
+                  <Tooltip
+                    content={<ChartTooltip currency={currency} totalSpent={totalSpent} />}
+                    wrapperStyle={{ zIndex: 100, outline: "none" }}
+                  />
                   <Legend
                     iconType="circle"
-                    iconSize={8}
-                    wrapperStyle={{ fontSize: "11px", fontWeight: 700 }}
+                    iconSize={9}
+                    wrapperStyle={{ fontSize: "12px", fontWeight: 700, paddingTop: "12px" }}
                   />
                 </PieChart>
               </ResponsiveContainer>
@@ -552,7 +598,7 @@ function DashboardPage() {
               Income vs expense
             </h2>
             <p className="text-xs text-muted-foreground mt-0.5 font-medium">
-              Monthly side-by-side comparison — green is money in, orange is money out
+              Monthly side-by-side comparison — green is money in, red is money out
             </p>
           </div>
           <div className="mt-3 sm:mt-4 h-60 sm:h-64">
@@ -564,8 +610,8 @@ function DashboardPage() {
                     <stop offset="100%" stopColor="#67b884" stopOpacity={0.8} />
                   </linearGradient>
                   <linearGradient id="barExpense" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#fed89e" stopOpacity={1} />
-                    <stop offset="100%" stopColor="#fdb68c" stopOpacity={0.8} />
+                    <stop offset="0%" stopColor="#ff453a" stopOpacity={1} />
+                    <stop offset="100%" stopColor="#dc2626" stopOpacity={0.8} />
                   </linearGradient>
                 </defs>
                 <CartesianGrid
@@ -709,9 +755,8 @@ function DashboardPage() {
                     </p>
                   </div>
                   <span
-                    className={`tabular text-sm font-extrabold shrink-0 ${
-                      t.type === "income" ? "text-emerald-400" : "text-destructive"
-                    }`}
+                    className={`tabular text-sm font-extrabold shrink-0 ${t.type === "income" ? "text-emerald-400" : "text-destructive"
+                      }`}
                   >
                     {t.type === "income" ? "+" : "-"}
                     {formatMoney(t.amount, currency)}

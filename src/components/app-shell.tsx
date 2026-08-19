@@ -146,6 +146,13 @@ export function AppShell({
 
   return (
     <div className="dark min-h-screen flex flex-col bg-[#06070a] text-white font-sans antialiased overflow-x-clip relative">
+      {/* Mobile & Desktop Ambient Light Background Glows (Very subtle soft aura) */}
+      <div className="pointer-events-none fixed inset-0 overflow-hidden z-0">
+        <div className="absolute top-[-10%] left-[10%] sm:left-[25%] w-[320px] sm:w-[500px] h-[320px] sm:h-[500px] rounded-full bg-cyan-500/[0.05] blur-[140px] sm:blur-[180px]" />
+        <div className="absolute top-[40%] right-[-10%] sm:right-[5%] w-[360px] sm:w-[550px] h-[360px] sm:h-[550px] rounded-full bg-blue-600/[0.04] blur-[150px] sm:blur-[190px]" />
+        <div className="absolute bottom-[10%] left-[5%] sm:left-[15%] w-[320px] sm:w-[500px] h-[320px] sm:h-[500px] rounded-full bg-sky-500/[0.05] blur-[140px] sm:blur-[180px]" />
+      </div>
+
       <Navbar isApp />
 
       <div className="flex-1 flex relative">

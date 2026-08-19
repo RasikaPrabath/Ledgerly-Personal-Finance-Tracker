@@ -699,16 +699,24 @@ export function Navbar({
             {!isApp && (
               <button
                 ref={mobileToggleRef}
-                onClick={() => setMobileMenuOpen((prev) => !prev)}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setMobileMenuOpen((prev) => !prev);
+                }}
                 className={cn(
-                  "flex size-9 items-center justify-center rounded-full transition-all lg:hidden cursor-pointer border shadow-xs",
+                  "relative z-80 flex size-9 items-center justify-center rounded-full transition-all lg:hidden cursor-pointer border shadow-xs select-none touch-manipulation",
                   isDark
                     ? "border-white/10 bg-white/5 text-white hover:bg-white/8"
                     : "border-slate-300 bg-slate-100 text-slate-900 hover:bg-slate-200",
                 )}
                 title="Mobile Menu Navigation"
+                aria-label="Toggle Mobile Menu"
               >
-                {mobileMenuOpen ? <X className="size-4.5" /> : <Menu className="size-4.5" />}
+                {mobileMenuOpen ? (
+                  <X className="size-4.5 pointer-events-none" />
+                ) : (
+                  <Menu className="size-4.5 pointer-events-none" />
+                )}
               </button>
             )}
           </div>
@@ -718,8 +726,11 @@ export function Navbar({
         {mobileMenuOpen && !isApp && (
           <>
             <div
-              className="fixed inset-0 z-60 bg-transparent lg:hidden"
-              onClick={() => setMobileMenuOpen(false)}
+              className="fixed inset-0 z-60 bg-black/40 backdrop-blur-xs lg:hidden"
+              onClick={(e) => {
+                e.stopPropagation();
+                setMobileMenuOpen(false);
+              }}
             />
             <div
               ref={mobileMenuRef}

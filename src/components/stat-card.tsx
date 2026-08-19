@@ -11,7 +11,7 @@ export function StatCard({
   label: string;
   value: string;
   hint?: string | undefined;
-  tone?: "neutral" | "positive" | "negative" | "warning" | "pastelBlue" | "pastelYellow" | "pastelGreen" | "pastelCyan" | "pastelPurple";
+  tone?: "neutral" | "positive" | "negative" | "warning" | "pastelBlue" | "pastelYellow" | "pastelGreen" | "pastelRed" | "pastelCyan" | "pastelPurple";
   icon?: ReactNode | undefined;
 }) {
   const toneConfig = {
@@ -64,6 +64,13 @@ export function StatCard({
       iconBg: "bg-emerald-500/10 text-emerald-500 dark:text-emerald-400 border border-emerald-500/20",
       grad: "",
       cardBg: "glass-card bg-card/60 dark:bg-[#161718]/90 dark:border-emerald-500/20 shadow-md",
+    },
+    pastelRed: {
+      text: "text-red-500 dark:text-red-400 font-bold",
+      glow: "",
+      iconBg: "bg-red-500/10 text-red-500 dark:text-red-400 border border-red-500/20",
+      grad: "",
+      cardBg: "glass-card bg-card/60 dark:bg-[#161718]/90 dark:border-red-500/20 shadow-md",
     },
     pastelCyan: {
       text: "text-cyan-500 dark:text-cyan-400 font-bold",
