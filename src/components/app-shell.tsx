@@ -145,12 +145,7 @@ export function AppShell({
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#090a0f] creato-bg text-foreground dark:text-white font-sans antialiased overflow-x-clip relative">
-      {/* Premium Subtle Dark Glow Background Elements for Authenticated Layout */}
-      <div className="absolute top-[-5%] left-[15%] w-[500px] h-[500px] rounded-full bg-cyan-500/[0.04] blur-[140px] pointer-events-none z-0" />
-      <div className="absolute top-[30%] right-[-5%] w-[600px] h-[600px] rounded-full bg-blue-600/[0.04] blur-[150px] pointer-events-none z-0" />
-      <div className="absolute bottom-[10%] left-[5%] w-[500px] h-[500px] rounded-full bg-sky-500/[0.04] blur-[140px] pointer-events-none z-0" />
-
+    <div className="dark min-h-screen flex flex-col bg-[#06070a] text-white font-sans antialiased overflow-x-clip relative">
       <Navbar isApp />
 
       <div className="flex-1 flex relative">
@@ -158,7 +153,7 @@ export function AppShell({
         <aside
           className={cn(
             "hidden lg:flex relative my-4 ml-4 z-40 w-64 flex-col rounded-3xl p-5 shadow-2xl transition-all shrink-0 self-start",
-            "bg-white/70 dark:bg-white/[0.05] backdrop-blur-xl border border-slate-200/80 dark:border-white/5",
+            "bg-white/[0.04] backdrop-blur-2xl border border-white/10 shadow-2xl",
           )}
         >
           <div className="flex items-center justify-between">
@@ -252,7 +247,7 @@ export function AppShell({
       </div>
 
       {/* Mobile Bottom Tab Bar — fixed at bottom */}
-      <nav className="fixed bottom-0 left-0 right-0 z-50 h-16 border-t border-border/60 dark:border-white/5 flex items-center justify-around px-1 lg:hidden shadow-2xl glass-nav backdrop-blur-2xl bg-white/95 dark:bg-black/60 safe-area-bottom">
+      <nav className="fixed bottom-0 left-0 right-0 z-50 h-16 flex items-center justify-around px-1 lg:hidden shadow-2xl backdrop-blur-2xl bg-[#06070a]/95 text-white safe-area-bottom">
         {MOBILE_NAV.map((item) => (
           <Link
             key={item.to}

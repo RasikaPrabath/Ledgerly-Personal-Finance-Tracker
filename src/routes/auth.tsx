@@ -188,45 +188,32 @@ function AuthPage() {
   }
 
   return (
-    <div className="dark min-h-screen flex flex-col text-foreground relative">
-      {/* ── Full-viewport background: grid + glows behind everything including navbar ── */}
-      <div className="fixed inset-0 -z-10 bg-black creato-bg">
-        <div className="absolute top-[5%] left-[10%] w-[550px] h-[550px] rounded-full bg-cyan-500/[0.25] blur-[140px] pointer-events-none" />
-        <div className="absolute bottom-[5%] right-[10%] w-[600px] h-[600px] rounded-full bg-blue-600/[0.22] blur-[150px] pointer-events-none" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[550px] rounded-full bg-sky-500/[0.18] blur-[130px] pointer-events-none" />
-      </div>
+    <div className="dark min-h-screen flex flex-col text-foreground relative creato-bg overflow-x-clip">
+      {/* ── Ambient Glows ── */}
+      <div className="absolute top-[5%] left-[5%] w-[280px] h-[280px] sm:w-[550px] sm:h-[550px] rounded-full bg-cyan-500/[0.15] blur-[100px] sm:blur-[140px] pointer-events-none z-0" />
+      <div className="absolute bottom-[5%] right-[5%] w-[280px] h-[280px] sm:w-[600px] sm:h-[600px] rounded-full bg-blue-600/[0.12] blur-[100px] sm:blur-[150px] pointer-events-none z-0" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[280px] h-[280px] sm:w-[550px] sm:h-[550px] rounded-full bg-sky-500/[0.1] blur-[90px] sm:blur-[130px] pointer-events-none z-0" />
 
       <Navbar isLanding hideThemeToggle />
 
-      <main className="flex-1 flex items-center justify-center pt-12 pb-56 sm:pt-16 sm:pb-24 lg:py-12 px-4 sm:px-6 relative overflow-hidden">
-        {/* Full Screen Background Image - ONLY ON MOBILE (lg:hidden) */}
-        <img
-          src="/images/login_desktop_banner.png"
-          alt="Mobile Login Background"
-          className="lg:hidden absolute inset-0 w-full h-full object-cover object-center opacity-85 pointer-events-none"
-        />
-        {/* Soft Overlay - ONLY ON MOBILE (lg:hidden) */}
-        <div className="lg:hidden absolute inset-0 bg-gradient-to-b from-slate-950/90 via-slate-950/70 to-black/90 pointer-events-none" />
-
-        {/* Glows are now in the fixed background layer above — no duplicates here */}
-
+      <main className="flex-1 flex items-center justify-center py-6 sm:py-16 lg:py-12 px-4 sm:px-6 relative">
         <div className="w-full max-w-md lg:max-w-5xl mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           {/* Desktop Visual Banner Column */}
-          <div className="hidden lg:flex lg:col-span-7 flex-col justify-between relative rounded-3xl overflow-hidden border border-border shadow-2xl p-8 bg-card min-h-[580px] group">
+          <div className="hidden lg:flex lg:col-span-7 flex-col justify-between relative rounded-3xl overflow-hidden border border-white/10 shadow-xl p-8 bg-white/[0.02] backdrop-blur-xl min-h-[520px] group">
             {/* Desktop Card Background Image */}
             <img
               src="/images/login_desktop_banner.png"
               alt="Ledgerly Desktop Banner"
-              className="absolute inset-0 w-full h-full object-cover object-center opacity-90 transition-transform duration-700 group-hover:scale-105"
+              className="absolute inset-0 w-full h-full object-cover object-center opacity-80 transition-transform duration-700 group-hover:scale-105"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-black/20 pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/40 to-slate-950/20 pointer-events-none" />
 
             <div />
 
             {/* Bottom Content / Highlights */}
             <div className="relative z-10 space-y-6">
               <div className="space-y-2">
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/40 border border-primary/20 text-primary text-xs font-semibold backdrop-blur-md">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-cyan-400 text-xs font-semibold backdrop-blur-md">
                   <Sparkles className="size-3.5" />
                   <span>Next-Gen Financial Intelligence</span>
                 </div>
@@ -241,8 +228,8 @@ function AuthPage() {
 
               {/* Feature Points Grid */}
               <div className="grid grid-cols-2 gap-3 pt-2">
-                <div className="p-3 rounded-2xl bg-black/40 border border-primary/20 backdrop-blur-md flex items-center gap-2.5">
-                  <div className="size-8 rounded-xl bg-primary/20 text-primary flex items-center justify-center shrink-0">
+                <div className="p-3 rounded-2xl bg-white/10 border border-white/10 backdrop-blur-md flex items-center gap-2.5">
+                  <div className="size-8 rounded-xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center shrink-0">
                     <BarChart3 className="size-4" />
                   </div>
                   <div>
@@ -250,8 +237,8 @@ function AuthPage() {
                     <p className="text-[10px] text-gray-300">Real-time spend insights</p>
                   </div>
                 </div>
-                <div className="p-3 rounded-2xl bg-black/40 border border-primary/20 backdrop-blur-md flex items-center gap-2.5">
-                  <div className="size-8 rounded-xl bg-primary/20 text-primary flex items-center justify-center shrink-0">
+                <div className="p-3 rounded-2xl bg-white/10 border border-white/10 backdrop-blur-md flex items-center gap-2.5">
+                  <div className="size-8 rounded-xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center shrink-0">
                     <ShieldCheck className="size-4" />
                   </div>
                   <div>
@@ -265,20 +252,20 @@ function AuthPage() {
 
           {/* Form Container Column */}
           <div className="w-full lg:col-span-5 flex flex-col justify-center">
-            <div className="bg-black/55 lg:bg-black/20 backdrop-blur-2xl rounded-[2rem] p-6 sm:p-8 border border-white/10 shadow-2xl shadow-black/25 flex flex-col justify-between">
+            <div className="flex flex-col justify-between p-2">
               {checkEmail ? (
                 <div className="space-y-4 text-center py-4">
-                  <div className="mx-auto size-14 rounded-2xl bg-primary text-white flex items-center justify-center mb-2 shadow-md shadow-primary/20">
+                  <div className="mx-auto size-14 rounded-2xl bg-blue-600 text-white flex items-center justify-center mb-2 shadow-md shadow-blue-600/20">
                     <Mail className="size-7" />
                   </div>
-                  <h1 className="text-2xl font-black text-foreground">Check your email</h1>
-                  <p className="text-xs text-muted-foreground leading-relaxed font-medium">
+                  <h1 className="text-2xl font-black text-white">Check your email</h1>
+                  <p className="text-xs text-gray-300 leading-relaxed font-medium">
                     We sent a confirmation link to{" "}
-                    <span className="text-primary font-bold">{email}</span>. Click it to activate
+                    <span className="text-cyan-400 font-bold">{email}</span>. Click it to activate
                     your account, then return to sign in.
                   </p>
                   <Button
-                    className="w-full mt-3 h-12 bg-gradient-to-r from-blue-600 to-cyan-600 hover:brightness-110 text-white font-extrabold text-xs sm:text-sm rounded-full transition-all shadow-[0_4px_20px_rgba(6,182,212,0.3)] active:scale-[0.98] cursor-pointer border-0"
+                    className="w-full h-11 mt-3 bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs sm:text-sm rounded-xl transition-all active:scale-[0.98] cursor-pointer border-0 shadow-none"
                     onClick={() => {
                       setCheckEmail(false);
                       setMode("signin");
@@ -291,14 +278,14 @@ function AuthPage() {
                 <>
                   {/* Header */}
                   <div className="text-center mb-5">
-                    <div className="inline-flex lg:hidden items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-[11px] font-semibold mb-2">
+                    <div className="inline-flex lg:hidden items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-[11px] font-semibold mb-2">
                       <Sparkles className="size-3.5" />
                       <span>Ledgerly Mobile</span>
                     </div>
-                    <h2 className="text-2xl font-bold text-foreground tracking-tight">
+                    <h2 className="text-2xl font-bold text-white tracking-tight">
                       {mode === "signup" ? "Create Account" : "Welcome Back"}
                     </h2>
-                    <p className="text-xs text-muted-foreground font-normal mt-1">
+                    <p className="text-xs text-gray-400 font-normal mt-1">
                       {mode === "signup"
                         ? "Start tracking your spending in seconds."
                         : "Sign in to manage your budget and cash flow."}
@@ -306,13 +293,13 @@ function AuthPage() {
                   </div>
 
                   {/* Mode Selector Tabs */}
-                  <div className="grid grid-cols-2 p-1 bg-white/5 rounded-2xl border border-white/8 mb-5">
+                  <div className="grid grid-cols-2 p-1 bg-transparent rounded-2xl border border-white/10 mb-5">
                     <button
                       type="button"
                       onClick={() => setMode("signin")}
                       className={`py-2 text-xs font-semibold rounded-xl transition-all cursor-pointer ${mode === "signin"
                         ? "bg-white/10 text-white shadow-sm border border-cyan-500/35"
-                        : "text-muted-foreground hover:text-foreground"
+                        : "text-gray-400 hover:text-white"
                         }`}
                     >
                       Sign In
@@ -322,7 +309,7 @@ function AuthPage() {
                       onClick={() => setMode("signup")}
                       className={`py-2 text-xs font-semibold rounded-xl transition-all cursor-pointer ${mode === "signup"
                         ? "bg-white/10 text-white shadow-sm border border-cyan-500/35"
-                        : "text-muted-foreground hover:text-foreground"
+                        : "text-gray-400 hover:text-white"
                         }`}
                     >
                       Create Account
@@ -332,11 +319,11 @@ function AuthPage() {
                   <form onSubmit={submit} className="space-y-4">
                     {mode === "signup" && (
                       <div className="space-y-1.5">
-                        <Label htmlFor="name" className="text-xs font-semibold text-foreground">
+                        <Label htmlFor="name" className="text-xs font-semibold text-gray-200">
                           Full Name
                         </Label>
                         <div className="relative group">
-                          <User className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-muted-foreground group-focus-within:text-cyan-400 transition-colors pointer-events-none" />
+                          <User className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-gray-400 group-focus-within:text-cyan-400 transition-colors pointer-events-none" />
                           <Input
                             id="name"
                             value={name}
@@ -347,7 +334,7 @@ function AuthPage() {
                             }}
                             placeholder="Nimal Perera"
                             maxLength={60}
-                            className={`pl-10 h-12 dark:bg-white/[0.02] bg-background border border-white/10 shadow-2xs hover:border-white/15 focus-visible:ring-2 focus-visible:ring-cyan-500/20 focus-visible:border-cyan-500/60 focus:dark:bg-white/[0.05] text-foreground font-medium text-base sm:text-sm placeholder:text-muted-foreground rounded-2xl transition-all ${fieldErrors["name"] ? "border-red-500 ring-2 ring-red-500/20" : ""
+                            className={`pl-10 h-11 bg-white/5 border border-white/10 shadow-none hover:border-white/20 focus-visible:ring-1 focus-visible:ring-cyan-500 focus-visible:border-cyan-500 text-white font-medium text-base sm:text-sm placeholder:text-gray-500 rounded-xl transition-all ${fieldErrors["name"] ? "border-red-500 ring-1 ring-red-500" : ""
                               }`}
                           />
                         </div>
@@ -360,11 +347,11 @@ function AuthPage() {
                     )}
 
                     <div className="space-y-1.5">
-                      <Label htmlFor="email" className="text-xs font-semibold text-foreground">
+                      <Label htmlFor="email" className="text-xs font-semibold text-gray-200">
                         Email Address
                       </Label>
                       <div className="relative group">
-                        <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-muted-foreground group-focus-within:text-cyan-400 transition-colors pointer-events-none" />
+                        <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-gray-400 group-focus-within:text-cyan-400 transition-colors pointer-events-none" />
                         <Input
                           id="email"
                           type="email"
@@ -378,7 +365,7 @@ function AuthPage() {
                           placeholder="you@example.com"
                           maxLength={255}
                           required
-                          className={`pl-10 h-12 dark:bg-white/[0.02] bg-background border border-white/10 shadow-2xs hover:border-white/15 focus-visible:ring-2 focus-visible:ring-cyan-500/20 focus-visible:border-cyan-500/60 focus:dark:bg-white/[0.05] text-foreground font-medium text-base sm:text-sm placeholder:text-muted-foreground rounded-2xl transition-all ${fieldErrors["email"] ? "border-red-500 ring-2 ring-red-500/20" : ""
+                          className={`pl-10 h-11 bg-white/5 border border-white/10 shadow-none hover:border-white/20 focus-visible:ring-1 focus-visible:ring-cyan-500 focus-visible:border-cyan-500 text-white font-medium text-base sm:text-sm placeholder:text-gray-500 rounded-xl transition-all ${fieldErrors["email"] ? "border-red-500 ring-1 ring-red-500" : ""
                             }`}
                         />
                       </div>
@@ -391,7 +378,7 @@ function AuthPage() {
 
                     <div className="space-y-1.5">
                       <div className="flex justify-between items-center">
-                        <Label htmlFor="password" className="text-xs font-semibold text-foreground">
+                        <Label htmlFor="password" className="text-xs font-semibold text-gray-200">
                           Password
                         </Label>
                         {mode === "signin" && (
@@ -404,7 +391,7 @@ function AuthPage() {
                         )}
                       </div>
                       <div className="relative group">
-                        <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-muted-foreground group-focus-within:text-cyan-400 transition-colors pointer-events-none" />
+                        <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-gray-400 group-focus-within:text-cyan-400 transition-colors pointer-events-none" />
                         <Input
                           id="password"
                           type="password"
@@ -418,7 +405,7 @@ function AuthPage() {
                           placeholder="••••••••"
                           maxLength={72}
                           required
-                          className={`pl-10 h-12 dark:bg-white/[0.02] bg-background border border-white/10 shadow-2xs hover:border-white/15 focus-visible:ring-2 focus-visible:ring-cyan-500/20 focus-visible:border-cyan-500/60 focus:dark:bg-white/[0.05] text-foreground font-medium text-base sm:text-sm placeholder:text-muted-foreground rounded-2xl transition-all ${fieldErrors["password"] ? "border-red-500 ring-2 ring-red-500/20" : ""
+                          className={`pl-10 h-11 bg-white/5 border border-white/10 shadow-none hover:border-white/20 focus-visible:ring-1 focus-visible:ring-cyan-500 focus-visible:border-cyan-500 text-white font-medium text-base sm:text-sm placeholder:text-gray-500 rounded-xl transition-all ${fieldErrors["password"] ? "border-red-500 ring-1 ring-red-500" : ""
                             }`}
                         />
                       </div>
@@ -431,7 +418,7 @@ function AuthPage() {
 
                     <Button
                       type="submit"
-                      className="w-full h-12 mt-3 bg-gradient-to-r from-blue-600 to-cyan-600 hover:brightness-110 text-white font-extrabold text-xs sm:text-sm rounded-full transition-all shadow-[0_4px_20px_rgba(6,182,212,0.3)] active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2 border-0"
+                      className="w-full h-11 mt-3 bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs sm:text-sm rounded-xl transition-all active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2 border-0 shadow-lg shadow-blue-600/20"
                       disabled={busy}
                     >
                       <span>{mode === "signup" ? "Create Account" : "Sign In"}</span>
@@ -439,32 +426,35 @@ function AuthPage() {
                     </Button>
                   </form>
 
-                  <div className="my-4 flex items-center gap-3 text-xs font-normal text-muted-foreground">
-                    <span className="h-px flex-1 bg-gray-200/80" />
+                  <div className="my-4 flex items-center gap-3 text-xs font-normal text-gray-400">
+                    <span className="h-px flex-1 bg-white/10" />
                     or continue with
-                    <span className="h-px flex-1 bg-gray-200/80" />
+                    <span className="h-px flex-1 bg-white/10" />
                   </div>
 
                   <button
                     type="button"
-                    className="w-full h-11 bg-white/5 hover:bg-white/8 border border-white/10 text-foreground rounded-full transition-all active:scale-[0.98] flex items-center justify-center font-bold text-xs gap-2.5 shadow-xs cursor-pointer"
+                    className="w-full h-11 bg-transparent hover:bg-white/5 border border-white/10 text-white rounded-xl transition-all active:scale-[0.98] flex items-center justify-center font-semibold text-xs gap-2.5 shadow-none cursor-pointer"
                     onClick={google}
                     disabled={busy}
                   >
-                    <svg
-                      className="size-4"
-                      aria-hidden="true"
-                      focusable="false"
-                      data-prefix="fab"
-                      data-icon="google"
-                      role="img"
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 488 512"
-                    >
+                    <svg className="size-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
                       <path
-                        fill="currentColor"
-                        d="M488 261.8C488 403.3 391.1 504 248 504 110.8 504 0 393.2 0 256S110.8 8 248 8c66.8 0 123 24.5 166.3 64.9l-67.5 64.9C258.5 52.6 94.3 116.6 94.3 256c0 86.5 69.1 156.6 153.7 156.6 98.2 0 135-70.4 140.8-106.9H248v-85.3h236.1c2.3 12.7 3.9 24.9 3.9 41.4z"
-                      ></path>
+                        fill="#4285F4"
+                        d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+                      />
+                      <path
+                        fill="#34A853"
+                        d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+                      />
+                      <path
+                        fill="#FBBC05"
+                        d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"
+                      />
+                      <path
+                        fill="#EA4335"
+                        d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"
+                      />
                     </svg>
                     Google Workspace
                   </button>
@@ -475,7 +465,7 @@ function AuthPage() {
         </div>
       </main>
 
-      <div className="bg-black creato-bg border-t border-white/5">
+      <div className="border-t border-white/10">
         <Footer isLanding />
       </div>
     </div>

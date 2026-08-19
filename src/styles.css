@@ -248,7 +248,7 @@
   }
 
   .dark body {
-    background-color: #0c0d0e;
+    background-color: #06070a;
   }
 
   h1,
@@ -709,7 +709,7 @@ html {
   }
 
   .dark {
-    --background: #0f172a;
+    --background: #06070a;
     --primary: #2563eb;
     --primary-hover: #1d4ed8;
   }

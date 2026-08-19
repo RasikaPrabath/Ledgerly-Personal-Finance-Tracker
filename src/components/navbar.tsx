@@ -49,40 +49,40 @@ const FEATURE_HIGHLIGHTS = [
     icon: BarChart3,
     title: "Smart Analytics",
     desc: "Cashflow trends, category donuts & monthly breakdown charts",
-    href: "#features",
+    href: "/#features",
     badge: "Popular",
   },
   {
     icon: Target,
     title: "Category Budgets",
     desc: "Set thresholds per category with real-time overspend alerts",
-    href: "#features",
+    href: "/#features",
     badge: "Essential",
   },
   {
     icon: Repeat,
     title: "Recurring Bills",
     desc: "Auto-posted subscriptions, rent and salary items on due dates",
-    href: "#features",
+    href: "/#features",
   },
   {
     icon: FileSpreadsheet,
     title: "Bank CSV Import",
     desc: "Map statement columns with instant duplicate prevention",
-    href: "#features",
+    href: "/#features",
   },
   {
     icon: Sparkles,
     title: "AI Monthly Review",
     desc: "AI-generated summaries of your spending habits and advice",
-    href: "#features",
+    href: "/#features",
     badge: "AI Powered",
   },
   {
     icon: ShieldCheck,
     title: "Bank-Grade Security",
     desc: "Row-level database security with total privacy by default",
-    href: "#features",
+    href: "/#features",
   },
 ];
 
@@ -91,13 +91,13 @@ const TOOLS_HIGHLIGHTS = [
     icon: Calculator,
     title: "Expense Estimator",
     desc: "Calculate projected monthly expenses and savings rate",
-    href: "#calculator",
+    href: "/#calculator",
   },
   {
     icon: Flame,
     title: "Budget Benchmark",
     desc: "Compare your spending ratios against the 50/30/20 rule",
-    href: "#benchmark",
+    href: "/#benchmark",
   },
 ];
 
@@ -278,7 +278,7 @@ export function Navbar({
     : quickSearchItems;
 
   return (
-    <header className="sticky top-0 z-50 w-full transition-all duration-300">
+    <header className="relative z-30 w-full transition-all duration-300">
 
       {/* ─── Main Navigation Header ─── */}
       <nav
@@ -289,8 +289,8 @@ export function Navbar({
               ? "bg-black/65 backdrop-blur-xl shadow-[0_4px_30px_rgba(0,0,0,0.5)] py-2 sm:py-2.5"
               : "bg-transparent py-4 sm:py-5"
             : isApp
-              ? "bg-[#060918]/90 backdrop-blur-md border-b border-slate-800/60 shadow-lg text-white py-3"
-              : "bg-white/95 dark:bg-[#060918]/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-xs text-slate-900 dark:text-white py-3",
+              ? "bg-[#06070a]/95 backdrop-blur-md shadow-lg text-white py-3"
+              : "bg-[#06070a]/95 backdrop-blur-md shadow-lg text-white py-3",
         )}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 sm:gap-6">
@@ -318,9 +318,9 @@ export function Navbar({
                       : {
                         width: "44px",
                         height: "44px",
-                          background: "linear-gradient(135deg, #2563eb 0%, #06b6d4 100%)",
-                          border: "1px solid #0284c7",
-                          boxShadow: "0 4px 12px rgba(37,99,235,0.25)",
+                        background: "linear-gradient(135deg, #2563eb 0%, #06b6d4 100%)",
+                        border: "1px solid #0284c7",
+                        boxShadow: "0 4px 12px rgba(37,99,235,0.25)",
                       }
                 }
               >
@@ -449,21 +449,21 @@ export function Navbar({
 
               {/* Direct Links */}
               <a
-                href="#pricing"
+                href="/#pricing"
                 className="text-xs font-medium px-2.5 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 transition-all flex items-center gap-1.5"
               >
                 <span>Pricing</span>
               </a>
 
               <a
-                href="#about"
+                href="/#about"
                 className="text-xs font-medium px-2.5 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 transition-all flex items-center gap-1.5"
               >
                 <span>About</span>
               </a>
 
               <a
-                href="#faq"
+                href="/#faq"
                 className="text-xs font-medium px-2.5 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 transition-all flex items-center gap-1.5"
               >
                 <span>FAQ</span>
@@ -597,7 +597,7 @@ export function Navbar({
                           {user.email ?? "Account"}
                         </span>
                       </DropdownMenuLabel>
- 
+
                       <DropdownMenuItem
                         asChild
                         className="cursor-pointer rounded-xl px-3 py-2 text-xs font-bold hover:bg-white/8"
@@ -643,9 +643,9 @@ export function Navbar({
                           Account Settings
                         </Link>
                       </DropdownMenuItem>
- 
+
                       <DropdownMenuSeparator className="bg-white/8 my-1" />
- 
+
                       <DropdownMenuItem
                         onClick={() => supabase.auth.signOut()}
                         className="cursor-pointer rounded-xl px-3 py-2 text-xs font-bold text-red-400 hover:bg-red-500/20 focus:bg-red-500/20"

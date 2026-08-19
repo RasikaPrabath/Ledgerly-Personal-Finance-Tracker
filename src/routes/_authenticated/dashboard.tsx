@@ -234,7 +234,7 @@ function DashboardPage() {
     >
       {/* Welcome Banner */}
       <div className="glass-card p-4 sm:p-6 rounded-[24px] relative overflow-hidden mb-4 sm:mb-6">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(139,92,246,0.02),transparent_40%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(6,182,212,0.02),transparent_40%)]" />
         <div className="relative z-10 flex items-center justify-between gap-3">
           <div className="min-w-0 flex-1">
             <h2 className="text-sm sm:text-lg font-extrabold tracking-tight flex items-center gap-2 text-foreground">
@@ -390,7 +390,7 @@ function DashboardPage() {
 
       <div className="mt-4 sm:mt-6 grid gap-3.5 sm:gap-4 lg:grid-cols-3">
         <section className="glass-card p-4 sm:p-6 rounded-[24px] relative overflow-hidden lg:col-span-2">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_-20%,rgba(139,92,246,0.01),transparent_60%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_-20%,rgba(6,182,212,0.02),transparent_60%)]" />
           <div className="mb-3 sm:mb-4">
             <h2 className="text-base font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/80">
               Six-month cash flow
