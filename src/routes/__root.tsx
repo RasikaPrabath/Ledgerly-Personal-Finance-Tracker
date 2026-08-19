@@ -105,8 +105,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "theme-color", content: "#07080f" },
+      { name: "theme-color", media: "(prefers-color-scheme: dark)", content: "#07080f" },
+      { name: "theme-color", media: "(prefers-color-scheme: light)", content: "#07080f" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
-      { name: "apple-mobile-web-app-status-bar-style", content: "black-translucent" },
+      { name: "apple-mobile-web-app-title", content: "Ledgerly" },
     ],
     links: [
       {
@@ -131,15 +133,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className="dark">
       <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+        <meta name="theme-color" content="#07080f" />
+        <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#07080f" />
+        <meta name="theme-color" media="(prefers-color-scheme: light)" content="#07080f" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
         <script
           dangerouslySetInnerHTML={{
             __html: `
               (function() {
                 try {
                   var stored = localStorage.getItem('theme_guest');
-                  // We default to dark if not explicitly set to light
                   var isDark = stored !== 'light';
                   if (isDark) document.documentElement.classList.add('dark');
                   else document.documentElement.classList.remove('dark');
