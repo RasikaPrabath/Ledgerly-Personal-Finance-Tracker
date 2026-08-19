@@ -229,6 +229,10 @@
     -webkit-backdrop-filter: blur(20px);
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   html,
   body {
     font-family:
@@ -551,11 +555,11 @@ html {
 
   0%,
   100% {
-    box-shadow: 0 0 8px rgba(37, 99, 235, 0.06), 0 0 20px rgba(29, 78, 216, 0.03);
+    box-shadow: none;
   }
 
   50% {
-    box-shadow: 0 0 14px rgba(37, 99, 235, 0.12), 0 0 35px rgba(30, 64, 175, 0.06);
+    box-shadow: none;
   }
 }
 
@@ -573,15 +577,15 @@ html {
 
 @keyframes count-up-glow {
   0% {
-    text-shadow: 0 0 5px rgba(59, 130, 246, 0);
+    text-shadow: none;
   }
 
   50% {
-    text-shadow: 0 0 10px rgba(59, 130, 246, 0.15);
+    text-shadow: none;
   }
 
   100% {
-    text-shadow: 0 0 5px rgba(59, 130, 246, 0);
+    text-shadow: none;
   }
 }
 
@@ -600,72 +604,103 @@ html {
   0%,
   100% {
     border-color: rgba(255, 255, 255, 0.06);
+    box-shadow: none;
   }
 
   50% {
     border-color: rgba(37, 99, 235, 0.2);
-    box-shadow: 0 0 8px rgba(37, 99, 235, 0.06);
+    box-shadow: none;
   }
 }
 
+@keyframes fade-scale-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.97) translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes slow-breath-glow {
+  0%, 100% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+@utility animate-fade-scale {
+  animation: fade-scale-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@utility animate-slow-breath {
+  animation: slow-breath-glow 12s ease-in-out infinite;
+}
+
 @utility creato-sparkle-float {
-  animation: sparkle-float 3s ease-in-out infinite;
+  animation: sparkle-float 4s ease-in-out infinite;
 }
 
 @utility creato-sparkle-slow {
-  animation: sparkle-float-slow 5s ease-in-out infinite;
+  animation: sparkle-float-slow 7s ease-in-out infinite;
 }
 
 @utility creato-sparkle-pulse {
-  animation: sparkle-pulse 2.5s ease-in-out infinite;
+  animation: sparkle-pulse 3.5s ease-in-out infinite;
 }
 
 @utility creato-gradient-shift {
   background-size: 200% 200%;
-  animation: gradient-shift 6s ease infinite;
+  animation: gradient-shift 8s ease infinite;
 }
 
 @utility creato-float-dashboard {
-  animation: float-dashboard 6s ease-in-out infinite;
+  animation: float-dashboard 8s ease-in-out infinite;
 }
 
 @utility creato-float-dashboard-mobile {
-  animation: float-dashboard-mobile 5s ease-in-out infinite;
+  animation: float-dashboard-mobile 6s ease-in-out infinite;
 }
 
 @utility creato-glow-pulse {
-  animation: glow-pulse 4s ease-in-out infinite;
+  animation: glow-pulse 6s ease-in-out infinite;
 }
 
 @utility creato-slide-up {
-  animation: slide-up-fade 0.8s ease-out forwards;
+  animation: slide-up-fade 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @utility creato-ring-draw {
-  animation: ring-draw 2s ease-out forwards;
+  animation: ring-draw 2.5s ease-out forwards;
 }
 
 @utility creato-border-glow {
-  animation: border-glow 3s ease-in-out infinite;
+  animation: border-glow 4s ease-in-out infinite;
 }
 
-/* Dark glass card for landing page */
+/* Dark glass card for landing page - flat border style with zero box-shadow */
 @utility creato-glass {
   background: rgba(10, 11, 15, 0.85) !important;
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
   border: 1px solid rgba(255, 255, 255, 0.07);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.04), 0 10px 30px rgba(0, 0, 0, 0.5);
+  box-shadow: none !important;
 }
 
 @utility creato-glass-hover {
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 
   &:hover {
-    transform: translateY(-4px);
-    background: rgba(14, 16, 22, 0.9) !important;
-    border-color: rgba(37, 99, 235, 0.18);
-    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08), 0 20px 40px rgba(0, 0, 0, 0.6);
+    transform: translateY(-5px);
+    background: rgba(14, 16, 22, 0.92) !important;
+    border-color: rgba(37, 99, 235, 0.25);
+    box-shadow: none !important;
   }
 }
 

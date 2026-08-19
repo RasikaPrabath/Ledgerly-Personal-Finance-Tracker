@@ -390,9 +390,9 @@ function FaqSection() {
   return (
     <section id="faq" className="py-16 sm:py-24 lg:py-32 relative overflow-hidden animate-fade-in-up opacity-0" style={{ animationDelay: "0.7s" }}>
       <div className="max-w-3xl mx-auto px-4 relative z-10">
-        <div className="text-center mb-8">
+        <div className="text-center mb-8 sm:mb-12">
           <div className="w-fit mx-auto inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-slate-300 text-xs font-medium uppercase tracking-wider mb-4">
-            <ShieldCheck className="size-3.5" /> FAQ
+            <ShieldCheck className="size-3.5 text-cyan-400" /> FAQ
           </div>
           <h2 className="text-2xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-white">
             <span className="creato-title-text">Questions & </span>
@@ -403,28 +403,43 @@ function FaqSection() {
           </p>
         </div>
 
-        <div className="space-y-3">
-          {FAQS.map((faq, i) => (
-            <div
-              key={i}
-              className="creato-glass rounded-2xl overflow-hidden transition-all duration-300 hover:border-white/15"
-            >
-              <button
-                onClick={() => setOpen(open === i ? null : i)}
-                className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left font-medium text-white cursor-pointer"
+        <div className="space-y-3.5">
+          {FAQS.map((faq, i) => {
+            const isOpen = open === i;
+            return (
+              <div
+                key={i}
+                className={`creato-glass rounded-2xl overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                  isOpen
+                    ? "border-blue-500/30 bg-blue-950/20 shadow-none"
+                    : "border-white/8 hover:border-white/20 hover:bg-white/[0.03]"
+                }`}
               >
-                <span className="text-sm sm:text-base leading-snug">{faq.q}</span>
-                <ChevronDown
-                  className={`size-5 shrink-0 text-slate-400 transition-transform duration-300 ${open === i ? "rotate-180" : ""}`}
-                />
-              </button>
-              {open === i && (
-                <div className="px-6 pb-5 text-sm text-slate-400 font-medium leading-relaxed border-t border-white/5 pt-3">
-                  {faq.a}
+                <button
+                  onClick={() => setOpen(isOpen ? null : i)}
+                  className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left font-medium text-white cursor-pointer group select-none"
+                >
+                  <span className={`text-sm sm:text-base leading-snug transition-colors duration-500 ${isOpen ? "text-white font-semibold" : "text-slate-200 group-hover:text-white"}`}>
+                    {faq.q}
+                  </span>
+                  <div className={`p-1.5 rounded-full transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${isOpen ? "bg-blue-500/20 text-blue-400 rotate-180" : "text-slate-400 group-hover:text-slate-200 group-hover:bg-white/5"}`}>
+                    <ChevronDown className="size-4 sm:size-5 shrink-0 transition-transform duration-500" />
+                  </div>
+                </button>
+                <div
+                  className={`grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                    isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <div className="px-6 pb-5 text-sm sm:text-base text-slate-300/90 font-normal leading-relaxed border-t border-white/5 pt-3.5">
+                      {faq.a}
+                    </div>
+                  </div>
                 </div>
-              )}
-            </div>
-          ))}
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>
@@ -436,7 +451,7 @@ function ActivePreview({ id }: { id: string }) {
   switch (id) {
     case "net-worth":
       return (
-        <div className="flex flex-col h-full justify-between animate-fade-in">
+        <div key="net-worth" className="flex flex-col h-full justify-between animate-fade-scale">
           <div className="space-y-4">
             <div className="flex items-center justify-between border-b border-white/5 pb-3">
               <div className="flex items-center gap-2">
@@ -467,7 +482,7 @@ function ActivePreview({ id }: { id: string }) {
       );
     case "budgets":
       return (
-        <div className="flex flex-col h-full justify-between animate-fade-in">
+        <div key="budgets" className="flex flex-col h-full justify-between animate-fade-scale">
           <div className="space-y-4">
             <div className="flex items-center justify-between border-b border-white/5 pb-3">
               <div className="flex items-center gap-2">
@@ -517,7 +532,7 @@ function ActivePreview({ id }: { id: string }) {
       );
     case "recurring":
       return (
-        <div className="flex flex-col h-full justify-between animate-fade-in">
+        <div key="recurring" className="flex flex-col h-full justify-between animate-fade-scale">
           <div className="space-y-3.5">
             <div className="flex items-center justify-between border-b border-white/5 pb-3">
               <div className="flex items-center gap-2">
@@ -570,7 +585,7 @@ function ActivePreview({ id }: { id: string }) {
       );
     case "import":
       return (
-        <div className="flex flex-col h-full justify-between animate-fade-in">
+        <div key="import" className="flex flex-col h-full justify-between animate-fade-scale">
           <div className="space-y-3.5">
             <div className="flex items-center justify-between border-b border-white/5 pb-3">
               <div className="flex items-center gap-2">
@@ -627,7 +642,7 @@ function ActivePreview({ id }: { id: string }) {
       );
     case "ai-review":
       return (
-        <div className="flex flex-col h-full justify-between animate-fade-in">
+        <div key="ai-review" className="flex flex-col h-full justify-between animate-fade-scale">
           <div className="space-y-3.5">
             <div className="flex items-center justify-between border-b border-white/5 pb-3">
               <div className="flex items-center gap-2">
@@ -659,7 +674,7 @@ function ActivePreview({ id }: { id: string }) {
       );
     case "security":
       return (
-        <div className="flex flex-col h-full justify-between animate-fade-in">
+        <div key="security" className="flex flex-col h-full justify-between animate-fade-scale">
           <div className="space-y-3.5">
             <div className="flex items-center justify-between border-b border-white/5 pb-3">
               <div className="flex items-center gap-2">
