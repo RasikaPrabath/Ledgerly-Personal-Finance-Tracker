@@ -307,7 +307,7 @@ function DashboardPage() {
         <StatCard
           label="Daily Avg Spend"
           value={formatMoney(data?.dailyAvgSpend ?? 0, currency)}
-          tone="pastelRed"
+          tone="pastelYellow"
           icon={<CalendarDays className="size-4" />}
           hint={`over ${data?.activeDaysCount ?? 1} days in ${monthLabel(month)}`}
         />

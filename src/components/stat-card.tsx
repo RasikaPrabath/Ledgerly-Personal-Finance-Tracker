@@ -56,7 +56,7 @@ export function StatCard({
       glow: "",
       iconBg: "bg-amber-500/10 text-amber-500 dark:text-amber-400 border border-amber-500/20",
       grad: "",
-      cardBg: "glass-card bg-card/60 dark:bg-[#161718]/90 dark:border-amber-500/20 shadow-md",
+      cardBg: "glass-card bg-card/60 dark:bg-[#090a0d]/90 dark:border-amber-500/20 shadow-md",
     },
     pastelGreen: {
       text: "text-emerald-500 dark:text-emerald-400 font-bold",
