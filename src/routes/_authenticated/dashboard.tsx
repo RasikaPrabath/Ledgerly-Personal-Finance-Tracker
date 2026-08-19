@@ -273,11 +273,11 @@ function DashboardPage() {
     >
       {/* Welcome & Bill Reminders Grid */}
       <div className={cn(
-        "grid grid-cols-1 gap-4 sm:gap-6 mb-4 sm:mb-6",
+        "grid grid-cols-1 gap-4 sm:gap-6 mb-4 sm:mb-6 items-start",
         hasUpcomingBills ? "lg:grid-cols-2" : "grid-cols-1"
       )}>
         {/* Welcome Banner */}
-        <div className="glass-card p-4 sm:p-6 rounded-[24px] relative overflow-hidden flex flex-col justify-between h-full min-h-[110px] shadow-sm border border-white/5 bg-white/[0.02]">
+        <div className="glass-card p-4 sm:p-6 rounded-[24px] relative overflow-hidden flex flex-col justify-between min-h-[110px] shadow-sm border border-white/5 bg-white/[0.02]">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(6,182,212,0.02),transparent_40%)]" />
           <div className="relative z-10 flex flex-col justify-between h-full flex-1 gap-3">
             <div className="min-w-0 flex-1">

@@ -86,7 +86,7 @@ export function BillReminderBanner() {
 
   return (
     <>
-      <div className="rounded-[24px] p-4 sm:p-6 border border-amber-500/20 bg-amber-500/5 backdrop-blur-md transition-all duration-300 h-full flex flex-col justify-between shadow-sm">
+      <div className="rounded-[24px] p-4 sm:p-5 border border-amber-500/20 bg-amber-500/5 backdrop-blur-md transition-all duration-300 flex flex-col gap-3 shadow-sm">
         {/* Top Header */}
         <div className="flex items-center justify-between w-full">
           <div className="flex items-center gap-2 min-w-0">
