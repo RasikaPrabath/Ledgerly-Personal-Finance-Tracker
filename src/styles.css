@@ -381,7 +381,7 @@
 
 /* Dark mode: sleek deep glass card matching dark navy midnight luxury design */
 .dark .glass-card {
-  background: linear-gradient(135deg, rgba(15, 20, 32, 0.95) 0%, rgba(11, 14, 22, 0.92) 50%, rgba(6, 8, 14, 0.95) 100%) !important;
+  background: linear-gradient(135deg, rgba(10, 14, 23, 0.97) 0%, rgba(7, 9, 16, 0.95) 50%, rgba(3, 4, 8, 0.97) 100%) !important;
   backdrop-filter: blur(20px) !important;
   -webkit-backdrop-filter: blur(20px) !important;
   border-color: rgba(255, 255, 255, 0.08) !important;
