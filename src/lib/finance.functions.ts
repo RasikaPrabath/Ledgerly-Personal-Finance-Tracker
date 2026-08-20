@@ -205,7 +205,7 @@ export const listTransactions = createServerFn({ method: "GET" })
       let query = context.supabase
         .from("transactions")
         .select("id, type, amount, occurred_on, note, source, category_id, created_at", {
-          count: "exact",
+          count: "estimated",
         })
         .eq("user_id", context.userId);
 
