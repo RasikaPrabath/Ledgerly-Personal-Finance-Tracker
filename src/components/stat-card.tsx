@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { usePrivacyVault } from "@/components/privacy-vault-provider";
 
 export function StatCard({
   label,
@@ -24,6 +25,8 @@ export function StatCard({
     | "pastelPurple";
   icon?: ReactNode | undefined;
 }) {
+  const { isPrivacyMode } = usePrivacyVault();
+  const displayValue = isPrivacyMode ? "••••••" : value;
   const toneConfig = {
     neutral: {
       text: "text-foreground",
@@ -129,7 +132,7 @@ export function StatCard({
       <p
         className={cn("mt-3 text-lg sm:text-2xl font-bold tracking-tight tabular", toneConfig.text)}
       >
-        {value}
+        {displayValue}
       </p>
       {hint && (
         <p

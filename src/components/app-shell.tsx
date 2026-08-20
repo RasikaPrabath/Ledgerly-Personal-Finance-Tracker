@@ -14,7 +14,42 @@ import {
   Wallet,
   X,
   LogOut,
+  Eye,
+  EyeOff,
+  Lock,
+  Shield,
 } from "lucide-react";
+import { usePrivacyVault } from "@/components/privacy-vault-provider";
+
+function PrivacyQuickControls() {
+  const { isPrivacyMode, togglePrivacyMode, isVaultEnabled, hasPin, lockApp } = usePrivacyVault();
+
+  return (
+    <div className="flex items-center gap-1.5 bg-white/5 border border-white/10 rounded-full p-1 shadow-sm">
+      <Button
+        variant="ghost"
+        size="icon"
+        onClick={togglePrivacyMode}
+        title={isPrivacyMode ? "Show Financial Amounts" : "Hide Financial Amounts (Privacy Mode)"}
+        className="size-8 rounded-full hover:bg-white/10 text-muted-foreground hover:text-foreground cursor-pointer transition-colors"
+      >
+        {isPrivacyMode ? <EyeOff className="size-4 text-amber-400" /> : <Eye className="size-4" />}
+      </Button>
+
+      {isVaultEnabled && hasPin && (
+        <Button
+          variant="ghost"
+          size="icon"
+          onClick={lockApp}
+          title="Lock Privacy Vault"
+          className="size-8 rounded-full hover:bg-destructive/20 text-muted-foreground hover:text-destructive cursor-pointer transition-colors"
+        >
+          <Lock className="size-4" />
+        </Button>
+      )}
+    </div>
+  );
+}
 import { supabase } from "@/integrations/supabase/client";
 import { profileQuery } from "@/lib/queries";
 import { Button } from "@/components/ui/button";
@@ -240,11 +275,10 @@ export function AppShell({
                   </p>
                 )}
               </div>
-              {actions && (
-                <div className="flex items-center gap-2 w-full xs:w-auto shrink-0 justify-start xs:justify-end">
-                  {actions}
-                </div>
-              )}
+              <div className="flex items-center gap-2 w-full xs:w-auto shrink-0 justify-start xs:justify-end">
+                <PrivacyQuickControls />
+                {actions}
+              </div>
             </header>
             {children}
           </main>

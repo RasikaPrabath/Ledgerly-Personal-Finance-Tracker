@@ -227,15 +227,19 @@ function AuthSync() {
   return null;
 }
 
+import { PrivacyVaultProvider } from "@/components/privacy-vault-provider";
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
   return (
     <QueryClientProvider client={queryClient}>
-      <AuthSync />
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
-      <Toaster position="top-right" richColors />
+      <PrivacyVaultProvider>
+        <AuthSync />
+        {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+        <Outlet />
+        <Toaster position="top-right" richColors />
+      </PrivacyVaultProvider>
     </QueryClientProvider>
   );
 }
