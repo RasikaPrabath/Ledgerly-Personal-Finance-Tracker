@@ -329,13 +329,14 @@ function BudgetsPage() {
               onClick={(e) => {
                 e.preventDefault();
                 if (deleteTarget) {
-                  removeMutation.mutate(deleteTarget.id);
+                  const targetId = deleteTarget.id;
+                  setDeleteTarget(null);
+                  removeMutation.mutate(targetId);
                 }
               }}
-              disabled={removeMutation.isPending}
               className="w-full font-bold rounded-full bg-red-700 text-white hover:bg-red-800 text-xs sm:text-sm h-10 gap-2 cursor-pointer shadow-none border-0 outline-none focus-visible:ring-0 focus-visible:ring-offset-0"
             >
-              {removeMutation.isPending ? "Deleting…" : "Delete"}
+              Delete
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

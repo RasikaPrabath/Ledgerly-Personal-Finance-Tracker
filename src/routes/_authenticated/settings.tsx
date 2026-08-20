@@ -471,13 +471,14 @@ function SettingsPage() {
               onClick={(e) => {
                 e.preventDefault();
                 if (deleteTarget) {
-                  deleteMutation.mutate(deleteTarget.id);
+                  const targetId = deleteTarget.id;
+                  setDeleteTarget(null);
+                  deleteMutation.mutate(targetId);
                 }
               }}
-              disabled={deleteMutation.isPending}
               className="w-full font-bold rounded-full bg-red-700 text-white hover:bg-red-800 text-xs sm:text-sm h-10 gap-2 cursor-pointer shadow-none border-0 outline-none focus-visible:ring-0 focus-visible:ring-offset-0"
             >
-              {deleteMutation.isPending ? "Deleting…" : "Delete"}
+              Delete
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

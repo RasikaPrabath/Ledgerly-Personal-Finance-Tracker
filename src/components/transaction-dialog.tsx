@@ -842,7 +842,6 @@ export function TransactionDialog({
               </Button>
               <Button
                 type="submit"
-                disabled={mutation.isPending}
                 className="w-full h-9 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1 bg-[#1c1c1e] dark:bg-white hover:bg-[#2a2a2e] dark:hover:bg-slate-100 text-white dark:text-[#0c0d0e] shadow-sm border-0 rounded-full text-xs sm:text-sm cursor-pointer"
               >
                 {existing ? "Save changes" : "Add transaction"}
