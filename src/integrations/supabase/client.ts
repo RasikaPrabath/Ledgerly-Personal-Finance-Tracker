@@ -25,6 +25,7 @@ function createSupabaseFetch(supabaseKey: string): typeof fetch {
     }
 
     headers.set("apikey", supabaseKey);
+    headers.set("Connection", "keep-alive");
     return fetch(input, { ...init, headers });
   };
 }

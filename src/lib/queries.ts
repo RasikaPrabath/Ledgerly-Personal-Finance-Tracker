@@ -12,11 +12,12 @@ import type { z } from "zod";
 import type { transactionFilters } from "@/lib/schemas";
 
 const defaultQueryConfig = {
-  staleTime: 1000 * 60 * 5, // 5 minutes
-  gcTime: 1000 * 60 * 30, // 30 minutes
+  staleTime: 1000 * 60 * 15, // 15 minutes in-memory cache
+  gcTime: 1000 * 60 * 60, // 1 hour garbage collection
   refetchOnWindowFocus: false,
-  retry: 2,
-  retryDelay: (attemptIndex: number) => Math.min(1000 * 2 ** attemptIndex, 3000),
+  refetchOnReconnect: false,
+  retry: 1,
+  retryDelay: 1000,
 };
 
 export const profileQuery = () =>

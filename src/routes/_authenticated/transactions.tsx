@@ -112,11 +112,7 @@ function TransactionsPage() {
 
   const removeMutation = useMutation({
     mutationFn: async (id: string) => {
-      let userId = profile?.id;
-      if (!userId) {
-        const { data: authData } = await supabase.auth.getUser();
-        userId = authData.user?.id;
-      }
+      const userId = profile?.id;
       let query = supabase.from("transactions").delete().eq("id", id);
       if (userId) {
         query = query.eq("user_id", userId);
@@ -324,8 +320,8 @@ function TransactionsPage() {
             type="button"
             onClick={() => setViewMode("daily")}
             className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-4 py-1.5 rounded-lg text-xs transition-all duration-200 cursor-pointer ${viewMode === "daily"
-                ? "bg-white/[0.06] dark:bg-white/[0.06] backdrop-blur-md text-white border border-white/10 font-bold shadow-xs scale-[1.02]"
-                : "text-slate-400 hover:text-white font-medium hover:bg-white/[0.03]"
+              ? "bg-white/[0.06] dark:bg-white/[0.06] backdrop-blur-md text-white border border-white/10 font-bold shadow-xs scale-[1.02]"
+              : "text-slate-400 hover:text-white font-medium hover:bg-white/[0.03]"
               }`}
           >
             <CalendarDays className="size-3.5" /> Daily Grouped
@@ -334,8 +330,8 @@ function TransactionsPage() {
             type="button"
             onClick={() => setViewMode("table")}
             className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-4 py-1.5 rounded-lg text-xs transition-all duration-200 cursor-pointer ${viewMode === "table"
-                ? "bg-white/[0.06] dark:bg-white/[0.06] backdrop-blur-md text-white border border-white/10 font-bold shadow-xs scale-[1.02]"
-                : "text-slate-400 hover:text-white font-medium hover:bg-white/[0.03]"
+              ? "bg-white/[0.06] dark:bg-white/[0.06] backdrop-blur-md text-white border border-white/10 font-bold shadow-xs scale-[1.02]"
+              : "text-slate-400 hover:text-white font-medium hover:bg-white/[0.03]"
               }`}
           >
             <LayoutList className="size-3.5" /> Table List
@@ -395,8 +391,8 @@ function TransactionsPage() {
                           )}
                           <span
                             className={`px-2 py-0.5 rounded-md border text-[11px] whitespace-nowrap ${netDay >= 0
-                                ? "bg-emerald-400/10 border-emerald-400/20 text-emerald-400"
-                                : "bg-destructive/10 border-destructive/20 text-destructive"
+                              ? "bg-emerald-400/10 border-emerald-400/20 text-emerald-400"
+                              : "bg-destructive/10 border-destructive/20 text-destructive"
                               }`}
                           >
                             Net: {netDay >= 0 ? "+" : ""}

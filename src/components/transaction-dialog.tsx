@@ -195,14 +195,8 @@ export function TransactionDialog({
         setFieldErrors(errors);
         throw new Error(parsed.error.issues[0]?.message ?? "Check the form for errors");
       }
-      let userId = profile?.id;
-      if (!userId) {
-        const { data: authData } = await supabase.auth.getUser();
-        userId = authData.user?.id;
-      }
-
       if (existing) {
-        let query = supabase
+        const { data, error } = await supabase
           .from("transactions")
           .update({
             type: parsed.data.type,
@@ -211,19 +205,16 @@ export function TransactionDialog({
             category_id: parsed.data.category_id || null,
             note: parsed.data.note || null,
           })
-          .eq("id", existing.id);
-
-        if (userId) {
-          query = query.eq("user_id", userId);
-        }
-
-        const { data, error } = await query.select().single();
+          .eq("id", existing.id)
+          .select()
+          .single();
         if (error) {
           await update({ data: { ...parsed.data, id: existing.id } });
           return null;
         }
         return { action: "update" as const, item: data };
       } else {
+        const userId = profile?.id;
         if (userId) {
           const { data, error } = await supabase
             .from("transactions")

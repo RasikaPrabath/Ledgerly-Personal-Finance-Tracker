@@ -231,6 +231,7 @@
   }
 
   @media (max-width: 768px) {
+
     .dark .bg-card,
     .dark .bg-surface,
     .dark .bg-popover {
@@ -398,12 +399,10 @@
 
 /* Dark mode: sleek deep glass card matching dark navy midnight luxury design */
 .dark .glass-card {
-  background: linear-gradient(
-    135deg,
-    rgba(10, 14, 23, 0.97) 0%,
-    rgba(7, 9, 16, 0.95) 50%,
-    rgba(3, 4, 8, 0.97) 100%
-  ) !important;
+  background: linear-gradient(135deg,
+      rgba(10, 14, 23, 0.97) 0%,
+      rgba(7, 9, 16, 0.95) 50%,
+      rgba(3, 4, 8, 0.97) 100%) !important;
   backdrop-filter: blur(20px) !important;
   -webkit-backdrop-filter: blur(20px) !important;
   border-color: rgba(255, 255, 255, 0.08) !important;
@@ -411,6 +410,7 @@
 }
 
 @media (max-width: 768px) {
+
   .dark .glass-card,
   .glass-card,
   .glass-nav {
@@ -522,6 +522,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 
 /* Form input prevention of iOS zoom & mobile overflow */
 @media screen and (max-width: 768px) {
+
   input,
   select,
   textarea {
@@ -538,6 +539,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 
 /* Sparkle float animation */
 @keyframes sparkle-float {
+
   0%,
   100% {
     transform: translateY(0) scale(1);
@@ -551,6 +553,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 }
 
 @keyframes sparkle-float-slow {
+
   0%,
   100% {
     transform: translateY(0) rotate(0deg);
@@ -564,6 +567,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 }
 
 @keyframes sparkle-pulse {
+
   0%,
   100% {
     opacity: 0.3;
@@ -591,6 +595,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 }
 
 @keyframes float-dashboard {
+
   0%,
   100% {
     transform: translateY(0) rotate(-2deg);
@@ -602,6 +607,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 }
 
 @keyframes float-dashboard-mobile {
+
   0%,
   100% {
     transform: translateY(0);
@@ -613,6 +619,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 }
 
 @keyframes glow-pulse {
+
   0%,
   100% {
     box-shadow: none;
@@ -660,6 +667,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 }
 
 @keyframes border-glow {
+
   0%,
   100% {
     border-color: rgba(255, 255, 255, 0.06);
@@ -677,6 +685,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
     opacity: 0;
     transform: scale(0.97) translateY(14px);
   }
+
   100% {
     opacity: 1;
     transform: scale(1) translateY(0);
@@ -684,11 +693,13 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 }
 
 @keyframes slow-breath-glow {
+
   0%,
   100% {
     opacity: 0.7;
     transform: scale(1);
   }
+
   50% {
     opacity: 1;
     transform: scale(1.05);
@@ -864,9 +875,10 @@ body {
 }
 
 /* Mobile GPU performance optimization:
-   Disable expensive backdrop-filter pixel blur calculations and infinite animation loops on screens <= 768px.
-   Eliminates mobile GPU composition stalls, frame drops, and battery drain during DOM state changes. */
+   Disable expensive backdrop-filter pixel blur calculations on screens <= 768px.
+   Eliminates mobile GPU composition stalls and frame drops during DOM state changes. */
 @media (max-width: 768px) {
+
   *,
   .backdrop-blur-md,
   .backdrop-blur-xl,
@@ -884,27 +896,4 @@ body {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
   }
-
-  /* Disable continuous keyframe animation loops on mobile screens */
-  .creato-sparkle-float,
-  .creato-sparkle-slow,
-  .creato-sparkle-pulse,
-  .creato-gradient-shift,
-  .creato-float-dashboard,
-  .creato-float-dashboard-mobile,
-  .creato-glow-pulse,
-  .creato-border-glow,
-  .animate-slow-breath {
-    animation: none !important;
-  }
-
-  /* Fast responsive touch feedback without 300ms tap delay */
-  button,
-  a,
-  input,
-  select,
-  [role="button"] {
-    touch-action: manipulation;
-  }
 }
-
