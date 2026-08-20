@@ -2,14 +2,12 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { Pencil, Plus, Trash2, Shield, Fingerprint, Lock, KeyRound, EyeOff, Eye } from "lucide-react";
+import { Pencil, Plus, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { AppShell } from "@/components/app-shell";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Switch } from "@/components/ui/switch";
-import { usePrivacyVault } from "@/components/privacy-vault-provider";
 import {
   Select,
   SelectContent,
@@ -203,10 +201,12 @@ function SettingsPage() {
   });
 
   return (
-    <AppShell title="Settings" description="Your profile, currency, categories, and Privacy Vault security.">
+    <AppShell
+      title="Settings"
+      description="Your profile, currency and categories."
+      showHideToggle={false}
+    >
       <div className="grid gap-6 lg:grid-cols-2">
-        <PrivacyVaultSettingsSection />
-
         <section className="rounded-2xl border border-white/10 glass-card p-5">
           <h2 className="font-semibold">Profile</h2>
           <div className="mt-4 space-y-4">
@@ -515,273 +515,5 @@ function SettingsPage() {
         </DialogContent>
       </Dialog>
     </AppShell>
-  );
-}
-
-function PrivacyVaultSettingsSection() {
-  const {
-    isVaultEnabled,
-    toggleVaultEnabled,
-    hasPin,
-    setPin,
-    clearPin,
-    biometricAvailable,
-    biometricEnabled,
-    toggleBiometrics,
-    idleTimeout,
-    setIdleTimeout,
-    lockOnTabSwitch,
-    setLockOnTabSwitch,
-    isPrivacyMode,
-    togglePrivacyMode,
-  } = usePrivacyVault();
-
-  const [pinDialog, setPinDialog] = useState(false);
-  const [newPin, setNewPin] = useState("");
-  const [confirmPin, setConfirmPin] = useState("");
-
-  const handleSavePin = async () => {
-    if (newPin.length < 4) {
-      toast.error("PIN must be at least 4 digits.");
-      return;
-    }
-    if (newPin !== confirmPin) {
-      toast.error("PINs do not match.");
-      return;
-    }
-    await setPin(newPin);
-    setNewPin("");
-    setConfirmPin("");
-    setPinDialog(false);
-  };
-
-  return (
-    <section className="rounded-2xl border border-white/10 glass-card p-5 lg:col-span-2 shadow-lg">
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <div className="p-3 rounded-2xl bg-primary/10 border border-primary/20 text-primary">
-            <Shield className="size-6" />
-          </div>
-          <div>
-            <h2 className="font-extrabold text-lg text-foreground flex items-center gap-2">
-              Privacy Vault & Security Lock
-              <span
-                className={`text-[10px] font-extrabold tracking-wider uppercase px-2.5 py-0.5 rounded-full border ${
-                  isVaultEnabled && hasPin
-                    ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"
-                    : "bg-muted text-muted-foreground border-border/50"
-                }`}
-              >
-                {isVaultEnabled && hasPin ? "Vault Protected" : "Disabled"}
-              </span>
-            </h2>
-            <p className="text-xs text-muted-foreground mt-0.5">
-              Secure your financial data with PIN, Touch ID/Face ID biometrics, idle locks, and tab privacy masking.
-            </p>
-          </div>
-        </div>
-        <div className="flex items-center gap-2">
-          <Switch
-            checked={isVaultEnabled && hasPin}
-            onCheckedChange={(checked) => {
-              if (checked && !hasPin) {
-                setPinDialog(true);
-              } else {
-                toggleVaultEnabled(checked);
-              }
-            }}
-          />
-        </div>
-      </div>
-
-      <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {/* PIN Security Card */}
-        <div className="rounded-xl border border-border/40 bg-white/5 p-4 flex flex-col justify-between hover:border-white/20 transition-colors">
-          <div>
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-sm font-bold text-foreground flex items-center gap-2">
-                <KeyRound className="size-4 text-primary" /> Security PIN
-              </span>
-              <span className="text-[10px] uppercase font-extrabold text-muted-foreground">
-                {hasPin ? "Configured" : "Not Set"}
-              </span>
-            </div>
-            <p className="text-xs text-muted-foreground leading-relaxed">
-              {hasPin
-                ? "4-6 digit passcode required to unlock your financial vault."
-                : "Set a passcode to lock the app when inactive."}
-            </p>
-          </div>
-          <div className="mt-4 flex items-center gap-2">
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => setPinDialog(true)}
-              className="w-full text-xs font-bold rounded-full border-border/50 hover:bg-white/10 cursor-pointer"
-            >
-              {hasPin ? "Change Security PIN" : "Set Security PIN"}
-            </Button>
-            {hasPin && (
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={clearPin}
-                className="text-xs font-bold text-destructive hover:bg-destructive/10 rounded-full cursor-pointer"
-              >
-                Disable
-              </Button>
-            )}
-          </div>
-        </div>
-
-        {/* Biometric WebAuthn Card */}
-        <div className="rounded-xl border border-border/40 bg-white/5 p-4 flex flex-col justify-between hover:border-white/20 transition-colors">
-          <div>
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-sm font-bold text-foreground flex items-center gap-2">
-                <Fingerprint className="size-4 text-emerald-400" /> Biometrics / Passkey
-              </span>
-              <Switch
-                disabled={!biometricAvailable || !hasPin}
-                checked={biometricEnabled}
-                onCheckedChange={(val) => toggleBiometrics(val)}
-              />
-            </div>
-            <p className="text-xs text-muted-foreground leading-relaxed">
-              {biometricAvailable
-                ? "Unlock Ledgerly using Touch ID, Face ID, or Windows Hello."
-                : "Biometric hardware not detected or unsupported on this device."}
-            </p>
-          </div>
-          {!hasPin && (
-            <p className="mt-2 text-[11px] text-amber-400 font-medium">
-              * Set a Security PIN first to enable biometrics.
-            </p>
-          )}
-        </div>
-
-        {/* Idle Auto-Lock Card */}
-        <div className="rounded-xl border border-border/40 bg-white/5 p-4 flex flex-col justify-between hover:border-white/20 transition-colors">
-          <div>
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-sm font-bold text-foreground flex items-center gap-2">
-                <Lock className="size-4 text-indigo-400" /> Auto-Lock Timeout
-              </span>
-            </div>
-            <p className="text-xs text-muted-foreground mb-3">
-              Automatically lock the app after inactivity.
-            </p>
-            <Select
-              disabled={!hasPin}
-              value={String(idleTimeout)}
-              onValueChange={(val) => setIdleTimeout(parseInt(val, 10))}
-            >
-              <SelectTrigger className="w-full h-9 text-xs font-bold rounded-lg border-border/50">
-                <SelectValue placeholder="Select timeout" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="1">After 1 minute</SelectItem>
-                <SelectItem value="5">After 5 minutes</SelectItem>
-                <SelectItem value="15">After 15 minutes</SelectItem>
-                <SelectItem value="0">Disabled (Manual Lock Only)</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-        </div>
-
-        {/* Tab Switch Privacy Blur Card */}
-        <div className="rounded-xl border border-border/40 bg-white/5 p-4 flex flex-col justify-between hover:border-white/20 transition-colors">
-          <div>
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-sm font-bold text-foreground flex items-center gap-2">
-                <Shield className="size-4 text-blue-400" /> Auto-Lock on Tab Switch
-              </span>
-              <Switch
-                disabled={!hasPin}
-                checked={lockOnTabSwitch}
-                onCheckedChange={(val) => setLockOnTabSwitch(val)}
-              />
-            </div>
-            <p className="text-xs text-muted-foreground leading-relaxed">
-              Lock and blur financial screens immediately when switching tabs or windows.
-            </p>
-          </div>
-        </div>
-
-        {/* Balance Masking Mode */}
-        <div className="rounded-xl border border-border/40 bg-white/5 p-4 flex flex-col justify-between hover:border-white/20 transition-colors sm:col-span-2 lg:col-span-2">
-          <div>
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-sm font-bold text-foreground flex items-center gap-2">
-                <EyeOff className="size-4 text-amber-400" /> Privacy Mode (Mask Amounts)
-              </span>
-              <Switch checked={isPrivacyMode} onCheckedChange={() => togglePrivacyMode()} />
-            </div>
-            <p className="text-xs text-muted-foreground leading-relaxed">
-              Mask all income, expenses, and account balances with `••••••` across the dashboard when viewing in public settings.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      {/* Set PIN Dialog */}
-      <Dialog open={pinDialog} onOpenChange={setPinDialog}>
-        <DialogContent className="sm:max-w-md">
-          <DialogHeader>
-            <DialogTitle className="flex items-center gap-2 text-foreground font-extrabold">
-              <KeyRound className="size-5 text-primary" /> Setup Security PIN
-            </DialogTitle>
-            <DialogDescription>
-              Enter a 4 to 6 digit security passcode to protect your Ledgerly financial vault.
-            </DialogDescription>
-          </DialogHeader>
-
-          <div className="space-y-4 py-2">
-            <div className="space-y-2">
-              <Label htmlFor="new-pin" className="font-bold text-xs uppercase tracking-wider text-muted-foreground">
-                Enter New PIN
-              </Label>
-              <Input
-                id="new-pin"
-                type="password"
-                maxLength={6}
-                value={newPin}
-                onChange={(e) => setNewPin(e.target.value.replace(/\D/g, ""))}
-                placeholder="••••"
-                className="text-center text-xl tracking-[0.5em] font-mono font-bold py-5"
-              />
-            </div>
-
-            <div className="space-y-2">
-              <Label htmlFor="confirm-pin" className="font-bold text-xs uppercase tracking-wider text-muted-foreground">
-                Confirm New PIN
-              </Label>
-              <Input
-                id="confirm-pin"
-                type="password"
-                maxLength={6}
-                value={confirmPin}
-                onChange={(e) => setConfirmPin(e.target.value.replace(/\D/g, ""))}
-                placeholder="••••"
-                className="text-center text-xl tracking-[0.5em] font-mono font-bold py-5"
-              />
-            </div>
-          </div>
-
-          <DialogFooter className="gap-2 sm:gap-0">
-            <Button variant="outline" className="rounded-full font-bold" onClick={() => setPinDialog(false)}>
-              Cancel
-            </Button>
-            <Button
-              onClick={handleSavePin}
-              disabled={newPin.length < 4 || newPin !== confirmPin}
-              className="rounded-full font-bold bg-primary text-white hover:bg-primary-hover"
-            >
-              Save Security PIN
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
-    </section>
   );
 }

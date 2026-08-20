@@ -14,42 +14,11 @@ import {
   Wallet,
   X,
   LogOut,
+  Landmark,
   Eye,
   EyeOff,
-  Lock,
-  Shield,
 } from "lucide-react";
-import { usePrivacyVault } from "@/components/privacy-vault-provider";
-
-function PrivacyQuickControls() {
-  const { isPrivacyMode, togglePrivacyMode, isVaultEnabled, hasPin, lockApp } = usePrivacyVault();
-
-  return (
-    <div className="flex items-center gap-1.5 bg-white/5 border border-white/10 rounded-full p-1 shadow-sm">
-      <Button
-        variant="ghost"
-        size="icon"
-        onClick={togglePrivacyMode}
-        title={isPrivacyMode ? "Show Financial Amounts" : "Hide Financial Amounts (Privacy Mode)"}
-        className="size-8 rounded-full hover:bg-white/10 text-muted-foreground hover:text-foreground cursor-pointer transition-colors"
-      >
-        {isPrivacyMode ? <EyeOff className="size-4 text-amber-400" /> : <Eye className="size-4" />}
-      </Button>
-
-      {isVaultEnabled && hasPin && (
-        <Button
-          variant="ghost"
-          size="icon"
-          onClick={lockApp}
-          title="Lock Privacy Vault"
-          className="size-8 rounded-full hover:bg-destructive/20 text-muted-foreground hover:text-destructive cursor-pointer transition-colors"
-        >
-          <Lock className="size-4" />
-        </Button>
-      )}
-    </div>
-  );
-}
+import { usePrivacyHide } from "@/components/privacy-hide-provider";
 import { supabase } from "@/integrations/supabase/client";
 import { profileQuery } from "@/lib/queries";
 import { Button } from "@/components/ui/button";
@@ -60,6 +29,7 @@ import { Footer } from "@/components/footer";
 
 const NAV = [
   { to: "/dashboard", label: "Dashboard", icon: PieChart },
+  { to: "/assets", label: "Net Worth", icon: Landmark },
   { to: "/transactions", label: "Transactions", icon: ArrowLeftRight },
   { to: "/budgets", label: "Budgets", icon: Target },
   { to: "/recurring", label: "Recurring", icon: Repeat },
@@ -70,6 +40,7 @@ const NAV = [
 
 const MOBILE_NAV = [
   { to: "/dashboard", label: "Dashboard", icon: PieChart },
+  { to: "/assets", label: "Net Worth", icon: Landmark },
   { to: "/transactions", label: "Transactions", icon: ArrowLeftRight },
   { to: "/budgets", label: "Budgets", icon: Target },
   { to: "/recurring", label: "Recurring", icon: Repeat },
@@ -109,18 +80,36 @@ const getStoredUser = (): { user: User | null; avatarUrl: string | null } => {
   }
 };
 
+function HeaderHideButton() {
+  const { isHidden, toggleHide } = usePrivacyHide();
+
+  return (
+    <Button
+      variant="ghost"
+      size="icon"
+      onClick={toggleHide}
+      title={isHidden ? "Show Amounts" : "Hide Amounts"}
+      className="size-8 sm:size-9 rounded-full bg-white/5 border border-white/10 hover:bg-white/10 text-muted-foreground hover:text-foreground transition-colors cursor-pointer shrink-0"
+    >
+      {isHidden ? <EyeOff className="size-4 text-amber-400" /> : <Eye className="size-4" />}
+    </Button>
+  );
+}
+
 export function AppShell({
   title,
   description,
   actions,
   children,
   onFabClick,
+  showHideToggle = true,
 }: {
   title: string;
   description?: string;
   actions?: ReactNode;
   children: ReactNode;
   onFabClick?: () => void;
+  showHideToggle?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const router = useRouter();
@@ -276,7 +265,7 @@ export function AppShell({
                 )}
               </div>
               <div className="flex items-center gap-2 w-full xs:w-auto shrink-0 justify-start xs:justify-end">
-                <PrivacyQuickControls />
+                {showHideToggle && <HeaderHideButton />}
                 {actions}
               </div>
             </header>

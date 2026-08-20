@@ -167,6 +167,7 @@ function RecurringPage() {
     <AppShell
       title="Recurring"
       description="Bills and income that repeat. Ledgerly posts them automatically when they fall due."
+      showHideToggle={false}
       actions={
         <Button
           variant="secondary"

@@ -228,6 +228,7 @@ function ImportPage() {
     <AppShell
       title="Import CSV"
       description="Upload a bank statement, match the columns, preview the result, then import. Repeated imports skip duplicates."
+      showHideToggle={false}
     >
       <section className="rounded-2xl border border-dashed border-white/10 glass-card p-8 text-center">
         <FileSpreadsheet className="mx-auto size-8 text-primary" />

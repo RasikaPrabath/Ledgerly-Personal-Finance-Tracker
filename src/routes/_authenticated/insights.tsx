@@ -100,6 +100,7 @@ function InsightsPage() {
     <AppShell
       title="AI insights"
       description="A written review of your month: what happened, what changed, and what to do next."
+      showHideToggle={false}
       actions={
         <>
           <MonthPicker value={month} onChange={setMonth} />
