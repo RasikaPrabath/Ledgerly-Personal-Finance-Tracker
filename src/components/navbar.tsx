@@ -284,9 +284,7 @@ export function Navbar({
         className={cn(
           "relative transition-all duration-300 px-4 sm:px-8 border-b-0",
           isLanding
-            ? scrolled
-              ? "bg-[#060812]/95 backdrop-blur-xl shadow-[0_4px_30px_rgba(0,0,0,0.5)] py-2.5 sm:py-3"
-              : "bg-transparent py-4 sm:py-5"
+            ? "bg-transparent py-4 sm:py-5 text-white"
             : "bg-[#060812]/95 backdrop-blur-xl shadow-[0_4px_30px_rgba(0,0,0,0.5)] text-white py-3 sm:py-3.5",
         )}
       >
