@@ -217,7 +217,7 @@ function SettingsPage() {
                     setProfileErrors((prev) => ({ ...prev, display_name: "" }));
                 }}
                 maxLength={60}
-                placeholder="Nimal Perera"
+                placeholder="Enter your display name"
                 className={
                   profileErrors["display_name"]
                     ? "border-destructive focus-visible:ring-destructive"

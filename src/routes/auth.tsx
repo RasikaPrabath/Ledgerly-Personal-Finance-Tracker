@@ -12,6 +12,11 @@ import {
   ShieldCheck,
   CheckCircle2,
   ArrowRight,
+  Eye,
+  EyeOff,
+  KeyRound,
+  Loader2,
+  CheckCircle,
 } from "lucide-react";
 import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
@@ -22,10 +27,17 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 
 const searchSchema = z
   .object({
-    mode: z.enum(["signin", "signup"]).optional(),
+    mode: z.enum(["signin", "signup", "reset"]).optional(),
   })
   .passthrough();
 
@@ -60,6 +72,7 @@ const credentials = z.object({
     .min(1, "Password is required")
     .min(6, "Password must be at least 6 characters")
     .max(72, "Password cannot exceed 72 characters"),
+  confirmPassword: z.string().optional(),
   name: z.string().trim().max(60, "Name cannot exceed 60 characters").optional(),
 });
 
@@ -67,17 +80,48 @@ function AuthPage() {
   const router = useRouter();
   const queryClient = useQueryClient();
   const search = Route.useSearch();
-  const [mode, setMode] = useState<"signin" | "signup">(
-    search?.mode === "signin" ? "signin" : "signup",
+  const [mode, setMode] = useState<"signin" | "signup" | "reset">(
+    search?.mode === "reset" ? "reset" : search?.mode === "signin" ? "signin" : "signup",
   );
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
   const [name, setName] = useState("");
+  const [rememberMe, setRememberMe] = useState(true);
+
+  // Field visibility states
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+
+  // Reset password states (when coming from email link)
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmNewPassword, setConfirmNewPassword] = useState("");
+  const [showNewPassword, setShowNewPassword] = useState(false);
+  const [showConfirmNewPassword, setShowConfirmNewPassword] = useState(false);
+
+  // Forgot password modal state
+  const [isForgotOpen, setIsForgotOpen] = useState(false);
+  const [forgotEmail, setForgotEmail] = useState("");
+  const [forgotBusy, setForgotBusy] = useState(false);
+  const [forgotSuccess, setForgotSuccess] = useState(false);
+
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
   const [checkEmail, setCheckEmail] = useState(false);
 
   useEffect(() => {
+    // Check URL hash for recovery token or reset parameter
+    const isRecoveryHash = typeof window !== "undefined" && window.location.hash.includes("type=recovery");
+    if (isRecoveryHash || search?.mode === "reset") {
+      setMode("reset");
+    }
+
+    const { data: authListener } = supabase.auth.onAuthStateChange((event) => {
+      if (event === "PASSWORD_RECOVERY") {
+        setMode("reset");
+      }
+    });
+
     supabase.auth
       .getSession()
       .then(({ data, error }) => {
@@ -85,19 +129,25 @@ function AuthPage() {
           supabase.auth.signOut();
           return;
         }
-        if (data.session?.user) {
+        // Redirect to dashboard ONLY if user is already logged in AND NOT in password reset mode
+        if (data.session?.user && !isRecoveryHash && search?.mode !== "reset") {
           window.location.href = "/dashboard";
         }
       })
       .catch(() => {
         supabase.auth.signOut();
       });
-  }, []);
+
+    return () => {
+      authListener?.subscription?.unsubscribe();
+    };
+  }, [search?.mode]);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setFieldErrors({});
-    const parsed = credentials.safeParse({ email, password, name });
+
+    const parsed = credentials.safeParse({ email, password, confirmPassword, name });
     if (!parsed.success) {
       const errors: Record<string, string> = {};
       for (const issue of parsed.error.issues) {
@@ -110,6 +160,13 @@ function AuthPage() {
       toast.error(parsed.error.issues[0]?.message ?? "Please check the form for errors");
       return;
     }
+
+    if (mode === "signup" && password !== confirmPassword) {
+      setFieldErrors((prev) => ({ ...prev, confirmPassword: "Passwords do not match" }));
+      toast.error("Passwords do not match");
+      return;
+    }
+
     setBusy(true);
     try {
       if (mode === "signup") {
@@ -158,6 +215,62 @@ function AuthPage() {
     }
   }
 
+  // Handle password update after clicking email recovery link
+  async function handleResetSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setFieldErrors({});
+
+    if (!newPassword || newPassword.length < 6) {
+      setFieldErrors({ newPassword: "Password must be at least 6 characters" });
+      toast.error("Password must be at least 6 characters");
+      return;
+    }
+
+    if (newPassword !== confirmNewPassword) {
+      setFieldErrors({ confirmNewPassword: "Passwords do not match" });
+      toast.error("Passwords do not match");
+      return;
+    }
+
+    setBusy(true);
+    try {
+      const { error } = await supabase.auth.updateUser({ password: newPassword });
+      if (error) throw error;
+
+      toast.success("Password updated successfully! Welcome back.");
+      await bootstrapUser({ data: {} });
+      queryClient.invalidateQueries();
+      await new Promise((r) => setTimeout(r, 400));
+      window.location.href = "/dashboard";
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Failed to update password");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function handleForgotPassword(e: React.FormEvent) {
+    e.preventDefault();
+    if (!forgotEmail || !forgotEmail.includes("@")) {
+      toast.error("Please enter a valid email address");
+      return;
+    }
+    setForgotBusy(true);
+    try {
+      const origin = typeof window !== "undefined" ? window.location.origin : "";
+      const { error } = await supabase.auth.resetPasswordForEmail(forgotEmail, {
+        redirectTo: `${origin}/auth?mode=reset`,
+      });
+      if (error) throw error;
+      setForgotSuccess(true);
+      toast.success("Password reset instructions sent to your email!");
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Could not send reset email");
+    } finally {
+      setForgotBusy(false);
+    }
+  }
+
   async function google() {
     setBusy(true);
     try {
@@ -200,7 +313,6 @@ function AuthPage() {
         <div className="w-full max-w-md lg:max-w-5xl mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           {/* Desktop Visual Banner Column */}
           <div className="hidden lg:flex lg:col-span-7 flex-col justify-between relative rounded-3xl overflow-hidden border border-white/10 shadow-xl p-8 bg-white/[0.02] backdrop-blur-xl min-h-[520px] group">
-            {/* Desktop Card Background Image */}
             <img
               src="/images/login_desktop_banner.png"
               alt="Ledgerly Desktop Banner"
@@ -274,6 +386,113 @@ function AuthPage() {
                     Back to sign in
                   </Button>
                 </div>
+              ) : mode === "reset" ? (
+                /* ── Reset Password Screen (When clicking email link) ── */
+                <div className="space-y-5">
+                  <div className="text-center">
+                    <div className="mx-auto size-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 flex items-center justify-center mb-3">
+                      <KeyRound className="size-6" />
+                    </div>
+                    <h2 className="text-2xl font-bold text-white tracking-tight">Set New Password</h2>
+                    <p className="text-xs text-gray-400 font-normal mt-1">
+                      Please enter your new account password below.
+                    </p>
+                  </div>
+
+                  <form onSubmit={handleResetSubmit} className="space-y-4">
+                    <div className="space-y-1.5">
+                      <Label htmlFor="newPassword" className="text-xs font-semibold text-gray-200">
+                        New Password
+                      </Label>
+                      <div className="relative group">
+                        <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-gray-400 group-focus-within:text-cyan-400 transition-colors pointer-events-none" />
+                        <Input
+                          id="newPassword"
+                          type={showNewPassword ? "text" : "password"}
+                          value={newPassword}
+                          onChange={(e) => {
+                            setNewPassword(e.target.value);
+                            if (fieldErrors["newPassword"])
+                              setFieldErrors((prev) => ({ ...prev, newPassword: "" }));
+                          }}
+                          placeholder="Enter new password"
+                          maxLength={72}
+                          required
+                          className={`pl-10 pr-10 h-11 bg-white/5 border border-white/10 text-white font-medium text-sm placeholder:text-sm placeholder:text-gray-400/35 rounded-xl ${
+                            fieldErrors["newPassword"] ? "border-red-500 ring-1 ring-red-500" : ""
+                          }`}
+                        />
+                        <button
+                          type="button"
+                          onClick={() => setShowNewPassword(!showNewPassword)}
+                          className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white transition-colors cursor-pointer"
+                        >
+                          {showNewPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+                        </button>
+                      </div>
+                      {fieldErrors["newPassword"] && (
+                        <p className="text-[10px] font-semibold text-red-500 mt-0.5">
+                          {fieldErrors["newPassword"]}
+                        </p>
+                      )}
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <Label htmlFor="confirmNewPassword" className="text-xs font-semibold text-gray-200">
+                        Confirm New Password
+                      </Label>
+                      <div className="relative group">
+                        <KeyRound className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-gray-400 group-focus-within:text-cyan-400 transition-colors pointer-events-none" />
+                        <Input
+                          id="confirmNewPassword"
+                          type={showConfirmNewPassword ? "text" : "password"}
+                          value={confirmNewPassword}
+                          onChange={(e) => {
+                            setConfirmNewPassword(e.target.value);
+                            if (fieldErrors["confirmNewPassword"])
+                              setFieldErrors((prev) => ({ ...prev, confirmNewPassword: "" }));
+                          }}
+                          placeholder="Re-enter new password"
+                          maxLength={72}
+                          required
+                          className={`pl-10 pr-10 h-11 bg-white/5 border border-white/10 text-white font-medium text-sm placeholder:text-sm placeholder:text-gray-400/35 rounded-xl ${
+                            fieldErrors["confirmNewPassword"] ? "border-red-500 ring-1 ring-red-500" : ""
+                          }`}
+                        />
+                        <button
+                          type="button"
+                          onClick={() => setShowConfirmNewPassword(!showConfirmNewPassword)}
+                          className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white transition-colors cursor-pointer"
+                        >
+                          {showConfirmNewPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+                        </button>
+                      </div>
+                      {fieldErrors["confirmNewPassword"] && (
+                        <p className="text-[10px] font-semibold text-red-500 mt-0.5">
+                          {fieldErrors["confirmNewPassword"]}
+                        </p>
+                      )}
+                    </div>
+
+                    <Button
+                      type="submit"
+                      disabled={busy}
+                      className="w-full h-11 mt-3 bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs sm:text-sm rounded-xl transition-all flex items-center justify-center gap-2 border-0 shadow-lg shadow-blue-600/20"
+                    >
+                      {busy ? (
+                        <>
+                          <Loader2 className="size-4 animate-spin" />
+                          <span>Updating Password...</span>
+                        </>
+                      ) : (
+                        <>
+                          <span>Save & Continue</span>
+                          <ArrowRight className="size-4" />
+                        </>
+                      )}
+                    </Button>
+                  </form>
+                </div>
               ) : (
                 <>
                   {/* Header */}
@@ -296,7 +515,10 @@ function AuthPage() {
                   <div className="grid grid-cols-2 p-1 bg-transparent rounded-2xl border border-white/10 mb-5">
                     <button
                       type="button"
-                      onClick={() => setMode("signin")}
+                      onClick={() => {
+                        setMode("signin");
+                        setFieldErrors({});
+                      }}
                       className={`py-2 text-xs font-semibold rounded-xl transition-all cursor-pointer ${
                         mode === "signin"
                           ? "bg-white/10 text-white shadow-sm border border-cyan-500/35"
@@ -307,7 +529,10 @@ function AuthPage() {
                     </button>
                     <button
                       type="button"
-                      onClick={() => setMode("signup")}
+                      onClick={() => {
+                        setMode("signup");
+                        setFieldErrors({});
+                      }}
                       className={`py-2 text-xs font-semibold rounded-xl transition-all cursor-pointer ${
                         mode === "signup"
                           ? "bg-white/10 text-white shadow-sm border border-cyan-500/35"
@@ -334,9 +559,9 @@ function AuthPage() {
                               if (fieldErrors["name"])
                                 setFieldErrors((prev) => ({ ...prev, name: "" }));
                             }}
-                            placeholder="Nimal Perera"
+                            placeholder="Enter your full name"
                             maxLength={60}
-                            className={`pl-10 h-11 bg-white/5 border border-white/10 shadow-none hover:border-white/20 focus-visible:ring-1 focus-visible:ring-cyan-500 focus-visible:border-cyan-500 text-white font-medium text-base sm:text-sm placeholder:text-gray-500 rounded-xl transition-all ${
+                            className={`pl-10 h-11 bg-white/5 border border-white/10 shadow-none hover:border-white/20 focus-visible:ring-1 focus-visible:ring-cyan-500 focus-visible:border-cyan-500 text-white font-medium text-base sm:text-sm placeholder:text-sm placeholder:text-gray-400/35 placeholder:font-normal placeholder:tracking-wide rounded-xl transition-all ${
                               fieldErrors["name"] ? "border-red-500 ring-1 ring-red-500" : ""
                             }`}
                           />
@@ -349,6 +574,7 @@ function AuthPage() {
                       </div>
                     )}
 
+                    {/* Email Input */}
                     <div className="space-y-1.5">
                       <Label htmlFor="email" className="text-xs font-semibold text-gray-200">
                         Email Address
@@ -365,10 +591,10 @@ function AuthPage() {
                             if (fieldErrors["email"])
                               setFieldErrors((prev) => ({ ...prev, email: "" }));
                           }}
-                          placeholder="you@example.com"
+                          placeholder="Enter your email address"
                           maxLength={255}
                           required
-                          className={`pl-10 h-11 bg-white/5 border border-white/10 shadow-none hover:border-white/20 focus-visible:ring-1 focus-visible:ring-cyan-500 focus-visible:border-cyan-500 text-white font-medium text-base sm:text-sm placeholder:text-gray-500 rounded-xl transition-all ${
+                          className={`pl-10 h-11 bg-white/5 border border-white/10 shadow-none hover:border-white/20 focus-visible:ring-1 focus-visible:ring-cyan-500 focus-visible:border-cyan-500 text-white font-medium text-base sm:text-sm placeholder:text-sm placeholder:text-gray-400/35 placeholder:font-normal placeholder:tracking-wide rounded-xl transition-all ${
                             fieldErrors["email"] ? "border-red-500 ring-1 ring-red-500" : ""
                           }`}
                         />
@@ -380,25 +606,18 @@ function AuthPage() {
                       )}
                     </div>
 
+                    {/* Password Input with Visibility Toggle */}
                     <div className="space-y-1.5">
                       <div className="flex justify-between items-center">
                         <Label htmlFor="password" className="text-xs font-semibold text-gray-200">
                           Password
                         </Label>
-                        {mode === "signin" && (
-                          <a
-                            href="#"
-                            className="text-[11px] font-medium text-cyan-400 hover:text-cyan-300 hover:underline transition-colors"
-                          >
-                            Forgot password?
-                          </a>
-                        )}
                       </div>
                       <div className="relative group">
                         <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-gray-400 group-focus-within:text-cyan-400 transition-colors pointer-events-none" />
                         <Input
                           id="password"
-                          type="password"
+                          type={showPassword ? "text" : "password"}
                           autoComplete={mode === "signup" ? "new-password" : "current-password"}
                           value={password}
                           onChange={(e) => {
@@ -406,13 +625,25 @@ function AuthPage() {
                             if (fieldErrors["password"])
                               setFieldErrors((prev) => ({ ...prev, password: "" }));
                           }}
-                          placeholder="••••••••"
+                          placeholder="Enter your password"
                           maxLength={72}
                           required
-                          className={`pl-10 h-11 bg-white/5 border border-white/10 shadow-none hover:border-white/20 focus-visible:ring-1 focus-visible:ring-cyan-500 focus-visible:border-cyan-500 text-white font-medium text-base sm:text-sm placeholder:text-gray-500 rounded-xl transition-all ${
+                          className={`pl-10 pr-10 h-11 bg-white/5 border border-white/10 shadow-none hover:border-white/20 focus-visible:ring-1 focus-visible:ring-cyan-500 focus-visible:border-cyan-500 text-white font-medium text-base sm:text-sm placeholder:text-sm placeholder:text-gray-400/35 placeholder:font-normal placeholder:tracking-wide rounded-xl transition-all ${
                             fieldErrors["password"] ? "border-red-500 ring-1 ring-red-500" : ""
                           }`}
                         />
+                        <button
+                          type="button"
+                          onClick={() => setShowPassword(!showPassword)}
+                          className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white transition-colors cursor-pointer"
+                          aria-label={showPassword ? "Hide password" : "Show password"}
+                        >
+                          {showPassword ? (
+                            <EyeOff className="size-4" />
+                          ) : (
+                            <Eye className="size-4" />
+                          )}
+                        </button>
                       </div>
                       {fieldErrors["password"] && (
                         <p className="text-[10px] font-semibold text-red-500 mt-0.5">
@@ -421,13 +652,106 @@ function AuthPage() {
                       )}
                     </div>
 
+                    {/* Confirm Password (Only on Sign Up Mode) */}
+                    {mode === "signup" && (
+                      <div className="space-y-1.5">
+                        <Label
+                          htmlFor="confirmPassword"
+                          className="text-xs font-semibold text-gray-200"
+                        >
+                          Confirm Password
+                        </Label>
+                        <div className="relative group">
+                          <KeyRound className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-gray-400 group-focus-within:text-cyan-400 transition-colors pointer-events-none" />
+                          <Input
+                            id="confirmPassword"
+                            type={showConfirmPassword ? "text" : "password"}
+                            autoComplete="new-password"
+                            value={confirmPassword}
+                            onChange={(e) => {
+                              setConfirmPassword(e.target.value);
+                              if (fieldErrors["confirmPassword"])
+                                setFieldErrors((prev) => ({ ...prev, confirmPassword: "" }));
+                            }}
+                            placeholder="Re-enter your password"
+                            maxLength={72}
+                            required
+                            className={`pl-10 pr-10 h-11 bg-white/5 border border-white/10 shadow-none hover:border-white/20 focus-visible:ring-1 focus-visible:ring-cyan-500 focus-visible:border-cyan-500 text-white font-medium text-base sm:text-sm placeholder:text-sm placeholder:text-gray-400/35 placeholder:font-normal placeholder:tracking-wide rounded-xl transition-all ${
+                              fieldErrors["confirmPassword"]
+                                ? "border-red-500 ring-1 ring-red-500"
+                                : ""
+                            }`}
+                          />
+                          <button
+                            type="button"
+                            onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                            className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white transition-colors cursor-pointer"
+                            aria-label={
+                              showConfirmPassword
+                                ? "Hide confirm password"
+                                : "Show confirm password"
+                            }
+                          >
+                            {showConfirmPassword ? (
+                              <EyeOff className="size-4" />
+                            ) : (
+                              <Eye className="size-4" />
+                            )}
+                          </button>
+                        </div>
+                        {fieldErrors["confirmPassword"] && (
+                          <p className="text-[10px] font-semibold text-red-500 mt-0.5">
+                            {fieldErrors["confirmPassword"]}
+                          </p>
+                        )}
+                      </div>
+                    )}
+
+                    {/* Remember Me & Forgot Password Row (Only on Sign In Mode) */}
+                    {mode === "signin" && (
+                      <div className="flex items-center justify-between pt-1">
+                        <label className="flex items-center gap-2 cursor-pointer group select-none">
+                          <input
+                            type="checkbox"
+                            checked={rememberMe}
+                            onChange={(e) => setRememberMe(e.target.checked)}
+                            className="size-4 rounded border-white/20 bg-white/5 text-cyan-500 focus:ring-cyan-500 focus:ring-offset-slate-950 accent-cyan-500 cursor-pointer"
+                          />
+                          <span className="text-xs text-gray-300 group-hover:text-white transition-colors font-medium">
+                            Remember me
+                          </span>
+                        </label>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setForgotEmail(email);
+                            setForgotSuccess(false);
+                            setIsForgotOpen(true);
+                          }}
+                          className="text-xs font-medium text-cyan-400 hover:text-cyan-300 hover:underline transition-colors cursor-pointer"
+                        >
+                          Forgot password?
+                        </button>
+                      </div>
+                    )}
+
+                    {/* Submit Button */}
                     <Button
                       type="submit"
                       className="w-full h-11 mt-3 bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs sm:text-sm rounded-xl transition-all active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2 border-0 shadow-lg shadow-blue-600/20"
                       disabled={busy}
                     >
-                      <span>{mode === "signup" ? "Create Account" : "Sign In"}</span>
-                      <ArrowRight className="size-4" />
+                      {busy ? (
+                        <>
+                          <Loader2 className="size-4 animate-spin" />
+                          <span>Processing...</span>
+                        </>
+                      ) : (
+                        <>
+                          <span>{mode === "signup" ? "Create Account" : "Sign In"}</span>
+                          <ArrowRight className="size-4" />
+                        </>
+                      )}
                     </Button>
                   </form>
 
@@ -437,6 +761,7 @@ function AuthPage() {
                     <span className="h-px flex-1 bg-white/10" />
                   </div>
 
+                  {/* Social Google Login Button */}
                   <button
                     type="button"
                     className="w-full h-11 bg-transparent hover:bg-white/5 border border-white/10 text-white rounded-xl transition-all active:scale-[0.98] flex items-center justify-center font-semibold text-xs gap-2.5 shadow-none cursor-pointer"
@@ -469,6 +794,83 @@ function AuthPage() {
           </div>
         </div>
       </main>
+
+      {/* ── World-Standard Forgot Password Modal ── */}
+      <Dialog open={isForgotOpen} onOpenChange={setIsForgotOpen}>
+        <DialogContent className="sm:max-w-md bg-slate-950 border border-white/10 text-white rounded-3xl backdrop-blur-2xl shadow-2xl p-6">
+          <DialogHeader className="space-y-3 text-center flex flex-col items-center justify-center">
+            <div className="mx-auto size-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 flex items-center justify-center">
+              <KeyRound className="size-6" />
+            </div>
+            <div className="text-center">
+              <DialogTitle className="text-xl font-bold text-white text-center">Reset Your Password</DialogTitle>
+              <DialogDescription className="text-xs text-gray-400 mt-1 text-center">
+                Enter your email address and we'll send you instructions to reset your password.
+              </DialogDescription>
+            </div>
+          </DialogHeader>
+
+          {forgotSuccess ? (
+            <div className="py-4 space-y-4 text-center">
+              <div className="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-semibold flex items-center justify-center gap-2">
+                <CheckCircle className="size-4 shrink-0" />
+                <span>Check your inbox! Password reset link sent.</span>
+              </div>
+              <Button
+                type="button"
+                className="w-full h-11 bg-white/10 hover:bg-white/15 text-white font-semibold text-xs rounded-xl"
+                onClick={() => setIsForgotOpen(false)}
+              >
+                Close Window
+              </Button>
+            </div>
+          ) : (
+            <form onSubmit={handleForgotPassword} className="space-y-4 mt-2">
+              <div className="space-y-1.5">
+                <Label htmlFor="forgotEmail" className="text-xs font-semibold text-gray-200">
+                  Account Email Address
+                </Label>
+                <div className="relative group">
+                  <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-gray-400 group-focus-within:text-cyan-400 transition-colors pointer-events-none" />
+                  <Input
+                    id="forgotEmail"
+                    type="email"
+                    value={forgotEmail}
+                    onChange={(e) => setForgotEmail(e.target.value)}
+                    placeholder="Enter your account email"
+                    required
+                    className="pl-10 h-11 bg-white/5 border border-white/10 text-white font-medium text-sm placeholder:text-sm placeholder:text-gray-400/35 rounded-xl"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3 pt-3 w-full">
+                <Button
+                  type="button"
+                  className="w-full h-11 bg-white/5 hover:bg-white/10 text-gray-300 font-semibold text-xs rounded-xl border border-white/10 flex items-center justify-center cursor-pointer transition-all active:scale-[0.98]"
+                  onClick={() => setIsForgotOpen(false)}
+                >
+                  Cancel
+                </Button>
+                <Button
+                  type="submit"
+                  disabled={forgotBusy}
+                  className="w-full h-11 bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs rounded-xl flex items-center justify-center gap-2 border-0 shadow-lg shadow-blue-600/20 cursor-pointer transition-all active:scale-[0.98]"
+                >
+                  {forgotBusy ? (
+                    <>
+                      <Loader2 className="size-4 animate-spin" />
+                      <span>Sending...</span>
+                    </>
+                  ) : (
+                    <span>Send Reset Link</span>
+                  )}
+                </Button>
+              </div>
+            </form>
+          )}
+        </DialogContent>
+      </Dialog>
 
       <div className="border-t border-white/10">
         <Footer isLanding />
