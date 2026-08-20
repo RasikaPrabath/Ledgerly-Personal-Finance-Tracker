@@ -112,15 +112,35 @@ function TransactionsPage() {
   const remove = useServerFn(deleteTransaction);
   const removeMutation = useMutation({
     mutationFn: (id: string) => remove({ data: { id } }),
-    onSuccess: () => {
+    onMutate: async (id: string) => {
+      // Instantly dismiss dialog (0ms delay) for super-fast mobile feel
+      setDeleteTarget(null);
+
+      // Optimistically update query cache
+      await queryClient.cancelQueries({ queryKey: ["transactions"] });
+      const previousData = queryClient.getQueryData(["transactions"]);
+
+      queryClient.setQueriesData({ queryKey: ["transactions"] }, (old: any) => {
+        if (!old || !old.rows) return old;
+        return {
+          ...old,
+          rows: old.rows.filter((item: any) => item.id !== id),
+          total: Math.max(0, old.total - 1),
+        };
+      });
+
+      return { previousData };
+    },
+    onError: (_err, _vars, context: any) => {
+      if (context?.previousData) {
+        queryClient.setQueriesData({ queryKey: ["transactions"] }, context.previousData);
+      }
+      toast.error("Could not delete that transaction");
+    },
+    onSettled: () => {
       queryClient.invalidateQueries({ queryKey: ["transactions"] });
       queryClient.invalidateQueries({ queryKey: ["dashboard"] });
       toast.success("Transaction deleted");
-      setDeleteTarget(null);
-    },
-    onError: () => {
-      toast.error("Could not delete that transaction");
-      setDeleteTarget(null);
     },
   });
 

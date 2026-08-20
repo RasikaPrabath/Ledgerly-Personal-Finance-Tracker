@@ -196,14 +196,20 @@ export function TransactionDialog({
       if (existing) await update({ data: { ...parsed.data, id: existing.id } });
       else await create({ data: parsed.data });
     },
+    onMutate: () => {
+      // Close dialog instantly (0ms response) for ultra-fast mobile UX
+      onOpenChange(false);
+    },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["transactions"] });
       queryClient.invalidateQueries({ queryKey: ["dashboard"] });
       queryClient.invalidateQueries({ queryKey: ["budgets"] });
       toast.success(existing ? "Transaction updated" : "Transaction added");
-      onOpenChange(false);
     },
-    onError: (error) => toast.error(error instanceof Error ? error.message : "Failed to save"),
+    onError: (error) => {
+      onOpenChange(true);
+      toast.error(error instanceof Error ? error.message : "Failed to save");
+    },
   });
 
   const multipleMutation = useMutation({
@@ -228,15 +234,19 @@ export function TransactionDialog({
 
       await createMultiple({ data: payload });
     },
+    onMutate: () => {
+      onOpenChange(false);
+    },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["transactions"] });
       queryClient.invalidateQueries({ queryKey: ["dashboard"] });
       queryClient.invalidateQueries({ queryKey: ["budgets"] });
       toast.success(`${scannedItems.length} transactions added! 🎉`);
-      onOpenChange(false);
     },
-    onError: (error) =>
-      toast.error(error instanceof Error ? error.message : "Failed to save split transactions"),
+    onError: (error) => {
+      onOpenChange(true);
+      toast.error(error instanceof Error ? error.message : "Failed to save split transactions");
+    },
   });
 
   const handleReceiptScan = async (e: React.ChangeEvent<HTMLInputElement>) => {
