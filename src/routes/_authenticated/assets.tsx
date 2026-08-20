@@ -310,9 +310,9 @@ function AssetsPage() {
         </div>
       </div>
 
-      {/* Assets Grid / List */}
+      {/* Assets Grid / List — 2-by-2 boxes on Mobile */}
       {filteredAssets.length > 0 ? (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-2.5 sm:gap-4 grid-cols-2 lg:grid-cols-3">
           {filteredAssets.map((ast) => {
             const isLiability = ast.category === "liability";
             const catMeta = categoryLabels[ast.category];
@@ -320,7 +320,7 @@ function AssetsPage() {
             return (
               <div
                 key={ast.id}
-                className="rounded-2xl border border-white/10 glass-card p-5 flex flex-col justify-between hover:border-white/20 transition-all shadow-md group relative overflow-hidden"
+                className="rounded-2xl border border-white/10 glass-card p-3 sm:p-5 flex flex-col justify-between hover:border-white/20 transition-all shadow-md group relative overflow-hidden min-w-0"
               >
                 {/* Accent top border */}
                 <div
@@ -328,58 +328,58 @@ function AssetsPage() {
                   style={{ backgroundColor: catMeta.color }}
                 />
 
-                <div>
-                  <div className="flex items-start justify-between gap-2 mb-3">
-                    <div className="flex items-center gap-2.5">
-                      <span className="text-2xl p-2 rounded-xl bg-white/5 border border-white/10">
+                <div className="min-w-0">
+                  <div className="flex items-start justify-between gap-1 sm:gap-2 mb-2.5">
+                    <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
+                      <span className="text-xl sm:text-2xl p-1.5 sm:p-2 rounded-xl bg-white/5 border border-white/10 shrink-0">
                         {catMeta.icon}
                       </span>
-                      <div>
-                        <h3 className="font-extrabold text-sm text-foreground line-clamp-1">
+                      <div className="min-w-0">
+                        <h3 className="font-extrabold text-xs sm:text-sm text-foreground truncate">
                           {ast.name}
                         </h3>
-                        <p className="text-[11px] text-muted-foreground font-semibold flex items-center gap-1">
+                        <p className="text-[10px] sm:text-[11px] text-muted-foreground font-semibold truncate">
                           {ast.institution || catMeta.label}
                         </p>
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-1 opacity-80 group-hover:opacity-100 transition-opacity">
+                    <div className="flex items-center gap-0.5 shrink-0 opacity-90 sm:opacity-80 sm:group-hover:opacity-100 transition-opacity">
                       <Button
                         variant="ghost"
                         size="icon"
                         onClick={() => handleOpenEdit(ast)}
-                        className="size-7 rounded-full hover:bg-white/10 text-muted-foreground hover:text-foreground cursor-pointer"
+                        className="size-6 sm:size-7 rounded-full hover:bg-white/10 text-muted-foreground hover:text-foreground cursor-pointer"
                         title="Edit Asset"
                       >
-                        <Pencil className="size-3.5" />
+                        <Pencil className="size-3 sm:size-3.5" />
                       </Button>
                       <Button
                         variant="ghost"
                         size="icon"
                         onClick={() => setDeletingItem(ast)}
-                        className="size-7 rounded-full hover:bg-destructive/20 text-muted-foreground hover:text-destructive cursor-pointer"
+                        className="size-6 sm:size-7 rounded-full hover:bg-destructive/20 text-muted-foreground hover:text-destructive cursor-pointer"
                         title="Delete Item"
                       >
-                        <Trash2 className="size-3.5" />
+                        <Trash2 className="size-3 sm:size-3.5" />
                       </Button>
                     </div>
                   </div>
 
                   {ast.notes && (
-                    <p className="text-xs text-muted-foreground/80 mb-3 line-clamp-2 bg-white/5 p-2 rounded-lg border border-white/5 italic">
+                    <p className="text-[10px] sm:text-xs text-muted-foreground/80 mb-2.5 line-clamp-1 bg-white/5 p-1.5 rounded-lg border border-white/5 italic">
                       "{ast.notes}"
                     </p>
                   )}
                 </div>
 
-                <div className="mt-4 pt-3 border-t border-white/10 flex items-center justify-between">
-                  <div>
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                <div className="mt-2.5 pt-2 sm:pt-3 border-t border-white/10 flex items-center justify-between min-w-0 gap-1">
+                  <div className="min-w-0">
+                    <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-muted-foreground block truncate">
                       Valuation
                     </span>
                     <p
-                      className={`text-lg font-black font-mono tracking-tight ${
+                      className={`text-xs sm:text-base lg:text-lg font-black font-mono tracking-tight truncate ${
                         isLiability ? "text-amber-400" : "text-foreground"
                       }`}
                     >
@@ -388,12 +388,12 @@ function AssetsPage() {
                   </div>
 
                   {ast.growthRate !== undefined && (
-                    <div className="text-right">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                    <div className="text-right shrink-0">
+                      <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-muted-foreground block truncate">
                         Est. Return
                       </span>
-                      <p className="text-xs font-extrabold text-emerald-400 flex items-center justify-end gap-0.5">
-                        <ArrowUpRight className="size-3.5" /> +{ast.growthRate}%/yr
+                      <p className="text-[10px] sm:text-xs font-extrabold text-emerald-400 flex items-center justify-end gap-0.5">
+                        <ArrowUpRight className="size-3 sm:size-3.5" /> +{ast.growthRate}%
                       </p>
                     </div>
                   )}
@@ -429,12 +429,14 @@ function AssetsPage() {
         }}
       >
         <DialogContent className="sm:max-w-lg">
-          <DialogHeader>
-            <DialogTitle className="flex items-center gap-2 font-extrabold text-lg text-foreground">
-              <Landmark className="size-5 text-primary" />
+          <DialogHeader className="text-center sm:text-center flex flex-col items-center">
+            <div className="mx-auto size-11 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary mb-1">
+              <Landmark className="size-5" />
+            </div>
+            <DialogTitle className="font-extrabold text-lg text-foreground text-center">
               {editingItem ? "Edit Asset / Debt Valuation" : "Add Asset or Debt Item"}
             </DialogTitle>
-            <DialogDescription>
+            <DialogDescription className="text-center text-xs text-muted-foreground mt-1 max-w-sm mx-auto">
               Record your bank accounts, savings, crypto holdings, stocks, property, debts &
               liabilities to calculate your net worth.
             </DialogDescription>
@@ -554,10 +556,10 @@ function AssetsPage() {
             </div>
           </div>
 
-          <DialogFooter className="gap-2 sm:gap-0">
+          <DialogFooter className="flex flex-row items-center justify-center gap-3 pt-2">
             <Button
               variant="outline"
-              className="rounded-full font-bold"
+              className="rounded-full font-bold h-10 w-36 sm:w-40 text-xs shrink-0 cursor-pointer"
               onClick={() => {
                 setIsAddOpen(false);
                 setEditingItem(null);
@@ -567,7 +569,7 @@ function AssetsPage() {
             </Button>
             <Button
               onClick={handleSave}
-              className="rounded-full font-bold bg-primary text-white hover:bg-primary-hover"
+              className="rounded-full font-bold h-10 w-36 sm:w-40 text-xs bg-primary dark:bg-white text-white dark:text-[#0c0d0e] hover:bg-primary-hover shadow-md shrink-0 cursor-pointer"
             >
               {editingItem ? "Save Valuation" : "Add to Portfolio"}
             </Button>
@@ -587,14 +589,16 @@ function AssetsPage() {
               cannot be undone.
             </AlertDialogDescription>
           </AlertDialogHeader>
-          <AlertDialogFooter className="gap-2 sm:gap-0">
-            <AlertDialogCancel className="rounded-full font-bold">Cancel</AlertDialogCancel>
+          <AlertDialogFooter className="flex flex-row items-center justify-center gap-3 pt-2">
+            <AlertDialogCancel className="rounded-full font-bold h-10 w-36 sm:w-40 text-xs shrink-0 cursor-pointer mt-0">
+              Cancel
+            </AlertDialogCancel>
             <AlertDialogAction
               onClick={() => {
                 if (deletingItem) deleteAsset(deletingItem.id);
                 setDeletingItem(null);
               }}
-              className="rounded-full font-bold bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              className="rounded-full font-bold h-10 w-36 sm:w-40 text-xs bg-destructive text-destructive-foreground hover:bg-destructive/90 shrink-0 cursor-pointer"
             >
               Remove Asset
             </AlertDialogAction>
