@@ -12,8 +12,10 @@ import type { z } from "zod";
 import type { transactionFilters } from "@/lib/schemas";
 
 const defaultQueryConfig = {
-  staleTime: 1000 * 60 * 3, // 3 minutes
-  retry: 3,
+  staleTime: 1000 * 60 * 5, // 5 minutes
+  gcTime: 1000 * 60 * 30, // 30 minutes
+  refetchOnWindowFocus: false,
+  retry: 2,
   retryDelay: (attemptIndex: number) => Math.min(1000 * 2 ** attemptIndex, 3000),
 };
 

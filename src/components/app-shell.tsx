@@ -42,8 +42,8 @@ const MOBILE_NAV = [
   { to: "/transactions", label: "Transactions", icon: ArrowLeftRight },
   { to: "/budgets", label: "Budgets", icon: Target },
   { to: "/recurring", label: "Recurring", icon: Repeat },
-  { to: "/import", label: "Import CSV", icon: Upload },
-  { to: "/insights", label: "AI insights", icon: Sparkles },
+  { to: "/import", label: "Import", icon: Upload },
+  { to: "/insights", label: "Insights", icon: Sparkles },
   { to: "/settings", label: "Settings", icon: Settings },
 ] as const;
 
@@ -272,32 +272,39 @@ export function AppShell({
         </div>
       </div>
 
-      {/* Mobile Bottom Tab Bar — iPhone Liquid Glass Floating Dock */}
-      <nav className="fixed bottom-2.5 left-2 right-2 sm:left-4 sm:right-4 z-50 h-13 flex items-center justify-between overflow-x-auto no-scrollbar px-1 py-1 lg:hidden rounded-2xl sm:rounded-3xl shadow-[0_8px_32px_rgba(0,0,0,0.6)] backdrop-blur-2xl backdrop-saturate-180 bg-black/40 dark:bg-black/45 border border-white/15 text-white safe-area-bottom">
+      {/* Mobile Bottom Tab Bar — Ultra-Clean Hardware-Accelerated Floating Dock */}
+      <nav className="fixed bottom-2 left-2 right-2 sm:left-4 sm:right-4 z-50 h-14 flex items-center justify-between overflow-x-auto no-scrollbar px-1 py-1 lg:hidden rounded-2xl sm:rounded-3xl shadow-[0_12px_40px_rgba(0,0,0,0.85)] bg-[#090b12]/95 border border-white/12 text-white safe-area-bottom transform-gpu">
         {MOBILE_NAV.map((item) => (
           <Link
             key={item.to}
             to={item.to}
-            className="flex flex-col items-center justify-center flex-1 min-w-[42px] py-1 px-0.5 rounded-xl transition-all duration-200 relative shrink-0"
+            className="flex flex-col items-center justify-center flex-1 min-w-[44px] py-1 px-0.5 rounded-xl transition-all duration-150 relative shrink-0"
             activeProps={{ className: "!text-white" }}
           >
             {({ isActive }) => (
-              <>
+              <div
+                className={cn(
+                  "flex flex-col items-center justify-center w-full py-0.5 px-1 rounded-xl transition-all duration-150",
+                  isActive
+                    ? "bg-white/10 text-white font-extrabold shadow-2xs"
+                    : "text-white/45 hover:text-white/80",
+                )}
+              >
                 <item.icon
                   className={cn(
-                    "size-3.5 transition-all duration-300",
-                    isActive ? "text-white scale-110" : "text-white/50 hover:text-white/80",
+                    "size-4 transition-transform duration-200",
+                    isActive ? "text-white scale-110" : "text-white/50",
                   )}
                 />
                 <span
                   className={cn(
-                    "text-[8.5px] mt-0.5 font-semibold tracking-tighter truncate w-full text-center leading-none transition-colors duration-200 px-0.5",
-                    isActive ? "text-white font-extrabold" : "text-white/50",
+                    "text-[9px] sm:text-[9.5px] mt-0.5 font-bold tracking-tight truncate w-full text-center leading-none transition-colors duration-150",
+                    isActive ? "text-white font-black" : "text-white/50 font-medium",
                   )}
                 >
                   {item.label}
                 </span>
-              </>
+              </div>
             )}
           </Link>
         ))}
