@@ -211,7 +211,7 @@ function TransactionsPage() {
               setPdfMonth(month);
               setPdfDialogOpen(true);
             }}
-            className="hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-card border border-border text-foreground hover:bg-secondary hover:border-primary/50 shadow-sm rounded-full cursor-pointer"
+            className="hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-semibold gap-1.5 bg-white/5 dark:bg-white/5 backdrop-blur-md border border-white/10 text-foreground dark:text-white hover:bg-white/10 hover:border-white/20 shadow-xs rounded-full cursor-pointer"
           >
             <FileText className="size-4" /> PDF Report
           </Button>
@@ -288,14 +288,14 @@ function TransactionsPage() {
         </div>
 
         {/* View Mode Toggle Switcher - Modern Pill Tabs */}
-        <div className="flex items-center gap-1.5 bg-secondary/60 dark:bg-card/80 p-1 rounded-lg border border-border/60 w-full sm:w-auto">
+        <div className="flex items-center gap-1.5 bg-white/[0.015] dark:bg-white/[0.015] backdrop-blur-md p-1 rounded-xl border border-white/[0.06] w-full sm:w-auto">
           <button
             type="button"
             onClick={() => setViewMode("daily")}
             className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-4 py-1.5 rounded-lg text-xs transition-all duration-200 cursor-pointer ${
               viewMode === "daily"
-                ? "bg-[#1c1c1e] text-white dark:bg-white dark:text-[#0c0d0e] font-extrabold shadow-md scale-[1.02]"
-                : "text-muted-foreground hover:text-foreground font-semibold hover:bg-black/5 dark:hover:bg-white/5"
+                ? "bg-white/[0.06] dark:bg-white/[0.06] backdrop-blur-md text-white border border-white/10 font-bold shadow-xs scale-[1.02]"
+                : "text-slate-400 hover:text-white font-medium hover:bg-white/[0.03]"
             }`}
           >
             <CalendarDays className="size-3.5" /> Daily Grouped
@@ -305,8 +305,8 @@ function TransactionsPage() {
             onClick={() => setViewMode("table")}
             className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-4 py-1.5 rounded-lg text-xs transition-all duration-200 cursor-pointer ${
               viewMode === "table"
-                ? "bg-[#1c1c1e] text-white dark:bg-white dark:text-[#0c0d0e] font-extrabold shadow-md scale-[1.02]"
-                : "text-muted-foreground hover:text-foreground font-semibold hover:bg-black/5 dark:hover:bg-white/5"
+                ? "bg-white/[0.06] dark:bg-white/[0.06] backdrop-blur-md text-white border border-white/10 font-bold shadow-xs scale-[1.02]"
+                : "text-slate-400 hover:text-white font-medium hover:bg-white/[0.03]"
             }`}
           >
             <LayoutList className="size-3.5" /> Table List
@@ -365,11 +365,10 @@ function TransactionsPage() {
                             </span>
                           )}
                           <span
-                            className={`px-2 py-0.5 rounded-md border text-[11px] whitespace-nowrap ${
-                              netDay >= 0
-                                ? "bg-emerald-400/10 border-emerald-400/20 text-emerald-400"
-                                : "bg-destructive/10 border-destructive/20 text-destructive"
-                            }`}
+                            className={`px-2 py-0.5 rounded-md border text-[11px] whitespace-nowrap ${netDay >= 0
+                              ? "bg-emerald-400/10 border-emerald-400/20 text-emerald-400"
+                              : "bg-destructive/10 border-destructive/20 text-destructive"
+                              }`}
                           >
                             Net: {netDay >= 0 ? "+" : ""}
                             {formatMoney(netDay, currency)}
@@ -420,9 +419,8 @@ function TransactionsPage() {
 
                             <div className="flex items-center gap-2 sm:gap-3 md:w-2/5 justify-end shrink-0">
                               <span
-                                className={`tabular text-sm sm:text-base font-extrabold whitespace-nowrap ${
-                                  t.type === "income" ? "text-emerald-400" : "text-destructive"
-                                }`}
+                                className={`tabular text-sm sm:text-base font-extrabold whitespace-nowrap ${t.type === "income" ? "text-emerald-400" : "text-destructive"
+                                  }`}
                               >
                                 {t.type === "income" ? "+" : "-"}
                                 {formatMoney(t.amount, currency)}
@@ -505,9 +503,8 @@ function TransactionsPage() {
                           {t.source}
                         </TableCell>
                         <TableCell
-                          className={`tabular text-right font-extrabold ${
-                            t.type === "income" ? "text-emerald-400" : "text-destructive"
-                          }`}
+                          className={`tabular text-right font-extrabold ${t.type === "income" ? "text-emerald-400" : "text-destructive"
+                            }`}
                         >
                           {t.type === "income" ? "+" : "-"}
                           {formatMoney(t.amount, currency)}

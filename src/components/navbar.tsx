@@ -282,53 +282,20 @@ export function Navbar({
       {/* ─── Main Navigation Header ─── */}
       <nav
         className={cn(
-          "relative transition-all duration-300 px-4 sm:px-8",
+          "relative transition-all duration-300 px-4 sm:px-8 border-b-0",
           isLanding
             ? scrolled
-              ? "bg-black/65 backdrop-blur-xl shadow-[0_4px_30px_rgba(0,0,0,0.5)] py-2 sm:py-2.5"
+              ? "bg-[#060812]/95 backdrop-blur-xl shadow-[0_4px_30px_rgba(0,0,0,0.5)] py-2.5 sm:py-3"
               : "bg-transparent py-4 sm:py-5"
-            : isApp
-              ? "bg-[#06070a]/95 backdrop-blur-md shadow-lg text-white py-3"
-              : "bg-[#06070a]/95 backdrop-blur-md shadow-lg text-white py-3",
+            : "bg-[#060812]/95 backdrop-blur-xl shadow-[0_4px_30px_rgba(0,0,0,0.5)] text-white py-3 sm:py-3.5",
         )}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 sm:gap-6">
           {/* Brand Logo & Live Pill */}
           <div className="flex items-center gap-3 shrink-0">
             <Link to="/" className="flex items-center gap-2.5 sm:gap-3 group">
-              <span
-                className="relative grid place-items-center rounded-lg sm:rounded-xl transition-all duration-300 group-hover:scale-105"
-                style={
-                  isLanding
-                    ? {
-                        width: "32px",
-                        height: "32px",
-                        background: "rgba(255,255,255,0.08)",
-                        border: "1px solid rgba(255,255,255,0.15)",
-                      }
-                    : isLanding || isApp
-                      ? {
-                          width: "44px",
-                          height: "44px",
-                          background: "rgba(255,255,255,0.1)",
-                          border: "1px solid rgba(255,255,255,0.2)",
-                          boxShadow: "0 0 15px rgba(255,255,255,0.1)",
-                        }
-                      : {
-                          width: "44px",
-                          height: "44px",
-                          background: "linear-gradient(135deg, #2563eb 0%, #06b6d4 100%)",
-                          border: "1px solid #0284c7",
-                          boxShadow: "0 4px 12px rgba(37,99,235,0.25)",
-                        }
-                }
-              >
-                <Wallet
-                  className={cn(
-                    "transition-transform duration-300 group-hover:rotate-[-6deg] text-white",
-                    isLanding ? "size-3.5" : "size-4 sm:size-5",
-                  )}
-                />
+              <span className="relative grid place-items-center size-9 sm:size-10 rounded-xl transition-all duration-300 group-hover:scale-105 text-white border-2 border-white/35 shadow-xs bg-transparent">
+                <Wallet className="size-4.5 sm:size-5 transition-transform duration-300 group-hover:rotate-[-6deg] text-white" />
               </span>
               <div className="leading-tight">
                 <div className="flex items-center gap-2">
@@ -362,8 +329,7 @@ export function Navbar({
           </div>
 
           {/* Desktop Navigation Links & Mega Dropdowns */}
-          {!isApp && (
-            <div className="hidden lg:flex items-center gap-1">
+          <div className="hidden lg:flex items-center gap-1">
               {/* Features Mega Dropdown */}
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
@@ -472,7 +438,6 @@ export function Navbar({
                 <span>FAQ</span>
               </a>
             </div>
-          )}
 
           {/* Controls & Quick Actions (Right) */}
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">

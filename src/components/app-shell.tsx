@@ -165,8 +165,8 @@ export function AppShell({
         >
           <div className="flex items-center justify-between">
             <Link to="/" className="flex items-center gap-2">
-              <span className="grid size-9 place-items-center rounded-xl bg-white/8 text-foreground">
-                <Wallet className="size-5" />
+              <span className="grid size-9 place-items-center rounded-xl text-white border-2 border-white/35 shadow-xs bg-transparent">
+                <Wallet className="size-4.5 text-white" />
               </span>
               <span className="text-sm font-semibold tracking-tight text-foreground">Ledgerly</span>
             </Link>
@@ -292,7 +292,7 @@ export function AppShell({
         onClick={scrollToTop}
         className={cn(
           "fixed z-50 right-5 bottom-20 lg:bottom-8 size-11 rounded-full flex items-center justify-center shadow-lg transition-all duration-300 cursor-pointer",
-          "bg-white dark:bg-[#232425] text-[#0c0d0e] dark:text-white hover:bg-slate-200 dark:hover:bg-white/10 hover:scale-110 active:scale-95",
+          "bg-white dark:bg-white/5 backdrop-blur-md dark:border dark:border-white/10 text-[#0c0d0e] dark:text-white hover:bg-slate-200 dark:hover:bg-white/10 hover:scale-110 active:scale-95",
           "shadow-[0_4px_20px_rgba(0,0,0,0.3)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.4)]",
           showScrollTop
             ? "opacity-100 translate-y-0"
