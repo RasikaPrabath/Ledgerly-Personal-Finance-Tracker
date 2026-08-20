@@ -205,9 +205,8 @@ export const listTransactions = createServerFn({ method: "GET" })
       let query = context.supabase
         .from("transactions")
         .select("id, type, amount, occurred_on, note, source, category_id, created_at", {
-          count: "planned",
-        })
-        .eq("user_id", context.userId);
+          count: "exact",
+        });
 
       if (data.month && data.month.trim()) {
         const mStart = monthStart(data.month);
@@ -250,21 +249,17 @@ export const createTransaction = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d: unknown) => transactionInput.parse(d))
   .handler(async ({ data, context }) => {
-    const { data: inserted, error } = await context.supabase
-      .from("transactions")
-      .insert({
-        user_id: context.userId,
-        type: data.type,
-        amount: data.amount,
-        occurred_on: data.occurred_on,
-        category_id: data.category_id ?? null,
-        note: data.note ?? null,
-        source: "manual",
-      })
-      .select("id, type, amount, occurred_on, note, source, category_id, created_at")
-      .single();
+    const { error } = await context.supabase.from("transactions").insert({
+      user_id: context.userId,
+      type: data.type,
+      amount: data.amount,
+      occurred_on: data.occurred_on,
+      category_id: data.category_id ?? null,
+      note: data.note ?? null,
+      source: "manual",
+    });
     if (error) throw new Error(error.message);
-    return { ok: true, item: inserted };
+    return { ok: true };
   });
 
 export const createMultipleTransactions = createServerFn({ method: "POST" })
@@ -299,8 +294,7 @@ export const updateTransaction = createServerFn({ method: "POST" })
         category_id: data.category_id ?? null,
         note: data.note ?? null,
       })
-      .eq("id", data.id)
-      .eq("user_id", context.userId);
+      .eq("id", data.id);
     if (error) throw new Error(error.message);
     return { ok: true };
   });
@@ -309,11 +303,7 @@ export const deleteTransaction = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d: unknown) => idArg.parse(d))
   .handler(async ({ data, context }) => {
-    const { error } = await context.supabase
-      .from("transactions")
-      .delete()
-      .eq("id", data.id)
-      .eq("user_id", context.userId);
+    const { error } = await context.supabase.from("transactions").delete().eq("id", data.id);
     if (error) throw new Error(error.message);
     return { ok: true };
   });

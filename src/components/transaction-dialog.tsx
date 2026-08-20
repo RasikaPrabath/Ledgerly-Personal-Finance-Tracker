@@ -196,60 +196,14 @@ export function TransactionDialog({
       if (existing) await update({ data: { ...parsed.data, id: existing.id } });
       else await create({ data: parsed.data });
     },
-    onMutate: async () => {
-      // Close dialog instantly (0ms response) for ultra-fast mobile UX
-      onOpenChange(false);
-
-      const numAmount = Number(amount);
-      const tempId = `temp-${Date.now()}`;
-      const selectedCat = categoryId === "none" ? null : categoryId;
-      const newTx = {
-        id: existing?.id || tempId,
-        type,
-        amount: isNaN(numAmount) ? 0 : numAmount,
-        occurred_on: date,
-        category_id: selectedCat,
-        note: note.trim() || null,
-        created_at: new Date().toISOString(),
-      };
-
-      // Optimistically update the list in cache INSTANTLY (0ms delay)
-      await queryClient.cancelQueries({ queryKey: ["transactions"] });
-      const previousTransactions = queryClient.getQueryData(["transactions"]);
-
-      queryClient.setQueriesData({ queryKey: ["transactions"] }, (old: any) => {
-        if (!old || !old.rows) return old;
-        if (existing) {
-          return {
-            ...old,
-            rows: old.rows.map((r: any) => (r.id === existing.id ? { ...r, ...newTx } : r)),
-          };
-        } else {
-          return {
-            ...old,
-            rows: [newTx, ...old.rows],
-            total: (old.total || 0) + 1,
-          };
-        }
-      });
-
-      return { previousTransactions };
-    },
     onSuccess: () => {
-      toast.success(existing ? "Transaction updated" : "Transaction added");
-    },
-    onError: (error, _vars, context: any) => {
-      if (context?.previousTransactions) {
-        queryClient.setQueriesData({ queryKey: ["transactions"] }, context.previousTransactions);
-      }
-      onOpenChange(true);
-      toast.error(error instanceof Error ? error.message : "Failed to save");
-    },
-    onSettled: () => {
       queryClient.invalidateQueries({ queryKey: ["transactions"] });
       queryClient.invalidateQueries({ queryKey: ["dashboard"] });
       queryClient.invalidateQueries({ queryKey: ["budgets"] });
+      toast.success(existing ? "Transaction updated" : "Transaction added");
+      onOpenChange(false);
     },
+    onError: (error) => toast.error(error instanceof Error ? error.message : "Failed to save"),
   });
 
   const multipleMutation = useMutation({
@@ -274,19 +228,15 @@ export function TransactionDialog({
 
       await createMultiple({ data: payload });
     },
-    onMutate: () => {
-      onOpenChange(false);
-    },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["transactions"] });
       queryClient.invalidateQueries({ queryKey: ["dashboard"] });
       queryClient.invalidateQueries({ queryKey: ["budgets"] });
       toast.success(`${scannedItems.length} transactions added! 🎉`);
+      onOpenChange(false);
     },
-    onError: (error) => {
-      onOpenChange(true);
-      toast.error(error instanceof Error ? error.message : "Failed to save split transactions");
-    },
+    onError: (error) =>
+      toast.error(error instanceof Error ? error.message : "Failed to save split transactions"),
   });
 
   const handleReceiptScan = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -601,13 +551,12 @@ export function TransactionDialog({
                         setType(t);
                         setCategoryId("none");
                       }}
-                      className={`flex items-center justify-center gap-1.5 h-9 px-3 rounded-full text-xs font-bold capitalize transition-all duration-200 cursor-pointer border ${
-                        isActive
+                      className={`flex items-center justify-center gap-1.5 h-9 px-3 rounded-full text-xs font-bold capitalize transition-all duration-200 cursor-pointer border ${isActive
                           ? isExpense
                             ? "border-[#ff453a] text-[#ff453a] bg-[#ff453a]/15 shadow-xs"
                             : "border-emerald-500 text-emerald-500 bg-emerald-500/10 shadow-xs"
                           : "border-border text-muted-foreground hover:border-border/80 hover:text-foreground bg-transparent"
-                      }`}
+                        }`}
                     >
                       <Icon className="size-3.5 shrink-0" />
                       {t}
@@ -658,11 +607,10 @@ export function TransactionDialog({
                           if (fieldErrors["occurred_on"])
                             setFieldErrors((prev) => ({ ...prev, occurred_on: "" }));
                         }}
-                        className={`px-2 py-0.5 rounded-full text-[10px] transition-all cursor-pointer ${
-                          date === todayISO()
+                        className={`px-2 py-0.5 rounded-full text-[10px] transition-all cursor-pointer ${date === todayISO()
                             ? "bg-[#1c1c1e] text-white dark:bg-white dark:text-[#0c0d0e] shadow-xs font-bold"
                             : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white font-medium"
-                        }`}
+                          }`}
                       >
                         Today
                       </button>
@@ -678,8 +626,7 @@ export function TransactionDialog({
                           if (fieldErrors["occurred_on"])
                             setFieldErrors((prev) => ({ ...prev, occurred_on: "" }));
                         }}
-                        className={`px-2 py-0.5 rounded-full text-[10px] transition-all cursor-pointer ${
-                          (() => {
+                        className={`px-2 py-0.5 rounded-full text-[10px] transition-all cursor-pointer ${(() => {
                             const d = new Date();
                             d.setDate(d.getDate() - 1);
                             const yest = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -687,7 +634,7 @@ export function TransactionDialog({
                           })()
                             ? "bg-[#1c1c1e] text-white dark:bg-white dark:text-[#0c0d0e] shadow-xs font-bold"
                             : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white font-medium"
-                        }`}
+                          }`}
                       >
                         Yesterday
                       </button>
@@ -799,3 +746,4 @@ export function TransactionDialog({
     </Dialog>
   );
 }
+

@@ -112,35 +112,15 @@ function TransactionsPage() {
   const remove = useServerFn(deleteTransaction);
   const removeMutation = useMutation({
     mutationFn: (id: string) => remove({ data: { id } }),
-    onMutate: async (id: string) => {
-      // Instantly dismiss dialog (0ms delay) for super-fast mobile feel
-      setDeleteTarget(null);
-
-      // Optimistically update query cache
-      await queryClient.cancelQueries({ queryKey: ["transactions"] });
-      const previousData = queryClient.getQueryData(["transactions"]);
-
-      queryClient.setQueriesData({ queryKey: ["transactions"] }, (old: any) => {
-        if (!old || !old.rows) return old;
-        return {
-          ...old,
-          rows: old.rows.filter((item: any) => item.id !== id),
-          total: Math.max(0, old.total - 1),
-        };
-      });
-
-      return { previousData };
-    },
-    onError: (_err, _vars, context: any) => {
-      if (context?.previousData) {
-        queryClient.setQueriesData({ queryKey: ["transactions"] }, context.previousData);
-      }
-      toast.error("Could not delete that transaction");
-    },
-    onSettled: () => {
+    onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["transactions"] });
       queryClient.invalidateQueries({ queryKey: ["dashboard"] });
       toast.success("Transaction deleted");
+      setDeleteTarget(null);
+    },
+    onError: () => {
+      toast.error("Could not delete that transaction");
+      setDeleteTarget(null);
     },
   });
 
@@ -312,22 +292,20 @@ function TransactionsPage() {
           <button
             type="button"
             onClick={() => setViewMode("daily")}
-            className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-4 py-1.5 rounded-lg text-xs transition-all duration-200 cursor-pointer ${
-              viewMode === "daily"
+            className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-4 py-1.5 rounded-lg text-xs transition-all duration-200 cursor-pointer ${viewMode === "daily"
                 ? "bg-white/[0.06] dark:bg-white/[0.06] backdrop-blur-md text-white border border-white/10 font-bold shadow-xs scale-[1.02]"
                 : "text-slate-400 hover:text-white font-medium hover:bg-white/[0.03]"
-            }`}
+              }`}
           >
             <CalendarDays className="size-3.5" /> Daily Grouped
           </button>
           <button
             type="button"
             onClick={() => setViewMode("table")}
-            className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-4 py-1.5 rounded-lg text-xs transition-all duration-200 cursor-pointer ${
-              viewMode === "table"
+            className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-4 py-1.5 rounded-lg text-xs transition-all duration-200 cursor-pointer ${viewMode === "table"
                 ? "bg-white/[0.06] dark:bg-white/[0.06] backdrop-blur-md text-white border border-white/10 font-bold shadow-xs scale-[1.02]"
                 : "text-slate-400 hover:text-white font-medium hover:bg-white/[0.03]"
-            }`}
+              }`}
           >
             <LayoutList className="size-3.5" /> Table List
           </button>
@@ -385,11 +363,10 @@ function TransactionsPage() {
                             </span>
                           )}
                           <span
-                            className={`px-2 py-0.5 rounded-md border text-[11px] whitespace-nowrap ${
-                              netDay >= 0
+                            className={`px-2 py-0.5 rounded-md border text-[11px] whitespace-nowrap ${netDay >= 0
                                 ? "bg-emerald-400/10 border-emerald-400/20 text-emerald-400"
                                 : "bg-destructive/10 border-destructive/20 text-destructive"
-                            }`}
+                              }`}
                           >
                             Net: {netDay >= 0 ? "+" : ""}
                             {formatMoney(netDay, currency)}
@@ -440,9 +417,8 @@ function TransactionsPage() {
 
                             <div className="flex items-center gap-2 sm:gap-3 md:w-2/5 justify-end shrink-0">
                               <span
-                                className={`tabular text-sm sm:text-base font-extrabold whitespace-nowrap ${
-                                  t.type === "income" ? "text-emerald-400" : "text-destructive"
-                                }`}
+                                className={`tabular text-sm sm:text-base font-extrabold whitespace-nowrap ${t.type === "income" ? "text-emerald-400" : "text-destructive"
+                                  }`}
                               >
                                 {t.type === "income" ? "+" : "-"}
                                 {formatMoney(t.amount, currency)}
@@ -525,9 +501,8 @@ function TransactionsPage() {
                           {t.source}
                         </TableCell>
                         <TableCell
-                          className={`tabular text-right font-extrabold ${
-                            t.type === "income" ? "text-emerald-400" : "text-destructive"
-                          }`}
+                          className={`tabular text-right font-extrabold ${t.type === "income" ? "text-emerald-400" : "text-destructive"
+                            }`}
                         >
                           {t.type === "income" ? "+" : "-"}
                           {formatMoney(t.amount, currency)}
