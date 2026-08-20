@@ -29,7 +29,6 @@ import { Footer } from "@/components/footer";
 
 const NAV = [
   { to: "/dashboard", label: "Dashboard", icon: PieChart },
-  { to: "/assets", label: "Net Worth", icon: Landmark },
   { to: "/transactions", label: "Transactions", icon: ArrowLeftRight },
   { to: "/budgets", label: "Budgets", icon: Target },
   { to: "/recurring", label: "Recurring", icon: Repeat },
@@ -40,7 +39,6 @@ const NAV = [
 
 const MOBILE_NAV = [
   { to: "/dashboard", label: "Dashboard", icon: PieChart },
-  { to: "/assets", label: "Net Worth", icon: Landmark },
   { to: "/transactions", label: "Transactions", icon: ArrowLeftRight },
   { to: "/budgets", label: "Budgets", icon: Target },
   { to: "/recurring", label: "Recurring", icon: Repeat },
