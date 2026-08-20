@@ -275,7 +275,7 @@ export function AppShell({
       </div>
 
       {/* Mobile Bottom Tab Bar — iPhone Liquid Glass Floating Dock */}
-      <nav className="fixed bottom-2.5 left-2 right-2 sm:left-4 sm:right-4 z-50 h-13 flex items-center justify-between overflow-x-auto no-scrollbar px-1 py-1 lg:hidden rounded-2xl sm:rounded-3xl shadow-[0_8px_32px_rgba(0,0,0,0.6)] backdrop-blur-2xl backdrop-saturate-180 bg-black/40 dark:bg-black/45 text-white safe-area-bottom">
+      <nav className="fixed bottom-2.5 left-2 right-2 sm:left-4 sm:right-4 z-50 h-13 flex items-center justify-between overflow-x-auto no-scrollbar px-1 py-1 lg:hidden rounded-2xl sm:rounded-3xl shadow-[0_8px_32px_rgba(0,0,0,0.6)] backdrop-blur-2xl backdrop-saturate-180 bg-black/40 dark:bg-black/45 border border-white/15 text-white safe-area-bottom">
         {MOBILE_NAV.map((item) => (
           <Link
             key={item.to}
@@ -285,15 +285,10 @@ export function AppShell({
           >
             {({ isActive }) => (
               <>
-                {isActive && (
-                  <span className="absolute inset-0 rounded-xl bg-white/12 border border-white/20 shadow-inner -z-10 animate-in fade-in zoom-in-95 duration-200" />
-                )}
                 <item.icon
                   className={cn(
                     "size-3.5 transition-all duration-300",
-                    isActive
-                      ? "text-white scale-110 drop-shadow-[0_0_8px_rgba(255,255,255,0.6)]"
-                      : "text-white/50 hover:text-white/80",
+                    isActive ? "text-white scale-110" : "text-white/50 hover:text-white/80",
                   )}
                 />
                 <span
