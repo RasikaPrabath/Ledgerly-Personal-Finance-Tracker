@@ -463,18 +463,31 @@ html {
   display: none !important;
 }
 
-/* Date input mobile overflow prevention */
-input[type="date"] {
+/* WebKit / Mobile Date Input Alignment & Overflow Fix */
+input[type="date"],
+.dark input[type="date"] {
   min-width: 0 !important;
   max-width: 100% !important;
   width: 100% !important;
   box-sizing: border-box !important;
-  display: block;
+  margin: 0 !important;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+input[type="date"]::-webkit-date-and-time-value {
+  margin: 0 !important;
+  padding: 0 !important;
+  text-align: left !important;
+  width: 100% !important;
+  min-height: 1.2em;
 }
 
 input[type="date"]::-webkit-calendar-picker-indicator {
   cursor: pointer;
-  opacity: 0.7;
+  opacity: 0.75;
+  margin: 0 !important;
+  padding: 0 !important;
 }
 
 /* Form input prevention of iOS zoom & mobile overflow */

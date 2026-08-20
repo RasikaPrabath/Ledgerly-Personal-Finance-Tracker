@@ -280,9 +280,9 @@ function RecurringPage() {
                 if (fieldErrors["start_date"])
                   setFieldErrors((prev) => ({ ...prev, start_date: "" }));
               }}
-              className={`w-full max-w-full min-w-0 block box-border ${
+              className={
                 fieldErrors["start_date"] ? "border-destructive focus-visible:ring-destructive" : ""
-              }`}
+              }
             />
             {fieldErrors["start_date"] && (
               <p className="text-xs font-semibold text-destructive">{fieldErrors["start_date"]}</p>
