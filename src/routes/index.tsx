@@ -475,24 +475,18 @@ function ActivePreview({ id }: { id: string }) {
 
             <div className="grid grid-cols-2 gap-3">
               <div className="border border-white/5 bg-white/[0.02] rounded-xl p-3">
-                <span className="text-xs text-slate-400 font-medium block">
-                  Checking & Savings
-                </span>
+                <span className="text-xs text-slate-400 font-medium block">Checking & Savings</span>
                 <span className="text-base sm:text-lg font-medium text-white mt-0.5 block">
                   $32,045.22
                 </span>
-                <div className="text-xs text-indigo-400 font-medium mt-0.5">
-                  Updated just now
-                </div>
+                <div className="text-xs text-indigo-400 font-medium mt-0.5">Updated just now</div>
               </div>
               <div className="border border-white/5 bg-white/[0.02] rounded-xl p-3">
                 <span className="text-xs text-slate-400 font-medium block">Investments</span>
                 <span className="text-base sm:text-lg font-medium text-white mt-0.5 block">
                   $73,288.78
                 </span>
-                <div className="text-xs text-indigo-400 font-medium mt-0.5">
-                  Updated just now
-                </div>
+                <div className="text-xs text-indigo-400 font-medium mt-0.5">Updated just now</div>
               </div>
             </div>
           </div>
@@ -1164,7 +1158,9 @@ function Landing() {
                 </div>
                 <div>
                   <div className="text-3xl md:text-4xl font-bold text-white">$0</div>
-                  <p className="text-xs sm:text-sm text-slate-400 mt-1">Perfect to get started tracking</p>
+                  <p className="text-xs sm:text-sm text-slate-400 mt-1">
+                    Perfect to get started tracking
+                  </p>
                 </div>
 
                 <div className="border-t border-white/5 pt-4 space-y-2.5">
@@ -1210,7 +1206,9 @@ function Landing() {
                   <div className="text-3xl md:text-4xl font-bold text-white">
                     $4.99 <span className="text-sm font-medium text-slate-400">/ mo</span>
                   </div>
-                  <p className="text-xs sm:text-sm text-slate-300 mt-1">Unlock full financial powers</p>
+                  <p className="text-xs sm:text-sm text-slate-300 mt-1">
+                    Unlock full financial powers
+                  </p>
                 </div>
 
                 <div className="border-t border-violet-500/20 pt-4 space-y-2.5">
@@ -1258,7 +1256,9 @@ function Landing() {
                   <div className="text-3xl md:text-4xl font-bold text-white">
                     $9.99 <span className="text-sm font-medium text-slate-400">/ mo</span>
                   </div>
-                  <p className="text-xs sm:text-sm text-slate-400 mt-1">Share ledgers with household</p>
+                  <p className="text-xs sm:text-sm text-slate-400 mt-1">
+                    Share ledgers with household
+                  </p>
                 </div>
 
                 <div className="border-t border-white/5 pt-4 space-y-2.5">

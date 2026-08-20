@@ -13,7 +13,8 @@
 
 @theme inline {
   --font-sans:
-    "Plus Jakarta Sans", "Outfit", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    "Plus Jakarta Sans", "Outfit", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    sans-serif;
   --font-weight-extrabold: 700;
   --font-weight-bold: 600;
   --font-weight-semibold: 500;

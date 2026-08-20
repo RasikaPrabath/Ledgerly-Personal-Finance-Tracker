@@ -326,114 +326,114 @@ export function Navbar({
 
           {/* Desktop Navigation Links & Mega Dropdowns */}
           <div className="hidden lg:flex items-center gap-1">
-              {/* Features Mega Dropdown */}
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <button className="group flex items-center gap-1.5 text-xs font-medium px-2.5 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 transition-all cursor-pointer">
-                    <span>Features</span>
-                    <ChevronDown className="size-3 text-slate-400 group-hover:text-white transition-transform group-hover:rotate-180" />
-                  </button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent
-                  align="start"
-                  sideOffset={12}
-                  className="w-96 rounded-2xl p-3 bg-black/60 backdrop-blur-2xl border border-white/10 shadow-[0_25px_60px_rgba(0,0,0,0.5)] text-white grid grid-cols-1 gap-1"
-                >
-                  <div className="px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-widest text-white/55 flex items-center justify-between border-b border-white/8 mb-1">
-                    <span>Platform Features</span>
-                    <span className="text-slate-400 font-mono">6 Modules</span>
-                  </div>
-                  {FEATURE_HIGHLIGHTS.map((item) => (
-                    <DropdownMenuItem
-                      key={item.title}
-                      asChild
-                      className="cursor-pointer rounded-xl p-2.5 hover:bg-white/6 focus:bg-white/6 transition-all group"
-                    >
-                      <a href={item.href} className="flex items-start gap-3">
-                        <div className="p-2 rounded-lg bg-white/6 border border-white/8 text-white/70 group-hover:bg-white/15 group-hover:text-white transition-all shrink-0">
-                          <item.icon className="size-4" />
-                        </div>
-                        <div className="flex-1 min-w-0">
-                          <div className="flex items-center justify-between gap-1">
-                            <span className="text-xs font-bold text-white group-hover:text-white/70 transition-colors">
-                              {item.title}
-                            </span>
-                            {item.badge && (
-                              <span className="text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-white/8 text-white/70 border border-white/10">
-                                {item.badge}
-                              </span>
-                            )}
-                          </div>
-                          <p className="text-[11px] text-slate-400 leading-snug truncate">
-                            {item.desc}
-                          </p>
-                        </div>
-                      </a>
-                    </DropdownMenuItem>
-                  ))}
-                </DropdownMenuContent>
-              </DropdownMenu>
-
-              {/* Tools & Calculators Dropdown */}
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <button className="group flex items-center gap-1.5 text-xs font-medium px-2.5 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 transition-all cursor-pointer">
-                    <span>Tools</span>
-                    <ChevronDown className="size-3 text-slate-400 group-hover:text-white transition-transform group-hover:rotate-180" />
-                  </button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent
-                  align="start"
-                  sideOffset={12}
-                  className="w-80 rounded-2xl p-2.5 bg-black/60 backdrop-blur-2xl border border-white/10 shadow-[0_25px_60px_rgba(0,0,0,0.5)] text-white"
-                >
-                  <div className="px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-widest text-white/55 border-b border-white/8 mb-1">
-                    Financial Calculators
-                  </div>
-                  {TOOLS_HIGHLIGHTS.map((item) => (
-                    <DropdownMenuItem
-                      key={item.title}
-                      asChild
-                      className="cursor-pointer rounded-xl p-2.5 hover:bg-white/6 focus:bg-white/6 transition-all group"
-                    >
-                      <a href={item.href} className="flex items-start gap-3">
-                        <div className="p-2 rounded-lg bg-white/6 border border-white/8 text-white/70 group-hover:bg-white/15 group-hover:text-white transition-all shrink-0">
-                          <item.icon className="size-4" />
-                        </div>
-                        <div>
+            {/* Features Mega Dropdown */}
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <button className="group flex items-center gap-1.5 text-xs font-medium px-2.5 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 transition-all cursor-pointer">
+                  <span>Features</span>
+                  <ChevronDown className="size-3 text-slate-400 group-hover:text-white transition-transform group-hover:rotate-180" />
+                </button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent
+                align="start"
+                sideOffset={12}
+                className="w-96 rounded-2xl p-3 bg-black/60 backdrop-blur-2xl border border-white/10 shadow-[0_25px_60px_rgba(0,0,0,0.5)] text-white grid grid-cols-1 gap-1"
+              >
+                <div className="px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-widest text-white/55 flex items-center justify-between border-b border-white/8 mb-1">
+                  <span>Platform Features</span>
+                  <span className="text-slate-400 font-mono">6 Modules</span>
+                </div>
+                {FEATURE_HIGHLIGHTS.map((item) => (
+                  <DropdownMenuItem
+                    key={item.title}
+                    asChild
+                    className="cursor-pointer rounded-xl p-2.5 hover:bg-white/6 focus:bg-white/6 transition-all group"
+                  >
+                    <a href={item.href} className="flex items-start gap-3">
+                      <div className="p-2 rounded-lg bg-white/6 border border-white/8 text-white/70 group-hover:bg-white/15 group-hover:text-white transition-all shrink-0">
+                        <item.icon className="size-4" />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center justify-between gap-1">
                           <span className="text-xs font-bold text-white group-hover:text-white/70 transition-colors">
                             {item.title}
                           </span>
-                          <p className="text-[11px] text-slate-400 leading-snug">{item.desc}</p>
+                          {item.badge && (
+                            <span className="text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-white/8 text-white/70 border border-white/10">
+                              {item.badge}
+                            </span>
+                          )}
                         </div>
-                      </a>
-                    </DropdownMenuItem>
-                  ))}
-                </DropdownMenuContent>
-              </DropdownMenu>
+                        <p className="text-[11px] text-slate-400 leading-snug truncate">
+                          {item.desc}
+                        </p>
+                      </div>
+                    </a>
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
 
-              {/* Direct Links */}
-              <a
-                href="/#pricing"
-                className="text-xs font-medium px-2.5 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 transition-all flex items-center gap-1.5"
+            {/* Tools & Calculators Dropdown */}
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <button className="group flex items-center gap-1.5 text-xs font-medium px-2.5 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 transition-all cursor-pointer">
+                  <span>Tools</span>
+                  <ChevronDown className="size-3 text-slate-400 group-hover:text-white transition-transform group-hover:rotate-180" />
+                </button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent
+                align="start"
+                sideOffset={12}
+                className="w-80 rounded-2xl p-2.5 bg-black/60 backdrop-blur-2xl border border-white/10 shadow-[0_25px_60px_rgba(0,0,0,0.5)] text-white"
               >
-                <span>Pricing</span>
-              </a>
+                <div className="px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-widest text-white/55 border-b border-white/8 mb-1">
+                  Financial Calculators
+                </div>
+                {TOOLS_HIGHLIGHTS.map((item) => (
+                  <DropdownMenuItem
+                    key={item.title}
+                    asChild
+                    className="cursor-pointer rounded-xl p-2.5 hover:bg-white/6 focus:bg-white/6 transition-all group"
+                  >
+                    <a href={item.href} className="flex items-start gap-3">
+                      <div className="p-2 rounded-lg bg-white/6 border border-white/8 text-white/70 group-hover:bg-white/15 group-hover:text-white transition-all shrink-0">
+                        <item.icon className="size-4" />
+                      </div>
+                      <div>
+                        <span className="text-xs font-bold text-white group-hover:text-white/70 transition-colors">
+                          {item.title}
+                        </span>
+                        <p className="text-[11px] text-slate-400 leading-snug">{item.desc}</p>
+                      </div>
+                    </a>
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
 
-              <a
-                href="/#about"
-                className="text-xs font-medium px-2.5 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 transition-all flex items-center gap-1.5"
-              >
-                <span>About</span>
-              </a>
+            {/* Direct Links */}
+            <a
+              href="/#pricing"
+              className="text-xs font-medium px-2.5 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 transition-all flex items-center gap-1.5"
+            >
+              <span>Pricing</span>
+            </a>
 
-              <a
-                href="/#faq"
-                className="text-xs font-medium px-2.5 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 transition-all flex items-center gap-1.5"
-              >
-                <span>FAQ</span>
-              </a>
-            </div>
+            <a
+              href="/#about"
+              className="text-xs font-medium px-2.5 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 transition-all flex items-center gap-1.5"
+            >
+              <span>About</span>
+            </a>
+
+            <a
+              href="/#faq"
+              className="text-xs font-medium px-2.5 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 transition-all flex items-center gap-1.5"
+            >
+              <span>FAQ</span>
+            </a>
+          </div>
 
           {/* Controls & Quick Actions (Right) */}
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">

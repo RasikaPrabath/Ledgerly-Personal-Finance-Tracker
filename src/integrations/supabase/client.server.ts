@@ -36,7 +36,9 @@ function createSupabaseAdminClient() {
   const SUPABASE_URL =
     process.env["SUPABASE_URL"] ||
     process.env["VITE_SUPABASE_URL"] ||
-    (typeof import.meta !== "undefined" && import.meta.env ? import.meta.env["VITE_SUPABASE_URL"] : undefined) ||
+    (typeof import.meta !== "undefined" && import.meta.env
+      ? import.meta.env["VITE_SUPABASE_URL"]
+      : undefined) ||
     "https://dfdjejrbqyzklmkivcxv.supabase.co";
 
   const SUPABASE_SERVICE_ROLE_KEY =
@@ -44,7 +46,9 @@ function createSupabaseAdminClient() {
     process.env["VITE_SUPABASE_SERVICE_ROLE_KEY"] ||
     process.env["SUPABASE_PUBLISHABLE_KEY"] ||
     process.env["VITE_SUPABASE_PUBLISHABLE_KEY"] ||
-    (typeof import.meta !== "undefined" && import.meta.env ? import.meta.env["VITE_SUPABASE_PUBLISHABLE_KEY"] : undefined) ||
+    (typeof import.meta !== "undefined" && import.meta.env
+      ? import.meta.env["VITE_SUPABASE_PUBLISHABLE_KEY"]
+      : undefined) ||
     "sb_publishable_cAH9kAgaOYwWJvG_15VP0Q_NgIVhhRb";
 
   return createClient<Database>(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {

@@ -365,10 +365,11 @@ function TransactionsPage() {
                             </span>
                           )}
                           <span
-                            className={`px-2 py-0.5 rounded-md border text-[11px] whitespace-nowrap ${netDay >= 0
-                              ? "bg-emerald-400/10 border-emerald-400/20 text-emerald-400"
-                              : "bg-destructive/10 border-destructive/20 text-destructive"
-                              }`}
+                            className={`px-2 py-0.5 rounded-md border text-[11px] whitespace-nowrap ${
+                              netDay >= 0
+                                ? "bg-emerald-400/10 border-emerald-400/20 text-emerald-400"
+                                : "bg-destructive/10 border-destructive/20 text-destructive"
+                            }`}
                           >
                             Net: {netDay >= 0 ? "+" : ""}
                             {formatMoney(netDay, currency)}
@@ -419,8 +420,9 @@ function TransactionsPage() {
 
                             <div className="flex items-center gap-2 sm:gap-3 md:w-2/5 justify-end shrink-0">
                               <span
-                                className={`tabular text-sm sm:text-base font-extrabold whitespace-nowrap ${t.type === "income" ? "text-emerald-400" : "text-destructive"
-                                  }`}
+                                className={`tabular text-sm sm:text-base font-extrabold whitespace-nowrap ${
+                                  t.type === "income" ? "text-emerald-400" : "text-destructive"
+                                }`}
                               >
                                 {t.type === "income" ? "+" : "-"}
                                 {formatMoney(t.amount, currency)}
@@ -503,8 +505,9 @@ function TransactionsPage() {
                           {t.source}
                         </TableCell>
                         <TableCell
-                          className={`tabular text-right font-extrabold ${t.type === "income" ? "text-emerald-400" : "text-destructive"
-                            }`}
+                          className={`tabular text-right font-extrabold ${
+                            t.type === "income" ? "text-emerald-400" : "text-destructive"
+                          }`}
                         >
                           {t.type === "income" ? "+" : "-"}
                           {formatMoney(t.amount, currency)}

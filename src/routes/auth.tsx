@@ -111,7 +111,8 @@ function AuthPage() {
 
   useEffect(() => {
     // Check URL hash for recovery token or reset parameter
-    const isRecoveryHash = typeof window !== "undefined" && window.location.hash.includes("type=recovery");
+    const isRecoveryHash =
+      typeof window !== "undefined" && window.location.hash.includes("type=recovery");
     if (isRecoveryHash || search?.mode === "reset") {
       setMode("reset");
     }
@@ -393,7 +394,9 @@ function AuthPage() {
                     <div className="mx-auto size-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 flex items-center justify-center mb-3">
                       <KeyRound className="size-6" />
                     </div>
-                    <h2 className="text-2xl font-bold text-white tracking-tight">Set New Password</h2>
+                    <h2 className="text-2xl font-bold text-white tracking-tight">
+                      Set New Password
+                    </h2>
                     <p className="text-xs text-gray-400 font-normal mt-1">
                       Please enter your new account password below.
                     </p>
@@ -427,7 +430,11 @@ function AuthPage() {
                           onClick={() => setShowNewPassword(!showNewPassword)}
                           className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white transition-colors cursor-pointer"
                         >
-                          {showNewPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+                          {showNewPassword ? (
+                            <EyeOff className="size-4" />
+                          ) : (
+                            <Eye className="size-4" />
+                          )}
                         </button>
                       </div>
                       {fieldErrors["newPassword"] && (
@@ -438,7 +445,10 @@ function AuthPage() {
                     </div>
 
                     <div className="space-y-1.5">
-                      <Label htmlFor="confirmNewPassword" className="text-xs font-semibold text-gray-200">
+                      <Label
+                        htmlFor="confirmNewPassword"
+                        className="text-xs font-semibold text-gray-200"
+                      >
                         Confirm New Password
                       </Label>
                       <div className="relative group">
@@ -456,7 +466,9 @@ function AuthPage() {
                           maxLength={72}
                           required
                           className={`pl-10 pr-10 h-11 bg-white/5 border border-white/10 text-white font-medium text-sm placeholder:text-sm placeholder:text-gray-400/35 rounded-xl ${
-                            fieldErrors["confirmNewPassword"] ? "border-red-500 ring-1 ring-red-500" : ""
+                            fieldErrors["confirmNewPassword"]
+                              ? "border-red-500 ring-1 ring-red-500"
+                              : ""
                           }`}
                         />
                         <button
@@ -464,7 +476,11 @@ function AuthPage() {
                           onClick={() => setShowConfirmNewPassword(!showConfirmNewPassword)}
                           className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white transition-colors cursor-pointer"
                         >
-                          {showConfirmNewPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+                          {showConfirmNewPassword ? (
+                            <EyeOff className="size-4" />
+                          ) : (
+                            <Eye className="size-4" />
+                          )}
                         </button>
                       </div>
                       {fieldErrors["confirmNewPassword"] && (
@@ -803,7 +819,9 @@ function AuthPage() {
               <KeyRound className="size-6" />
             </div>
             <div className="text-center">
-              <DialogTitle className="text-xl font-bold text-white text-center">Reset Your Password</DialogTitle>
+              <DialogTitle className="text-xl font-bold text-white text-center">
+                Reset Your Password
+              </DialogTitle>
               <DialogDescription className="text-xs text-gray-400 mt-1 text-center">
                 Enter your email address and we'll send you instructions to reset your password.
               </DialogDescription>
