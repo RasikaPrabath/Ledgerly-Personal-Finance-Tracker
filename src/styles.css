@@ -864,8 +864,8 @@ body {
 }
 
 /* Mobile GPU performance optimization:
-   Disable expensive backdrop-filter pixel blur calculations on screens <= 768px.
-   Eliminates mobile GPU composition stalls and frame drops during DOM state changes. */
+   Disable expensive backdrop-filter pixel blur calculations and infinite animation loops on screens <= 768px.
+   Eliminates mobile GPU composition stalls, frame drops, and battery drain during DOM state changes. */
 @media (max-width: 768px) {
   *,
   .backdrop-blur-md,
@@ -884,4 +884,27 @@ body {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
   }
+
+  /* Disable continuous keyframe animation loops on mobile screens */
+  .creato-sparkle-float,
+  .creato-sparkle-slow,
+  .creato-sparkle-pulse,
+  .creato-gradient-shift,
+  .creato-float-dashboard,
+  .creato-float-dashboard-mobile,
+  .creato-glow-pulse,
+  .creato-border-glow,
+  .animate-slow-breath {
+    animation: none !important;
+  }
+
+  /* Fast responsive touch feedback without 300ms tap delay */
+  button,
+  a,
+  input,
+  select,
+  [role="button"] {
+    touch-action: manipulation;
+  }
 }
+

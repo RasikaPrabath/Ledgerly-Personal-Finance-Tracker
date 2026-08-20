@@ -486,6 +486,7 @@ function DashboardPage() {
                   fillOpacity={1}
                   fill="url(#colorIncome)"
                   activeDot={{ r: 5, strokeWidth: 0 }}
+                  isAnimationActive={false}
                 />
                 <Area
                   type="monotone"
@@ -495,6 +496,7 @@ function DashboardPage() {
                   fillOpacity={1}
                   fill="url(#colorExpense)"
                   activeDot={{ r: 5, strokeWidth: 0 }}
+                  isAnimationActive={false}
                 />
                 <Area
                   type="monotone"
@@ -504,6 +506,7 @@ function DashboardPage() {
                   fillOpacity={1}
                   fill="url(#colorNet)"
                   activeDot={{ r: 5, strokeWidth: 0 }}
+                  isAnimationActive={false}
                 />
               </AreaChart>
             </ResponsiveContainer>
@@ -547,6 +550,7 @@ function DashboardPage() {
                     outerRadius={85}
                     paddingAngle={5}
                     cornerRadius={8}
+                    isAnimationActive={false}
                     onMouseEnter={(_, index) => setActivePieIndex(index)}
                     onMouseLeave={() => setActivePieIndex(null)}
                   >
@@ -639,12 +643,13 @@ function DashboardPage() {
                   iconSize={8}
                   wrapperStyle={{ fontSize: "11px", fontWeight: 700 }}
                 />
-                <Bar dataKey="income" name="Income" fill="url(#barIncome)" radius={[8, 8, 0, 0]} />
+                <Bar dataKey="income" name="Income" fill="url(#barIncome)" radius={[8, 8, 0, 0]} isAnimationActive={false} />
                 <Bar
                   dataKey="expense"
                   name="Expense"
                   fill="url(#barExpense)"
                   radius={[8, 8, 0, 0]}
+                  isAnimationActive={false}
                 />
               </BarChart>
             </ResponsiveContainer>
