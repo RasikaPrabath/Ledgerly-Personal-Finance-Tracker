@@ -660,10 +660,10 @@ export function TransactionDialog({
                         setCategoryId("none");
                       }}
                       className={`flex items-center justify-center gap-1.5 h-9 px-3 rounded-full text-xs font-bold capitalize transition-all duration-200 cursor-pointer border ${isActive
-                          ? isExpense
-                            ? "border-[#ff453a] text-[#ff453a] bg-[#ff453a]/15 shadow-xs"
-                            : "border-emerald-500 text-emerald-500 bg-emerald-500/10 shadow-xs"
-                          : "border-border text-muted-foreground hover:border-border/80 hover:text-foreground bg-transparent"
+                        ? isExpense
+                          ? "border-[#ff453a] text-[#ff453a] bg-[#ff453a]/15 shadow-xs"
+                          : "border-emerald-500 text-emerald-500 bg-emerald-500/10 shadow-xs"
+                        : "border-border text-muted-foreground hover:border-border/80 hover:text-foreground bg-transparent"
                         }`}
                     >
                       <Icon className="size-3.5 shrink-0" />
@@ -716,8 +716,8 @@ export function TransactionDialog({
                             setFieldErrors((prev) => ({ ...prev, occurred_on: "" }));
                         }}
                         className={`px-2 py-0.5 rounded-full text-[10px] transition-all cursor-pointer ${date === todayISO()
-                            ? "bg-[#1c1c1e] text-white dark:bg-white dark:text-[#0c0d0e] shadow-xs font-bold"
-                            : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white font-medium"
+                          ? "bg-[#1c1c1e] text-white dark:bg-white dark:text-[#0c0d0e] shadow-xs font-bold"
+                          : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white font-medium"
                           }`}
                       >
                         Today
@@ -735,13 +735,13 @@ export function TransactionDialog({
                             setFieldErrors((prev) => ({ ...prev, occurred_on: "" }));
                         }}
                         className={`px-2 py-0.5 rounded-full text-[10px] transition-all cursor-pointer ${(() => {
-                            const d = new Date();
-                            d.setDate(d.getDate() - 1);
-                            const yest = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-                            return date === yest;
-                          })()
-                            ? "bg-[#1c1c1e] text-white dark:bg-white dark:text-[#0c0d0e] shadow-xs font-bold"
-                            : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white font-medium"
+                          const d = new Date();
+                          d.setDate(d.getDate() - 1);
+                          const yest = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+                          return date === yest;
+                        })()
+                          ? "bg-[#1c1c1e] text-white dark:bg-white dark:text-[#0c0d0e] shadow-xs font-bold"
+                          : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white font-medium"
                           }`}
                       >
                         Yesterday

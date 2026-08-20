@@ -92,25 +92,71 @@ function BudgetsPage() {
       }
       await save({ data: parsed.data });
     },
+    onMutate: async () => {
+      const numLimit = limit.trim() === "" ? NaN : Number(limit);
+      const parsed = budgetInput.safeParse({
+        category_id: categoryId,
+        month,
+        limit_amount: numLimit,
+      });
+
+      if (!parsed.success) return;
+
+      await queryClient.cancelQueries({ queryKey: ["budgets", month] });
+      const previousBudgets = queryClient.getQueryData(["budgets", month]);
+      queryClient.setQueryData(["budgets", month], (old: any[] = []) => {
+        const existing = old.find((b) => b.category_id === categoryId);
+        if (existing) {
+          return old.map((b) => (b.category_id === categoryId ? { ...b, limit_amount: numLimit } : b));
+        }
+        return [
+          ...old,
+          {
+            id: `temp-${Date.now()}`,
+            category_id: categoryId,
+            month,
+            limit_amount: numLimit,
+            spent: 0,
+          },
+        ];
+      });
+
+      setLimit("");
+      return { previousBudgets };
+    },
+    onError: (e, _vars, context) => {
+      if (context?.previousBudgets) {
+        queryClient.setQueryData(["budgets", month], context.previousBudgets);
+      }
+      toast.error(e instanceof Error ? e.message : "Could not save budget");
+    },
     onSuccess: () => {
       invalidate();
-      setLimit("");
       setFieldErrors({});
       toast.success("Budget saved");
     },
-    onError: (e) => toast.error(e instanceof Error ? e.message : "Could not save budget"),
   });
 
   const removeMutation = useMutation({
     mutationFn: (id: string) => remove({ data: { id } }),
+    onMutate: async (deletedId: string) => {
+      setDeleteTarget(null);
+      await queryClient.cancelQueries({ queryKey: ["budgets", month] });
+      const previousBudgets = queryClient.getQueryData(["budgets", month]);
+      queryClient.setQueryData(["budgets", month], (old: any[] = []) =>
+        old.filter((b) => b.id !== deletedId),
+      );
+      return { previousBudgets };
+    },
+    onError: (_err, _id, context) => {
+      if (context?.previousBudgets) {
+        queryClient.setQueryData(["budgets", month], context.previousBudgets);
+      }
+      toast.error("Could not delete budget");
+    },
     onSuccess: () => {
       invalidate();
       toast.success("Budget removed");
-      setDeleteTarget(null);
-    },
-    onError: () => {
-      toast.error("Could not delete budget");
-      setDeleteTarget(null);
     },
   });
 

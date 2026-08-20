@@ -134,19 +134,45 @@ function RecurringPage() {
           active: !rule.active,
         },
       }),
-    onSuccess: invalidate,
+    onMutate: async (rule) => {
+      await queryClient.cancelQueries({ queryKey: ["recurring"] });
+      const previousRules = queryClient.getQueryData(["recurring"]);
+      queryClient.setQueryData(["recurring"], (old: any[] = []) =>
+        old.map((r) => (r.id === rule.id ? { ...r, active: !r.active } : r)),
+      );
+      return { previousRules };
+    },
+    onError: (_err, _vars, context) => {
+      if (context?.previousRules) {
+        queryClient.setQueryData(["recurring"], context.previousRules);
+      }
+      toast.error("Could not update rule");
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["recurring"], refetchType: "none" });
+    },
   });
 
   const removeMutation = useMutation({
     mutationFn: (id: string) => remove({ data: { id } }),
+    onMutate: async (id: string) => {
+      setDeleteTarget(null);
+      await queryClient.cancelQueries({ queryKey: ["recurring"] });
+      const previousRules = queryClient.getQueryData(["recurring"]);
+      queryClient.setQueryData(["recurring"], (old: any[] = []) =>
+        old.filter((r) => r.id !== id),
+      );
+      return { previousRules };
+    },
+    onError: (_err, _id, context) => {
+      if (context?.previousRules) {
+        queryClient.setQueryData(["recurring"], context.previousRules);
+      }
+      toast.error("Could not delete rule");
+    },
     onSuccess: () => {
       invalidate();
       toast.success("Rule deleted");
-      setDeleteTarget(null);
-    },
-    onError: () => {
-      toast.error("Could not delete rule");
-      setDeleteTarget(null);
     },
   });
 

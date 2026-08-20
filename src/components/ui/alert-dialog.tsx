@@ -16,7 +16,7 @@ const AlertDialogOverlay = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <AlertDialogPrimitive.Overlay
     className={cn(
-      "fixed inset-0 z-50 bg-black/50 backdrop-blur-md data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
+      "fixed inset-0 z-50 bg-black/60 sm:bg-black/50 sm:backdrop-blur-md max-sm:backdrop-blur-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 transform-gpu",
       className,
     )}
     {...props}
@@ -34,7 +34,7 @@ const AlertDialogContent = React.forwardRef<
     <AlertDialogPrimitive.Content
       ref={ref}
       className={cn(
-        "fixed left-[50%] top-[50%] z-50 grid w-[92vw] max-w-[380px] sm:w-full sm:max-w-md translate-x-[-50%] translate-y-[-50%] gap-3 border border-border/50 bg-card p-3.5 sm:p-5 shadow-2xl backdrop-blur-xl duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 rounded-[28px] sm:rounded-[32px] max-h-[88vh] overflow-y-auto text-foreground",
+        "fixed left-[50%] top-[50%] z-50 grid w-[92vw] max-w-[380px] sm:w-full sm:max-w-md translate-x-[-50%] translate-y-[-50%] gap-3 border border-border/50 bg-card p-3.5 sm:p-5 shadow-2xl sm:backdrop-blur-xl max-sm:backdrop-blur-none duration-150 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 rounded-[28px] sm:rounded-[32px] max-h-[88vh] overflow-y-auto text-foreground transform-gpu",
         className,
       )}
       {...props}

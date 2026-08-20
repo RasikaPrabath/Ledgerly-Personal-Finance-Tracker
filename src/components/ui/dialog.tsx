@@ -21,7 +21,7 @@ const DialogOverlay = React.forwardRef<
   <DialogPrimitive.Overlay
     ref={ref}
     className={cn(
-      "fixed inset-0 z-50 bg-black/30 backdrop-blur-sm data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
+      "fixed inset-0 z-50 bg-black/60 sm:bg-black/40 sm:backdrop-blur-sm max-sm:backdrop-blur-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 transform-gpu",
       className,
     )}
     {...props}
@@ -38,7 +38,7 @@ const DialogContent = React.forwardRef<
     <DialogPrimitive.Content
       ref={ref}
       className={cn(
-        "fixed left-[50%] top-[50%] z-50 grid w-[92vw] max-w-[380px] sm:w-full sm:max-w-md translate-x-[-50%] translate-y-[-50%] gap-3 border border-white/10 bg-card p-3.5 sm:p-5 shadow-2xl backdrop-blur-2xl duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 rounded-[28px] sm:rounded-[32px] overflow-hidden max-h-[88vh] overflow-y-auto text-foreground",
+        "fixed left-[50%] top-[50%] z-50 grid w-[92vw] max-w-[380px] sm:w-full sm:max-w-md translate-x-[-50%] translate-y-[-50%] gap-3 border border-white/10 bg-card p-3.5 sm:p-5 shadow-2xl sm:backdrop-blur-xl max-sm:backdrop-blur-none duration-150 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 rounded-[28px] sm:rounded-[32px] overflow-hidden max-h-[88vh] overflow-y-auto text-foreground transform-gpu",
         className,
       )}
       {...props}
