@@ -506,9 +506,7 @@ export const materializeDueRecurring = createServerFn({ method: "POST" })
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const newRows = (inserts as any[]).filter((r) => !existingSet.has(r["import_hash"]));
       if (newRows.length) {
-        const { error: insertError } = await context.supabase
-          .from("transactions")
-          .insert(newRows);
+        const { error: insertError } = await context.supabase.from("transactions").insert(newRows);
         if (insertError) throw new Error(insertError.message);
         actualCreated = newRows.length;
       }

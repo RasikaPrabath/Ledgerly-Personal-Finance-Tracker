@@ -176,9 +176,7 @@ export const scanReceipt = createServerFn({ method: "POST" })
     const apiKey = process.env["GOOGLE_GENERATIVE_AI_API_KEY"];
     if (!apiKey) throw new Error("Gemini AI API key is not configured in .env file.");
 
-    const { data: categories } = await context.supabase
-      .from("categories")
-      .select("id, name, kind");
+    const { data: categories } = await context.supabase.from("categories").select("id, name, kind");
     const categoryList = (categories ?? [])
       .map((c) => `ID: ${c.id}, Name: ${c.name}, Kind: ${c.kind}`)
       .join("\n");
@@ -272,21 +270,26 @@ ${categoryList}`;
     const cleaned = jsonStr.replace(/```json\s*|\s*```/g, "").trim();
     try {
       const parsed = JSON.parse(cleaned);
-      const items = Array.isArray(parsed.items) && parsed.items.length > 0
-        ? parsed.items.map((item: any) => ({
-            amount: Number(item.amount || 0),
-            type: (item.type === "income" ? "income" : "expense") as "income" | "expense",
-            note: String(item.note || parsed.merchant || "Receipt Item"),
-            category_id: item.category_id && item.category_id !== "null" ? String(item.category_id) : null,
-          }))
-        : [
-            {
-              amount: Number(parsed.amount || 0),
-              type: (parsed.type === "income" ? "income" : "expense") as "income" | "expense",
-              note: String(parsed.note || parsed.merchant || "Receipt Scan"),
-              category_id: parsed.category_id && parsed.category_id !== "null" ? String(parsed.category_id) : null,
-            }
-          ];
+      const items =
+        Array.isArray(parsed.items) && parsed.items.length > 0
+          ? parsed.items.map((item: any) => ({
+              amount: Number(item.amount || 0),
+              type: (item.type === "income" ? "income" : "expense") as "income" | "expense",
+              note: String(item.note || parsed.merchant || "Receipt Item"),
+              category_id:
+                item.category_id && item.category_id !== "null" ? String(item.category_id) : null,
+            }))
+          : [
+              {
+                amount: Number(parsed.amount || 0),
+                type: (parsed.type === "income" ? "income" : "expense") as "income" | "expense",
+                note: String(parsed.note || parsed.merchant || "Receipt Scan"),
+                category_id:
+                  parsed.category_id && parsed.category_id !== "null"
+                    ? String(parsed.category_id)
+                    : null,
+              },
+            ];
 
       return {
         merchant: String(parsed.merchant || ""),
@@ -294,6 +297,8 @@ ${categoryList}`;
         items,
       };
     } catch {
-      throw new Error("AI could not parse structured data from receipt. Please verify image clarity.");
+      throw new Error(
+        "AI could not parse structured data from receipt. Please verify image clarity.",
+      );
     }
   });

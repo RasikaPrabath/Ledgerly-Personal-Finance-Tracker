@@ -2,7 +2,16 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState, useMemo } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { CalendarDays, Download, FileText, LayoutList, Pencil, Plus, Sparkles, Trash2 } from "lucide-react";
+import {
+  CalendarDays,
+  Download,
+  FileText,
+  LayoutList,
+  Pencil,
+  Plus,
+  Sparkles,
+  Trash2,
+} from "lucide-react";
 import { toast } from "sonner";
 import { AppShell } from "@/components/app-shell";
 import { MonthPicker } from "@/components/month-picker";
@@ -283,20 +292,22 @@ function TransactionsPage() {
           <button
             type="button"
             onClick={() => setViewMode("daily")}
-            className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-4 py-1.5 rounded-lg text-xs transition-all duration-200 cursor-pointer ${viewMode === "daily"
+            className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-4 py-1.5 rounded-lg text-xs transition-all duration-200 cursor-pointer ${
+              viewMode === "daily"
                 ? "bg-[#1c1c1e] text-white dark:bg-white dark:text-[#0c0d0e] font-extrabold shadow-md scale-[1.02]"
                 : "text-muted-foreground hover:text-foreground font-semibold hover:bg-black/5 dark:hover:bg-white/5"
-              }`}
+            }`}
           >
             <CalendarDays className="size-3.5" /> Daily Grouped
           </button>
           <button
             type="button"
             onClick={() => setViewMode("table")}
-            className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-4 py-1.5 rounded-lg text-xs transition-all duration-200 cursor-pointer ${viewMode === "table"
+            className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-4 py-1.5 rounded-lg text-xs transition-all duration-200 cursor-pointer ${
+              viewMode === "table"
                 ? "bg-[#1c1c1e] text-white dark:bg-white dark:text-[#0c0d0e] font-extrabold shadow-md scale-[1.02]"
                 : "text-muted-foreground hover:text-foreground font-semibold hover:bg-black/5 dark:hover:bg-white/5"
-              }`}
+            }`}
           >
             <LayoutList className="size-3.5" /> Table List
           </button>
@@ -354,10 +365,11 @@ function TransactionsPage() {
                             </span>
                           )}
                           <span
-                            className={`px-2 py-0.5 rounded-md border text-[11px] whitespace-nowrap ${netDay >= 0
+                            className={`px-2 py-0.5 rounded-md border text-[11px] whitespace-nowrap ${
+                              netDay >= 0
                                 ? "bg-emerald-400/10 border-emerald-400/20 text-emerald-400"
                                 : "bg-destructive/10 border-destructive/20 text-destructive"
-                              }`}
+                            }`}
                           >
                             Net: {netDay >= 0 ? "+" : ""}
                             {formatMoney(netDay, currency)}
@@ -408,8 +420,9 @@ function TransactionsPage() {
 
                             <div className="flex items-center gap-2 sm:gap-3 md:w-2/5 justify-end shrink-0">
                               <span
-                                className={`tabular text-sm sm:text-base font-extrabold whitespace-nowrap ${t.type === "income" ? "text-emerald-400" : "text-destructive"
-                                  }`}
+                                className={`tabular text-sm sm:text-base font-extrabold whitespace-nowrap ${
+                                  t.type === "income" ? "text-emerald-400" : "text-destructive"
+                                }`}
                               >
                                 {t.type === "income" ? "+" : "-"}
                                 {formatMoney(t.amount, currency)}
@@ -492,8 +505,9 @@ function TransactionsPage() {
                           {t.source}
                         </TableCell>
                         <TableCell
-                          className={`tabular text-right font-extrabold ${t.type === "income" ? "text-emerald-400" : "text-destructive"
-                            }`}
+                          className={`tabular text-right font-extrabold ${
+                            t.type === "income" ? "text-emerald-400" : "text-destructive"
+                          }`}
                         >
                           {t.type === "income" ? "+" : "-"}
                           {formatMoney(t.amount, currency)}

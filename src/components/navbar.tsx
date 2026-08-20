@@ -162,7 +162,7 @@ export function Navbar({
   const mobileToggleRef = useRef<HTMLButtonElement | null>(null);
   const { theme } = useTheme(user?.id);
   const { location } = useRouterState();
-  const isDashboard = location.pathname === '/dashboard';
+  const isDashboard = location.pathname === "/dashboard";
 
   useEffect(() => {
     if (!isLanding) return;
@@ -271,15 +271,14 @@ export function Navbar({
 
   const filteredSearchItems = searchQuery.trim()
     ? quickSearchItems.filter(
-      (item) =>
-        item.label.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        item.category.toLowerCase().includes(searchQuery.toLowerCase()),
-    )
+        (item) =>
+          item.label.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          item.category.toLowerCase().includes(searchQuery.toLowerCase()),
+      )
     : quickSearchItems;
 
   return (
     <header className="relative z-30 w-full transition-all duration-300 pt-[env(safe-area-inset-top,0px)]">
-
       {/* ─── Main Navigation Header ─── */}
       <nav
         className={cn(
@@ -302,26 +301,26 @@ export function Navbar({
                 style={
                   isLanding
                     ? {
-                      width: "32px",
-                      height: "32px",
-                      background: "rgba(255,255,255,0.08)",
-                      border: "1px solid rgba(255,255,255,0.15)",
-                    }
+                        width: "32px",
+                        height: "32px",
+                        background: "rgba(255,255,255,0.08)",
+                        border: "1px solid rgba(255,255,255,0.15)",
+                      }
                     : isLanding || isApp
                       ? {
-                        width: "44px",
-                        height: "44px",
-                        background: "rgba(255,255,255,0.1)",
-                        border: "1px solid rgba(255,255,255,0.2)",
-                        boxShadow: "0 0 15px rgba(255,255,255,0.1)",
-                      }
+                          width: "44px",
+                          height: "44px",
+                          background: "rgba(255,255,255,0.1)",
+                          border: "1px solid rgba(255,255,255,0.2)",
+                          boxShadow: "0 0 15px rgba(255,255,255,0.1)",
+                        }
                       : {
-                        width: "44px",
-                        height: "44px",
-                        background: "linear-gradient(135deg, #2563eb 0%, #06b6d4 100%)",
-                        border: "1px solid #0284c7",
-                        boxShadow: "0 4px 12px rgba(37,99,235,0.25)",
-                      }
+                          width: "44px",
+                          height: "44px",
+                          background: "linear-gradient(135deg, #2563eb 0%, #06b6d4 100%)",
+                          border: "1px solid #0284c7",
+                          boxShadow: "0 4px 12px rgba(37,99,235,0.25)",
+                        }
                 }
               >
                 <Wallet
@@ -336,7 +335,11 @@ export function Navbar({
                   <p
                     className={cn(
                       "font-black tracking-tight flex items-center gap-1.5 font-sans",
-                      isLanding ? "text-sm sm:text-base text-white" : isDark ? "text-white" : "text-slate-900 dark:text-white",
+                      isLanding
+                        ? "text-sm sm:text-base text-white"
+                        : isDark
+                          ? "text-white"
+                          : "text-slate-900 dark:text-white",
                     )}
                   >
                     Ledgerly
@@ -473,7 +476,6 @@ export function Navbar({
 
           {/* Controls & Quick Actions (Right) */}
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-
             {/* Quick Command / Search Trigger */}
             <button
               onClick={() => setSearchOpen(true)}
@@ -526,9 +528,7 @@ export function Navbar({
                     )}
                   >
                     <span>{c.label}</span>
-                    {currency === c.code && (
-                      <span className="size-1.5 rounded-full bg-white/60" />
-                    )}
+                    {currency === c.code && <span className="size-1.5 rounded-full bg-white/60" />}
                   </DropdownMenuItem>
                 ))}
               </DropdownMenuContent>
@@ -540,9 +540,7 @@ export function Navbar({
                 <div className="flex items-center gap-2">
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                      <button
-                        className="relative flex items-center gap-2 rounded-full p-1 pr-2.5 transition-all duration-200 hover:scale-105 cursor-pointer border border-white/10 bg-white/5 hover:bg-white/10 text-white shadow-xs"
-                      >
+                      <button className="relative flex items-center gap-2 rounded-full p-1 pr-2.5 transition-all duration-200 hover:scale-105 cursor-pointer border border-white/10 bg-white/5 hover:bg-white/10 text-white shadow-xs">
                         <div className="relative flex size-8 items-center justify-center overflow-hidden rounded-full text-xs font-black text-white bg-gradient-to-tr from-slate-700 to-slate-800 border border-white/15">
                           {avatarUrl ? (
                             <img src={avatarUrl} alt="Avatar" className="size-full object-cover" />
@@ -629,43 +627,41 @@ export function Navbar({
                     </DropdownMenuContent>
                   </DropdownMenu>
                 </div>
+              ) : location.pathname === "/auth" ? (
+                <Link
+                  to="/"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-bold text-slate-300 hover:text-white bg-white/5 hover:bg-white/10 border border-white/15 rounded-full transition-all cursor-pointer shadow-xs group"
+                >
+                  <ArrowRight className="size-3.5 rotate-180 transition-transform group-hover:-translate-x-0.5" />
+                  Back to Home
+                </Link>
               ) : (
-                location.pathname === "/auth" ? (
+                <div className="flex items-center gap-2">
                   <Link
-                    to="/"
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-bold text-slate-300 hover:text-white bg-white/5 hover:bg-white/10 border border-white/15 rounded-full transition-all cursor-pointer shadow-xs group"
+                    to="/auth"
+                    search={{ mode: "signin" }}
+                    className={cn(
+                      "hidden sm:inline-flex items-center justify-center px-4 py-1.5 text-xs font-bold transition-all rounded-full border cursor-pointer",
+                      isDark
+                        ? "text-slate-200 hover:text-white bg-white/5 hover:bg-white/10 border-white/15"
+                        : "text-slate-800 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 border-slate-300",
+                    )}
                   >
-                    <ArrowRight className="size-3.5 rotate-180 transition-transform group-hover:-translate-x-0.5" />
-                    Back to Home
+                    Sign in
                   </Link>
-                ) : (
-                  <div className="flex items-center gap-2">
-                    <Link
-                      to="/auth"
-                      search={{ mode: "signin" }}
-                      className={cn(
-                        "hidden sm:inline-flex items-center justify-center px-4 py-1.5 text-xs font-bold transition-all rounded-full border cursor-pointer",
-                        isDark
-                          ? "text-slate-200 hover:text-white bg-white/5 hover:bg-white/10 border-white/15"
-                          : "text-slate-800 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 border-slate-300",
-                      )}
-                    >
-                      Sign in
-                    </Link>
 
-                    <Link
-                      to="/auth"
-                      search={{ mode: "signup" }}
-                      className="relative group overflow-hidden inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-4 py-1.5 text-xs font-semibold text-[#0c0d0e] rounded-full bg-white hover:bg-slate-200 shadow-md transition-all duration-300 hover:scale-[1.03] active:scale-95 cursor-pointer border border-white/10"
-                    >
-                      <span className="relative z-10 flex items-center gap-1.5">
-                        Get Started Free
-                        <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
-                      </span>
-                      <span className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/20 to-white/0 transform -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
-                    </Link>
-                  </div>
-                )
+                  <Link
+                    to="/auth"
+                    search={{ mode: "signup" }}
+                    className="relative group overflow-hidden inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-4 py-1.5 text-xs font-semibold text-[#0c0d0e] rounded-full bg-white hover:bg-slate-200 shadow-md transition-all duration-300 hover:scale-[1.03] active:scale-95 cursor-pointer border border-white/10"
+                  >
+                    <span className="relative z-10 flex items-center gap-1.5">
+                      Get Started Free
+                      <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
+                    </span>
+                    <span className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/20 to-white/0 transform -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
+                  </Link>
+                </div>
               ))}
 
             {/* Mobile Hamburger Toggle Button */}
@@ -690,22 +686,37 @@ export function Navbar({
                   align="end"
                   className="w-48 rounded-xl p-1 bg-black/40 backdrop-blur-md border border-white/10 shadow-[0_15px_30px_rgba(0,0,0,0.4)] text-white"
                 >
-                  <DropdownMenuItem asChild className="cursor-pointer rounded-lg px-3 py-2 text-xs font-semibold hover:bg-white/10">
+                  <DropdownMenuItem
+                    asChild
+                    className="cursor-pointer rounded-lg px-3 py-2 text-xs font-semibold hover:bg-white/10"
+                  >
                     <a href="#features">Features</a>
                   </DropdownMenuItem>
-                  <DropdownMenuItem asChild className="cursor-pointer rounded-lg px-3 py-2 text-xs font-semibold hover:bg-white/10">
+                  <DropdownMenuItem
+                    asChild
+                    className="cursor-pointer rounded-lg px-3 py-2 text-xs font-semibold hover:bg-white/10"
+                  >
                     <a href="#pricing">Pricing</a>
                   </DropdownMenuItem>
-                  <DropdownMenuItem asChild className="cursor-pointer rounded-lg px-3 py-2 text-xs font-semibold hover:bg-white/10">
+                  <DropdownMenuItem
+                    asChild
+                    className="cursor-pointer rounded-lg px-3 py-2 text-xs font-semibold hover:bg-white/10"
+                  >
                     <a href="#faq">FAQ</a>
                   </DropdownMenuItem>
                   <DropdownMenuSeparator className="bg-white/10 my-1" />
                   {user ? (
-                    <DropdownMenuItem asChild className="cursor-pointer rounded-lg px-3 py-2 text-xs font-semibold hover:bg-white/10">
+                    <DropdownMenuItem
+                      asChild
+                      className="cursor-pointer rounded-lg px-3 py-2 text-xs font-semibold hover:bg-white/10"
+                    >
                       <Link to="/dashboard">Dashboard</Link>
                     </DropdownMenuItem>
                   ) : (
-                    <DropdownMenuItem asChild className="cursor-pointer rounded-lg px-3 py-2 text-xs font-semibold hover:bg-white/10">
+                    <DropdownMenuItem
+                      asChild
+                      className="cursor-pointer rounded-lg px-3 py-2 text-xs font-semibold hover:bg-white/10"
+                    >
                       <Link to="/auth">Sign In / Sign Up</Link>
                     </DropdownMenuItem>
                   )}
@@ -714,8 +725,6 @@ export function Navbar({
             )}
           </div>
         </div>
-
-        
       </nav>
 
       {/* ─── Command / Quick Search Overlay Modal ─── */}

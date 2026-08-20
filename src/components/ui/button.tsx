@@ -17,7 +17,8 @@ const buttonVariants = cva(
           "border border-border bg-background dark:bg-[#232425] dark:border-white/10 dark:text-white/90 text-foreground hover:bg-secondary dark:hover:bg-white/8 hover:border-primary/40 dark:hover:border-white/20 shadow-xs transition-all duration-200",
         secondary:
           "bg-secondary text-secondary-foreground dark:bg-[#232425] dark:text-white/80 dark:border-white/8 hover:bg-secondary/80 dark:hover:bg-white/10 border border-border/70 shadow-xs transition-all duration-200",
-        ghost: "text-foreground dark:text-white/80 hover:bg-secondary dark:hover:bg-white/8 hover:text-foreground transition-all duration-150",
+        ghost:
+          "text-foreground dark:text-white/80 hover:bg-secondary dark:hover:bg-white/8 hover:text-foreground transition-all duration-150",
         link: "text-primary underline-offset-4 hover:underline",
       },
       size: {

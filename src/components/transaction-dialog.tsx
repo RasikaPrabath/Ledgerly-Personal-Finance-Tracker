@@ -2,8 +2,26 @@ import { useEffect, useState, useRef } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
-import { Calendar, Camera, FileText, Tag, Wallet, TrendingDown, TrendingUp, Sparkles, Loader2, Upload, CheckCircle2, Plus, Trash2 } from "lucide-react";
-import { createTransaction, updateTransaction, createMultipleTransactions } from "@/lib/finance.functions";
+import {
+  Calendar,
+  Camera,
+  FileText,
+  Tag,
+  Wallet,
+  TrendingDown,
+  TrendingUp,
+  Sparkles,
+  Loader2,
+  Upload,
+  CheckCircle2,
+  Plus,
+  Trash2,
+} from "lucide-react";
+import {
+  createTransaction,
+  updateTransaction,
+  createMultipleTransactions,
+} from "@/lib/finance.functions";
 import { scanReceipt } from "@/lib/ai.functions";
 import { categoriesQuery } from "@/lib/queries";
 import { transactionInput } from "@/lib/schemas";
@@ -217,7 +235,8 @@ export function TransactionDialog({
       toast.success(`${scannedItems.length} transactions added! 🎉`);
       onOpenChange(false);
     },
-    onError: (error) => toast.error(error instanceof Error ? error.message : "Failed to save split transactions"),
+    onError: (error) =>
+      toast.error(error instanceof Error ? error.message : "Failed to save split transactions"),
   });
 
   const handleReceiptScan = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -261,12 +280,17 @@ export function TransactionDialog({
               category_id: item.category_id || "none",
             })),
           );
-          toast.success(`Receipt scanned! AI found ${result.items.length} category groups. Review them below. ✨`, { id: toastId });
+          toast.success(
+            `Receipt scanned! AI found ${result.items.length} category groups. Review them below. ✨`,
+            { id: toastId },
+          );
         }
       }
     } catch (err) {
       console.error(err);
-      toast.error(err instanceof Error ? err.message : "Failed to parse receipt with AI", { id: toastId });
+      toast.error(err instanceof Error ? err.message : "Failed to parse receipt with AI", {
+        id: toastId,
+      });
     } finally {
       setIsScanning(false);
       if (fileInputRef.current) fileInputRef.current.value = "";
@@ -280,7 +304,13 @@ export function TransactionDialog({
       <DialogContent className="w-[92vw] sm:w-full max-w-[380px] sm:max-w-md p-3.5 sm:p-5 gap-2.5 sm:gap-3 max-h-[88vh] overflow-y-auto mx-auto rounded-[28px] sm:rounded-[32px] border border-white/10 shadow-2xl backdrop-blur-xl bg-card">
         <DialogHeader className="space-y-0.5 text-left">
           <DialogTitle className="text-base sm:text-lg font-black tracking-tight text-foreground flex items-center justify-between">
-            <span>{scannedItems.length > 0 ? "Review Receipt Splits" : (existing ? "Edit Transaction" : "Add Transaction")}</span>
+            <span>
+              {scannedItems.length > 0
+                ? "Review Receipt Splits"
+                : existing
+                  ? "Edit Transaction"
+                  : "Add Transaction"}
+            </span>
           </DialogTitle>
           <DialogDescription className="text-[11px] sm:text-xs text-muted-foreground font-medium">
             {scannedItems.length > 0
@@ -305,7 +335,10 @@ export function TransactionDialog({
 
             <div className="space-y-2.5 max-h-[40vh] overflow-y-auto pr-1">
               {scannedItems.map((item, idx) => (
-                <div key={idx} className="p-3 rounded-2xl border border-border bg-zinc-50/5 dark:bg-zinc-900/50 space-y-2.5 relative">
+                <div
+                  key={idx}
+                  className="p-3 rounded-2xl border border-border bg-zinc-50/5 dark:bg-zinc-900/50 space-y-2.5 relative"
+                >
                   <button
                     type="button"
                     onClick={() => {
@@ -318,7 +351,9 @@ export function TransactionDialog({
 
                   <div className="grid grid-cols-2 gap-2">
                     <div className="space-y-1">
-                      <Label className="text-[9px] font-bold uppercase tracking-wider text-muted-foreground">Amount</Label>
+                      <Label className="text-[9px] font-bold uppercase tracking-wider text-muted-foreground">
+                        Amount
+                      </Label>
                       <Input
                         type="number"
                         inputMode="decimal"
@@ -333,7 +368,9 @@ export function TransactionDialog({
                       />
                     </div>
                     <div className="space-y-1">
-                      <Label className="text-[9px] font-bold uppercase tracking-wider text-muted-foreground">Category</Label>
+                      <Label className="text-[9px] font-bold uppercase tracking-wider text-muted-foreground">
+                        Category
+                      </Label>
                       <Select
                         value={item.category_id}
                         onValueChange={(val) => {
@@ -346,18 +383,22 @@ export function TransactionDialog({
                           <SelectValue placeholder="Category" />
                         </SelectTrigger>
                         <SelectContent>
-                          {categories.filter((c) => c.kind === item.type).map((c) => (
-                            <SelectItem key={c.id} value={c.id}>
-                              {c.name}
-                            </SelectItem>
-                          ))}
+                          {categories
+                            .filter((c) => c.kind === item.type)
+                            .map((c) => (
+                              <SelectItem key={c.id} value={c.id}>
+                                {c.name}
+                              </SelectItem>
+                            ))}
                         </SelectContent>
                       </Select>
                     </div>
                   </div>
 
                   <div className="space-y-1">
-                    <Label className="text-[9px] font-bold uppercase tracking-wider text-muted-foreground">Note / Items</Label>
+                    <Label className="text-[9px] font-bold uppercase tracking-wider text-muted-foreground">
+                      Note / Items
+                    </Label>
                     <Input
                       value={item.note}
                       onChange={(e) => {
@@ -458,7 +499,9 @@ export function TransactionDialog({
                       <div className="min-w-0">
                         <p className="text-[11px] sm:text-xs font-bold text-white tracking-tight truncate flex items-center gap-1.5">
                           <span>AI Receipt Scanner</span>
-                          <span className="text-[9px] font-bold px-1.5 py-0.2 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30">PRO</span>
+                          <span className="text-[9px] font-bold px-1.5 py-0.2 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30">
+                            PRO
+                          </span>
                         </p>
                         <p className="text-[10px] text-slate-400 font-medium truncate mt-0.5">
                           Snap camera photo or upload receipt
@@ -537,7 +580,8 @@ export function TransactionDialog({
                     value={amount}
                     onChange={(e) => {
                       setAmount(e.target.value);
-                      if (fieldErrors["amount"]) setFieldErrors((prev) => ({ ...prev, amount: "" }));
+                      if (fieldErrors["amount"])
+                        setFieldErrors((prev) => ({ ...prev, amount: "" }));
                     }}
                     placeholder="0.00"
                     className={`h-9 text-sm font-semibold rounded-xl ${fieldErrors["amount"] ? "border-destructive focus-visible:ring-destructive" : ""}`}

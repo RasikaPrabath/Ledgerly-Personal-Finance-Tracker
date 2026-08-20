@@ -11,7 +11,17 @@ export function StatCard({
   label: string;
   value: string;
   hint?: string | undefined;
-  tone?: "neutral" | "positive" | "negative" | "warning" | "pastelBlue" | "pastelYellow" | "pastelGreen" | "pastelRed" | "pastelCyan" | "pastelPurple";
+  tone?:
+    | "neutral"
+    | "positive"
+    | "negative"
+    | "warning"
+    | "pastelBlue"
+    | "pastelYellow"
+    | "pastelGreen"
+    | "pastelRed"
+    | "pastelCyan"
+    | "pastelPurple";
   icon?: ReactNode | undefined;
 }) {
   const toneConfig = {
@@ -61,7 +71,8 @@ export function StatCard({
     pastelGreen: {
       text: "text-emerald-500 dark:text-emerald-400 font-bold",
       glow: "",
-      iconBg: "bg-emerald-500/10 text-emerald-500 dark:text-emerald-400 border border-emerald-500/20",
+      iconBg:
+        "bg-emerald-500/10 text-emerald-500 dark:text-emerald-400 border border-emerald-500/20",
       grad: "",
       cardBg: "glass-card bg-card/60 dark:bg-[#161718]/90 dark:border-emerald-500/20 shadow-md",
     },
@@ -97,9 +108,11 @@ export function StatCard({
       style={toneConfig.grad ? { backgroundImage: toneConfig.grad } : undefined}
     >
       <div className="flex items-center justify-between">
-        <p className={cn(
-          "text-[10px] sm:text-xs font-semibold uppercase tracking-wider leading-tight text-muted-foreground font-bold"
-        )}>
+        <p
+          className={cn(
+            "text-[10px] sm:text-xs font-semibold uppercase tracking-wider leading-tight text-muted-foreground font-bold",
+          )}
+        >
           {label}
         </p>
         {icon && (
@@ -114,17 +127,16 @@ export function StatCard({
         )}
       </div>
       <p
-        className={cn(
-          "mt-3 text-lg sm:text-2xl font-bold tracking-tight tabular",
-          toneConfig.text,
-        )}
+        className={cn("mt-3 text-lg sm:text-2xl font-bold tracking-tight tabular", toneConfig.text)}
       >
         {value}
       </p>
       {hint && (
-        <p className={cn(
-          "mt-1 text-[10px] sm:text-xs font-semibold leading-tight text-muted-foreground/80"
-        )}>
+        <p
+          className={cn(
+            "mt-1 text-[10px] sm:text-xs font-semibold leading-tight text-muted-foreground/80",
+          )}
+        >
           {hint}
         </p>
       )}

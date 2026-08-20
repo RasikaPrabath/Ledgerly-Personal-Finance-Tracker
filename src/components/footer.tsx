@@ -7,7 +7,9 @@ export function Footer({ isLanding = false }: { isLanding?: boolean }) {
     <footer
       className={cn(
         "relative z-10 mt-6 lg:mt-8 border-t",
-        isLanding ? "border-white/8 text-white max-lg:bg-[#0a0b0e]/90 max-lg:backdrop-blur-xl max-lg:border-white/10" : "border-border text-foreground max-lg:bg-[#0a0b0e]/90 max-lg:backdrop-blur-xl max-lg:border-white/10",
+        isLanding
+          ? "border-white/8 text-white max-lg:bg-[#0a0b0e]/90 max-lg:backdrop-blur-xl max-lg:border-white/10"
+          : "border-border text-foreground max-lg:bg-[#0a0b0e]/90 max-lg:backdrop-blur-xl max-lg:border-white/10",
       )}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 sm:py-8 lg:py-12">

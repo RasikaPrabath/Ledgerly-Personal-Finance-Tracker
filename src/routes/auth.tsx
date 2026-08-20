@@ -297,20 +297,22 @@ function AuthPage() {
                     <button
                       type="button"
                       onClick={() => setMode("signin")}
-                      className={`py-2 text-xs font-semibold rounded-xl transition-all cursor-pointer ${mode === "signin"
-                        ? "bg-white/10 text-white shadow-sm border border-cyan-500/35"
-                        : "text-gray-400 hover:text-white"
-                        }`}
+                      className={`py-2 text-xs font-semibold rounded-xl transition-all cursor-pointer ${
+                        mode === "signin"
+                          ? "bg-white/10 text-white shadow-sm border border-cyan-500/35"
+                          : "text-gray-400 hover:text-white"
+                      }`}
                     >
                       Sign In
                     </button>
                     <button
                       type="button"
                       onClick={() => setMode("signup")}
-                      className={`py-2 text-xs font-semibold rounded-xl transition-all cursor-pointer ${mode === "signup"
-                        ? "bg-white/10 text-white shadow-sm border border-cyan-500/35"
-                        : "text-gray-400 hover:text-white"
-                        }`}
+                      className={`py-2 text-xs font-semibold rounded-xl transition-all cursor-pointer ${
+                        mode === "signup"
+                          ? "bg-white/10 text-white shadow-sm border border-cyan-500/35"
+                          : "text-gray-400 hover:text-white"
+                      }`}
                     >
                       Create Account
                     </button>
@@ -334,8 +336,9 @@ function AuthPage() {
                             }}
                             placeholder="Nimal Perera"
                             maxLength={60}
-                            className={`pl-10 h-11 bg-white/5 border border-white/10 shadow-none hover:border-white/20 focus-visible:ring-1 focus-visible:ring-cyan-500 focus-visible:border-cyan-500 text-white font-medium text-base sm:text-sm placeholder:text-gray-500 rounded-xl transition-all ${fieldErrors["name"] ? "border-red-500 ring-1 ring-red-500" : ""
-                              }`}
+                            className={`pl-10 h-11 bg-white/5 border border-white/10 shadow-none hover:border-white/20 focus-visible:ring-1 focus-visible:ring-cyan-500 focus-visible:border-cyan-500 text-white font-medium text-base sm:text-sm placeholder:text-gray-500 rounded-xl transition-all ${
+                              fieldErrors["name"] ? "border-red-500 ring-1 ring-red-500" : ""
+                            }`}
                           />
                         </div>
                         {fieldErrors["name"] && (
@@ -365,8 +368,9 @@ function AuthPage() {
                           placeholder="you@example.com"
                           maxLength={255}
                           required
-                          className={`pl-10 h-11 bg-white/5 border border-white/10 shadow-none hover:border-white/20 focus-visible:ring-1 focus-visible:ring-cyan-500 focus-visible:border-cyan-500 text-white font-medium text-base sm:text-sm placeholder:text-gray-500 rounded-xl transition-all ${fieldErrors["email"] ? "border-red-500 ring-1 ring-red-500" : ""
-                            }`}
+                          className={`pl-10 h-11 bg-white/5 border border-white/10 shadow-none hover:border-white/20 focus-visible:ring-1 focus-visible:ring-cyan-500 focus-visible:border-cyan-500 text-white font-medium text-base sm:text-sm placeholder:text-gray-500 rounded-xl transition-all ${
+                            fieldErrors["email"] ? "border-red-500 ring-1 ring-red-500" : ""
+                          }`}
                         />
                       </div>
                       {fieldErrors["email"] && (
@@ -405,8 +409,9 @@ function AuthPage() {
                           placeholder="••••••••"
                           maxLength={72}
                           required
-                          className={`pl-10 h-11 bg-white/5 border border-white/10 shadow-none hover:border-white/20 focus-visible:ring-1 focus-visible:ring-cyan-500 focus-visible:border-cyan-500 text-white font-medium text-base sm:text-sm placeholder:text-gray-500 rounded-xl transition-all ${fieldErrors["password"] ? "border-red-500 ring-1 ring-red-500" : ""
-                            }`}
+                          className={`pl-10 h-11 bg-white/5 border border-white/10 shadow-none hover:border-white/20 focus-visible:ring-1 focus-visible:ring-cyan-500 focus-visible:border-cyan-500 text-white font-medium text-base sm:text-sm placeholder:text-gray-500 rounded-xl transition-all ${
+                            fieldErrors["password"] ? "border-red-500 ring-1 ring-red-500" : ""
+                          }`}
                         />
                       </div>
                       {fieldErrors["password"] && (

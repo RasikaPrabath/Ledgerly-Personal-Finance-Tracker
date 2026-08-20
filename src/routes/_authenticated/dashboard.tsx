@@ -103,10 +103,7 @@ const ChartTooltip = ({ active, payload, label, currency, totalSpent }: any) => 
           {payload.map((pld: any) => {
             const val = Number(pld.value ?? 0);
             const calcTotal = totalSpent ?? pld.payload?.totalSpent;
-            const pct =
-              calcTotal && calcTotal > 0
-                ? ((val / calcTotal) * 100).toFixed(1)
-                : null;
+            const pct = calcTotal && calcTotal > 0 ? ((val / calcTotal) * 100).toFixed(1) : null;
 
             return (
               <p key={pld.name || pld.dataKey} className="flex items-center justify-between gap-4">
@@ -254,15 +251,24 @@ function DashboardPage() {
             <h2 className="text-base sm:text-lg font-black tracking-tight flex items-center gap-2.5 text-white">
               <Sparkles className="size-4.5 text-cyan-400 shrink-0 animate-pulse" />
               <span className="truncate">
-                Hi, <span className="bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-cyan-300 font-extrabold">{profile?.display_name ?? "User"}</span>! 👋
+                Hi,{" "}
+                <span className="bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-cyan-300 font-extrabold">
+                  {profile?.display_name ?? "User"}
+                </span>
+                ! 👋
               </span>
               <span className="inline-flex items-center gap-1 text-[8px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 shadow-[0_0_8px_rgba(6,182,212,0.15)] shrink-0">
                 <span className="size-1.5 rounded-full bg-cyan-400 animate-pulse" /> Live
               </span>
             </h2>
             <p className="text-[11px] sm:text-xs text-white/80 mt-2 leading-relaxed font-medium max-w-2xl">
-              Track budgets, analyze recurring bills, and view real-time insights of your cash-flow habits.
-              <span className="hidden sm:inline"> Import statements, monitor category spending limits, and harness AI-powered insights to boost your savings rate.</span>
+              Track budgets, analyze recurring bills, and view real-time insights of your cash-flow
+              habits.
+              <span className="hidden sm:inline">
+                {" "}
+                Import statements, monitor category spending limits, and harness AI-powered insights
+                to boost your savings rate.
+              </span>
             </p>
           </div>
           <div className="shrink-0 flex items-center gap-2">
@@ -746,8 +752,9 @@ function DashboardPage() {
                     </p>
                   </div>
                   <span
-                    className={`tabular text-sm font-extrabold shrink-0 ${t.type === "income" ? "text-emerald-400" : "text-destructive"
-                      }`}
+                    className={`tabular text-sm font-extrabold shrink-0 ${
+                      t.type === "income" ? "text-emerald-400" : "text-destructive"
+                    }`}
                   >
                     {t.type === "income" ? "+" : "-"}
                     {formatMoney(t.amount, currency)}

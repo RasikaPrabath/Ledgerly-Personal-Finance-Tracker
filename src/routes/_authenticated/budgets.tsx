@@ -127,7 +127,9 @@ function BudgetsPage() {
         <h2 className="text-base sm:text-lg font-bold">Set a budget</h2>
         <div className="mt-4 grid gap-4 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
           <div className="space-y-1.5">
-            <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Category</Label>
+            <Label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+              Category
+            </Label>
             <Select
               value={categoryId}
               onValueChange={(val) => {
@@ -160,7 +162,12 @@ function BudgetsPage() {
             )}
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor="limit" className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Monthly limit</Label>
+            <Label
+              htmlFor="limit"
+              className="text-xs font-bold uppercase tracking-wider text-muted-foreground"
+            >
+              Monthly limit
+            </Label>
             <Input
               id="limit"
               inputMode="decimal"

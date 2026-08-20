@@ -19,11 +19,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 
 type ConfirmTarget =
   | { kind: "single"; id: string; label: string; amount: number }
@@ -95,7 +91,7 @@ export function BillReminderBanner({ variant = "bell" }: { variant?: "bell" | "s
       <section className="glass-card p-4 rounded-[20px] border border-amber-500/15 bg-gradient-to-br from-amber-500/[0.03] to-transparent backdrop-blur-md w-full mb-5 relative overflow-hidden">
         {/* Subtle background glow */}
         <div className="absolute top-0 right-0 w-32 h-32 rounded-full bg-amber-500/[0.03] blur-[40px] pointer-events-none" />
-        
+
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-white/[0.06] mb-3 relative z-10">
           <div className="flex items-center gap-2.5">
             <div className="size-8 rounded-xl bg-amber-500/10 border border-amber-500/25 flex items-center justify-center text-amber-400 shrink-0">
@@ -127,9 +123,13 @@ export function BillReminderBanner({ variant = "bell" }: { variant?: "bell" | "s
         <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 relative z-10">
           {upcomingBills.map((bill) => {
             const isOverdue = bill.next_run_on <= today;
-            const daysLeft = Math.max(0, Math.ceil(
-              (new Date(bill.next_run_on).getTime() - new Date(today).getTime()) / (1000 * 3600 * 24)
-            ));
+            const daysLeft = Math.max(
+              0,
+              Math.ceil(
+                (new Date(bill.next_run_on).getTime() - new Date(today).getTime()) /
+                  (1000 * 3600 * 24),
+              ),
+            );
 
             return (
               <div
@@ -142,7 +142,9 @@ export function BillReminderBanner({ variant = "bell" }: { variant?: "bell" | "s
                       className="size-2 rounded-full shrink-0"
                       style={{ backgroundColor: catColor.get(bill.category_id || "") || "#f59e0b" }}
                     />
-                    <span className="font-extrabold text-foreground text-[11px] truncate">{bill.label}</span>
+                    <span className="font-extrabold text-foreground text-[11px] truncate">
+                      {bill.label}
+                    </span>
                   </div>
                   <div className="flex items-center gap-2 pl-3.5 mt-1">
                     <span
@@ -154,11 +156,7 @@ export function BillReminderBanner({ variant = "bell" }: { variant?: "bell" | "s
                             : "bg-blue-500/15 text-blue-400 border-blue-500/20"
                       }`}
                     >
-                      {isOverdue
-                        ? "Today"
-                        : daysLeft === 1
-                          ? "1d left"
-                          : `${daysLeft}d left`}
+                      {isOverdue ? "Today" : daysLeft === 1 ? "1d left" : `${daysLeft}d left`}
                     </span>
                     <span className="text-[9px] text-muted-foreground font-bold tabular">
                       {formatMoney(bill.amount, currency)}
@@ -168,7 +166,12 @@ export function BillReminderBanner({ variant = "bell" }: { variant?: "bell" | "s
 
                 <Button
                   onClick={() =>
-                    setConfirmTarget({ kind: "single", id: bill.id, label: bill.label, amount: bill.amount })
+                    setConfirmTarget({
+                      kind: "single",
+                      id: bill.id,
+                      label: bill.label,
+                      amount: bill.amount,
+                    })
                   }
                   size="sm"
                   variant="outline"
@@ -182,7 +185,10 @@ export function BillReminderBanner({ variant = "bell" }: { variant?: "bell" | "s
         </div>
 
         {/* Confirm Payment Dialog */}
-        <AlertDialog open={!!confirmTarget} onOpenChange={(open) => !open && setConfirmTarget(null)}>
+        <AlertDialog
+          open={!!confirmTarget}
+          onOpenChange={(open) => !open && setConfirmTarget(null)}
+        >
           <AlertDialogContent className="w-[90vw] max-w-[350px] sm:w-full sm:max-w-md rounded-2xl p-4 sm:p-6 glass-card border border-border/50 bg-[#0c0d0e]/95 backdrop-blur-xl shadow-2xl z-50">
             <AlertDialogHeader className="text-left space-y-2">
               <AlertDialogTitle className="flex items-center gap-2.5 text-base sm:text-lg font-extrabold text-foreground">
@@ -195,8 +201,11 @@ export function BillReminderBanner({ variant = "bell" }: { variant?: "bell" | "s
                 {confirmTarget?.kind === "all" ? (
                   <>
                     Are you sure you want to record{" "}
-                    <strong className="text-foreground">{confirmTarget.count} bill(s)</strong>? Total:{" "}
-                    <strong className="text-amber-400">{formatMoney(confirmTarget.total, currency)}</strong>
+                    <strong className="text-foreground">{confirmTarget.count} bill(s)</strong>?
+                    Total:{" "}
+                    <strong className="text-amber-400">
+                      {formatMoney(confirmTarget.total, currency)}
+                    </strong>
                   </>
                 ) : (
                   <>
@@ -246,7 +255,10 @@ export function BillReminderBanner({ variant = "bell" }: { variant?: "bell" | "s
             </span>
           </button>
         </PopoverTrigger>
-        <PopoverContent align="end" className="w-80 p-3 rounded-2xl glass-card border border-border/50 bg-[#0c0d0e]/95 backdrop-blur-xl shadow-2xl z-50">
+        <PopoverContent
+          align="end"
+          className="w-80 p-3 rounded-2xl glass-card border border-border/50 bg-[#0c0d0e]/95 backdrop-blur-xl shadow-2xl z-50"
+        >
           <div className="flex items-center justify-between gap-2 mb-3 pb-2 border-b border-white/10">
             <div className="flex items-center gap-1.5 min-w-0">
               <span className="text-xs font-extrabold text-foreground truncate">
@@ -260,7 +272,11 @@ export function BillReminderBanner({ variant = "bell" }: { variant?: "bell" | "s
             <div className="flex items-center gap-1.5 shrink-0">
               <Button
                 onClick={() =>
-                  setConfirmTarget({ kind: "all", total: totalUpcoming, count: upcomingBills.length })
+                  setConfirmTarget({
+                    kind: "all",
+                    total: totalUpcoming,
+                    count: upcomingBills.length,
+                  })
                 }
                 size="sm"
                 className="h-5 px-2 rounded-full text-[9px] font-bold gap-1 bg-amber-500 hover:bg-amber-600 text-slate-950 shrink-0 cursor-pointer shadow-xs"
@@ -273,9 +289,13 @@ export function BillReminderBanner({ variant = "bell" }: { variant?: "bell" | "s
           <div className="max-h-60 overflow-y-auto space-y-1.5 pr-0.5 scrollbar-thin scrollbar-thumb-white/10">
             {upcomingBills.map((bill) => {
               const isOverdue = bill.next_run_on <= today;
-              const daysLeft = Math.max(0, Math.ceil(
-                (new Date(bill.next_run_on).getTime() - new Date(today).getTime()) / (1000 * 3600 * 24)
-              ));
+              const daysLeft = Math.max(
+                0,
+                Math.ceil(
+                  (new Date(bill.next_run_on).getTime() - new Date(today).getTime()) /
+                    (1000 * 3600 * 24),
+                ),
+              );
 
               return (
                 <div
@@ -286,9 +306,13 @@ export function BillReminderBanner({ variant = "bell" }: { variant?: "bell" | "s
                     <div className="flex items-center gap-1 truncate">
                       <span
                         className="size-1.5 rounded-full shrink-0"
-                        style={{ backgroundColor: catColor.get(bill.category_id || "") || "#f59e0b" }}
+                        style={{
+                          backgroundColor: catColor.get(bill.category_id || "") || "#f59e0b",
+                        }}
                       />
-                      <span className="font-extrabold text-foreground text-[11px] truncate">{bill.label}</span>
+                      <span className="font-extrabold text-foreground text-[11px] truncate">
+                        {bill.label}
+                      </span>
                     </div>
                     <div className="flex items-center gap-1.5 pl-2.5 mt-0.5">
                       <span
@@ -300,11 +324,7 @@ export function BillReminderBanner({ variant = "bell" }: { variant?: "bell" | "s
                               : "bg-blue-500/15 text-blue-400 border-blue-500/20"
                         }`}
                       >
-                        {isOverdue
-                          ? "Today"
-                          : daysLeft === 1
-                            ? "1d left"
-                            : `${daysLeft}d left`}
+                        {isOverdue ? "Today" : daysLeft === 1 ? "1d left" : `${daysLeft}d left`}
                       </span>
                       <span className="text-[9px] text-muted-foreground/80 font-bold tabular">
                         {formatMoney(bill.amount, currency)}
@@ -314,7 +334,12 @@ export function BillReminderBanner({ variant = "bell" }: { variant?: "bell" | "s
 
                   <Button
                     onClick={() =>
-                      setConfirmTarget({ kind: "single", id: bill.id, label: bill.label, amount: bill.amount })
+                      setConfirmTarget({
+                        kind: "single",
+                        id: bill.id,
+                        label: bill.label,
+                        amount: bill.amount,
+                      })
                     }
                     size="sm"
                     variant="outline"
@@ -329,7 +354,10 @@ export function BillReminderBanner({ variant = "bell" }: { variant?: "bell" | "s
           </div>
 
           <div className="mt-2.5 pt-2 border-t border-white/10 flex items-center justify-between text-[10px] text-muted-foreground font-semibold">
-            <span>7-day total: <strong className="text-amber-400">{formatMoney(totalUpcoming, currency)}</strong></span>
+            <span>
+              7-day total:{" "}
+              <strong className="text-amber-400">{formatMoney(totalUpcoming, currency)}</strong>
+            </span>
             <Button
               asChild
               variant="link"
@@ -359,7 +387,9 @@ export function BillReminderBanner({ variant = "bell" }: { variant?: "bell" | "s
                 <>
                   Are you sure you want to record{" "}
                   <strong className="text-foreground">{confirmTarget.count} bill(s)</strong>? Total:{" "}
-                  <strong className="text-amber-400">{formatMoney(confirmTarget.total, currency)}</strong>
+                  <strong className="text-amber-400">
+                    {formatMoney(confirmTarget.total, currency)}
+                  </strong>
                 </>
               ) : (
                 <>
