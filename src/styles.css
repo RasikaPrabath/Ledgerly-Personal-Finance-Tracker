@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Outfit:wght@300;400;500;600;700&family=Inter:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap");
 @import "tailwindcss";
 @source "../src";
 @import "tw-animate-css";
@@ -6,14 +6,14 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Premium Design System — Lexend & Outfit Geometric Typography
- * Display & Headings: Lexend (Modern Friendly Geometric Sans)
- * Body Font: Lexend & Inter
+ * Lightweight Premium Design System — Plus Jakarta Sans & Outfit Modern Clean Typography
+ * Display & Headings: Plus Jakarta Sans / Outfit (Ultra-clean, Lightweight Geometric)
+ * Body Font: Plus Jakarta Sans / Inter (Eye-comfortable, highly legible)
  */
 
 @theme inline {
   --font-sans:
-    "Outfit", "Inter", "Lexend", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    "Plus Jakarta Sans", "Outfit", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-weight-extrabold: 700;
   --font-weight-bold: 600;
   --font-weight-semibold: 500;
@@ -236,9 +236,9 @@
   html,
   body {
     font-family:
+      "Plus Jakarta Sans",
       "Outfit",
       "Inter",
-      "Lexend",
       -apple-system,
       BlinkMacSystemFont,
       "Segoe UI",
@@ -249,6 +249,8 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+    font-weight: 400;
+    letter-spacing: -0.011em;
   }
 
   .dark body {
@@ -262,14 +264,14 @@
   h5,
   h6 {
     font-family:
+      "Plus Jakarta Sans",
       "Outfit",
       "Inter",
-      "Lexend",
       -apple-system,
       BlinkMacSystemFont,
       sans-serif;
     letter-spacing: -0.025em;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--foreground);
   }
 
@@ -283,14 +285,15 @@
   }
 
   p {
-    font-family: "Lexend", "Inter", sans-serif;
+    font-family: "Plus Jakarta Sans", "Inter", sans-serif;
     color: var(--muted-foreground);
-    line-height: 1.65;
-    letter-spacing: -0.01em;
+    line-height: 1.7;
+    letter-spacing: -0.006em;
+    font-weight: 400;
   }
 
   .dark p {
-    color: #a1a1aa;
+    color: #94a3b8;
   }
 }
 

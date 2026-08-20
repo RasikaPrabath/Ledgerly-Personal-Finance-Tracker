@@ -100,8 +100,8 @@ function DonutChart() {
         </defs>
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="text-2xl sm:text-3xl font-semibold text-white">756,098</span>
-        <span className="text-[10px] text-slate-400 font-medium">Total Tracked</span>
+        <span className="text-2xl sm:text-3xl font-medium text-white tracking-tight">756,098</span>
+        <span className="text-xs text-slate-300 font-medium tracking-wide">Total Tracked</span>
       </div>
     </div>
   );
@@ -198,11 +198,11 @@ function StatCard({
   return (
     <div className="creato-glass rounded-xl p-3 sm:p-4 space-y-1.5 creato-border-glow">
       <div className="flex items-center justify-between">
-        <span className="text-[10px] sm:text-xs text-slate-400 font-medium">{label}</span>
+        <span className="text-xs text-slate-300 font-medium">{label}</span>
         <Sparkline color={color} />
       </div>
-      <div className="text-lg sm:text-xl font-semibold text-white">{value}</div>
-      <div className="text-[10px] font-semibold" style={{ color }}>
+      <div className="text-lg sm:text-xl font-medium text-white">{value}</div>
+      <div className="text-xs font-medium" style={{ color }}>
         {change}
       </div>
     </div>
@@ -464,33 +464,33 @@ function ActivePreview({ id }: { id: string }) {
             <div className="flex items-center justify-between border-b border-white/5 pb-3">
               <div className="flex items-center gap-2">
                 <span className="size-1.5 rounded-full bg-indigo-400" />
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-300">
+                <span className="text-xs font-semibold uppercase tracking-wider text-slate-300">
                   Net Worth Monitor
                 </span>
               </div>
-              <span className="text-[9px] text-slate-300 bg-white/5 border border-white/10 px-2 py-0.5 rounded-full font-medium">
+              <span className="text-xs text-slate-300 bg-white/5 border border-white/10 px-2.5 py-0.5 rounded-full font-medium">
                 Live Balance
               </span>
             </div>
 
             <div className="grid grid-cols-2 gap-3">
               <div className="border border-white/5 bg-white/[0.02] rounded-xl p-3">
-                <span className="text-[10px] text-slate-450 font-medium block">
+                <span className="text-xs text-slate-400 font-medium block">
                   Checking & Savings
                 </span>
-                <span className="text-sm sm:text-base font-semibold text-white mt-0.5">
+                <span className="text-base sm:text-lg font-medium text-white mt-0.5 block">
                   $32,045.22
                 </span>
-                <div className="text-[9px] text-indigo-400 font-semibold mt-0.5">
+                <div className="text-xs text-indigo-400 font-medium mt-0.5">
                   Updated just now
                 </div>
               </div>
               <div className="border border-white/5 bg-white/[0.02] rounded-xl p-3">
-                <span className="text-[10px] text-slate-450 font-medium block">Investments</span>
-                <span className="text-sm sm:text-base font-semibold text-white mt-0.5">
+                <span className="text-xs text-slate-400 font-medium block">Investments</span>
+                <span className="text-base sm:text-lg font-medium text-white mt-0.5 block">
                   $73,288.78
                 </span>
-                <div className="text-[9px] text-indigo-400 font-semibold mt-0.5">
+                <div className="text-xs text-indigo-400 font-medium mt-0.5">
                   Updated just now
                 </div>
               </div>
@@ -509,20 +509,20 @@ function ActivePreview({ id }: { id: string }) {
             <div className="flex items-center justify-between border-b border-white/5 pb-3">
               <div className="flex items-center gap-2">
                 <span className="size-1.5 rounded-full bg-cyan-400" />
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-300">
+                <span className="text-xs font-semibold uppercase tracking-wider text-slate-300">
                   Smart Category Ceilings
                 </span>
               </div>
-              <span className="text-[9px] text-slate-300 bg-white/5 border border-white/10 px-2 py-0.5 rounded-full font-medium">
+              <span className="text-xs text-slate-300 bg-white/5 border border-white/10 px-2.5 py-0.5 rounded-full font-medium">
                 Active Warnings
               </span>
             </div>
 
             <div className="space-y-3.5">
               <div className="space-y-1.5">
-                <div className="flex items-center justify-between text-[11px] font-medium text-slate-300">
+                <div className="flex items-center justify-between text-xs font-medium text-slate-300">
                   <span>Groceries</span>
-                  <span className="text-slate-450">$320 / $500</span>
+                  <span className="text-slate-400">$320 / $500</span>
                 </div>
                 <div className="w-full h-1.5 bg-white/5 rounded-full overflow-hidden border border-white/8">
                   <div className="h-full bg-gradient-to-r from-emerald-500/80 to-teal-400/80 rounded-full w-[64%]" />
@@ -530,7 +530,7 @@ function ActivePreview({ id }: { id: string }) {
               </div>
 
               <div className="space-y-1.5">
-                <div className="flex items-center justify-between text-[11px] font-medium text-slate-300">
+                <div className="flex items-center justify-between text-xs font-medium text-slate-300">
                   <span>Dining Out</span>
                   <span className="text-cyan-400 font-semibold">$185 / $200 (92% Used)</span>
                 </div>
@@ -540,9 +540,9 @@ function ActivePreview({ id }: { id: string }) {
               </div>
 
               <div className="space-y-1.5">
-                <div className="flex items-center justify-between text-[11px] font-medium text-slate-300">
+                <div className="flex items-center justify-between text-xs font-medium text-slate-300">
                   <span>Shopping</span>
-                  <span className="text-slate-450">$45 / $150</span>
+                  <span className="text-slate-400">$45 / $150</span>
                 </div>
                 <div className="w-full h-1.5 bg-white/5 rounded-full overflow-hidden border border-white/8">
                   <div className="h-full bg-gradient-to-r from-indigo-500/80 to-blue-400/80 rounded-full w-[30%]" />
@@ -562,59 +562,59 @@ function ActivePreview({ id }: { id: string }) {
           <div className="space-y-3.5">
             <div className="flex items-center justify-between border-b border-white/5 pb-3">
               <div className="flex items-center gap-2">
-                <span className="size-1.5 rounded-full bg-indigo-455" />
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-300">
+                <span className="size-1.5 rounded-full bg-indigo-400" />
+                <span className="text-xs font-semibold uppercase tracking-wider text-slate-300">
                   Auto-Post Calendar
                 </span>
               </div>
-              <span className="text-[9px] text-slate-300 bg-white/5 border border-white/10 px-2 py-0.5 rounded-full font-medium">
+              <span className="text-xs text-slate-300 bg-white/5 border border-white/10 px-2.5 py-0.5 rounded-full font-medium">
                 Automatic scheduler
               </span>
             </div>
 
             <div className="space-y-2">
-              <div className="flex items-center justify-between p-2.5 rounded-lg bg-white/5 border border-white/5 hover:border-white/15 transition-all text-[11px] font-medium text-white">
+              <div className="flex items-center justify-between p-2.5 rounded-lg bg-white/5 border border-white/5 hover:border-white/15 transition-all text-xs font-medium text-white">
                 <div className="flex items-center gap-2">
-                  <span className="text-[8px] px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-slate-300 font-bold">
+                  <span className="text-[10px] px-2 py-0.5 rounded bg-white/5 border border-white/10 text-slate-300 font-semibold">
                     Bill
                   </span>
                   <span>Rent & Utilities</span>
                 </div>
                 <div className="text-right">
                   <span className="font-semibold text-slate-200">-$1,200.00</span>
-                  <div className="text-[8px] text-slate-450 mt-0.5">Due in 5 days</div>
+                  <div className="text-[10px] text-slate-400 mt-0.5">Due in 5 days</div>
                 </div>
               </div>
 
-              <div className="flex items-center justify-between p-2.5 rounded-lg bg-white/5 border border-white/5 hover:border-white/15 transition-all text-[11px] font-medium text-white">
+              <div className="flex items-center justify-between p-2.5 rounded-lg bg-white/5 border border-white/5 hover:border-white/15 transition-all text-xs font-medium text-white">
                 <div className="flex items-center gap-2">
-                  <span className="text-[8px] px-1.5 py-0.5 rounded bg-indigo-500/10 text-indigo-400 font-bold border border-indigo-500/20">
+                  <span className="text-[10px] px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-400 font-semibold border border-indigo-500/20">
                     Salary
                   </span>
                   <span>Tech Corp Inc.</span>
                 </div>
                 <div className="text-right">
                   <span className="font-semibold text-emerald-400">+$4,500.00</span>
-                  <div className="text-[8px] text-slate-450 mt-0.5">Due in 10 days</div>
+                  <div className="text-[10px] text-slate-400 mt-0.5">Due in 10 days</div>
                 </div>
               </div>
 
-              <div className="flex items-center justify-between p-2.5 rounded-lg bg-white/5 border border-white/5 hover:border-white/15 transition-all text-[11px] font-medium text-white">
+              <div className="flex items-center justify-between p-2.5 rounded-lg bg-white/5 border border-white/5 hover:border-white/15 transition-all text-xs font-medium text-white">
                 <div className="flex items-center gap-2">
-                  <span className="text-[8px] px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-slate-300 font-bold">
+                  <span className="text-[10px] px-2 py-0.5 rounded bg-white/5 border border-white/10 text-slate-300 font-semibold">
                     Sub
                   </span>
                   <span>Spotify Premium</span>
                 </div>
                 <div className="text-right">
                   <span className="font-semibold text-slate-200">-$14.99</span>
-                  <div className="text-[8px] text-slate-450 mt-0.5">Due in 12 days</div>
+                  <div className="text-[10px] text-slate-400 mt-0.5">Due in 12 days</div>
                 </div>
               </div>
             </div>
           </div>
 
-          <div className="text-[10px] text-slate-500 text-center mt-2 font-medium">
+          <div className="text-xs text-slate-400 text-center mt-2 font-medium">
             💡 Transactions post automatically on due date. No manual inputs required.
           </div>
         </div>
@@ -626,36 +626,36 @@ function ActivePreview({ id }: { id: string }) {
             <div className="flex items-center justify-between border-b border-white/5 pb-3">
               <div className="flex items-center gap-2">
                 <span className="size-1.5 rounded-full bg-cyan-400" />
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-300">
+                <span className="text-xs font-semibold uppercase tracking-wider text-slate-300">
                   Column Mapper & Deduplicator
                 </span>
               </div>
-              <span className="text-[9px] text-slate-300 bg-white/5 border border-white/10 px-2 py-0.5 rounded-full font-medium">
+              <span className="text-xs text-slate-300 bg-white/5 border border-white/10 px-2.5 py-0.5 rounded-full font-medium">
                 Zero Duplicates
               </span>
             </div>
 
-            <div className="grid grid-cols-3 gap-2 bg-white/5 p-2 rounded-lg border border-white/10 text-[9px] text-slate-400 text-center">
+            <div className="grid grid-cols-3 gap-2 bg-white/5 p-2 rounded-lg border border-white/10 text-xs text-slate-400 text-center">
               <div className="flex flex-col items-center">
-                <span className="font-bold text-slate-300 mb-0.5">Col A ➔ Date</span>
-                <span className="text-[8px] opacity-75">Parsed correctly</span>
+                <span className="font-semibold text-slate-300 mb-0.5">Col A ➔ Date</span>
+                <span className="text-[10px] opacity-80">Parsed correctly</span>
               </div>
               <div className="flex flex-col items-center border-x border-white/15">
-                <span className="font-bold text-slate-300 mb-0.5">Col B ➔ Description</span>
-                <span className="text-[8px] opacity-75">Mapped to Name</span>
+                <span className="font-semibold text-slate-300 mb-0.5">Col B ➔ Description</span>
+                <span className="text-[10px] opacity-80">Mapped to Name</span>
               </div>
               <div className="flex flex-col items-center">
-                <span className="font-bold text-slate-300 mb-0.5">Col C ➔ Amount</span>
-                <span className="text-[8px] opacity-75">Negative expense</span>
+                <span className="font-semibold text-slate-300 mb-0.5">Col C ➔ Amount</span>
+                <span className="text-[10px] opacity-80">Negative expense</span>
               </div>
             </div>
 
-            <div className="space-y-1.5 text-[10px]">
+            <div className="space-y-1.5 text-xs">
               <div className="flex items-center justify-between p-2 rounded-md bg-white/[0.02] border border-white/5 text-slate-300">
                 <span>Dec 8 • Starbucks Coffee</span>
                 <div className="flex items-center gap-2">
                   <span className="font-semibold text-white">-$4.85</span>
-                  <span className="text-[8px] text-emerald-400 bg-emerald-500/5 px-2 py-0.5 rounded border border-emerald-500/10 font-bold">
+                  <span className="text-[10px] text-emerald-400 bg-emerald-500/5 px-2 py-0.5 rounded border border-emerald-500/10 font-semibold">
                     Ready
                   </span>
                 </div>
@@ -664,7 +664,7 @@ function ActivePreview({ id }: { id: string }) {
                 <span>Dec 7 • Landlord Rent</span>
                 <div className="flex items-center gap-2">
                   <span className="font-semibold text-white">-$1,200.00</span>
-                  <span className="text-[8px] text-emerald-400 bg-emerald-500/5 px-2 py-0.5 rounded border border-emerald-500/10 font-bold">
+                  <span className="text-[10px] text-emerald-400 bg-emerald-500/5 px-2 py-0.5 rounded border border-emerald-500/10 font-semibold">
                     Ready
                   </span>
                 </div>
@@ -673,7 +673,7 @@ function ActivePreview({ id }: { id: string }) {
                 <span>Dec 8 • Starbucks Coffee</span>
                 <div className="flex items-center gap-2 not-line-through">
                   <span className="font-semibold text-slate-500 line-through">-$4.85</span>
-                  <span className="text-[8px] text-amber-450 bg-amber-500/5 px-2 py-0.5 rounded border border-amber-500/10 font-bold">
+                  <span className="text-[10px] text-amber-400 bg-amber-500/5 px-2 py-0.5 rounded border border-amber-500/10 font-semibold">
                     Duplicate
                   </span>
                 </div>
@@ -681,7 +681,7 @@ function ActivePreview({ id }: { id: string }) {
             </div>
           </div>
 
-          <div className="text-[10px] text-slate-500 text-center mt-2 font-medium">
+          <div className="text-xs text-slate-400 text-center mt-2 font-medium">
             🛡️ Safe import: we hash-check transactions to skip duplicates automatically.
           </div>
         </div>
@@ -693,36 +693,36 @@ function ActivePreview({ id }: { id: string }) {
             <div className="flex items-center justify-between border-b border-white/5 pb-3">
               <div className="flex items-center gap-2">
                 <span className="size-1.5 rounded-full bg-cyan-400" />
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-300">
+                <span className="text-xs font-semibold uppercase tracking-wider text-slate-300">
                   Gemini AI Advisor
                 </span>
               </div>
-              <span className="text-[9px] text-slate-300 bg-white/5 border border-white/10 px-2 py-0.5 rounded-full font-medium">
+              <span className="text-xs text-slate-300 bg-white/5 border border-white/10 px-2.5 py-0.5 rounded-full font-medium">
                 AI Money Review
               </span>
             </div>
 
             <div className="border border-white/5 rounded-xl bg-white/[0.02] p-3 space-y-2.5">
-              <div className="flex items-center justify-between border-b border-white/5 pb-2 text-[9px] font-medium text-slate-500">
+              <div className="flex items-center justify-between border-b border-white/5 pb-2 text-xs font-medium text-slate-400">
                 <span>Financial Habit Report</span>
                 <span>AI Insights Generated</span>
               </div>
-              <p className="text-[11px] text-slate-350 leading-relaxed italic">
+              <p className="text-xs text-slate-300 leading-relaxed italic font-light">
                 "Your dining expenses increased by 14% this month. Try setting a weekly cap of $40
                 to save approximately $160 next month."
               </p>
               <div className="flex gap-1.5">
-                <span className="text-[8px] bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 px-2.5 py-0.5 rounded-full font-semibold">
+                <span className="text-[10px] bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 px-2.5 py-0.5 rounded-full font-semibold">
                   Tip 1: Cap dining
                 </span>
-                <span className="text-[8px] bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 px-2.5 py-0.5 rounded-full font-semibold">
+                <span className="text-[10px] bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 px-2.5 py-0.5 rounded-full font-semibold">
                   Tip 2: Automate bills
                 </span>
               </div>
             </div>
           </div>
 
-          <div className="text-[10px] text-slate-500 text-center mt-2 font-medium">
+          <div className="text-xs text-slate-400 text-center mt-2 font-medium">
             ✨ AI review uses strictly your transactions. No external or data sharing.
           </div>
         </div>
@@ -734,11 +734,11 @@ function ActivePreview({ id }: { id: string }) {
             <div className="flex items-center justify-between border-b border-white/5 pb-3">
               <div className="flex items-center gap-2">
                 <span className="size-1.5 rounded-full bg-cyan-400" />
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-300">
+                <span className="text-xs font-semibold uppercase tracking-wider text-slate-300">
                   Database Row Level Security (RLS)
                 </span>
               </div>
-              <span className="text-[9px] text-slate-350 bg-white/5 border border-white/10 px-2 py-0.5 rounded-full font-medium">
+              <span className="text-xs text-slate-300 bg-white/5 border border-white/10 px-2.5 py-0.5 rounded-full font-medium">
                 Verified Guard
               </span>
             </div>
@@ -748,23 +748,23 @@ function ActivePreview({ id }: { id: string }) {
                 <ShieldCheck className="size-5" />
               </div>
               <div className="text-center">
-                <span className="text-xs font-semibold text-white block">
+                <span className="text-sm font-semibold text-white block">
                   Row-Level Security Enforced
                 </span>
-                <p className="text-[10px] text-slate-450 mt-1">
+                <p className="text-xs text-slate-400 mt-1">
                   Enforced at the database layer; records are locked to your user ID.
                 </p>
               </div>
             </div>
 
-            <div className="space-y-1.5 text-[9.5px]">
+            <div className="space-y-1.5 text-xs">
               <div className="flex items-center justify-between p-2.5 rounded border border-white/5 bg-white/[0.01]">
                 <span className="text-slate-300 font-medium font-mono">
                   select * where user_id = current_user()
                 </span>
                 <div className="flex items-center gap-1.5">
                   <span className="size-1.5 rounded-full bg-emerald-400" />
-                  <span className="text-emerald-400 font-bold uppercase tracking-wider text-[8px]">
+                  <span className="text-emerald-400 font-semibold uppercase tracking-wider text-[10px]">
                     Access Granted
                   </span>
                 </div>
@@ -775,7 +775,7 @@ function ActivePreview({ id }: { id: string }) {
                 </span>
                 <div className="flex items-center gap-1.5">
                   <span className="size-1.5 rounded-full bg-rose-500" />
-                  <span className="text-rose-400 font-bold uppercase tracking-wider text-[8px]">
+                  <span className="text-rose-400 font-semibold uppercase tracking-wider text-[10px]">
                     Access Blocked
                   </span>
                 </div>
@@ -835,7 +835,7 @@ function Landing() {
             </div>
 
             {/* Headline */}
-            <h1 className="text-4xl sm:text-7xl lg:text-[80px] xl:text-[88px] font-extrabold leading-[1.05] tracking-tighter text-white">
+            <h1 className="text-4xl sm:text-7xl lg:text-[80px] xl:text-[88px] font-bold leading-[1.08] tracking-tight text-white">
               <span className="creato-title-text">Master your </span>
               <span className="creato-gradient-text">finances</span>
               <br />
@@ -843,7 +843,7 @@ function Landing() {
             </h1>
 
             {/* Subtitle */}
-            <p className="text-base sm:text-lg text-slate-400 leading-relaxed font-normal max-w-2xl mx-auto">
+            <p className="text-base sm:text-lg lg:text-xl text-slate-300/90 leading-relaxed font-normal max-w-2xl mx-auto">
               Take complete control of your money with Ledgerly. Log your spending in seconds, keep
               category budgets honest, and let AI analyze your financial habits to help you save
               more.
@@ -891,19 +891,19 @@ function Landing() {
                   {[1, 2, 3, 4].map((i) => (
                     <div
                       key={i}
-                      className="size-8 rounded-full border-2 border-black bg-gradient-to-br from-slate-700 to-slate-800 flex items-center justify-center text-[10px] font-medium text-white"
+                      className="size-8 rounded-full border-2 border-black bg-gradient-to-br from-slate-700 to-slate-800 flex items-center justify-center text-xs font-medium text-white"
                     >
                       {String.fromCharCode(64 + i)}
                     </div>
                   ))}
                 </div>
-                <span className="text-xs text-slate-400 font-medium">2,000+ users</span>
+                <span className="text-xs sm:text-sm text-slate-300 font-medium">2,000+ users</span>
               </div>
               <div className="flex items-center gap-1">
                 {[1, 2, 3, 4, 5].map((i) => (
                   <Star key={i} className="size-3.5 text-amber-400 fill-amber-400" />
                 ))}
-                <span className="text-xs text-slate-400 font-medium ml-1">4.9/5</span>
+                <span className="text-xs sm:text-sm text-slate-300 font-medium ml-1">4.9/5</span>
               </div>
             </div>
           </div>
@@ -917,13 +917,13 @@ function Landing() {
               {/* Left Column: Selector Buttons & Highlights */}
               <div className="lg:col-span-4 xl:col-span-4 flex flex-col justify-between space-y-5 min-w-0">
                 <div className="space-y-3">
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-slate-300 text-[10px] font-bold uppercase tracking-wider">
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-slate-300 text-xs font-semibold uppercase tracking-wider">
                     <Sparkles className="size-3 text-cyan-400" /> Live Demo Showcase
                   </div>
-                  <h3 className="text-xl sm:text-2xl xl:text-3xl font-semibold text-white tracking-tight leading-snug break-words">
+                  <h3 className="text-xl sm:text-2xl xl:text-3xl font-medium text-white tracking-tight leading-snug break-words">
                     {activeTab.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-slate-400 font-normal leading-relaxed">
+                  <p className="text-xs sm:text-sm text-slate-300 font-normal leading-relaxed">
                     {activeTab.subtitle}
                   </p>
                 </div>
@@ -937,10 +937,10 @@ function Landing() {
                       <button
                         key={tab.id}
                         onClick={() => setActiveTabId(tab.id)}
-                        className={`flex items-center gap-2 px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl border text-xs font-semibold transition-all duration-300 cursor-pointer ${
+                        className={`flex items-center gap-2 px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl border text-xs sm:text-sm font-medium transition-all duration-300 cursor-pointer ${
                           isActive
-                            ? "bg-white text-slate-950 border-white shadow-none font-extrabold"
-                            : "bg-white/5 border-white/5 text-slate-300 hover:bg-white/10 hover:border-white/15 hover:text-white font-medium"
+                            ? "bg-white text-slate-950 border-white shadow-none font-bold"
+                            : "bg-white/5 border-white/5 text-slate-300 hover:bg-white/10 hover:border-white/15 hover:text-white"
                         }`}
                         title={tab.label}
                       >
@@ -993,34 +993,34 @@ function Landing() {
         <div className="mx-auto max-w-[1360px] px-5 lg:px-8 w-full relative z-10">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 lg:gap-12 text-center">
             <div className="space-y-1">
-              <div className="text-2xl sm:text-4xl font-extrabold text-white creato-gradient-text">
+              <div className="text-2xl sm:text-4xl font-bold text-white creato-gradient-text">
                 $124M+
               </div>
-              <div className="text-[10px] sm:text-xs text-slate-400 uppercase tracking-widest font-semibold">
+              <div className="text-xs sm:text-sm text-slate-300 uppercase tracking-wider font-medium">
                 Transactions Logged
               </div>
             </div>
             <div className="space-y-1">
-              <div className="text-2xl sm:text-4xl font-extrabold text-white creato-gradient-text">
+              <div className="text-2xl sm:text-4xl font-bold text-white creato-gradient-text">
                 15,000+
               </div>
-              <div className="text-[10px] sm:text-xs text-slate-400 uppercase tracking-widest font-semibold">
+              <div className="text-xs sm:text-sm text-slate-300 uppercase tracking-wider font-medium">
                 Active Members
               </div>
             </div>
             <div className="space-y-1">
-              <div className="text-2xl sm:text-4xl font-extrabold text-white creato-gradient-text">
+              <div className="text-2xl sm:text-4xl font-bold text-white creato-gradient-text">
                 99.99%
               </div>
-              <div className="text-[10px] sm:text-xs text-slate-400 uppercase tracking-widest font-semibold">
+              <div className="text-xs sm:text-sm text-slate-300 uppercase tracking-wider font-medium">
                 Service Uptime
               </div>
             </div>
             <div className="space-y-1">
-              <div className="text-2xl sm:text-4xl font-extrabold text-white creato-gradient-text">
+              <div className="text-2xl sm:text-4xl font-bold text-white creato-gradient-text">
                 4.9 / 5
               </div>
-              <div className="text-[10px] sm:text-xs text-slate-400 uppercase tracking-widest font-semibold">
+              <div className="text-xs sm:text-sm text-slate-300 uppercase tracking-wider font-medium">
                 App Store Rating
               </div>
             </div>
@@ -1155,29 +1155,29 @@ function Landing() {
             <div className="creato-glass rounded-3xl p-6 md:p-8 flex flex-col justify-between border border-white/5 bg-white/[0.01] hover:border-white/15 hover:bg-white/[0.03] transition-all duration-300 w-full">
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-slate-450 uppercase tracking-wider">
+                  <span className="text-xs font-semibold text-slate-300 uppercase tracking-wider">
                     Free Forever
                   </span>
-                  <span className="text-[9px] font-bold px-2 py-0.5 rounded bg-white/5 text-slate-400 border border-white/10">
+                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-white/5 text-slate-300 border border-white/10">
                     Starter
                   </span>
                 </div>
                 <div>
-                  <div className="text-3xl md:text-4xl font-extrabold text-white">$0</div>
-                  <p className="text-xs text-slate-455 mt-1">Perfect to get started tracking</p>
+                  <div className="text-3xl md:text-4xl font-bold text-white">$0</div>
+                  <p className="text-xs sm:text-sm text-slate-400 mt-1">Perfect to get started tracking</p>
                 </div>
 
                 <div className="border-t border-white/5 pt-4 space-y-2.5">
-                  <div className="flex items-start gap-2.5 text-xs text-slate-350">
-                    <Check className="size-4 text-emerald-450 shrink-0 mt-0.5" />
+                  <div className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-300">
+                    <Check className="size-4 text-emerald-400 shrink-0 mt-0.5" />
                     <span>Unlimited manual transactions</span>
                   </div>
-                  <div className="flex items-start gap-2.5 text-xs text-slate-355">
-                    <Check className="size-4 text-emerald-455 shrink-0 mt-0.5" />
+                  <div className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-300">
+                    <Check className="size-4 text-emerald-400 shrink-0 mt-0.5" />
                     <span>6 category budget caps</span>
                   </div>
-                  <div className="flex items-start gap-2.5 text-xs text-slate-355">
-                    <Check className="size-4 text-emerald-455 shrink-0 mt-0.5" />
+                  <div className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-300">
+                    <Check className="size-4 text-emerald-400 shrink-0 mt-0.5" />
                     <span>Bank CSV statement import</span>
                   </div>
                 </div>
@@ -1185,7 +1185,7 @@ function Landing() {
 
               <Link
                 to="/auth"
-                className="w-full py-3 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 text-white text-center font-bold text-xs hover:-translate-y-0.5 transition-all block mt-8"
+                className="w-full py-3 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 text-white text-center font-semibold text-xs sm:text-sm hover:-translate-y-0.5 transition-all block mt-8"
               >
                 Get Started
               </Link>
@@ -1193,43 +1193,43 @@ function Landing() {
 
             {/* Pro Plan */}
             <div className="creato-glass rounded-3xl p-6 md:p-8 flex flex-col justify-between relative border border-violet-500/40 bg-violet-950/[0.08] hover:border-violet-500/60 shadow-[0_20px_50px_rgba(139,92,246,0.08)] transition-all duration-300 md:-translate-y-2 w-full">
-              <div className="absolute -top-3 right-6 bg-violet-600 text-white text-[9px] font-extrabold uppercase px-2.5 py-0.5 rounded-full border border-violet-400/30">
+              <div className="absolute -top-3 right-6 bg-violet-600 text-white text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full border border-violet-400/30">
                 Most Popular
               </div>
 
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-violet-400 uppercase tracking-wider">
+                  <span className="text-xs font-semibold text-violet-400 uppercase tracking-wider">
                     Pro Edition
                   </span>
-                  <span className="text-[9px] font-bold px-2 py-0.5 rounded bg-violet-500/10 text-violet-300 border border-violet-500/20">
+                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-violet-500/10 text-violet-300 border border-violet-500/20">
                     AI Review
                   </span>
                 </div>
                 <div>
-                  <div className="text-3xl md:text-4xl font-extrabold text-white">
-                    $4.99 <span className="text-sm font-medium text-slate-450">/ mo</span>
+                  <div className="text-3xl md:text-4xl font-bold text-white">
+                    $4.99 <span className="text-sm font-medium text-slate-400">/ mo</span>
                   </div>
-                  <p className="text-xs text-slate-400 mt-1">Unlock full financial powers</p>
+                  <p className="text-xs sm:text-sm text-slate-300 mt-1">Unlock full financial powers</p>
                 </div>
 
                 <div className="border-t border-violet-500/20 pt-4 space-y-2.5">
-                  <div className="flex items-start gap-2.5 text-xs text-slate-300">
-                    <Check className="size-4 text-violet-450 shrink-0 mt-0.5" />
+                  <div className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-200">
+                    <Check className="size-4 text-violet-400 shrink-0 mt-0.5" />
                     <span>
-                      <strong>Everything in Free</strong>
+                      <strong className="font-semibold text-white">Everything in Free</strong>
                     </span>
                   </div>
-                  <div className="flex items-start gap-2.5 text-xs text-slate-300">
-                    <Check className="size-4 text-violet-455 shrink-0 mt-0.5" />
+                  <div className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-200">
+                    <Check className="size-4 text-violet-400 shrink-0 mt-0.5" />
                     <span>Gemini AI monthly reviews</span>
                   </div>
-                  <div className="flex items-start gap-2.5 text-xs text-slate-300">
-                    <Check className="size-4 text-violet-455 shrink-0 mt-0.5" />
+                  <div className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-200">
+                    <Check className="size-4 text-violet-400 shrink-0 mt-0.5" />
                     <span>Unlimited category budgets</span>
                   </div>
-                  <div className="flex items-start gap-2.5 text-xs text-slate-300">
-                    <Check className="size-4 text-violet-455 shrink-0 mt-0.5" />
+                  <div className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-200">
+                    <Check className="size-4 text-violet-400 shrink-0 mt-0.5" />
                     <span>Customizable money insights</span>
                   </div>
                 </div>
@@ -1237,7 +1237,7 @@ function Landing() {
 
               <Link
                 to="/auth"
-                className="w-full py-3 rounded-2xl bg-white text-[#0c0d0e] text-center font-extrabold text-xs hover:bg-slate-200 hover:-translate-y-0.5 transition-all block mt-8 shadow-lg shadow-violet-500/10"
+                className="w-full py-3 rounded-2xl bg-white text-[#0c0d0e] text-center font-semibold text-xs sm:text-sm hover:bg-slate-200 hover:-translate-y-0.5 transition-all block mt-8 shadow-lg shadow-violet-500/10"
               >
                 Start Trial
               </Link>
@@ -1247,31 +1247,31 @@ function Landing() {
             <div className="creato-glass rounded-3xl p-6 md:p-8 flex flex-col justify-between border border-white/5 bg-white/[0.01] opacity-85 hover:opacity-100 hover:border-white/15 hover:bg-white/[0.03] transition-all duration-300 w-full">
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">
+                  <span className="text-xs font-semibold text-slate-300 uppercase tracking-wider">
                     Family / Team
                   </span>
-                  <span className="text-[9px] font-bold px-2 py-0.5 rounded bg-white/5 text-slate-400 border border-white/10">
+                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-white/5 text-slate-300 border border-white/10">
                     Multi-User
                   </span>
                 </div>
                 <div>
-                  <div className="text-3xl md:text-4xl font-extrabold text-white">
-                    $9.99 <span className="text-sm font-medium text-slate-405">/ mo</span>
+                  <div className="text-3xl md:text-4xl font-bold text-white">
+                    $9.99 <span className="text-sm font-medium text-slate-400">/ mo</span>
                   </div>
-                  <p className="text-xs text-slate-450 mt-1">Share ledgers with household</p>
+                  <p className="text-xs sm:text-sm text-slate-400 mt-1">Share ledgers with household</p>
                 </div>
 
                 <div className="border-t border-white/5 pt-4 space-y-2.5">
-                  <div className="flex items-start gap-2.5 text-xs text-slate-355">
-                    <Check className="size-4 text-emerald-450 shrink-0 mt-0.5" />
+                  <div className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-300">
+                    <Check className="size-4 text-emerald-400 shrink-0 mt-0.5" />
                     <span>Shared household ledgers</span>
                   </div>
-                  <div className="flex items-start gap-2.5 text-xs text-slate-355">
-                    <Check className="size-4 text-emerald-455 shrink-0 mt-0.5" />
+                  <div className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-300">
+                    <Check className="size-4 text-emerald-400 shrink-0 mt-0.5" />
                     <span>Up to 5 collaborative members</span>
                   </div>
-                  <div className="flex items-start gap-2.5 text-xs text-slate-355">
-                    <Check className="size-4 text-emerald-455 shrink-0 mt-0.5" />
+                  <div className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-300">
+                    <Check className="size-4 text-emerald-400 shrink-0 mt-0.5" />
                     <span>Access control & tracking details</span>
                   </div>
                 </div>
@@ -1280,7 +1280,7 @@ function Landing() {
               <Button
                 disabled
                 variant="secondary"
-                className="w-full py-2 md:py-3 rounded-xl md:rounded-2xl font-bold opacity-50 cursor-not-allowed border border-white/10 bg-white/5 text-white text-[11px] md:text-xs mt-6 md:mt-8"
+                className="w-full py-2 md:py-3 rounded-xl md:rounded-2xl font-semibold opacity-50 cursor-not-allowed border border-white/10 bg-white/5 text-white text-xs sm:text-sm mt-6 md:mt-8"
               >
                 Coming Soon
               </Button>
