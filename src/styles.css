@@ -420,6 +420,16 @@
   }
 }
 
+@utility render-contain {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 120px;
+}
+
+.scroll-touch {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+}
+
 /* Custom sleek slim scrollbar matching Creato Vibrant Theme */
 html {
   color-scheme: dark light;

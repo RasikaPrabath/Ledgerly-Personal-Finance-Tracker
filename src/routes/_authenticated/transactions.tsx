@@ -350,7 +350,7 @@ function TransactionsPage() {
           <>
             {viewMode === "daily" ? (
               /* Daily Grouped View */
-              <div className="space-y-4">
+              <div className="space-y-4 scroll-touch">
                 {/* Desktop Column Header */}
                 <div className="hidden md:flex items-center justify-between px-5 py-2.5 bg-secondary/30 rounded-xl border border-border/20 text-xs font-extrabold uppercase tracking-wider text-muted-foreground/80">
                   <div className="w-2/5 pl-1">Transaction</div>
@@ -364,7 +364,7 @@ function TransactionsPage() {
                   return (
                     <div
                       key={group.date}
-                      className="rounded-2xl overflow-hidden border border-border/40 bg-card/95 shadow-xs"
+                      className="rounded-2xl overflow-hidden border border-border/40 bg-card/95 shadow-xs render-contain"
                     >
                       {/* Day Header */}
                       <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 sm:px-5 py-2.5 sm:py-3 bg-secondary/40 border-b border-border/30">
