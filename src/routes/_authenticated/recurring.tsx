@@ -181,10 +181,10 @@ function RecurringPage() {
       {/* Smart Bill Reminders */}
       <BillReminderBanner variant="section" />
 
-      <section className="rounded-2xl border border-white/10 glass-card p-5">
+      <section className="rounded-2xl border border-white/10 glass-card p-4 sm:p-5 overflow-hidden max-w-full">
         <h2 className="font-semibold">New recurring rule</h2>
-        <div className="mt-4 grid gap-4 md:grid-cols-3">
-          <div className="space-y-2">
+        <div className="mt-4 grid gap-4 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 w-full max-w-full overflow-hidden">
+          <div className="space-y-2 w-full max-w-full min-w-0">
             <Label htmlFor="label">Name</Label>
             <Input
               id="label"
@@ -195,15 +195,15 @@ function RecurringPage() {
               }}
               placeholder="Rent"
               maxLength={60}
-              className={
+              className={`w-full max-w-full min-w-0 ${
                 fieldErrors["label"] ? "border-destructive focus-visible:ring-destructive" : ""
-              }
+              }`}
             />
             {fieldErrors["label"] && (
               <p className="text-xs font-semibold text-destructive">{fieldErrors["label"]}</p>
             )}
           </div>
-          <div className="space-y-2">
+          <div className="space-y-2 w-full max-w-full min-w-0">
             <Label>Type</Label>
             <Select
               value={type}
@@ -212,7 +212,7 @@ function RecurringPage() {
                 setCategoryId("none");
               }}
             >
-              <SelectTrigger>
+              <SelectTrigger className="w-full max-w-full min-w-0">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -221,7 +221,7 @@ function RecurringPage() {
               </SelectContent>
             </Select>
           </div>
-          <div className="space-y-2">
+          <div className="space-y-2 w-full max-w-full min-w-0">
             <Label htmlFor="ramount">Amount</Label>
             <Input
               id="ramount"
@@ -232,18 +232,18 @@ function RecurringPage() {
                 if (fieldErrors["amount"]) setFieldErrors((prev) => ({ ...prev, amount: "" }));
               }}
               placeholder="45000"
-              className={
+              className={`w-full max-w-full min-w-0 ${
                 fieldErrors["amount"] ? "border-destructive focus-visible:ring-destructive" : ""
-              }
+              }`}
             />
             {fieldErrors["amount"] && (
               <p className="text-xs font-semibold text-destructive">{fieldErrors["amount"]}</p>
             )}
           </div>
-          <div className="space-y-2">
+          <div className="space-y-2 w-full max-w-full min-w-0">
             <Label>Frequency</Label>
             <Select value={frequency} onValueChange={(v) => setFrequency(v as typeof frequency)}>
-              <SelectTrigger>
+              <SelectTrigger className="w-full max-w-full min-w-0">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -253,10 +253,10 @@ function RecurringPage() {
               </SelectContent>
             </Select>
           </div>
-          <div className="space-y-2">
+          <div className="space-y-2 w-full max-w-full min-w-0">
             <Label>Category</Label>
             <Select value={categoryId} onValueChange={setCategoryId}>
-              <SelectTrigger>
+              <SelectTrigger className="w-full max-w-full min-w-0">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -269,7 +269,7 @@ function RecurringPage() {
               </SelectContent>
             </Select>
           </div>
-          <div className="space-y-2">
+          <div className="space-y-2 w-full max-w-full min-w-0">
             <Label htmlFor="start">Starts on</Label>
             <Input
               id="start"
@@ -280,9 +280,9 @@ function RecurringPage() {
                 if (fieldErrors["start_date"])
                   setFieldErrors((prev) => ({ ...prev, start_date: "" }));
               }}
-              className={
+              className={`w-full max-w-full min-w-0 block box-border ${
                 fieldErrors["start_date"] ? "border-destructive focus-visible:ring-destructive" : ""
-              }
+              }`}
             />
             {fieldErrors["start_date"] && (
               <p className="text-xs font-semibold text-destructive">{fieldErrors["start_date"]}</p>
