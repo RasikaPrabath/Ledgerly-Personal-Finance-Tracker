@@ -121,22 +121,33 @@ function TransactionsPage() {
       if (error) throw new Error(error.message);
       return { id };
     },
-    onSuccess: ({ id }) => {
+    onMutate: async (deletedId: string) => {
+      await queryClient.cancelQueries({ queryKey: ["transactions"] });
+      const previousQueries = queryClient.getQueriesData({ queryKey: ["transactions"] });
+
       queryClient.setQueriesData({ queryKey: ["transactions"] }, (old: any) => {
         if (!old || !old.rows) return old;
         return {
           ...old,
-          rows: old.rows.filter((r: any) => r.id !== id),
+          rows: old.rows.filter((r: any) => r.id !== deletedId),
           total: Math.max(0, (old.total ?? 1) - 1),
         };
       });
-      queryClient.invalidateQueries({ queryKey: ["dashboard"], refetchType: "none" });
-      toast.success("Transaction deleted");
+
       setDeleteTarget(null);
+      return { previousQueries };
     },
-    onError: (err) => {
-      toast.error(err instanceof Error ? err.message : "Could not delete that transaction");
-      setDeleteTarget(null);
+    onError: (_err, _id, context) => {
+      if (context?.previousQueries) {
+        context.previousQueries.forEach(([key, data]) => {
+          queryClient.setQueryData(key, data);
+        });
+      }
+      toast.error("Could not delete that transaction");
+    },
+    onSuccess: () => {
+      toast.success("Transaction deleted");
+      queryClient.invalidateQueries({ queryKey: ["dashboard"], refetchType: "none" });
     },
   });
 

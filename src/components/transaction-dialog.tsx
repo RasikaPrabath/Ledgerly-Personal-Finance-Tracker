@@ -237,32 +237,75 @@ export function TransactionDialog({
         return null;
       }
     },
-    onSuccess: (res) => {
-      if (res?.item) {
+    onMutate: async () => {
+      const numAmount = amount.trim() === "" ? NaN : Number(amount);
+      const selectedCat = categoryId === "none" ? "" : categoryId;
+      const parsed = transactionInput.safeParse({
+        type,
+        amount: numAmount,
+        occurred_on: date,
+        category_id: selectedCat,
+        note: note || null,
+      });
+
+      if (!parsed.success) return;
+
+      await queryClient.cancelQueries({ queryKey: ["transactions"] });
+      const previousQueries = queryClient.getQueriesData({ queryKey: ["transactions"] });
+
+      const tempId = existing ? existing.id : `temp-${Date.now()}`;
+      const tempItem = {
+        id: tempId,
+        type: parsed.data.type,
+        amount: parsed.data.amount,
+        occurred_on: parsed.data.occurred_on,
+        category_id: parsed.data.category_id || null,
+        note: parsed.data.note || null,
+        source: "manual" as const,
+        created_at: new Date().toISOString(),
+      };
+
+      queryClient.setQueriesData({ queryKey: ["transactions"] }, (old: any) => {
+        if (!old || !old.rows) return old;
+        if (existing) {
+          return {
+            ...old,
+            rows: old.rows.map((r: any) => (r.id === existing.id ? { ...r, ...tempItem } : r)),
+          };
+        } else {
+          return {
+            ...old,
+            rows: [tempItem, ...old.rows],
+            total: (old.total ?? 0) + 1,
+          };
+        }
+      });
+
+      onOpenChange(false);
+      return { previousQueries, tempId };
+    },
+    onError: (error, _vars, context) => {
+      if (context?.previousQueries) {
+        context.previousQueries.forEach(([key, data]) => {
+          queryClient.setQueryData(key, data);
+        });
+      }
+      toast.error(error instanceof Error ? error.message : "Failed to save");
+    },
+    onSuccess: (res, _vars, context) => {
+      if (res?.item && context?.tempId) {
         const newItem = { ...res.item, amount: Number(res.item.amount) };
         queryClient.setQueriesData({ queryKey: ["transactions"] }, (old: any) => {
           if (!old || !old.rows) return old;
-          if (res.action === "update") {
-            return {
-              ...old,
-              rows: old.rows.map((r: any) => (r.id === newItem.id ? { ...r, ...newItem } : r)),
-            };
-          } else {
-            return {
-              ...old,
-              rows: [newItem, ...old.rows],
-              total: (old.total ?? 0) + 1,
-            };
-          }
+          return {
+            ...old,
+            rows: old.rows.map((r: any) => (r.id === context.tempId ? newItem : r)),
+          };
         });
-      } else {
-        queryClient.invalidateQueries({ queryKey: ["transactions"], refetchType: "active" });
       }
       queryClient.invalidateQueries({ queryKey: ["dashboard"], refetchType: "none" });
       toast.success(existing ? "Transaction updated" : "Transaction added");
-      onOpenChange(false);
     },
-    onError: (error) => toast.error(error instanceof Error ? error.message : "Failed to save"),
   });
 
   const multipleMutation = useMutation({
