@@ -112,7 +112,11 @@ function TransactionsPage() {
 
   const removeMutation = useMutation({
     mutationFn: async (id: string) => {
-      const userId = profile?.id;
+      let userId = profile?.id;
+      if (!userId) {
+        const { data: authData } = await supabase.auth.getUser();
+        userId = authData.user?.id;
+      }
       let query = supabase.from("transactions").delete().eq("id", id);
       if (userId) {
         query = query.eq("user_id", userId);
