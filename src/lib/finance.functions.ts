@@ -206,7 +206,8 @@ export const listTransactions = createServerFn({ method: "GET" })
         .from("transactions")
         .select("id, type, amount, occurred_on, note, source, category_id, created_at", {
           count: "exact",
-        });
+        })
+        .eq("user_id", context.userId);
 
       if (data.month && data.month.trim()) {
         const mStart = monthStart(data.month);
@@ -294,7 +295,8 @@ export const updateTransaction = createServerFn({ method: "POST" })
         category_id: data.category_id ?? null,
         note: data.note ?? null,
       })
-      .eq("id", data.id);
+      .eq("id", data.id)
+      .eq("user_id", context.userId);
     if (error) throw new Error(error.message);
     return { ok: true };
   });
@@ -303,7 +305,11 @@ export const deleteTransaction = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d: unknown) => idArg.parse(d))
   .handler(async ({ data, context }) => {
-    const { error } = await context.supabase.from("transactions").delete().eq("id", data.id);
+    const { error } = await context.supabase
+      .from("transactions")
+      .delete()
+      .eq("id", data.id)
+      .eq("user_id", context.userId);
     if (error) throw new Error(error.message);
     return { ok: true };
   });
@@ -319,10 +325,12 @@ export const listBudgets = createServerFn({ method: "GET" })
       context.supabase
         .from("budgets")
         .select("id, category_id, month, limit_amount")
+        .eq("user_id", context.userId)
         .eq("month", month),
       context.supabase
         .from("transactions")
         .select("category_id, amount")
+        .eq("user_id", context.userId)
         .eq("type", "expense")
         .gte("occurred_on", month)
         .lte("occurred_on", monthEnd(month)),
