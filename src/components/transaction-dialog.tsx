@@ -24,6 +24,7 @@ import {
 } from "@/lib/finance.functions";
 import { scanReceipt } from "@/lib/ai.functions";
 import { categoriesQuery } from "@/lib/queries";
+import { supabase } from "@/integrations/supabase/client";
 import { transactionInput } from "@/lib/schemas";
 import { todayISO } from "@/lib/dates";
 import { Button } from "@/components/ui/button";
@@ -193,13 +194,40 @@ export function TransactionDialog({
         setFieldErrors(errors);
         throw new Error(parsed.error.issues[0]?.message ?? "Check the form for errors");
       }
-      if (existing) await update({ data: { ...parsed.data, id: existing.id } });
-      else await create({ data: parsed.data });
+      if (existing) {
+        const { error } = await supabase
+          .from("transactions")
+          .update({
+            type: parsed.data.type,
+            amount: parsed.data.amount,
+            occurred_on: parsed.data.occurred_on,
+            category_id: parsed.data.category_id || null,
+            note: parsed.data.note || null,
+          })
+          .eq("id", existing.id);
+        if (error) await update({ data: { ...parsed.data, id: existing.id } });
+      } else {
+        const { data: sessionData } = await supabase.auth.getSession();
+        const user = sessionData?.session?.user;
+        if (user) {
+          const { error } = await supabase.from("transactions").insert({
+            user_id: user.id,
+            type: parsed.data.type,
+            amount: parsed.data.amount,
+            occurred_on: parsed.data.occurred_on,
+            category_id: parsed.data.category_id || null,
+            note: parsed.data.note || null,
+            source: "manual",
+          });
+          if (error) await create({ data: parsed.data });
+        } else {
+          await create({ data: parsed.data });
+        }
+      }
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["transactions"] });
-      queryClient.invalidateQueries({ queryKey: ["dashboard"] });
-      queryClient.invalidateQueries({ queryKey: ["budgets"] });
+      queryClient.invalidateQueries({ queryKey: ["transactions"], refetchType: "active" });
+      queryClient.invalidateQueries({ queryKey: ["dashboard"], refetchType: "active" });
       toast.success(existing ? "Transaction updated" : "Transaction added");
       onOpenChange(false);
     },
@@ -226,12 +254,19 @@ export function TransactionDialog({
         transactionInput.parse(item);
       }
 
-      await createMultiple({ data: payload });
+      const { data: sessionData } = await supabase.auth.getSession();
+      const user = sessionData?.session?.user;
+      if (user) {
+        const rows = payload.map((p) => ({ ...p, user_id: user.id, source: "manual" as const }));
+        const { error } = await supabase.from("transactions").insert(rows);
+        if (error) await createMultiple({ data: payload });
+      } else {
+        await createMultiple({ data: payload });
+      }
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["transactions"] });
-      queryClient.invalidateQueries({ queryKey: ["dashboard"] });
-      queryClient.invalidateQueries({ queryKey: ["budgets"] });
+      queryClient.invalidateQueries({ queryKey: ["transactions"], refetchType: "active" });
+      queryClient.invalidateQueries({ queryKey: ["dashboard"], refetchType: "active" });
       toast.success(`${scannedItems.length} transactions added! 🎉`);
       onOpenChange(false);
     },

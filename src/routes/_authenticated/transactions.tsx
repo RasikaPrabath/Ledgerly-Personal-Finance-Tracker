@@ -54,7 +54,8 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Label } from "@/components/ui/label";
 import { categoriesQuery, profileQuery, transactionsQuery } from "@/lib/queries";
-import { deleteTransaction, listTransactions } from "@/lib/finance.functions";
+import { listTransactions } from "@/lib/finance.functions";
+import { supabase } from "@/integrations/supabase/client";
 import { currentMonth, monthLabel, todayISO } from "@/lib/dates";
 import { formatMoney } from "@/lib/money";
 import { generateMonthlyPdfReport } from "@/lib/pdf-report";
@@ -109,17 +110,19 @@ function TransactionsPage() {
     }),
   );
 
-  const remove = useServerFn(deleteTransaction);
   const removeMutation = useMutation({
-    mutationFn: (id: string) => remove({ data: { id } }),
+    mutationFn: async (id: string) => {
+      const { error } = await supabase.from("transactions").delete().eq("id", id);
+      if (error) throw new Error(error.message);
+      return { id };
+    },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["transactions"] });
-      queryClient.invalidateQueries({ queryKey: ["dashboard"] });
+      queryClient.invalidateQueries({ queryKey: ["transactions"], refetchType: "active" });
       toast.success("Transaction deleted");
       setDeleteTarget(null);
     },
-    onError: () => {
-      toast.error("Could not delete that transaction");
+    onError: (err) => {
+      toast.error(err instanceof Error ? err.message : "Could not delete that transaction");
       setDeleteTarget(null);
     },
   });
