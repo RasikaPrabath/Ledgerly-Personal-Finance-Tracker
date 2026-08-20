@@ -165,9 +165,7 @@ export function AppShell({
         >
           <div className="flex items-center justify-between">
             <Link to="/" className="flex items-center gap-2">
-              <span className="grid size-9 place-items-center rounded-xl text-white border-2 border-white/35 shadow-xs bg-transparent">
-                <Wallet className="size-4.5 text-white" />
-              </span>
+              <Wallet className="size-7 text-white shrink-0" />
               <span className="text-sm font-semibold tracking-tight text-foreground">Ledgerly</span>
             </Link>
           </div>

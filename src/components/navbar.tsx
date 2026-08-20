@@ -294,9 +294,7 @@ export function Navbar({
           {/* Brand Logo & Live Pill */}
           <div className="flex items-center gap-3 shrink-0">
             <Link to="/" className="flex items-center gap-2.5 sm:gap-3 group">
-              <span className="relative grid place-items-center size-9 sm:size-10 rounded-xl transition-all duration-300 group-hover:scale-105 text-white border-2 border-white/35 shadow-xs bg-transparent">
-                <Wallet className="size-4.5 sm:size-5 transition-transform duration-300 group-hover:rotate-[-6deg] text-white" />
-              </span>
+              <Wallet className="size-7 sm:size-8 text-white transition-transform duration-300 group-hover:rotate-[-6deg] shrink-0" />
               <div className="leading-tight">
                 <div className="flex items-center gap-2">
                   <p
