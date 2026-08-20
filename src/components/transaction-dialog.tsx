@@ -196,19 +196,59 @@ export function TransactionDialog({
       if (existing) await update({ data: { ...parsed.data, id: existing.id } });
       else await create({ data: parsed.data });
     },
-    onMutate: () => {
+    onMutate: async () => {
       // Close dialog instantly (0ms response) for ultra-fast mobile UX
       onOpenChange(false);
+
+      const numAmount = Number(amount);
+      const tempId = `temp-${Date.now()}`;
+      const selectedCat = categoryId === "none" ? null : categoryId;
+      const newTx = {
+        id: existing?.id || tempId,
+        type,
+        amount: isNaN(numAmount) ? 0 : numAmount,
+        occurred_on: date,
+        category_id: selectedCat,
+        note: note.trim() || null,
+        created_at: new Date().toISOString(),
+      };
+
+      // Optimistically update the list in cache INSTANTLY (0ms delay)
+      await queryClient.cancelQueries({ queryKey: ["transactions"] });
+      const previousTransactions = queryClient.getQueryData(["transactions"]);
+
+      queryClient.setQueriesData({ queryKey: ["transactions"] }, (old: any) => {
+        if (!old || !old.rows) return old;
+        if (existing) {
+          return {
+            ...old,
+            rows: old.rows.map((r: any) => (r.id === existing.id ? { ...r, ...newTx } : r)),
+          };
+        } else {
+          return {
+            ...old,
+            rows: [newTx, ...old.rows],
+            total: (old.total || 0) + 1,
+          };
+        }
+      });
+
+      return { previousTransactions };
     },
     onSuccess: () => {
+      toast.success(existing ? "Transaction updated" : "Transaction added");
+    },
+    onError: (error, _vars, context: any) => {
+      if (context?.previousTransactions) {
+        queryClient.setQueriesData({ queryKey: ["transactions"] }, context.previousTransactions);
+      }
+      onOpenChange(true);
+      toast.error(error instanceof Error ? error.message : "Failed to save");
+    },
+    onSettled: () => {
       queryClient.invalidateQueries({ queryKey: ["transactions"] });
       queryClient.invalidateQueries({ queryKey: ["dashboard"] });
       queryClient.invalidateQueries({ queryKey: ["budgets"] });
-      toast.success(existing ? "Transaction updated" : "Transaction added");
-    },
-    onError: (error) => {
-      onOpenChange(true);
-      toast.error(error instanceof Error ? error.message : "Failed to save");
     },
   });
 
