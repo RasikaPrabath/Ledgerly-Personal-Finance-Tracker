@@ -112,7 +112,12 @@ function TransactionsPage() {
 
   const removeMutation = useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await supabase.from("transactions").delete().eq("id", id);
+      const userId = profile?.id;
+      let query = supabase.from("transactions").delete().eq("id", id);
+      if (userId) {
+        query = query.eq("user_id", userId);
+      }
+      const { error } = await query;
       if (error) throw new Error(error.message);
       return { id };
     },

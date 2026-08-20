@@ -23,7 +23,7 @@ import {
   createMultipleTransactions,
 } from "@/lib/finance.functions";
 import { scanReceipt } from "@/lib/ai.functions";
-import { categoriesQuery } from "@/lib/queries";
+import { categoriesQuery, profileQuery } from "@/lib/queries";
 import { supabase } from "@/integrations/supabase/client";
 import { transactionInput } from "@/lib/schemas";
 import { todayISO } from "@/lib/dates";
@@ -130,6 +130,7 @@ export function TransactionDialog({
   existing?: EditableTransaction | null;
 }) {
   const queryClient = useQueryClient();
+  const { data: profile } = useQuery(profileQuery());
   const { data: categories = [] } = useQuery(categoriesQuery());
   const create = useServerFn(createTransaction);
   const update = useServerFn(updateTransaction);
@@ -207,11 +208,10 @@ export function TransactionDialog({
           .eq("id", existing.id);
         if (error) await update({ data: { ...parsed.data, id: existing.id } });
       } else {
-        const { data: sessionData } = await supabase.auth.getSession();
-        const user = sessionData?.session?.user;
-        if (user) {
+        const userId = profile?.id;
+        if (userId) {
           const { error } = await supabase.from("transactions").insert({
-            user_id: user.id,
+            user_id: userId,
             type: parsed.data.type,
             amount: parsed.data.amount,
             occurred_on: parsed.data.occurred_on,
@@ -254,10 +254,9 @@ export function TransactionDialog({
         transactionInput.parse(item);
       }
 
-      const { data: sessionData } = await supabase.auth.getSession();
-      const user = sessionData?.session?.user;
-      if (user) {
-        const rows = payload.map((p) => ({ ...p, user_id: user.id, source: "manual" as const }));
+      const userId = profile?.id;
+      if (userId) {
+        const rows = payload.map((p) => ({ ...p, user_id: userId, source: "manual" as const }));
         const { error } = await supabase.from("transactions").insert(rows);
         if (error) await createMultiple({ data: payload });
       } else {
