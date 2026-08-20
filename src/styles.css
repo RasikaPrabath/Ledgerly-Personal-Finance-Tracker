@@ -833,3 +833,20 @@ body {
     pointer-events: none;
   }
 }
+
+/* Mobile GPU performance optimization:
+   Disable expensive backdrop-filter pixel blur calculations on screens <= 768px.
+   Eliminates mobile GPU composition stalls and frame drops during DOM state changes. */
+@media (max-width: 768px) {
+  *,
+  [class*="backdrop-blur"],
+  .glass-card,
+  .glass-nav,
+  .dark .glass-card,
+  .dark .bg-card,
+  .dark .bg-surface,
+  .dark .bg-popover {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
