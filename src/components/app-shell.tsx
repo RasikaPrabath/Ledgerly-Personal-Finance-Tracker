@@ -274,30 +274,32 @@ export function AppShell({
         </div>
       </div>
 
-      {/* Mobile Bottom Tab Bar — fixed at bottom */}
-      <nav className="fixed bottom-0 left-0 right-0 z-50 h-14 flex items-center justify-between overflow-x-auto no-scrollbar px-1.5 lg:hidden shadow-2xl backdrop-blur-xl bg-[#0a0b0e]/95 border-t border-white/10 text-white safe-area-bottom">
+      {/* Mobile Bottom Tab Bar — iPhone Liquid Glass Floating Dock */}
+      <nav className="fixed bottom-2.5 left-2 right-2 sm:left-4 sm:right-4 z-50 h-13 flex items-center justify-between overflow-x-auto no-scrollbar px-1 py-1 lg:hidden rounded-2xl sm:rounded-3xl shadow-[0_8px_32px_rgba(0,0,0,0.6)] backdrop-blur-2xl backdrop-saturate-180 bg-black/40 dark:bg-black/45 text-white safe-area-bottom">
         {MOBILE_NAV.map((item) => (
           <Link
             key={item.to}
             to={item.to}
-            className="flex flex-col items-center justify-center flex-1 min-w-[52px] sm:min-w-[60px] py-0.5 transition-all duration-200 relative group shrink-0"
-            activeProps={{ className: "!text-foreground" }}
+            className="flex flex-col items-center justify-center flex-1 min-w-[42px] py-1 px-0.5 rounded-xl transition-all duration-200 relative shrink-0"
+            activeProps={{ className: "!text-white" }}
           >
             {({ isActive }) => (
               <>
                 {isActive && (
-                  <span className="absolute -top-[1px] w-6 h-[2px] bg-foreground rounded-full" />
+                  <span className="absolute inset-0 rounded-xl bg-white/12 border border-white/20 shadow-inner -z-10 animate-in fade-in zoom-in-95 duration-200" />
                 )}
                 <item.icon
                   className={cn(
-                    "size-4 transition-all duration-300",
-                    isActive ? "text-foreground scale-110" : "text-muted-foreground",
+                    "size-3.5 transition-all duration-300",
+                    isActive
+                      ? "text-white scale-110 drop-shadow-[0_0_8px_rgba(255,255,255,0.6)]"
+                      : "text-white/50 hover:text-white/80",
                   )}
                 />
                 <span
                   className={cn(
-                    "text-[9px] mt-0.5 font-semibold tracking-tight truncate w-full text-center leading-tight transition-colors duration-200 px-0.5",
-                    isActive ? "text-foreground font-bold" : "text-muted-foreground",
+                    "text-[8.5px] mt-0.5 font-semibold tracking-tighter truncate w-full text-center leading-none transition-colors duration-200 px-0.5",
+                    isActive ? "text-white font-extrabold" : "text-white/50",
                   )}
                 >
                   {item.label}
