@@ -196,7 +196,7 @@ export function TransactionDialog({
         throw new Error(parsed.error.issues[0]?.message ?? "Check the form for errors");
       }
       if (existing) {
-        const { error } = await supabase
+        const { data, error } = await supabase
           .from("transactions")
           .update({
             type: parsed.data.type,
@@ -205,29 +205,60 @@ export function TransactionDialog({
             category_id: parsed.data.category_id || null,
             note: parsed.data.note || null,
           })
-          .eq("id", existing.id);
-        if (error) await update({ data: { ...parsed.data, id: existing.id } });
+          .eq("id", existing.id)
+          .select()
+          .single();
+        if (error) {
+          await update({ data: { ...parsed.data, id: existing.id } });
+          return null;
+        }
+        return { action: "update" as const, item: data };
       } else {
         const userId = profile?.id;
         if (userId) {
-          const { error } = await supabase.from("transactions").insert({
-            user_id: userId,
-            type: parsed.data.type,
-            amount: parsed.data.amount,
-            occurred_on: parsed.data.occurred_on,
-            category_id: parsed.data.category_id || null,
-            note: parsed.data.note || null,
-            source: "manual",
-          });
-          if (error) await create({ data: parsed.data });
-        } else {
-          await create({ data: parsed.data });
+          const { data, error } = await supabase
+            .from("transactions")
+            .insert({
+              user_id: userId,
+              type: parsed.data.type,
+              amount: parsed.data.amount,
+              occurred_on: parsed.data.occurred_on,
+              category_id: parsed.data.category_id || null,
+              note: parsed.data.note || null,
+              source: "manual",
+            })
+            .select()
+            .single();
+          if (!error && data) {
+            return { action: "create" as const, item: data };
+          }
         }
+        await create({ data: parsed.data });
+        return null;
       }
     },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["transactions"], refetchType: "active" });
-      queryClient.invalidateQueries({ queryKey: ["dashboard"], refetchType: "active" });
+    onSuccess: (res) => {
+      if (res?.item) {
+        const newItem = { ...res.item, amount: Number(res.item.amount) };
+        queryClient.setQueriesData({ queryKey: ["transactions"] }, (old: any) => {
+          if (!old || !old.rows) return old;
+          if (res.action === "update") {
+            return {
+              ...old,
+              rows: old.rows.map((r: any) => (r.id === newItem.id ? { ...r, ...newItem } : r)),
+            };
+          } else {
+            return {
+              ...old,
+              rows: [newItem, ...old.rows],
+              total: (old.total ?? 0) + 1,
+            };
+          }
+        });
+      } else {
+        queryClient.invalidateQueries({ queryKey: ["transactions"], refetchType: "active" });
+      }
+      queryClient.invalidateQueries({ queryKey: ["dashboard"], refetchType: "none" });
       toast.success(existing ? "Transaction updated" : "Transaction added");
       onOpenChange(false);
     },

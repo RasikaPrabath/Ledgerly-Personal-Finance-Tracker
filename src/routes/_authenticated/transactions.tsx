@@ -121,8 +121,16 @@ function TransactionsPage() {
       if (error) throw new Error(error.message);
       return { id };
     },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["transactions"], refetchType: "active" });
+    onSuccess: ({ id }) => {
+      queryClient.setQueriesData({ queryKey: ["transactions"] }, (old: any) => {
+        if (!old || !old.rows) return old;
+        return {
+          ...old,
+          rows: old.rows.filter((r: any) => r.id !== id),
+          total: Math.max(0, (old.total ?? 1) - 1),
+        };
+      });
+      queryClient.invalidateQueries({ queryKey: ["dashboard"], refetchType: "none" });
       toast.success("Transaction deleted");
       setDeleteTarget(null);
     },
