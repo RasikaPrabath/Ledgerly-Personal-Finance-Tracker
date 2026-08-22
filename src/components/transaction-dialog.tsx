@@ -204,8 +204,11 @@ export function TransactionDialog({
         setFieldErrors(errors);
         throw new Error(parsed.error.issues[0]?.message ?? "Check the form for errors");
       }
+      const { data: authData } = await supabase.auth.getUser();
+      const userId = authData?.user?.id || profile?.id;
+
       if (existing) {
-        const { data, error } = await supabase
+        let query = supabase
           .from("transactions")
           .update({
             type: parsed.data.type,
@@ -214,36 +217,44 @@ export function TransactionDialog({
             category_id: parsed.data.category_id || null,
             note: parsed.data.note || null,
           })
-          .eq("id", existing.id)
-          .select()
-          .single();
+          .eq("id", existing.id);
+
+        if (userId) {
+          query = query.eq("user_id", userId);
+        }
+
+        const { data, error } = await query.select().single();
         if (error) {
-          const res = await update({ data: { ...parsed.data, id: existing.id } });
+          await update({ data: { ...parsed.data, id: existing.id } });
           return { action: "update" as const, item: null };
         }
         return { action: "update" as const, item: data };
       } else {
-        const userId = profile?.id;
-        if (userId) {
-          const { data, error } = await supabase
-            .from("transactions")
-            .insert({
-              user_id: userId,
-              type: parsed.data.type,
-              amount: parsed.data.amount,
-              occurred_on: parsed.data.occurred_on,
-              category_id: parsed.data.category_id || null,
-              note: parsed.data.note || null,
-              source: "manual",
-            })
-            .select()
-            .single();
-          if (!error && data) {
-            return { action: "create" as const, item: data };
-          }
+        if (!userId) {
+          const res = await create({ data: parsed.data });
+          return null;
         }
-        await create({ data: parsed.data });
-        return null;
+
+        const { data, error } = await supabase
+          .from("transactions")
+          .insert({
+            user_id: userId,
+            type: parsed.data.type,
+            amount: parsed.data.amount,
+            occurred_on: parsed.data.occurred_on,
+            category_id: parsed.data.category_id || null,
+            note: parsed.data.note || null,
+            source: "manual",
+          })
+          .select()
+          .single();
+
+        if (error) {
+          await create({ data: parsed.data });
+          return null;
+        }
+
+        return { action: "create" as const, item: data };
       }
     },
     onError: (error) => {

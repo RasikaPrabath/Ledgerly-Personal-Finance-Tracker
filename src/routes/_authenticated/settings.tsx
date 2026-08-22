@@ -189,7 +189,8 @@ function SettingsPage() {
         setCatErrors(errors);
         throw new Error(parsed.error.issues[0]?.message ?? "Check category form for errors");
       }
-      const userId = profile?.id;
+      const { data: authData } = await supabase.auth.getUser();
+      const userId = authData?.user?.id || profile?.id;
       if (!userId) throw new Error("Not logged in");
       const { data, error } = await supabase
         .from("categories")
