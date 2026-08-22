@@ -204,8 +204,8 @@ export function TransactionDialog({
         setFieldErrors(errors);
         throw new Error(parsed.error.issues[0]?.message ?? "Check the form for errors");
       }
-      const { data: authData } = await supabase.auth.getUser();
-      const userId = authData?.user?.id || profile?.id;
+      const { data: sessionData } = await supabase.auth.getSession();
+      const userId = sessionData?.session?.user?.id || profile?.id;
 
       if (existing) {
         let query = supabase
