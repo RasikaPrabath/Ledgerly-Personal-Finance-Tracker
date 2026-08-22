@@ -50,7 +50,6 @@ import { currentMonth, monthLabel, shortMonthLabel } from "@/lib/dates";
 import { formatMoney, formatCompact } from "@/lib/money";
 import { cn } from "@/lib/utils";
 
-import { BillReminderBanner } from "@/components/bill-reminder-banner";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   loader: async ({ context }) => {
@@ -270,9 +269,6 @@ function DashboardPage() {
                 to boost your savings rate.
               </span>
             </p>
-          </div>
-          <div className="shrink-0 flex items-center gap-2">
-            <BillReminderBanner variant="bell" />
           </div>
         </div>
       </div>

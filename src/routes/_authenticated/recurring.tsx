@@ -36,7 +36,6 @@ import {
 } from "@/lib/finance.functions";
 import { recurringInput } from "@/lib/schemas";
 import { todayISO } from "@/lib/dates";
-import { BillReminderBanner } from "@/components/bill-reminder-banner";
 import { formatMoney } from "@/lib/money";
 
 export const Route = createFileRoute("/_authenticated/recurring")({
@@ -77,9 +76,9 @@ function RecurringPage() {
   const runNow = useServerFn(materializeDueRecurring);
 
   const invalidate = () => {
-    queryClient.invalidateQueries({ queryKey: ["recurring"] });
-    queryClient.invalidateQueries({ queryKey: ["transactions"] });
-    queryClient.invalidateQueries({ queryKey: ["dashboard"] });
+    queryClient.invalidateQueries({ queryKey: ["recurring"], refetchType: "active" });
+    queryClient.invalidateQueries({ queryKey: ["transactions"], refetchType: "active" });
+    queryClient.invalidateQueries({ queryKey: ["dashboard"], refetchType: "active" });
   };
 
   const createMutation = useMutation({
@@ -183,9 +182,6 @@ function RecurringPage() {
         </Button>
       }
     >
-      {/* Smart Bill Reminders */}
-      <BillReminderBanner variant="section" />
-
       <section className="rounded-2xl border border-white/10 glass-card p-4 sm:p-5 overflow-hidden max-w-full">
         <h2 className="font-semibold">New recurring rule</h2>
         <div className="mt-4 grid gap-4 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 w-full max-w-full overflow-hidden">

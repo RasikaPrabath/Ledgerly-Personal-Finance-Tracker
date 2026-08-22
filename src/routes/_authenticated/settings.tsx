@@ -130,8 +130,8 @@ function SettingsPage() {
     },
     onSuccess: () => {
       setEditingCategory(null);
-      queryClient.invalidateQueries({ queryKey: ["categories"] });
-      queryClient.invalidateQueries({ queryKey: ["dashboard"] });
+      queryClient.invalidateQueries({ queryKey: ["categories"], refetchType: "active" });
+      queryClient.invalidateQueries({ queryKey: ["dashboard"], refetchType: "active" });
       setEditCatErrors({});
       toast.success("Category updated");
     },
@@ -155,7 +155,7 @@ function SettingsPage() {
       await saveProfile({ data: parsed.data });
     },
     onSuccess: () => {
-      queryClient.invalidateQueries();
+      queryClient.invalidateQueries({ refetchType: "active" });
       setProfileErrors({});
       toast.success("Profile updated");
     },
@@ -184,7 +184,7 @@ function SettingsPage() {
     },
     onSuccess: () => {
       setCatName("");
-      queryClient.invalidateQueries({ queryKey: ["categories"] });
+      queryClient.invalidateQueries({ queryKey: ["categories"], refetchType: "active" });
       setCatErrors({});
       toast.success("Category added");
     },
@@ -197,8 +197,8 @@ function SettingsPage() {
     },
     onSuccess: () => {
       setDeleteTarget(null);
-      queryClient.invalidateQueries({ queryKey: ["categories"] });
-      queryClient.invalidateQueries({ queryKey: ["dashboard"] });
+      queryClient.invalidateQueries({ queryKey: ["categories"], refetchType: "active" });
+      queryClient.invalidateQueries({ queryKey: ["dashboard"], refetchType: "active" });
       toast.success("Category deleted");
     },
   });

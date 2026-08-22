@@ -241,8 +241,8 @@ export function TransactionDialog({
       toast.error(error instanceof Error ? error.message : "Failed to save");
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["transactions"] });
-      queryClient.invalidateQueries({ queryKey: ["dashboard"] });
+      queryClient.invalidateQueries({ queryKey: ["transactions"], refetchType: "active" });
+      queryClient.invalidateQueries({ queryKey: ["dashboard"], refetchType: "active" });
       onOpenChange(false);
       toast.success(existing ? "Transaction updated" : "Transaction added");
     },

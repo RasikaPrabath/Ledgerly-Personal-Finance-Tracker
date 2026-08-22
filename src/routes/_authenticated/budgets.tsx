@@ -65,8 +65,8 @@ function BudgetsPage() {
   const remove = useServerFn(deleteBudget);
 
   const invalidate = () => {
-    queryClient.invalidateQueries({ queryKey: ["budgets"] });
-    queryClient.invalidateQueries({ queryKey: ["dashboard"] });
+    queryClient.invalidateQueries({ queryKey: ["budgets"], refetchType: "active" });
+    queryClient.invalidateQueries({ queryKey: ["dashboard"], refetchType: "active" });
   };
 
   const saveMutation = useMutation({

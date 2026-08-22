@@ -127,8 +127,8 @@ function TransactionsPage() {
     onSuccess: () => {
       setDeleteTarget(null);
       toast.success("Transaction deleted");
-      queryClient.invalidateQueries({ queryKey: ["transactions"] });
-      queryClient.invalidateQueries({ queryKey: ["dashboard"] });
+      queryClient.invalidateQueries({ queryKey: ["transactions"], refetchType: "active" });
+      queryClient.invalidateQueries({ queryKey: ["dashboard"], refetchType: "active" });
     },
   });
 

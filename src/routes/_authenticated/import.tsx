@@ -196,8 +196,8 @@ function ImportPage() {
       return run({ data: { rows: valid.slice(0, 2000) } });
     },
     onSuccess: (res) => {
-      queryClient.invalidateQueries({ queryKey: ["transactions"] });
-      queryClient.invalidateQueries({ queryKey: ["dashboard"] });
+      queryClient.invalidateQueries({ queryKey: ["transactions"], refetchType: "active" });
+      queryClient.invalidateQueries({ queryKey: ["dashboard"], refetchType: "active" });
       toast.success(`Imported ${res.created} · skipped ${res.skipped} duplicate(s)`);
       setHeaders([]);
       setBody([]);
