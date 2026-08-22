@@ -156,7 +156,6 @@ function RecurringPage() {
   const removeMutation = useMutation({
     mutationFn: (id: string) => remove({ data: { id } }),
     onMutate: async (id: string) => {
-      setDeleteTarget(null);
       await queryClient.cancelQueries({ queryKey: ["recurring"] });
       const previousRules = queryClient.getQueryData(["recurring"]);
       queryClient.setQueryData(["recurring"], (old: any[] = []) =>
@@ -171,6 +170,7 @@ function RecurringPage() {
       toast.error("Could not delete rule");
     },
     onSuccess: () => {
+      setDeleteTarget(null);
       invalidate();
       toast.success("Rule deleted");
     },

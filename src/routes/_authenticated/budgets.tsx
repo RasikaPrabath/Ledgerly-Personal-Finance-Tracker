@@ -140,7 +140,6 @@ function BudgetsPage() {
   const removeMutation = useMutation({
     mutationFn: (id: string) => remove({ data: { id } }),
     onMutate: async (deletedId: string) => {
-      setDeleteTarget(null);
       await queryClient.cancelQueries({ queryKey: ["budgets", month] });
       const previousBudgets = queryClient.getQueryData(["budgets", month]);
       queryClient.setQueryData(["budgets", month], (old: any[] = []) =>
@@ -155,6 +154,7 @@ function BudgetsPage() {
       toast.error("Could not delete budget");
     },
     onSuccess: () => {
+      setDeleteTarget(null);
       invalidate();
       toast.success("Budget removed");
     },

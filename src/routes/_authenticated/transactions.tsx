@@ -134,7 +134,6 @@ function TransactionsPage() {
         };
       });
 
-      setDeleteTarget(null);
       return { previousQueries };
     },
     onError: (_err, _id, context) => {
@@ -146,6 +145,7 @@ function TransactionsPage() {
       toast.error("Could not delete that transaction");
     },
     onSuccess: () => {
+      setDeleteTarget(null);
       toast.success("Transaction deleted");
       queryClient.invalidateQueries({ queryKey: ["dashboard"], refetchType: "none" });
     },
@@ -702,17 +702,16 @@ function TransactionsPage() {
               Cancel
             </AlertDialogCancel>
             <AlertDialogAction
+              disabled={removeMutation.isPending}
               onClick={(e) => {
                 e.preventDefault();
                 if (deleteTarget) {
-                  const targetId = deleteTarget.id;
-                  setDeleteTarget(null);
-                  removeMutation.mutate(targetId);
+                  removeMutation.mutate(deleteTarget.id);
                 }
               }}
-              className="w-full font-bold rounded-full bg-red-700 text-white hover:bg-red-800 text-xs sm:text-sm h-10 gap-2 cursor-pointer shadow-none border-0 outline-none focus-visible:ring-0 focus-visible:ring-offset-0"
+              className="w-full font-bold rounded-full bg-red-700 text-white hover:bg-red-800 text-xs sm:text-sm h-10 gap-2 cursor-pointer shadow-none border-0 outline-none focus-visible:ring-0 focus-visible:ring-offset-0 disabled:opacity-50"
             >
-              Delete
+              {removeMutation.isPending ? "Deleting…" : "Delete"}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

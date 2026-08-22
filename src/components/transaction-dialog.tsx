@@ -281,7 +281,6 @@ export function TransactionDialog({
         }
       });
 
-      onOpenChange(false);
       return { previousQueries, tempId };
     },
     onError: (error, _vars, context) => {
@@ -304,6 +303,7 @@ export function TransactionDialog({
         });
       }
       queryClient.invalidateQueries({ queryKey: ["dashboard"], refetchType: "none" });
+      onOpenChange(false);
       toast.success(existing ? "Transaction updated" : "Transaction added");
     },
   });
@@ -842,9 +842,18 @@ export function TransactionDialog({
               </Button>
               <Button
                 type="submit"
-                className="w-full h-9 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1 bg-[#1c1c1e] dark:bg-white hover:bg-[#2a2a2e] dark:hover:bg-slate-100 text-white dark:text-[#0c0d0e] shadow-sm border-0 rounded-full text-xs sm:text-sm cursor-pointer"
+                disabled={mutation.isPending}
+                className="w-full h-9 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1 bg-[#1c1c1e] dark:bg-white hover:bg-[#2a2a2e] dark:hover:bg-slate-100 text-white dark:text-[#0c0d0e] shadow-sm border-0 rounded-full text-xs sm:text-sm cursor-pointer disabled:opacity-50"
               >
-                {existing ? "Save changes" : "Add transaction"}
+                {mutation.isPending ? (
+                  <span className="flex items-center gap-1.5">
+                    <Loader2 className="size-3.5 animate-spin" /> Saving…
+                  </span>
+                ) : existing ? (
+                  "Save changes"
+                ) : (
+                  "Add transaction"
+                )}
               </Button>
             </DialogFooter>
           </form>
