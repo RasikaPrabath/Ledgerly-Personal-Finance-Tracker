@@ -570,6 +570,7 @@ export function TransactionDialog({
           <form
             onSubmit={(e) => {
               e.preventDefault();
+              if (mutation.isPending || multipleMutation.isPending) return;
               mutation.mutate();
             }}
             className="space-y-2.5 sm:space-y-3"
@@ -835,8 +836,9 @@ export function TransactionDialog({
               <Button
                 type="button"
                 variant="outline"
+                disabled={mutation.isPending}
                 onClick={() => onOpenChange(false)}
-                className="w-full h-9 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-bold gap-1 bg-card border border-border text-foreground hover:bg-secondary hover:border-primary/50 shadow-xs rounded-full text-xs sm:text-sm cursor-pointer"
+                className="w-full h-9 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-bold gap-1 bg-card border border-border text-foreground hover:bg-secondary hover:border-primary/50 shadow-xs rounded-full text-xs sm:text-sm cursor-pointer disabled:opacity-50"
               >
                 Cancel
               </Button>

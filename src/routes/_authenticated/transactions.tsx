@@ -705,6 +705,7 @@ function TransactionsPage() {
               disabled={removeMutation.isPending}
               onClick={(e) => {
                 e.preventDefault();
+                if (removeMutation.isPending) return;
                 if (deleteTarget) {
                   removeMutation.mutate(deleteTarget.id);
                 }

@@ -237,11 +237,14 @@ function BudgetsPage() {
             )}
           </div>
           <Button
-            onClick={() => saveMutation.mutate()}
+            onClick={() => {
+              if (saveMutation.isPending) return;
+              saveMutation.mutate();
+            }}
             disabled={saveMutation.isPending}
-            className="w-full sm:w-auto h-11 sm:h-10 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-primary dark:bg-white hover:bg-primary-hover dark:hover:bg-slate-100 text-white dark:text-[#0c0d0e] shadow-md border-0 rounded-full text-sm cursor-pointer"
+            className="w-full sm:w-auto h-11 sm:h-10 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-primary dark:bg-white hover:bg-primary-hover dark:hover:bg-slate-100 text-white dark:text-[#0c0d0e] shadow-md border-0 rounded-full text-sm cursor-pointer disabled:opacity-50"
           >
-            Save budget
+            {saveMutation.isPending ? "Saving…" : "Save budget"}
           </Button>
         </div>
       </section>
@@ -268,6 +271,7 @@ function BudgetsPage() {
                       size="icon"
                       variant="ghost"
                       aria-label="Remove budget"
+                      disabled={removeMutation.isPending}
                       className="size-8 text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors"
                       onClick={() =>
                         setDeleteTarget({
@@ -320,23 +324,24 @@ function BudgetsPage() {
           </AlertDialogHeader>
           <AlertDialogFooter className="grid grid-cols-2 gap-2.5 sm:gap-3 mt-5">
             <AlertDialogCancel
+              disabled={removeMutation.isPending}
               onClick={() => setDeleteTarget(null)}
-              className="w-full font-bold rounded-full text-xs sm:text-sm h-10 border-border/60 hover:bg-secondary cursor-pointer mt-0"
+              className="w-full font-bold rounded-full text-xs sm:text-sm h-10 border-border/60 hover:bg-secondary cursor-pointer mt-0 disabled:opacity-50"
             >
               Cancel
             </AlertDialogCancel>
             <AlertDialogAction
+              disabled={removeMutation.isPending}
               onClick={(e) => {
                 e.preventDefault();
+                if (removeMutation.isPending) return;
                 if (deleteTarget) {
-                  const targetId = deleteTarget.id;
-                  setDeleteTarget(null);
-                  removeMutation.mutate(targetId);
+                  removeMutation.mutate(deleteTarget.id);
                 }
               }}
-              className="w-full font-bold rounded-full bg-red-700 text-white hover:bg-red-800 text-xs sm:text-sm h-10 gap-2 cursor-pointer shadow-none border-0 outline-none focus-visible:ring-0 focus-visible:ring-offset-0"
+              className="w-full font-bold rounded-full bg-red-700 text-white hover:bg-red-800 text-xs sm:text-sm h-10 gap-2 cursor-pointer shadow-none border-0 outline-none focus-visible:ring-0 focus-visible:ring-offset-0 disabled:opacity-50"
             >
-              Delete
+              {removeMutation.isPending ? "Deleting…" : "Delete"}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

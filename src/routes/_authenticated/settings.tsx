@@ -237,7 +237,6 @@ function SettingsPage() {
   const deleteMutation = useMutation({
     mutationFn: (id: string) => removeCategory({ data: { id } }),
     onMutate: async (deletedId: string) => {
-      setDeleteTarget(null);
       await queryClient.cancelQueries({ queryKey: ["categories"] });
       const previousCategories = queryClient.getQueryData(["categories"]);
       queryClient.setQueryData(["categories"], (old: any[] = []) =>
@@ -252,6 +251,7 @@ function SettingsPage() {
       toast.error("Could not delete that category");
     },
     onSuccess: () => {
+      setDeleteTarget(null);
       queryClient.invalidateQueries({ queryKey: ["categories"], refetchType: "none" });
       queryClient.invalidateQueries({ queryKey: ["dashboard"], refetchType: "none" });
       toast.success("Category deleted");
@@ -326,11 +326,14 @@ function SettingsPage() {
               )}
             </div>
             <Button
-              onClick={() => profileMutation.mutate()}
+              onClick={() => {
+                if (profileMutation.isPending) return;
+                profileMutation.mutate();
+              }}
               disabled={profileMutation.isPending}
-              className="hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-primary dark:bg-white hover:bg-primary-hover dark:hover:bg-slate-100 text-white dark:text-[#0c0d0e] shadow-md border-0 rounded-full cursor-pointer"
+              className="hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-primary dark:bg-white hover:bg-primary-hover dark:hover:bg-slate-100 text-white dark:text-[#0c0d0e] shadow-md border-0 rounded-full cursor-pointer disabled:opacity-50"
             >
-              Save profile
+              {profileMutation.isPending ? "Saving…" : "Save profile"}
             </Button>
           </div>
         </section>
@@ -388,11 +391,14 @@ function SettingsPage() {
               </div>
             </div>
             <Button
-              onClick={() => categoryMutation.mutate()}
+              onClick={() => {
+                if (categoryMutation.isPending) return;
+                categoryMutation.mutate();
+              }}
               disabled={categoryMutation.isPending}
-              className="hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-primary dark:bg-white hover:bg-primary-hover dark:hover:bg-slate-100 text-white dark:text-[#0c0d0e] shadow-md border-0 rounded-full cursor-pointer"
+              className="hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 font-extrabold gap-1.5 bg-primary dark:bg-white hover:bg-primary-hover dark:hover:bg-slate-100 text-white dark:text-[#0c0d0e] shadow-md border-0 rounded-full cursor-pointer disabled:opacity-50"
             >
-              <Plus className="size-4" /> Add category
+              <Plus className="size-4" /> {categoryMutation.isPending ? "Adding…" : "Add category"}
             </Button>
           </div>
         </section>
@@ -430,6 +436,7 @@ function SettingsPage() {
                   size="icon"
                   variant="ghost"
                   aria-label={`Delete ${c.name}`}
+                  disabled={deleteMutation.isPending}
                   className="size-8 text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors cursor-pointer"
                   onClick={() => setDeleteTarget({ id: c.id, name: c.name })}
                 >
@@ -462,23 +469,24 @@ function SettingsPage() {
           </AlertDialogHeader>
           <AlertDialogFooter className="grid grid-cols-2 gap-2.5 sm:gap-3 mt-5">
             <AlertDialogCancel
+              disabled={deleteMutation.isPending}
               onClick={() => setDeleteTarget(null)}
-              className="w-full font-bold rounded-full text-xs sm:text-sm h-10 border-border/60 hover:bg-secondary cursor-pointer mt-0"
+              className="w-full font-bold rounded-full text-xs sm:text-sm h-10 border-border/60 hover:bg-secondary cursor-pointer mt-0 disabled:opacity-50"
             >
               Cancel
             </AlertDialogCancel>
             <AlertDialogAction
+              disabled={deleteMutation.isPending}
               onClick={(e) => {
                 e.preventDefault();
+                if (deleteMutation.isPending) return;
                 if (deleteTarget) {
-                  const targetId = deleteTarget.id;
-                  setDeleteTarget(null);
-                  deleteMutation.mutate(targetId);
+                  deleteMutation.mutate(deleteTarget.id);
                 }
               }}
-              className="w-full font-bold rounded-full bg-red-700 text-white hover:bg-red-800 text-xs sm:text-sm h-10 gap-2 cursor-pointer shadow-none border-0 outline-none focus-visible:ring-0 focus-visible:ring-offset-0"
+              className="w-full font-bold rounded-full bg-red-700 text-white hover:bg-red-800 text-xs sm:text-sm h-10 gap-2 cursor-pointer shadow-none border-0 outline-none focus-visible:ring-0 focus-visible:ring-offset-0 disabled:opacity-50"
             >
-              Delete
+              {deleteMutation.isPending ? "Deleting…" : "Delete"}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
