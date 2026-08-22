@@ -37,11 +37,17 @@ import { categoriesQuery, profileQuery } from "@/lib/queries";
 import {
   createCategory,
   deleteCategory,
-  updateCategory,
   updateProfile,
 } from "@/lib/finance.functions";
 import { categoryInput, profileInput } from "@/lib/schemas";
 import { CURRENCIES } from "@/lib/money";
+import { supabase } from "@/integrations/supabase/client";
+type CategoryRow = {
+  id: string;
+  name: string;
+  kind: "income" | "expense";
+  color: string;
+};
 
 export const Route = createFileRoute("/_authenticated/settings")({
   head: () => ({
@@ -49,11 +55,13 @@ export const Route = createFileRoute("/_authenticated/settings")({
       { title: "Settings — Ledgerly" },
       {
         name: "description",
-        content:
-          "Change your display name, currency, and manage the categories used across Ledgerly.",
+        content: "Manage display name, default currency, custom income and expense categories.",
       },
       { property: "og:title", content: "Settings — Ledgerly" },
-      { property: "og:description", content: "Profile, currency and category management." },
+      {
+        property: "og:description",
+        content: "Personalise display name, currency and transaction categories.",
+      },
     ],
   }),
   component: SettingsPage,
@@ -80,25 +88,17 @@ function SettingsPage() {
   }, [profile]);
 
   const saveProfile = useServerFn(updateProfile);
-  const addCategory = useServerFn(createCategory);
-  const removeCategory = useServerFn(deleteCategory);
-  const editCategory = useServerFn(updateCategory);
 
-  const [editingCategory, setEditingCategory] = useState<{
-    id: string;
-    name: string;
-    kind: "income" | "expense";
-    color: string;
-  } | null>(null);
+  const [editingCategory, setEditingCategory] = useState<CategoryRow | null>(null);
   const [editCatName, setEditCatName] = useState("");
   const [editCatKind, setEditCatKind] = useState<"income" | "expense">("expense");
   const [editCatColor, setEditCatColor] = useState("#22c55e");
   const [editCatErrors, setEditCatErrors] = useState<Record<string, string>>({});
 
-  const handleEditCatClick = (c: any) => {
+  const handleEditCatClick = (c: CategoryRow) => {
     setEditingCategory(c);
     setEditCatName(c.name);
-    setEditCatKind(c.kind);
+    setEditCatKind(c.kind as "income" | "expense");
     setEditCatColor(c.color);
     setEditCatErrors({});
   };
@@ -123,7 +123,11 @@ function SettingsPage() {
         setEditCatErrors(errors);
         throw new Error(parsed.error.issues[0]?.message ?? "Check category form for errors");
       }
-      await editCategory({ data: { id: editingCategory.id, ...parsed.data } });
+      const { error } = await supabase
+        .from("categories")
+        .update({ name: parsed.data.name, kind: parsed.data.kind, color: parsed.data.color })
+        .eq("id", editingCategory.id);
+      if (error) throw new Error(error.message);
     },
     onError: (e) => {
       toast.error(e instanceof Error ? e.message : "Could not update category");
@@ -131,7 +135,7 @@ function SettingsPage() {
     onSuccess: () => {
       setEditingCategory(null);
       queryClient.invalidateQueries({ queryKey: ["categories"], refetchType: "active" });
-      queryClient.invalidateQueries({ queryKey: ["dashboard"], refetchType: "active" });
+      queryClient.invalidateQueries({ queryKey: ["dashboard"], refetchType: "none" });
       setEditCatErrors({});
       toast.success("Category updated");
     },
@@ -177,7 +181,12 @@ function SettingsPage() {
         setCatErrors(errors);
         throw new Error(parsed.error.issues[0]?.message ?? "Check category form for errors");
       }
-      await addCategory({ data: parsed.data });
+      const userId = profile?.id;
+      if (!userId) throw new Error("Not logged in");
+      const { error } = await supabase
+        .from("categories")
+        .insert({ user_id: userId, name: parsed.data.name, kind: parsed.data.kind, color: parsed.data.color });
+      if (error) throw new Error(error.message);
     },
     onError: (e) => {
       toast.error(e instanceof Error ? e.message : "Could not add category");
@@ -191,14 +200,17 @@ function SettingsPage() {
   });
 
   const deleteMutation = useMutation({
-    mutationFn: (id: string) => removeCategory({ data: { id } }),
+    mutationFn: async (id: string) => {
+      const { error } = await supabase.from("categories").delete().eq("id", id);
+      if (error) throw new Error(error.message);
+    },
     onError: () => {
       toast.error("Could not delete that category");
     },
     onSuccess: () => {
       setDeleteTarget(null);
       queryClient.invalidateQueries({ queryKey: ["categories"], refetchType: "active" });
-      queryClient.invalidateQueries({ queryKey: ["dashboard"], refetchType: "active" });
+      queryClient.invalidateQueries({ queryKey: ["dashboard"], refetchType: "none" });
       toast.success("Category deleted");
     },
   });

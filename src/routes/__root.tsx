@@ -210,8 +210,7 @@ function AuthSync() {
         return;
       }
 
-      if (event === "SIGNED_IN" || event === "USER_UPDATED") {
-        queryClient.invalidateQueries();
+      if (event === "SIGNED_IN") {
         if (typeof window !== "undefined" && window.location.pathname === "/auth") {
           window.location.href = "/dashboard";
           return;

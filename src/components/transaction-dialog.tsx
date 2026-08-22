@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState, useRef, useMemo } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
@@ -170,6 +170,15 @@ export function TransactionDialog({
     setScannedMerchant("");
     setScannedDate("");
   }, [open, existing]);
+
+  const yesterdayISOStr = useMemo(() => {
+    const d = new Date();
+    d.setDate(d.getDate() - 1);
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return `${y}-${m}-${day}`;
+  }, []);
 
   const mutation = useMutation({
     mutationFn: async () => {
@@ -675,15 +684,11 @@ export function TransactionDialog({
                           if (fieldErrors["occurred_on"])
                             setFieldErrors((prev) => ({ ...prev, occurred_on: "" }));
                         }}
-                        className={`px-2 py-0.5 rounded-full text-[10px] transition-all cursor-pointer ${(() => {
-                          const d = new Date();
-                          d.setDate(d.getDate() - 1);
-                          const yest = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-                          return date === yest;
-                        })()
-                          ? "bg-[#1c1c1e] text-white dark:bg-white dark:text-[#0c0d0e] shadow-xs font-bold"
-                          : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white font-medium"
-                          }`}
+                        className={`px-2 py-0.5 rounded-full text-[10px] transition-all cursor-pointer ${
+                          date === yesterdayISOStr
+                            ? "bg-[#1c1c1e] text-white dark:bg-white dark:text-[#0c0d0e] shadow-xs font-bold"
+                            : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white font-medium"
+                        }`}
                       >
                         Yesterday
                       </button>

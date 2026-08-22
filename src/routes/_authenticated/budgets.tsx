@@ -28,10 +28,11 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { budgetsQuery, categoriesQuery, profileQuery } from "@/lib/queries";
-import { deleteBudget, upsertBudget } from "@/lib/finance.functions";
 import { budgetInput } from "@/lib/schemas";
 import { currentMonth, monthLabel } from "@/lib/dates";
 import { formatMoney } from "@/lib/money";
+
+import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/_authenticated/budgets")({
   head: () => ({
@@ -39,34 +40,31 @@ export const Route = createFileRoute("/_authenticated/budgets")({
       { title: "Budgets — Ledgerly" },
       {
         name: "description",
-        content: "Set a monthly spending ceiling per category and track how much room is left.",
+        content: "Set monthly spending targets per category and track budget health.",
       },
       { property: "og:title", content: "Budgets — Ledgerly" },
-      { property: "og:description", content: "Monthly category limits with live spend tracking." },
+      { property: "og:description", content: "Monthly category budget limits." },
     ],
   }),
   component: BudgetsPage,
 });
 
 function BudgetsPage() {
-  const [month, setMonth] = useState(currentMonth());
+  const queryClient = useQueryClient();
+  const [month, setMonth] = useState(() => currentMonth());
   const [categoryId, setCategoryId] = useState("");
   const [limit, setLimit] = useState("");
-  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [deleteTarget, setDeleteTarget] = useState<{ id: string; name: string } | null>(null);
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
 
-  const queryClient = useQueryClient();
   const { data: profile } = useQuery(profileQuery());
   const { data: categories = [] } = useQuery(categoriesQuery());
   const { data: budgets = [], isPending } = useQuery(budgetsQuery(month));
   const currency = profile?.currency ?? "LKR";
 
-  const save = useServerFn(upsertBudget);
-  const remove = useServerFn(deleteBudget);
-
   const invalidate = () => {
     queryClient.invalidateQueries({ queryKey: ["budgets"], refetchType: "active" });
-    queryClient.invalidateQueries({ queryKey: ["dashboard"], refetchType: "active" });
+    queryClient.invalidateQueries({ queryKey: ["dashboard"], refetchType: "none" });
   };
 
   const saveMutation = useMutation({
@@ -90,7 +88,18 @@ function BudgetsPage() {
         setFieldErrors(errors);
         throw new Error(parsed.error.issues[0]?.message ?? "Please check the form for errors");
       }
-      await save({ data: parsed.data });
+      const userId = profile?.id;
+      if (!userId) throw new Error("Not logged in");
+      const { error } = await supabase.from("budgets").upsert(
+        {
+          user_id: userId,
+          category_id: parsed.data.category_id,
+          month: parsed.data.month,
+          limit_amount: parsed.data.limit_amount,
+        },
+        { onConflict: "user_id,category_id,month" },
+      );
+      if (error) throw new Error(error.message);
     },
     onError: (e) => {
       toast.error(e instanceof Error ? e.message : "Could not save budget");
@@ -104,7 +113,10 @@ function BudgetsPage() {
   });
 
   const removeMutation = useMutation({
-    mutationFn: (id: string) => remove({ data: { id } }),
+    mutationFn: async (id: string) => {
+      const { error } = await supabase.from("budgets").delete().eq("id", id);
+      if (error) throw new Error(error.message);
+    },
     onError: () => {
       toast.error("Could not delete budget");
     },
