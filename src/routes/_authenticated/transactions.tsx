@@ -121,11 +121,13 @@ function TransactionsPage() {
       if (error) throw new Error(error.message);
       return { id };
     },
+    onMutate: () => {
+      setDeleteTarget(null);
+    },
     onError: () => {
       toast.error("Could not delete that transaction");
     },
     onSuccess: () => {
-      setDeleteTarget(null);
       toast.success("Transaction deleted");
       queryClient.invalidateQueries({ queryKey: ["transactions"], refetchType: "active" });
       queryClient.invalidateQueries({ queryKey: ["dashboard"], refetchType: "active" });
