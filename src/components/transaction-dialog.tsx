@@ -218,8 +218,8 @@ export function TransactionDialog({
           .select()
           .single();
         if (error) {
-          await update({ data: { ...parsed.data, id: existing.id } });
-          return null;
+          const res = await update({ data: { ...parsed.data, id: existing.id } });
+          return { action: "update" as const, item: null };
         }
         return { action: "update" as const, item: data };
       } else {
@@ -249,9 +249,33 @@ export function TransactionDialog({
     onError: (error) => {
       toast.error(error instanceof Error ? error.message : "Failed to save");
     },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["transactions"], refetchType: "active" });
+    onSuccess: (result) => {
+      if (result?.item) {
+        const newItem = { ...result.item, amount: Number(result.item.amount) };
+        queryClient.setQueriesData<{ rows: any[]; total: number; page: number; pageSize: number }>(
+          { queryKey: ["transactions"] },
+          (old) => {
+            if (!old || !Array.isArray(old.rows)) return old;
+            if (result.action === "update") {
+              return {
+                ...old,
+                rows: old.rows.map((r) => (r.id === newItem.id ? { ...r, ...newItem } : r)),
+              };
+            } else {
+              const exists = old.rows.some((r) => r.id === newItem.id);
+              if (exists) return old;
+              return {
+                ...old,
+                rows: [newItem, ...old.rows],
+                total: (old.total ?? old.rows.length) + 1,
+              };
+            }
+          },
+        );
+      }
+      queryClient.invalidateQueries({ queryKey: ["transactions"], refetchType: "none" });
       queryClient.invalidateQueries({ queryKey: ["dashboard"], refetchType: "none" });
+      queryClient.invalidateQueries({ queryKey: ["budgets"], refetchType: "none" });
       onOpenChange(false);
       toast.success(existing ? "Transaction updated" : "Transaction added");
     },
@@ -287,8 +311,8 @@ export function TransactionDialog({
       }
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["transactions"], refetchType: "active" });
-      queryClient.invalidateQueries({ queryKey: ["dashboard"], refetchType: "active" });
+      queryClient.invalidateQueries({ queryKey: ["transactions"], refetchType: "none" });
+      queryClient.invalidateQueries({ queryKey: ["dashboard"], refetchType: "none" });
       toast.success(`${scannedItems.length} transactions added! 🎉`);
       onOpenChange(false);
     },

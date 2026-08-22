@@ -125,11 +125,25 @@ function TransactionsPage() {
     onError: () => {
       toast.error("Could not delete that transaction");
     },
-    onSuccess: () => {
+    onSuccess: (res) => {
+      if (res?.id) {
+        queryClient.setQueriesData<{ rows: any[]; total: number; page: number; pageSize: number }>(
+          { queryKey: ["transactions"] },
+          (old) => {
+            if (!old || !Array.isArray(old.rows)) return old;
+            return {
+              ...old,
+              rows: old.rows.filter((r) => r.id !== res.id),
+              total: Math.max(0, (old.total ?? old.rows.length) - 1),
+            };
+          },
+        );
+      }
       setDeleteTarget(null);
       toast.success("Transaction deleted");
-      queryClient.invalidateQueries({ queryKey: ["transactions"], refetchType: "active" });
+      queryClient.invalidateQueries({ queryKey: ["transactions"], refetchType: "none" });
       queryClient.invalidateQueries({ queryKey: ["dashboard"], refetchType: "none" });
+      queryClient.invalidateQueries({ queryKey: ["budgets"], refetchType: "none" });
     },
   });
 

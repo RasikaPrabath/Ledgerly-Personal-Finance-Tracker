@@ -123,18 +123,26 @@ function SettingsPage() {
         setEditCatErrors(errors);
         throw new Error(parsed.error.issues[0]?.message ?? "Check category form for errors");
       }
-      const { error } = await supabase
+      const { data, error } = await supabase
         .from("categories")
         .update({ name: parsed.data.name, kind: parsed.data.kind, color: parsed.data.color })
-        .eq("id", editingCategory.id);
+        .eq("id", editingCategory.id)
+        .select()
+        .single();
       if (error) throw new Error(error.message);
+      return data;
     },
     onError: (e) => {
       toast.error(e instanceof Error ? e.message : "Could not update category");
     },
-    onSuccess: () => {
+    onSuccess: (updatedCat) => {
       setEditingCategory(null);
-      queryClient.invalidateQueries({ queryKey: ["categories"], refetchType: "active" });
+      if (updatedCat) {
+        queryClient.setQueryData<CategoryRow[]>(["categories"], (old = []) =>
+          old.map((c) => (c.id === updatedCat.id ? { ...c, ...updatedCat } : c)),
+        );
+      }
+      queryClient.invalidateQueries({ queryKey: ["categories"], refetchType: "none" });
       queryClient.invalidateQueries({ queryKey: ["dashboard"], refetchType: "none" });
       setEditCatErrors({});
       toast.success("Category updated");
@@ -159,7 +167,7 @@ function SettingsPage() {
       await saveProfile({ data: parsed.data });
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ refetchType: "active" });
+      queryClient.invalidateQueries({ refetchType: "none" });
       setProfileErrors({});
       toast.success("Profile updated");
     },
@@ -183,17 +191,23 @@ function SettingsPage() {
       }
       const userId = profile?.id;
       if (!userId) throw new Error("Not logged in");
-      const { error } = await supabase
+      const { data, error } = await supabase
         .from("categories")
-        .insert({ user_id: userId, name: parsed.data.name, kind: parsed.data.kind, color: parsed.data.color });
+        .insert({ user_id: userId, name: parsed.data.name, kind: parsed.data.kind, color: parsed.data.color })
+        .select()
+        .single();
       if (error) throw new Error(error.message);
+      return data;
     },
     onError: (e) => {
       toast.error(e instanceof Error ? e.message : "Could not add category");
     },
-    onSuccess: () => {
+    onSuccess: (newCat) => {
       setCatName("");
-      queryClient.invalidateQueries({ queryKey: ["categories"], refetchType: "active" });
+      if (newCat) {
+        queryClient.setQueryData<CategoryRow[]>(["categories"], (old = []) => [...old, newCat]);
+      }
+      queryClient.invalidateQueries({ queryKey: ["categories"], refetchType: "none" });
       setCatErrors({});
       toast.success("Category added");
     },
@@ -203,13 +217,19 @@ function SettingsPage() {
     mutationFn: async (id: string) => {
       const { error } = await supabase.from("categories").delete().eq("id", id);
       if (error) throw new Error(error.message);
+      return id;
     },
     onError: () => {
       toast.error("Could not delete that category");
     },
-    onSuccess: () => {
+    onSuccess: (deletedId) => {
       setDeleteTarget(null);
-      queryClient.invalidateQueries({ queryKey: ["categories"], refetchType: "active" });
+      if (deletedId) {
+        queryClient.setQueryData<CategoryRow[]>(["categories"], (old = []) =>
+          old.filter((c) => c.id !== deletedId),
+        );
+      }
+      queryClient.invalidateQueries({ queryKey: ["categories"], refetchType: "none" });
       queryClient.invalidateQueries({ queryKey: ["dashboard"], refetchType: "none" });
       toast.success("Category deleted");
     },

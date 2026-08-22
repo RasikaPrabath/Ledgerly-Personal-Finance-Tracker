@@ -90,24 +90,37 @@ function BudgetsPage() {
       }
       const userId = profile?.id;
       if (!userId) throw new Error("Not logged in");
-      const { error } = await supabase.from("budgets").upsert(
-        {
-          user_id: userId,
-          category_id: parsed.data.category_id,
-          month: parsed.data.month,
-          limit_amount: parsed.data.limit_amount,
-        },
-        { onConflict: "user_id,category_id,month" },
-      );
+      const { data, error } = await supabase
+        .from("budgets")
+        .upsert(
+          {
+            user_id: userId,
+            category_id: parsed.data.category_id,
+            month: parsed.data.month,
+            limit_amount: parsed.data.limit_amount,
+          },
+          { onConflict: "user_id,category_id,month" },
+        )
+        .select()
+        .single();
       if (error) throw new Error(error.message);
+      return data;
     },
     onError: (e) => {
       toast.error(e instanceof Error ? e.message : "Could not save budget");
     },
-    onSuccess: () => {
+    onSuccess: (savedItem) => {
       setLimit("");
       setFieldErrors({});
-      invalidate();
+      if (savedItem) {
+        queryClient.setQueryData<any[]>(["budgets", month], (old = []) => {
+          const exists = old.some((b) => b.id === savedItem.id);
+          if (exists) return old.map((b) => (b.id === savedItem.id ? { ...b, ...savedItem } : b));
+          return [...old, savedItem];
+        });
+      }
+      queryClient.invalidateQueries({ queryKey: ["budgets"], refetchType: "none" });
+      queryClient.invalidateQueries({ queryKey: ["dashboard"], refetchType: "none" });
       toast.success("Budget saved");
     },
   });
@@ -116,13 +129,20 @@ function BudgetsPage() {
     mutationFn: async (id: string) => {
       const { error } = await supabase.from("budgets").delete().eq("id", id);
       if (error) throw new Error(error.message);
+      return id;
     },
     onError: () => {
       toast.error("Could not delete budget");
     },
-    onSuccess: () => {
+    onSuccess: (deletedId) => {
       setDeleteTarget(null);
-      invalidate();
+      if (deletedId) {
+        queryClient.setQueryData<any[]>(["budgets", month], (old = []) =>
+          old.filter((b) => b.id !== deletedId),
+        );
+      }
+      queryClient.invalidateQueries({ queryKey: ["budgets"], refetchType: "none" });
+      queryClient.invalidateQueries({ queryKey: ["dashboard"], refetchType: "none" });
       toast.success("Budget removed");
     },
   });
