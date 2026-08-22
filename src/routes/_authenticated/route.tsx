@@ -137,6 +137,8 @@ function AuthErrorFallback({ error }: { error: Error }) {
   );
 }
 
+import { categoriesQuery, profileQuery } from "@/lib/queries";
+
 export const Route = createFileRoute("/_authenticated")({
   ssr: false,
   beforeLoad: async () => {
@@ -202,6 +204,11 @@ export const Route = createFileRoute("/_authenticated")({
     }
 
     throw redirect({ to: "/auth" });
+  },
+  loader: async ({ context }) => {
+    // Non-blocking prefetch of core queries so all authenticated pages render instantly
+    context.queryClient.prefetchQuery(profileQuery());
+    context.queryClient.prefetchQuery(categoriesQuery());
   },
   pendingComponent: AuthPendingFallback,
   errorComponent: AuthErrorFallback,
