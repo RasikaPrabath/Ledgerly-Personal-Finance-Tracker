@@ -23,6 +23,10 @@ import {
   todayISO,
 } from "@/lib/dates";
 
+function unwrapData(d: unknown): unknown {
+  return d && typeof d === "object" && "data" in d ? (d as Record<string, unknown>)["data"] : d;
+}
+
 const monthArg = z.object({ month: z.string().regex(/^\d{4}-\d{2}-\d{2}$/) });
 const idArg = z.object({ id: z.string().uuid() });
 
@@ -31,7 +35,7 @@ const idArg = z.object({ id: z.string().uuid() });
 export const bootstrapUser = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d: unknown) =>
-    z.object({ display_name: z.string().trim().max(60).nullable().optional() }).parse(d ?? {}),
+    z.object({ display_name: z.string().trim().max(60).nullable().optional() }).parse(unwrapData(d) ?? {}),
   )
   .handler(async ({ data, context }) => {
     const { error } = await context.supabase.rpc(
@@ -52,25 +56,18 @@ export const getProfile = createServerFn({ method: "GET" })
       .maybeSingle();
     if (error) throw new Error(error.message);
 
+    const claims = context.claims as Record<string, unknown> | null;
+    const userMeta = claims?.["user_metadata"] as Record<string, unknown> | undefined;
+    const displayName =
+      (userMeta?.["full_name"] as string | undefined) ||
+      (userMeta?.["name"] as string | undefined) ||
+      null;
+
     if (!data) {
-      const claims = context.claims as any;
-      let displayName =
-        claims?.user_metadata?.["full_name"] || claims?.user_metadata?.["name"] || null;
-
-      if (!displayName) {
-        try {
-          const {
-            data: { user },
-          } = await context.supabase.auth.getUser();
-          displayName = user?.user_metadata?.["full_name"] || user?.user_metadata?.["name"] || null;
-        } catch {
-          // Ignore auth api fetch errors
-        }
-      }
-
-      const { error: bootstrapError } = await context.supabase.rpc("bootstrap_user", {
-        _display_name: displayName,
-      });
+      const { error: bootstrapError } = await context.supabase.rpc(
+        "bootstrap_user",
+        displayName ? { _display_name: displayName } : {},
+      );
       if (bootstrapError) throw new Error(bootstrapError.message);
 
       const { data: newProfile, error: fetchError } = await context.supabase
@@ -82,31 +79,14 @@ export const getProfile = createServerFn({ method: "GET" })
       return newProfile;
     }
 
-    if (data && !data.display_name) {
-      const claims = context.claims as any;
-      let displayName =
-        claims?.user_metadata?.["full_name"] || claims?.user_metadata?.["name"] || null;
+    if (data && !data.display_name && displayName) {
+      const { error: updateError } = await context.supabase
+        .from("profiles")
+        .update({ display_name: displayName })
+        .eq("id", context.userId);
 
-      if (!displayName) {
-        try {
-          const {
-            data: { user },
-          } = await context.supabase.auth.getUser();
-          displayName = user?.user_metadata?.["full_name"] || user?.user_metadata?.["name"] || null;
-        } catch {
-          // Ignore
-        }
-      }
-
-      if (displayName) {
-        const { error: updateError } = await context.supabase
-          .from("profiles")
-          .update({ display_name: displayName })
-          .eq("id", context.userId);
-
-        if (!updateError) {
-          data.display_name = displayName;
-        }
+      if (!updateError) {
+        data.display_name = displayName;
       }
     }
 
@@ -204,9 +184,7 @@ export const listTransactions = createServerFn({ method: "GET" })
     try {
       let query = context.supabase
         .from("transactions")
-        .select("id, type, amount, occurred_on, note, source, category_id, created_at", {
-          count: "estimated",
-        })
+        .select("id, type, amount, occurred_on, note, source, category_id, created_at")
         .eq("user_id", context.userId);
 
       if (data.month && data.month.trim()) {
@@ -234,9 +212,17 @@ export const listTransactions = createServerFn({ method: "GET" })
         throw new Error(error.message);
       }
 
+      const returnedRows = rows ?? [];
+      const calculatedTotal =
+        typeof count === "number" && count !== null
+          ? count
+          : returnedRows.length === pageSize
+            ? from + pageSize + 1
+            : from + returnedRows.length;
+
       return {
-        rows: (rows ?? []).map((r) => ({ ...r, amount: Number(r.amount) })),
-        total: count ?? 0,
+        rows: returnedRows.map((r) => ({ ...r, amount: Number(r.amount) })),
+        total: calculatedTotal,
         page,
         pageSize,
       };
@@ -318,7 +304,7 @@ export const deleteTransaction = createServerFn({ method: "POST" })
 
 export const listBudgets = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: unknown) => monthArg.parse(d))
+  .inputValidator((d: unknown) => monthArg.parse(unwrapData(d)))
   .handler(async ({ data, context }) => {
     const month = monthStart(data.month);
     const [budgets, spend] = await Promise.all([
@@ -628,7 +614,7 @@ export const importTransactions = createServerFn({ method: "POST" })
 
 export const getDashboard = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: unknown) => monthArg.partial().parse(d ?? {}))
+  .inputValidator((d: unknown) => monthArg.partial().parse(unwrapData(d) ?? {}))
   .handler(async ({ data, context }) => {
     const month = data.month ? monthStart(data.month) : currentMonth();
     const windowStart = addMonthsToMonth(month, -5);
