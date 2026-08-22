@@ -125,37 +125,13 @@ function SettingsPage() {
       }
       await editCategory({ data: { id: editingCategory.id, ...parsed.data } });
     },
-    onMutate: async () => {
-      if (!editingCategory) return;
-      const parsed = categoryInput.safeParse({
-        name: editCatName,
-        kind: editCatKind,
-        color: editCatColor,
-      });
-      if (!parsed.success) return;
-
-      const targetId = editingCategory.id;
-      setEditingCategory(null);
-      await queryClient.cancelQueries({ queryKey: ["categories"] });
-      const previousCategories = queryClient.getQueryData(["categories"]);
-      queryClient.setQueryData(["categories"], (old: any[] = []) =>
-        old.map((c) =>
-          c.id === targetId
-            ? { ...c, name: parsed.data.name, kind: parsed.data.kind, color: parsed.data.color }
-            : c,
-        ),
-      );
-      return { previousCategories };
-    },
-    onError: (e, _vars, context) => {
-      if (context?.previousCategories) {
-        queryClient.setQueryData(["categories"], context.previousCategories);
-      }
+    onError: (e) => {
       toast.error(e instanceof Error ? e.message : "Could not update category");
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["categories"], refetchType: "none" });
-      queryClient.invalidateQueries({ queryKey: ["dashboard"], refetchType: "none" });
+      setEditingCategory(null);
+      queryClient.invalidateQueries({ queryKey: ["categories"] });
+      queryClient.invalidateQueries({ queryKey: ["dashboard"] });
       setEditCatErrors({});
       toast.success("Category updated");
     },
@@ -203,31 +179,11 @@ function SettingsPage() {
       }
       await addCategory({ data: parsed.data });
     },
-    onMutate: async () => {
-      const parsed = categoryInput.safeParse({ name: catName, kind: catKind, color: catColor });
-      if (!parsed.success) return;
-
-      await queryClient.cancelQueries({ queryKey: ["categories"] });
-      const previousCategories = queryClient.getQueryData(["categories"]);
-      queryClient.setQueryData(["categories"], (old: any[] = []) => [
-        ...old,
-        {
-          id: `temp-${Date.now()}`,
-          name: parsed.data.name,
-          kind: parsed.data.kind,
-          color: parsed.data.color,
-        },
-      ]);
-      setCatName("");
-      return { previousCategories };
-    },
-    onError: (e, _vars, context) => {
-      if (context?.previousCategories) {
-        queryClient.setQueryData(["categories"], context.previousCategories);
-      }
+    onError: (e) => {
       toast.error(e instanceof Error ? e.message : "Could not add category");
     },
     onSuccess: () => {
+      setCatName("");
       queryClient.invalidateQueries({ queryKey: ["categories"] });
       setCatErrors({});
       toast.success("Category added");
@@ -236,24 +192,13 @@ function SettingsPage() {
 
   const deleteMutation = useMutation({
     mutationFn: (id: string) => removeCategory({ data: { id } }),
-    onMutate: async (deletedId: string) => {
-      await queryClient.cancelQueries({ queryKey: ["categories"] });
-      const previousCategories = queryClient.getQueryData(["categories"]);
-      queryClient.setQueryData(["categories"], (old: any[] = []) =>
-        old.filter((c) => c.id !== deletedId),
-      );
-      return { previousCategories };
-    },
-    onError: (_err, _id, context) => {
-      if (context?.previousCategories) {
-        queryClient.setQueryData(["categories"], context.previousCategories);
-      }
+    onError: () => {
       toast.error("Could not delete that category");
     },
     onSuccess: () => {
       setDeleteTarget(null);
-      queryClient.invalidateQueries({ queryKey: ["categories"], refetchType: "none" });
-      queryClient.invalidateQueries({ queryKey: ["dashboard"], refetchType: "none" });
+      queryClient.invalidateQueries({ queryKey: ["categories"] });
+      queryClient.invalidateQueries({ queryKey: ["dashboard"] });
       toast.success("Category deleted");
     },
   });
