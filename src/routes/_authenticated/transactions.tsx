@@ -7,6 +7,7 @@ import {
   Download,
   FileText,
   LayoutList,
+  Loader2,
   Pencil,
   Plus,
   Sparkles,
@@ -121,16 +122,14 @@ function TransactionsPage() {
       if (error) throw new Error(error.message);
       return { id };
     },
-    onMutate: () => {
-      setDeleteTarget(null);
-    },
     onError: () => {
       toast.error("Could not delete that transaction");
     },
     onSuccess: () => {
+      setDeleteTarget(null);
       toast.success("Transaction deleted");
       queryClient.invalidateQueries({ queryKey: ["transactions"], refetchType: "active" });
-      queryClient.invalidateQueries({ queryKey: ["dashboard"], refetchType: "active" });
+      queryClient.invalidateQueries({ queryKey: ["dashboard"], refetchType: "none" });
     },
   });
 
@@ -695,7 +694,13 @@ function TransactionsPage() {
               }}
               className="w-full font-bold rounded-full bg-red-700 text-white hover:bg-red-800 text-xs sm:text-sm h-10 gap-2 cursor-pointer shadow-none border-0 outline-none focus-visible:ring-0 focus-visible:ring-offset-0 disabled:opacity-50"
             >
-              {removeMutation.isPending ? "Deleting…" : "Delete"}
+              {removeMutation.isPending ? (
+                <span className="flex items-center gap-1.5">
+                  <Loader2 className="size-3.5 animate-spin" /> Deleting…
+                </span>
+              ) : (
+                "Delete"
+              )}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

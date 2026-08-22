@@ -196,7 +196,7 @@ export function TransactionDialog({
         throw new Error(parsed.error.issues[0]?.message ?? "Check the form for errors");
       }
       if (existing) {
-        const { error } = await supabase
+        const { data, error } = await supabase
           .from("transactions")
           .update({
             type: parsed.data.type,
@@ -205,17 +205,18 @@ export function TransactionDialog({
             category_id: parsed.data.category_id || null,
             note: parsed.data.note || null,
           })
-          .eq("id", existing.id);
-
+          .eq("id", existing.id)
+          .select()
+          .single();
         if (error) {
           await update({ data: { ...parsed.data, id: existing.id } });
           return null;
         }
-        return { action: "update" as const };
+        return { action: "update" as const, item: data };
       } else {
         const userId = profile?.id;
         if (userId) {
-          const { error } = await supabase
+          const { data, error } = await supabase
             .from("transactions")
             .insert({
               user_id: userId,
@@ -225,25 +226,24 @@ export function TransactionDialog({
               category_id: parsed.data.category_id || null,
               note: parsed.data.note || null,
               source: "manual",
-            });
-
-          if (!error) {
-            return { action: "create" as const };
+            })
+            .select()
+            .single();
+          if (!error && data) {
+            return { action: "create" as const, item: data };
           }
         }
         await create({ data: parsed.data });
         return null;
       }
     },
-    onMutate: () => {
-      onOpenChange(false);
-    },
     onError: (error) => {
       toast.error(error instanceof Error ? error.message : "Failed to save");
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["transactions"], refetchType: "active" });
-      queryClient.invalidateQueries({ queryKey: ["dashboard"], refetchType: "active" });
+      queryClient.invalidateQueries({ queryKey: ["dashboard"], refetchType: "none" });
+      onOpenChange(false);
       toast.success(existing ? "Transaction updated" : "Transaction added");
     },
   });
