@@ -96,7 +96,7 @@ export const generateMonthlySummary = createServerFn({ method: "POST" })
       `Budgets for this month: ${JSON.stringify(budgetLines)}`,
       "",
       "Write the review with these sections: '## The headline', '## Where the money went', " +
-        "'## Compared with last month', '## Budgets', '## What to do next'.",
+      "'## Compared with last month', '## Budgets', '## What to do next'.",
     ].join("\n");
 
     let text = "";
@@ -273,23 +273,23 @@ ${categoryList}`;
       const items =
         Array.isArray(parsed.items) && parsed.items.length > 0
           ? parsed.items.map((item: any) => ({
-              amount: Number(item.amount || 0),
-              type: (item.type === "income" ? "income" : "expense") as "income" | "expense",
-              note: String(item.note || parsed.merchant || "Receipt Item"),
-              category_id:
-                item.category_id && item.category_id !== "null" ? String(item.category_id) : null,
-            }))
+            amount: Number(item.amount || 0),
+            type: (item.type === "income" ? "income" : "expense") as "income" | "expense",
+            note: String(item.note || parsed.merchant || "Receipt Item"),
+            category_id:
+              item.category_id && item.category_id !== "null" ? String(item.category_id) : null,
+          }))
           : [
-              {
-                amount: Number(parsed.amount || 0),
-                type: (parsed.type === "income" ? "income" : "expense") as "income" | "expense",
-                note: String(parsed.note || parsed.merchant || "Receipt Scan"),
-                category_id:
-                  parsed.category_id && parsed.category_id !== "null"
-                    ? String(parsed.category_id)
-                    : null,
-              },
-            ];
+            {
+              amount: Number(parsed.amount || 0),
+              type: (parsed.type === "income" ? "income" : "expense") as "income" | "expense",
+              note: String(parsed.note || parsed.merchant || "Receipt Scan"),
+              category_id:
+                parsed.category_id && parsed.category_id !== "null"
+                  ? String(parsed.category_id)
+                  : null,
+            },
+          ];
 
       return {
         merchant: String(parsed.merchant || ""),
